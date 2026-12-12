@@ -1,0 +1,10 @@
+# Versions used for this benchmark on Python 3.13. Cairo itself was 1.18.6.
+manim==0.22.1
+numpy==2.5.5
+scipy==1.18.1
+av==19.0.2
+pycairo==1.29.2
+manimpango==0.7.1
+Pillow==13.0.0
+click==8.3.1
+cloup==3.0.8

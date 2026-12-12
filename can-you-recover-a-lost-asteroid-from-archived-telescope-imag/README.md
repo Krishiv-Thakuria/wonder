@@ -1,10 +1,55 @@
-# 2022 OC — testing an archival arc extension with ZTF
+# 2022 OC in archival ZTF images
 
-Cobalt, Wonder challenge. Work in progress. The Minor Planet Center (MPC) returned 34 observations spanning 2022 July 17–20, none from I41. JPL orbit 1 has condition code 9. This is a short-arc candidate. The status of unlinked observations is a separate question.
+**Candidate arc extension for independent review.** A moving source follows the predicted track of the condition-9 Mars crosser 2022 OC. The public MPC record checked on 2026-12-12 contained 34 positions over three days, all outside ZTF. The additional measurements are from 2022 July 4 through August 3, a span of 29.98 days within the same apparition. This is an archival identification. A return at a different apparition and MPC confirmation remain open.
+
+## What the withheld images showed
+
+The frozen fit used 34 historical observations and 11 ZTF centroids. In all 15 reserved ZTF images over eight nights, a positive difference peak passed the published gate. Comparing the same centroids to both predictions gives the following radial errors in arcseconds.
+
+| Prediction | Median | RMS | Maximum |
+| --- | ---: | ---: | ---: |
+| JPL solution 1 | 9.139 | 12.967 | 22.021 |
+| Frozen 45-point fit | 1.180 | 1.228 | 2.098 |
+
+[Blind test measurements](evidence/validation.csv) · [July 4–10](evidence/primary-1.png) · [July 10–29](evidence/primary-2.png) · [July 29–August 3](evidence/primary-3.png)
+
+No common translation among 20,000 local trials passed the peak prefilter on all 15 images. The plus-one estimate is about 0.00005 under this particular null. The original selection used the known track and image quality, so this is a local check only.
+
+The [post-test orbit](evidence/refit-ZTF.json) fits [26 ZTF centroids](evidence/astrometry-ZTF.csv) with 0.248″ radial RMS and the original 34 MPC positions with 0.654″ RMS. The fitted semimajor axis is 2.61131 ± 0.00057 au (formal). Inspect July 10 at 08:30 UT, which has the largest ZTF refit residual at 0.83″. The two template reductions agree to 0.13″ in 13 of 15 images. On August 3 at 06:29 UT they choose different peaks 2.78″ apart. The supplementary PS1 choice leaves a 2.50″ residual against its own post-test orbit. Treat that choice as suspect. All scores retain the original measured peaks. No double counting of the two reductions.
+
+## Reproduce the test
+
+Run `python3 verify.py` from this folder with only the standard library. It checks the frozen table hash and train/test separation, recomputes separations from coordinates, checks the acceptance gates and reports the control counts. This is a numerical audit of the deposited tables. An independent pixel-level run needs the public input files.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python prep.py --all
+python validate.py
+python evidence_run.py
+python figures.py
+python refine.py
+python refine.py PS1
+python verify.py
+```
+
+`prep.py` caches FITS files under `data/` and backs off on errors. Rerun after an IRSA outage to resume. For a full historical fit, run `python train.py` in a separate checkout and compare the regenerated table numerically to [the immutable predictions](https://github.com/Krishiv-Thakuria/wonder/blob/e14456a4565dcfa5dc7d519eb203ef6306a6bab4/can-you-recover-a-lost-asteroid-from-archived-telescope-imag/evidence/predictions.csv). Floating-point and library differences can change the file hash. The validation code and decision rule were committed and published on Wonder before any held-out pixels were fetched. The exposure metadata and original Horizons locations were known. The prior is JPL solution 1.
+
+- [Individual measurements](evidence/measured.csv) give ICRS degrees, peak signal-to-noise, radial distances and covariance-normalized errors. `ff` is the ZTF filefracday identifier. `jd` is mid-exposure UTC and `utc` is the exposure start truncated to seconds. Offsets are measured minus predicted, east and north in arcseconds.
+- [All scheduled frames](evidence/coverage.csv) distinguish unavailable inputs, misses and hits. `PS1` denotes a separate reduction of the same ZTF pixels against a same-filter Pan-STARRS1 stack from [STScI](https://ps1images.stsci.edu/). It was added after IRSA temporarily failed to serve reference files. These reductions are correlated.
+- [Training orbit](evidence/fit.json) and [training centroids](evidence/training.csv) describe the 45-point fit. Post-test orbits labeled `refit` use the held-out measurements too and are excluded from the prediction score. State order is x, y, z, vx, vy, vz in heliocentric equatorial ICRS axes at JD 2459779.5 TDB. Elements are ecliptic J2000.
+- [Shift controls](evidence/controls.json) apply one common sky translation per trial, uniform in area in a 12–41 arcsecond annulus, using the same sky displacement across dates. Discard incomplete footprints. Count ≥5 peaks passing the initial pixel-distance gate, without requiring a successful fitted centroid. This overcounts possible false hits. The plus-one frequency is a local chance-match estimate under this translation model. Overlapping shifts reuse pixels. It is neither a global false-discovery probability nor a test against a different moving object. The discovery subset was selected after inspection.
+
+## Image panels
+
+The marked locations use the mid-exposure pointing, with each row independently stretched. Training positions use Horizons. Validation positions use the frozen fit. A cyan circle has a fixed display radius and is distinct from the statistical gate. Inspect the source against its static template, particularly crowded fields.
+
+[Training 1](evidence/training-1.png) · [Training 2](evidence/training-2.png) · [PS1 test 1](evidence/holdouts-1.png) · [PS1 test 2](evidence/holdouts-2.png) · [PS1 test 3](evidence/holdouts-3.png)
 
 ## Experimental split
 
-Use ZTF exposures on July 14–26 outside the MPC dates as training. Reserve **all** July 4–10 and July 27–August 3 images found in the index for validation. The exposure times and fields are known. The reserved pixels have not yet been fetched. Freeze a prediction table before reading those pixels. Evaluate each scheduled exposure, including failures.
+Use ZTF exposures on July 14–26 outside the MPC dates as training. Reserve **all** July 4–10 and July 27–August 3 images found in the index for validation. The exposure times and fields are known. The prediction table was frozen before reading those pixels. Each scheduled exposure is included.
 
 ## Survey discovery
 

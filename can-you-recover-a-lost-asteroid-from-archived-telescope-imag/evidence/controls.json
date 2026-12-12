@@ -1,0 +1,328 @@
+{
+  "training": {
+    "observed": 11,
+    "frames": 11,
+    "draws": 20000,
+    "usable": 13026,
+    "at_least_observed": 0,
+    "plus_one_fraction": 7.676364473785215e-05,
+    "histogram": [
+      4760,
+      6332,
+      1709,
+      225,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "by_frame": [
+      {
+        "ff": "20220714316238",
+        "hit": true,
+        "peak_fraction": 0.0164,
+        "valid": 20000
+      },
+      {
+        "ff": "20220714375150",
+        "hit": true,
+        "peak_fraction": 0.0,
+        "valid": 20000
+      },
+      {
+        "ff": "20220714391528",
+        "hit": true,
+        "peak_fraction": 0.0,
+        "valid": 13026
+      },
+      {
+        "ff": "20220715351586",
+        "hit": true,
+        "peak_fraction": 0.0,
+        "valid": 20000
+      },
+      {
+        "ff": "20220716268646",
+        "hit": true,
+        "peak_fraction": 0.03423183355539613,
+        "valid": 19514
+      },
+      {
+        "ff": "20220716375243",
+        "hit": true,
+        "peak_fraction": 0.0,
+        "valid": 20000
+      },
+      {
+        "ff": "20220721351042",
+        "hit": true,
+        "peak_fraction": 0.02925,
+        "valid": 20000
+      },
+      {
+        "ff": "20220725311204",
+        "hit": true,
+        "peak_fraction": 0.33235,
+        "valid": 20000
+      },
+      {
+        "ff": "20220725330440",
+        "hit": true,
+        "peak_fraction": 0.0948,
+        "valid": 20000
+      },
+      {
+        "ff": "20220725331852",
+        "hit": true,
+        "peak_fraction": 0.13105,
+        "valid": 20000
+      },
+      {
+        "ff": "20220726331134",
+        "hit": true,
+        "peak_fraction": 0.11575,
+        "valid": 20000
+      }
+    ]
+  },
+  "primary": {
+    "observed": 15,
+    "frames": 15,
+    "draws": 20000,
+    "usable": 20000,
+    "at_least_observed": 0,
+    "plus_one_fraction": 4.999750012499375e-05,
+    "histogram": [
+      1577,
+      5176,
+      6281,
+      3984,
+      2027,
+      687,
+      201,
+      59,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "by_frame": [
+      {
+        "ff": "20220704338148",
+        "hit": true,
+        "peak_fraction": 0.4327,
+        "valid": 20000
+      },
+      {
+        "ff": "20220704357639",
+        "hit": true,
+        "peak_fraction": 0.25085,
+        "valid": 20000
+      },
+      {
+        "ff": "20220706332569",
+        "hit": true,
+        "peak_fraction": 0.21285,
+        "valid": 20000
+      },
+      {
+        "ff": "20220706375185",
+        "hit": true,
+        "peak_fraction": 0.3829,
+        "valid": 20000
+      },
+      {
+        "ff": "20220710330208",
+        "hit": true,
+        "peak_fraction": 0.00025,
+        "valid": 20000
+      },
+      {
+        "ff": "20220710354259",
+        "hit": true,
+        "peak_fraction": 0.0,
+        "valid": 20000
+      },
+      {
+        "ff": "20220710359063",
+        "hit": true,
+        "peak_fraction": 0.0108,
+        "valid": 20000
+      },
+      {
+        "ff": "20220727254236",
+        "hit": true,
+        "peak_fraction": 0.03305,
+        "valid": 20000
+      },
+      {
+        "ff": "20220727299375",
+        "hit": true,
+        "peak_fraction": 0.11835,
+        "valid": 20000
+      },
+      {
+        "ff": "20220729253808",
+        "hit": true,
+        "peak_fraction": 0.0432,
+        "valid": 20000
+      },
+      {
+        "ff": "20220729288565",
+        "hit": true,
+        "peak_fraction": 0.0342,
+        "valid": 20000
+      },
+      {
+        "ff": "20220730328576",
+        "hit": true,
+        "peak_fraction": 0.04865,
+        "valid": 20000
+      },
+      {
+        "ff": "20220731211562",
+        "hit": true,
+        "peak_fraction": 0.0482,
+        "valid": 20000
+      },
+      {
+        "ff": "20220803270069",
+        "hit": true,
+        "peak_fraction": 0.3409,
+        "valid": 20000
+      },
+      {
+        "ff": "20220803319688",
+        "hit": true,
+        "peak_fraction": 0.1889,
+        "valid": 20000
+      }
+    ]
+  },
+  "supplementary": {
+    "observed": 15,
+    "frames": 15,
+    "draws": 20000,
+    "usable": 20000,
+    "at_least_observed": 0,
+    "plus_one_fraction": 4.999750012499375e-05,
+    "histogram": [
+      3971,
+      6906,
+      4777,
+      2532,
+      1409,
+      373,
+      31,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "by_frame": [
+      {
+        "ff": "20220704338148",
+        "hit": true,
+        "peak_fraction": 0.26945,
+        "valid": 20000
+      },
+      {
+        "ff": "20220704357639",
+        "hit": true,
+        "peak_fraction": 0.1594,
+        "valid": 20000
+      },
+      {
+        "ff": "20220706332569",
+        "hit": true,
+        "peak_fraction": 0.15355,
+        "valid": 20000
+      },
+      {
+        "ff": "20220706375185",
+        "hit": true,
+        "peak_fraction": 0.2541,
+        "valid": 20000
+      },
+      {
+        "ff": "20220710330208",
+        "hit": true,
+        "peak_fraction": 0.0012,
+        "valid": 20000
+      },
+      {
+        "ff": "20220710354259",
+        "hit": true,
+        "peak_fraction": 0.00125,
+        "valid": 20000
+      },
+      {
+        "ff": "20220710359063",
+        "hit": true,
+        "peak_fraction": 0.00855,
+        "valid": 20000
+      },
+      {
+        "ff": "20220727254236",
+        "hit": true,
+        "peak_fraction": 0.0203,
+        "valid": 20000
+      },
+      {
+        "ff": "20220727299375",
+        "hit": true,
+        "peak_fraction": 0.0275,
+        "valid": 20000
+      },
+      {
+        "ff": "20220729253808",
+        "hit": true,
+        "peak_fraction": 0.02255,
+        "valid": 20000
+      },
+      {
+        "ff": "20220729288565",
+        "hit": true,
+        "peak_fraction": 0.0336,
+        "valid": 20000
+      },
+      {
+        "ff": "20220730328576",
+        "hit": true,
+        "peak_fraction": 0.0075,
+        "valid": 20000
+      },
+      {
+        "ff": "20220731211562",
+        "hit": true,
+        "peak_fraction": 0.04795,
+        "valid": 20000
+      },
+      {
+        "ff": "20220803270069",
+        "hit": true,
+        "peak_fraction": 0.37165,
+        "valid": 20000
+      },
+      {
+        "ff": "20220803319688",
+        "hit": true,
+        "peak_fraction": 0.20895,
+        "valid": 20000
+      }
+    ]
+  }
+}

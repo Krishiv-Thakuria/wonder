@@ -2,6 +2,8 @@
 
 **Candidate arc extension for independent review.** A moving source follows the predicted track of the condition-9 Mars crosser 2022 OC. The public MPC record checked on 2026-12-12 contained 34 positions over three days, all outside ZTF. The additional measurements are from 2022 July 4 through August 3, a span of 29.98 days within the same apparition. This is an archival identification. A return at a different apparition and MPC confirmation remain open.
 
+[Follow-up on identity](IDENTITY.md) compares the candidate to other cataloged asteroids and tests the ZTF-only orbit against the original observations.
+
 ## What the withheld images showed
 
 The frozen fit used 34 historical observations and 11 ZTF centroids. In all 15 reserved ZTF images over eight nights, a positive difference peak passed the published gate. Comparing the same centroids to both predictions gives the following radial errors in arcseconds.

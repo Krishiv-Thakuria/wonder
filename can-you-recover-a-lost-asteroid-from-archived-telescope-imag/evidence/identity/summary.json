@@ -1,0 +1,36 @@
+{
+  "skybot": {
+    "exposures": 26,
+    "unique_labels": 235,
+    "total_candidates": 719,
+    "target_nearest": 26,
+    "max_target_arcsec": 36.73578829560363,
+    "nearest_other": "2019 YV50",
+    "nearest_other_ff": "20220710330208",
+    "nearest_other_arcsec": 194.37993408056147,
+    "other_max_fields": [
+      "2017 TR14",
+      10
+    ]
+  },
+  "jpl": {
+    "exposures": 6,
+    "unique_labels": 65,
+    "total_candidates": 70,
+    "target_nearest": 6,
+    "max_target_arcsec": 21.81269729719146,
+    "nearest_other": "2019 YV50",
+    "nearest_other_ff": "20220710330208",
+    "nearest_other_arcsec": 194.1488495383064,
+    "other_max_fields": [
+      "2025 WZ5",
+      1
+    ]
+  },
+  "motion": {
+    "nights": 9,
+    "better_than_all_others": 9,
+    "max_target_error": 0.9582810419435391,
+    "min_other_error": 40.77985852010565
+  }
+}

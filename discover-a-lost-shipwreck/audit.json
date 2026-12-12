@@ -1,0 +1,375 @@
+{
+  "sheets": 4,
+  "valid_cells": 40063035,
+  "matches": 1,
+  "fingerprint": {
+    "depth": 53.30500030517578,
+    "highpass": 3.3302459716796875,
+    "dimensions": [
+      88.80035799446205,
+      28.717082451262847
+    ]
+  },
+  "sensitivity": [
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "ols",
+      "threshold": 1.0,
+      "cells": 60,
+      "spans": [
+        89.3,
+        30.38
+      ],
+      "peak": 4.015,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "ols",
+      "threshold": 1.5,
+      "cells": 42,
+      "spans": [
+        76.31,
+        26.85
+      ],
+      "peak": 4.015,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "ols",
+      "threshold": 2.0,
+      "cells": 22,
+      "spans": [
+        40.79,
+        20.73
+      ],
+      "peak": 4.015,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "ols",
+      "threshold": 3.0,
+      "cells": 10,
+      "spans": [
+        27.35,
+        16.18
+      ],
+      "peak": 4.015,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "clipped",
+      "threshold": 1.0,
+      "cells": 60,
+      "spans": [
+        89.3,
+        30.38
+      ],
+      "peak": 4.014,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "clipped",
+      "threshold": 1.5,
+      "cells": 42,
+      "spans": [
+        76.31,
+        26.85
+      ],
+      "peak": 4.014,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "clipped",
+      "threshold": 2.0,
+      "cells": 22,
+      "spans": [
+        40.79,
+        20.73
+      ],
+      "peak": 4.014,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        60,
+        100
+      ],
+      "fit": "clipped",
+      "threshold": 3.0,
+      "cells": 10,
+      "spans": [
+        27.35,
+        16.18
+      ],
+      "peak": 4.014,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "ols",
+      "threshold": 1.0,
+      "cells": 58,
+      "spans": [
+        89.11,
+        30.35
+      ],
+      "peak": 3.952,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "ols",
+      "threshold": 1.5,
+      "cells": 42,
+      "spans": [
+        76.31,
+        26.85
+      ],
+      "peak": 3.952,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "ols",
+      "threshold": 2.0,
+      "cells": 22,
+      "spans": [
+        40.79,
+        20.73
+      ],
+      "peak": 3.952,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "ols",
+      "threshold": 3.0,
+      "cells": 8,
+      "spans": [
+        23.03,
+        14.64
+      ],
+      "peak": 3.917,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "clipped",
+      "threshold": 1.0,
+      "cells": 58,
+      "spans": [
+        89.11,
+        30.35
+      ],
+      "peak": 3.953,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "clipped",
+      "threshold": 1.5,
+      "cells": 42,
+      "spans": [
+        76.31,
+        26.85
+      ],
+      "peak": 3.953,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "clipped",
+      "threshold": 2.0,
+      "cells": 22,
+      "spans": [
+        40.79,
+        20.73
+      ],
+      "peak": 3.953,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        90,
+        150
+      ],
+      "fit": "clipped",
+      "threshold": 3.0,
+      "cells": 8,
+      "spans": [
+        23.03,
+        14.64
+      ],
+      "peak": 3.917,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "ols",
+      "threshold": 1.0,
+      "cells": 57,
+      "spans": [
+        87.25,
+        30.31
+      ],
+      "peak": 3.918,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "ols",
+      "threshold": 1.5,
+      "cells": 41,
+      "spans": [
+        76.32,
+        26.84
+      ],
+      "peak": 3.918,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "ols",
+      "threshold": 2.0,
+      "cells": 22,
+      "spans": [
+        40.79,
+        20.73
+      ],
+      "peak": 3.918,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "ols",
+      "threshold": 3.0,
+      "cells": 8,
+      "spans": [
+        23.03,
+        14.64
+      ],
+      "peak": 3.885,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "clipped",
+      "threshold": 1.0,
+      "cells": 57,
+      "spans": [
+        87.25,
+        30.31
+      ],
+      "peak": 3.918,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "clipped",
+      "threshold": 1.5,
+      "cells": 41,
+      "spans": [
+        76.32,
+        26.84
+      ],
+      "peak": 3.918,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "clipped",
+      "threshold": 2.0,
+      "cells": 22,
+      "spans": [
+        40.79,
+        20.73
+      ],
+      "peak": 3.918,
+      "touches_boundary": false
+    },
+    {
+      "annulus": [
+        120,
+        200
+      ],
+      "fit": "clipped",
+      "threshold": 3.0,
+      "cells": 8,
+      "spans": [
+        23.03,
+        14.64
+      ],
+      "peak": 3.886,
+      "touches_boundary": false
+    }
+  ]
+}

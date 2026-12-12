@@ -1,4 +1,4 @@
-# Versions used for this benchmark on Python 3.13. Cairo itself was 1.18.6.
+# Versions used for this benchmark on Python 3.13. Local Cairo was 1.18.4, R12 used 1.18.6.
 manim==0.22.1
 numpy==2.5.5
 scipy==1.18.1

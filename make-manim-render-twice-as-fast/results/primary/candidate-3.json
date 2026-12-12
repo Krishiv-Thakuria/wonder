@@ -1,0 +1,40 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "platform": "darwin",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "cairo": "1.18.4",
+    "pycairo": "1.29.2",
+    "av": "19.0.2"
+  },
+  "size": [
+    854,
+    480,
+    15
+  ],
+  "mode": "seconds",
+  "scenes": {
+    "SquareToCircle": 0.13518008298706263,
+    "WarpSquare": 0.15817991696530953,
+    "MovingDots": 0.08175770897651091,
+    "PointWithTrace": 0.1633925000205636,
+    "FollowingGraphCamera": 0.24133370904019102,
+    "ThreeDCameraRotation": 0.5301280000130646,
+    "ThreeDCameraIllusionRotation": 0.42460804199799895,
+    "RadiusOne": 2.5525753750116564,
+    "RadiusHalf": 36.86790129204746
+  },
+  "packets": {
+    "SquareToCircle": "f46e868ee71882b32e51f32b1298661c2f00058b28678a244bfe07ac5159de86",
+    "WarpSquare": "c089bdc23ee464ec9a3cc97a4785902dad4582ec405b093d8fe438ba99419ac4",
+    "MovingDots": "b0cc6e812a96745d254ae41d098c4b828a4ec525323b46bc4c9ded0b8b18414e",
+    "PointWithTrace": "b3cbac2bfa923058b182b1a4c0a2c53a85c918d8c4c8556ea8aad60ef35be009",
+    "FollowingGraphCamera": "d1c5665beef07fb17da6ee5ce93a3f81c390ae12e0bb916f942271f594d057b4",
+    "ThreeDCameraRotation": "f7ef5f2fc94cab3e738d686dd46a8a3c65216f54661afacf849c255835457bff",
+    "ThreeDCameraIllusionRotation": "03369d161141a191f8d5b8d033b1483c1e1395fcfc7bf7dc50b73500de11f357",
+    "RadiusOne": "eb0fb0044918636d5d79ce6e583296394af5f0a5b04cf7f2d2e41e2bc306ddd3",
+    "RadiusHalf": "f78158e5ac4b01220b1d0145813220cf7142d53543caa9a798119322a49d2d73"
+  },
+  "total": 41.15505662705982
+}

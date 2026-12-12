@@ -1,0 +1,172 @@
+{
+  "pairs": 4,
+  "frames": 2020,
+  "reference_versions": {
+    "python": "3.13.15",
+    "platform": "darwin",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "cairo": "1.18.6",
+    "pycairo": "1.29.2",
+    "av": "19.0.2"
+  },
+  "local_versions": {
+    "python": "3.13.18",
+    "platform": "darwin",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "cairo": "1.18.4",
+    "pycairo": "1.29.2",
+    "av": "19.0.2"
+  },
+  "matches_previous_machine": {
+    "SquareToCircle": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "WarpSquare": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "MovingDots": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "PointWithTrace": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "FollowingGraphCamera": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "ThreeDCameraRotation": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "ThreeDCameraIllusionRotation": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "RadiusOne": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    },
+    "RadiusHalf": {
+      "timing": true,
+      "raw": true,
+      "decoded": true,
+      "packets": true
+    }
+  },
+  "cadence": {
+    "SquareToCircle": {
+      "pts_minus_nominal_seconds": {
+        "0": 45
+      },
+      "duration_minus_nominal_seconds": "0"
+    },
+    "WarpSquare": {
+      "pts_minus_nominal_seconds": {
+        "0": 60
+      },
+      "duration_minus_nominal_seconds": "0"
+    },
+    "MovingDots": {
+      "pts_minus_nominal_seconds": {
+        "0": 45
+      },
+      "duration_minus_nominal_seconds": "0"
+    },
+    "PointWithTrace": {
+      "pts_minus_nominal_seconds": {
+        "0": 90
+      },
+      "duration_minus_nominal_seconds": "0"
+    },
+    "FollowingGraphCamera": {
+      "pts_minus_nominal_seconds": {
+        "0": 45
+      },
+      "duration_minus_nominal_seconds": "0"
+    },
+    "ThreeDCameraRotation": {
+      "pts_minus_nominal_seconds": {
+        "0": 45
+      },
+      "duration_minus_nominal_seconds": "0"
+    },
+    "ThreeDCameraIllusionRotation": {
+      "pts_minus_nominal_seconds": {
+        "0": 24
+      },
+      "duration_minus_nominal_seconds": "0"
+    },
+    "RadiusOne": {
+      "pts_minus_nominal_seconds": {
+        "0": 494,
+        "-1/3072": 31
+      },
+      "duration_minus_nominal_seconds": "-1/3072"
+    },
+    "RadiusHalf": {
+      "pts_minus_nominal_seconds": {
+        "0": 1141
+      },
+      "duration_minus_nominal_seconds": "0"
+    }
+  },
+  "total": {
+    "release_s": 87.18285472801654,
+    "fork_s": 38.322767708014,
+    "speedup": 2.2749623772550485,
+    "pair_ratios": [
+      2.162415725946542,
+      2.525133391580418,
+      1.9150324619917563,
+      2.6800782861474755
+    ]
+  },
+  "slowest": "RadiusHalf",
+  "slowest_median_fraction": 0.8646080671212564,
+  "excluding_slowest": {
+    "release_s": 11.033483749517472,
+    "fork_s": 6.685402667499147,
+    "speedup": 1.6503843221226404,
+    "pair_ratios": [
+      1.253658054313156,
+      1.7939802542654888,
+      2.5366692634395465,
+      2.09516482832776
+    ]
+  },
+  "excluding_each": {
+    "SquareToCircle": 2.2805445840069347,
+    "WarpSquare": 2.2815299961028606,
+    "MovingDots": 2.2784126226948307,
+    "PointWithTrace": 2.2821826561950145,
+    "FollowingGraphCamera": 2.285488532763253,
+    "ThreeDCameraRotation": 2.2613079178348596,
+    "ThreeDCameraIllusionRotation": 2.2667935829139503,
+    "RadiusOne": 2.368998986418338,
+    "RadiusHalf": 1.6503843221226404
+  },
+  "geometric_mean_scene_speedup": 1.6716001163874648,
+  "regressions": []
+}

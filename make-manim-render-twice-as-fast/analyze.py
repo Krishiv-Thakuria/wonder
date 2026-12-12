@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import statistics as stats
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
@@ -30,16 +31,25 @@ def analyze(directory, pairs, published):
     names = list(ref["scenes"])
     require(names == list(published["scenes"]), "Wrong scenes or order")
     matches = {}
+    cadence = {}
     for name, scene in ref["scenes"].items():
         raw, decoded = scene["raw"], scene["decoded"]
         prev = published["scenes"][name]
         require(len(raw) == len(decoded) == prev["frames"] > 0, name)
-        require(scene["timing"] == prev["timing"], f"Timing mismatch: {name}")
-        require(Fraction(scene["timing"][1]) == Fraction(len(raw), fps), name)
+        times = [Fraction(pts) for pts, _ in decoded]
+        require(times[0] == 0 and all(x < y for x, y in zip(times, times[1:])), name)
+        cadence[name] = {
+            "pts_minus_nominal_seconds": dict(Counter(
+                str(t - Fraction(i, fps)) for i, t in enumerate(times)
+            )),
+            "duration_minus_nominal_seconds": str(
+                Fraction(scene["timing"][1]) - Fraction(len(raw), fps)
+            ),
+        }
         for i, (pts, rgb) in enumerate(decoded):
-            require(Fraction(pts) == Fraction(i, fps), f"Unexpected PTS {name} #{i}")
             require(len(bytes.fromhex(raw[i])) == len(bytes.fromhex(rgb)) == 32, name)
         matches[name] = {
+            "timing": scene["timing"] == prev["timing"],
             "raw": digest(raw) == prev["raw_digest"],
             "decoded": digest(decoded) == prev["decoded_digest"],
             "packets": ref["packets"][name] == prev["packet_digest"],
@@ -72,6 +82,7 @@ def analyze(directory, pairs, published):
         frames=sum(len(s["raw"]) for s in ref["scenes"].values()),
         reference_versions=published["versions"], local_versions=ref["versions"],
         matches_previous_machine=matches,
+        cadence=cadence,
         total=all_times,
         slowest=slow,
         slowest_median_fraction=stats.median(

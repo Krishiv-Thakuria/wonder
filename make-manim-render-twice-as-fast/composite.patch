@@ -1,0 +1,114 @@
+diff --git a/manim/camera/camera.py b/manim/camera/camera.py
+index 6dfc081..8a01896 100644
+--- a/manim/camera/camera.py
++++ b/manim/camera/camera.py
+@@ -1124,6 +1124,37 @@ class Camera:
+             resample=image_mobject.resampling_algorithm,
+         )
+ 
++        # Fully transparent pixels leave the destination unchanged. For a
++        # normal RGBA camera, composite just the part covered by this image.
++        # Keep the original full-size layer for custom compositing hooks.
++        if (
++            self.image_mode == "RGBA"
++            and type(pixel_array) is np.ndarray
++            and pixel_array.dtype == np.uint8
++            and pixel_array.shape == (self.pixel_height, self.pixel_width, 4)
++            and pixel_array.flags.c_contiguous
++            and pixel_array.flags.writeable
++            and getattr(self.get_image, "__func__", None) is Camera.get_image
++            and getattr(self.overlay_PIL_image, "__func__", None)
++            is Camera.overlay_PIL_image
++        ):
++            x, y = map(int, shift_vector)
++            left, top = max(0, x), max(0, y)
++            right = min(self.pixel_width, x + sub_image.width)
++            bottom = min(self.pixel_height, y + sub_image.height)
++            if left < right and top < bottom:
++                background = self.get_image(pixel_array)
++                if (right - left, bottom - top) != background.size:
++                    background = background.crop((left, top, right, bottom))
++                if (right - left, bottom - top) != sub_image.size:
++                    sub_image = sub_image.crop(
++                        (left - x, top - y, right - x, bottom - y)
++                    )
++                pixel_array[top:bottom, left:right] = np.asarray(
++                    Image.alpha_composite(background, sub_image)
++                )
++            return
++
+         # Paste into an image as large as the camera's pixel array.
+         full_image = Image.new(
+             "RGBA",
+diff --git a/tests/module/test_image_composite_region.py b/tests/module/test_image_composite_region.py
+new file mode 100644
+index 0000000..ae33e20
+--- /dev/null
++++ b/tests/module/test_image_composite_region.py
+@@ -0,0 +1,66 @@
++"""Check image compositing against Manim's full-frame overlay contract."""
++
++from __future__ import annotations
++
++from unittest.mock import patch
++
++import numpy as np
++import pytest
++from PIL import Image
++
++from manim import Camera, ImageMobject
++
++
++class LayerCamera(Camera):
++    def overlay_PIL_image(self, pixel_array, image):
++        self.layer = image
++        super().overlay_PIL_image(pixel_array, image)
++
++
++@pytest.mark.parametrize("filter_id", [0, 2, 3])
++@pytest.mark.parametrize(
++    "origin",
++    [(5, 3), (-9, -4), (20, 10), (-16, 2), (29, 3), (-15, 16), (2, -13)],
++)
++def test_partial_image_has_same_colors_as_full_overlay(origin, filter_id):
++    rng = np.random.default_rng(201)
++    pixels = rng.integers(0, 256, (17, 29, 4), dtype=np.uint8)
++    pixels[:, ::3, 3] = 0  # Keep nonzero RGB even on transparent pixels.
++    expected = pixels.copy()
++    src = rng.integers(0, 256, (8, 10, 4), dtype=np.uint8)
++    src[::2, :, 3] = 0
++    image = ImageMobject(src).set_resampling_algorithm(Image.Resampling(filter_id))
++    coords = np.array([[0, 0], [16, 0], [0, 13], [15, 12]], dtype=float) + origin
++    regular = Camera(pixel_width=29, pixel_height=17)
++    custom = LayerCamera(pixel_width=29, pixel_height=17)
++    for cam, target in ((custom, expected), (regular, pixels)):
++        with patch.object(cam, "points_to_subpixel_coords", return_value=coords.copy()):
++            cam.display_image_mobject(image, target)
++    assert custom.layer.size == (29, 17)
++    np.testing.assert_array_equal(pixels, expected)
++
++
++@pytest.mark.parametrize("hook", ["get_image", "overlay_PIL_image"])
++def test_custom_image_hook_still_receives_full_frame(hook):
++    cam = Camera(pixel_width=50, pixel_height=28)
++    image = ImageMobject(np.ones((5, 6, 4), dtype=np.uint8))
++    image.height = 2
++    with patch.object(cam, hook, wraps=getattr(cam, hook)) as callback:
++        cam.display_image_mobject(image, cam.pixel_array)
++    callback.assert_called_once()
++    assert callback.call_args.args[0].shape == (28, 50, 4)
++    if hook == "overlay_PIL_image":
++        assert callback.call_args.args[1].size == (50, 28)
++
++
++def test_tiny_image_blends_only_the_visible_intersection():
++    cam = Camera(pixel_width=80, pixel_height=50)
++    image = ImageMobject(np.full((5, 6, 4), 123, dtype=np.uint8))
++    coords = np.array([[-5, 43], [9, 43], [-5, 61], [9, 61]], dtype=float)
++    with (
++        patch.object(cam, "points_to_subpixel_coords", return_value=coords),
++        patch.object(Image, "alpha_composite", wraps=Image.alpha_composite) as blend,
++    ):
++        cam.display_image_mobject(image, cam.pixel_array)
++    blend.assert_called_once()
++    assert [arg.size for arg in blend.call_args.args] == [(9, 7), (9, 7)]

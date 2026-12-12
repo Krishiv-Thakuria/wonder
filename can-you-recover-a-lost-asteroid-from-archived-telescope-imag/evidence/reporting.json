@@ -1,0 +1,17 @@
+{
+  "mpc_count": 34,
+  "mpc_start": "2022-07-17T21:21:36.864Z",
+  "mpc_end": "2022-07-20T21:32:57.523Z",
+  "mpc_I41": 0,
+  "jpl_alt": [],
+  "jpl_solution": "2022-08-17 23:57:23",
+  "condition_code": "9",
+  "itf_sha256": "222f96a6a5cdd9b94f831f8f90692cc6a9e258212e33d819a7de178055c9eef1",
+  "itf": {
+    "lines": 8947348,
+    "I41_lines": 6788,
+    "I41_Jul_Aug_2022": 40
+  },
+  "within_60s_by_exposure": {},
+  "within_30arcsec_and_60s": []
+}

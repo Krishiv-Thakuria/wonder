@@ -45,3 +45,30 @@ The joint 17-position fit gives radial RMS 0.139 arcsec and chi-square 20.53 for
 Typical colour offsets and 0.14 mag per degree give approximate H_V = 5.42 with 0.18 mag scatter. The usual reflected-light conversion gives 316 km at albedo 0.12 and 414 km at 0.07. Crossing 400 km requires albedo around 0.075 or less at that H. There is no measured size or albedo. Novelty and independent coverage outside the selected epochs remain open.
 
 Data credits include MPC and contributing observers, NSF–DOE Rubin Observatory, Fink, CFHT/MegaPrime and CADC, ESA Gaia/DPAC, NASA/JPL DE440s and [planetary masses](https://ssd.jpl.nasa.gov/astro_par.html).
+
+## A withheld season, 2023 June 22
+
+After validate.py run the following commands. The archive queries and JPL searches can take several minutes.
+
+```sh
+python tests.py
+python known.py
+python identify.py
+python footprints.py
+python forced.py
+```
+
+The original orbit is frozen before these steps. footprints.py requests observations in broad regions from the CADC and NOIRLab archive services, then computes topocentric predictions at exposure midpoints. Three additional MegaPrime images (2880160, 2880169 and 2880173 on CCD 17) cover the predicted 2023 position. In 2880165 the predicted pixel falls in a detector gap. None of these exposures, or any 2023 positions, were used to select the orbit.
+
+We measured flux at the prediction using empirical point spread functions built from 65, 84 and 95 Gaia stars. The stars are elongated, so a circular aperture would lose sensitivity. The fixed-position nominal signal-to-noise ratios are 5.29, 6.50 and 6.60. The sum divided by √3 is 10.62, assuming uncorrelated per-frame noise. The background is not perfectly Gaussian. Of 1,084 comparison sites on a 3 arcsec grid, 17 score at least as high, including stars. At 316 sites with quiet Legacy Surveys DR10 g,r,i reference pixels (below three robust standard deviations after smoothing), none score as high. The target has corresponding reference scores of +0.68, −0.32 and −0.90. The z cutout was empty. These are local controls and do not supply a survey-wide significance.
+
+Fitting a common shift gives east −0.084 and north +0.194 arcsec. The corresponding combined ICRS position is **247.03178805°, −12.82072439°** at MJD 60117.27133595 UTC. Adopt 0.10 arcsec uncertainty per axis for this one epoch given the PSF shape, alignment, correlated noise and common sky. The offset is 1.07 in units of the combined prediction and measurement covariance. The sequence is only 4.3 minutes long. Its association is supported by position and brightness, with too little motion to establish a track from this night alone.
+
+### Identity and numerical checks
+
+* known.py screens 9,557 MPC Distant orbits using approximate two-body ephemerides. The nearest angular distances on the first tested night in 2016, 2023, 2025 and 2026 are 4,991, 1,186, 1,843 and 356 arcsec respectively. The approximation is for screening only. Uncertain and long-extrapolated orbits can move appreciably.
+* The [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) astrometric coordinates at the stated X05 epochs test positive controls 2017 HT119 and 2022 TW58 within 0.01 arcsec. tests.py also checks the orbit Jacobian against finite differences, coordinate wraparound and circular propagation.
+* Of 8,809,284 optical ITF rows in the 1990–2027 interpolation window, only the original 11 came within the 15 arcsec preliminary screen. The search is for corroboration along the nominal path. It does not account for all possible distant-epoch trajectories.
+* [JPL SB Identification](https://ssd-api.jpl.nasa.gov/doc/sb_ident.html) two-pass asteroid and comet queries at the 2025 June 21 and 2026 June 8 positions returned no matching records in boxes with 0.035 degree half-width. Absence of an identification does not establish priority or rule out an unpublished link.
+
+The results above use public [CADC](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/), [Legacy Surveys](https://www.legacysurvey.org/acknowledgment/) and [NOIRLab](https://astroarchive.noirlab.edu/) services. Public data and API behaviour can change with time.

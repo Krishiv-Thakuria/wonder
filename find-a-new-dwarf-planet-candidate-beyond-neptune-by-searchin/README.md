@@ -72,3 +72,23 @@ Fitting a common shift gives east −0.084 and north +0.194 arcsec. The correspo
 * [JPL SB Identification](https://ssd-api.jpl.nasa.gov/doc/sb_ident.html) two-pass asteroid and comet queries at the 2025 June 21 and 2026 June 8 positions returned no matching records in boxes with 0.035 degree half-width. Absence of an identification does not establish priority or rule out an unpublished link.
 
 The results above use public [CADC](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/), [Legacy Surveys](https://www.legacysurvey.org/acknowledgment/) and [NOIRLab](https://astroarchive.noirlab.edu/) services. Public data and API behaviour can change with time.
+
+## Blind linkage across temporary names
+
+Run after fetch.py and tracks.py. The code uses one CPU thread for most work. A single offset trial takes a few minutes. Set --n to 99 for the longer experiment. Use a clean data directory when changing cuts, since completed batches are reused.
+
+```sh
+python experiment.py --n 1
+python refit.py
+python inject.py
+```
+
+This search deliberately does not require an existing multi-night identifier. It starts with 10,414 single-night groups (estimated motion significance above 2.8, linear RMS below 0.4 arcsec, span greater than 0.12 h, reported photometry, fixed ground station, excluding the conspicuous cluster of nearly parallel tracks at station 333). For each middle night it chooses earlier and later visits with gaps above 140 days and below 9,300 days. Spatial, speed, magnitude and distance bounds prune the combinations. The initial 0.95 chord cut limits the longest and nearest arcs.
+
+Rather than guessing an initial orbit for each triplet, triples.py solves two equations for line-of-sight range and its time derivative. Successive two-body propagation steps update the geometry. It rejects inconsistent angular velocities, unbound iterates and a nominal magnitude proxy fainter than 6.5. This is a computational filter with losses near degenerate viewing geometries and for noisy or sparsely observed objects. H here uses median observed magnitude minus ten times log10 of range, without a colour correction.
+
+On the 2026-12-13 inputs, 815,295,556 combinations reached the initial pair screen. Of these, 1,770 survived, versus 1,756 after independently displacing each night by two arcminutes in a random direction (seed 1). Three nights can fit by coincidence. fourth.py searches 8,809,284 actual optical positions for additional observations more than 0.55 day from the seed nights and within 5 arcsec of an approximate geocentric prediction. 124 seeds had at least one such point. Only 15 had support further than 140 days from all seed nights and none of these had an extra point within 1 arcsec.
+
+refit.py fits native rows, predicts the unfit observations, then fits the combined set. Of the 124 seeds, 123 could be tested with ground station coordinates. One extra match was from the C51 spacecraft. None of the 123 achieved both a held-out RMS below 0.5 arcsec and joint RMS below 0.3 arcsec. The best joint RMS was 0.432 arcsec with a 1.30 arcsec miss. Multiple extra matches are tested together, so contamination can mask good subsets. No new reliable object emerged under these cuts.
+
+inject.py adds a numerical test using 2,000 isolated synthetic bound systems with four simulated nights (six-year baseline), three observations per night, 0.14 arcsec coordinate errors, H proxy 5 and 0–70 degree inclinations. Of these 1,999 passed the night selection on all visits, 1,998 generated a seed and 1,981 predicted the fourth position within 5 arcsec in at least one ordering. This checks the algebra under idealized observing conditions and shared two-body dynamics. It omits the survey limiting magnitude, confusion, missing visits, real selection effects, contaminants and perturbations. It does not measure detection completeness.

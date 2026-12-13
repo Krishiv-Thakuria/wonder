@@ -30,7 +30,7 @@ def download(key):
     url=f'https://zenodo.org/records/{id}/files/{quote(name)}?download=1'
     tmp=out.with_suffix('.part')
     print('Downloading',key,flush=True)
-    subprocess.run(['curl','-fsSL','--retry','3','--max-time','4200','--max-filesize','600000000',
+    subprocess.run(['curl','-fsSL','--retry','3','--max-time','4200','--max-filesize','700000000',
                     url,'-o',str(tmp)],check=True)
     if md5(tmp)!=checksum:
         raise ValueError('Checksum mismatch '+key)

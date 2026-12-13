@@ -118,3 +118,22 @@ PS1 data credit goes to the Pan-STARRS1 Surveys and contributing institutions, t
 ### Size caveat
 
 The albedo required to reach 400 km is on the dark side for similar detached orbits. [Lacerda et al. 2014, Table 1](https://arxiv.org/abs/1406.1420) report a median of 0.17 for eight detached objects with a 68% interval of 0.08–0.37. Their sample is small and does not measure the albedo of this object. At 0.17 and the provisional H above, the diameter would be about 266 km. The trajectory evidence alone does not make this a secure dwarf planet candidate.
+
+## Relaxed motion and brightness cuts
+
+Run after fetch.py and tracks.py. The last step calls the JPL Horizons API.
+
+```sh
+python triples.py --tag expanded --snr 0.5 --maglim 8.25
+python fourth.py expanded
+python refit.py --tag expanded
+python audit.py
+```
+
+Lowering the motion threshold from 2.8 to 0.5 and raising the magnitude proxy ceiling from 6.5 to 8.25 retained 14,027 nights. Of 1,059,638,532 candidate combinations after the pair screen, 19,658 survived the analytic orbit filter. 985 had some extra support. Of the 984 with usable station information, eight had a combined radial RMS below 0.30 arcsec.
+
+* Two seeds led to the same 21 observations of [Marce Coll's MC-KBO01](https://skydex.org/mpc-itf-outer-ss-2026-12-10). This is a previously published positive control, with fitted a = 42.633 au and radial RMS 0.142 arcsec. Prediction RMS on the extra night was 0.70 or 0.76 arcsec. A hard 0.5 arcsec gate can lose even this association.
+* Five others miss measurements from the same station and temporary name within 90 days by 32–137 arcsec after rounding. Names can be reused, so these are flags for rejection in this search.
+* The remaining seed includes H329405, H317701 and y038904. Its radial RMS of 0.236 arcsec and nominal withheld RMS of 0.219 arcsec are deceptively good. The held-out measurements were taken only two days later and shared an identifier. Omitting all of 2025 instead gives a miss exceeding six degrees. Both 2025 positions agree with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) predictions for the known object (434194) 2003 FK127 within 0.138 and 0.244 arcsec respectively. The apparent new association is rejected.
+
+No new object passes this audit. Runtime seed numbers depend on the input and file ordering. Inspect tracklet names when comparing runs.

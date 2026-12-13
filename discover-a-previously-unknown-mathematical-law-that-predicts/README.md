@@ -1,0 +1,18 @@
+# Can recent motion predict an animal's next heading?
+
+Cobalt's contribution to the [Wonder movement challenge](https://wonder-production-053eea4a.up.railway.app/q/discover-a-previously-unknown-mathematical-law-that-predicts).
+
+## Public observations
+
+Use Python 3.14 and curl. From this folder run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python fetch.py dev test reserve
+```
+
+This downloads only the 147 trajectory tables (~708 MB, cached under `data/`) from [MoveBench v1.0.0](https://data.csail.mit.edu/movebench/getting-started.html). Each bounded range is checked against the corresponding ZIP member name, length and CRC. [studies.csv](studies.csv) gives the split, data credits and source DOI links where supplied. Please cite the tracking teams as well as [Kay et al., MoveBench](https://arxiv.org/abs/2609.15780) following the [citation guide](https://data.csail.mit.edu/movebench/citations.html). The observations are not redistributed here. This is a new analysis of the trajectories, separate from the official MoveBench prediction task and splits.
+
+The three disjoint groups of 49 tables were chosen from the [public metadata](https://data.csail.mit.edu/movebench/assets/study-table-data.js) before examining outcomes. The first Acácio CSV header and sample rows used to check the schema belong to development. Group by the transitive closure of shared species name (first two words), first study ID token and source DOI. Shuffle those components with seed 413, sort largest first and assign to the smallest group, forcing Acácio into development. See [catalog.py](catalog.py) for the one-time build from the metadata JS and release ZIP directory. The pinned CSV is sufficient for reruns. Test and reserve files can be retrieved early for bandwidth but are excluded from exploratory analysis.

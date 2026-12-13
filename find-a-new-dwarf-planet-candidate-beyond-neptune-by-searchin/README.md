@@ -1,0 +1,47 @@
+# A search for distant objects in unlinked observations
+
+Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
+
+## Run
+
+Use Python 3.14, a C++17 compiler, curl and gzip. From this folder run the commands below. The downloads are public. No account is required.
+
+```sh
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install -r requirements.txt
+python fetch.py
+python tracks.py
+python anchors.py
+python recover.py
+python validate.py
+```
+
+The full scan uses several GB of RAM. All generated data go in the ignored data directory. The daily MPC endpoints change. The 2026-12-13 SHA-256 digests are in inputs.json. If a track is assigned a designation, it may disappear from the live file. The full scan and the image measurement are independent after fetch.py, so the two search commands can be skipped when remeasuring a known track.
+
+## Search
+
+* The [MPC isolated tracklets](https://docs.minorplanetcenter.net/mpc-ops-docs/identifications/) contained 8,940,174 lines, including continuation records. We parsed 8,809,470 optical rows. Names can be reused and the file can have duplicates.
+* tracks.py groups by station, temporary name and 12-hour gaps. Of 2,320,198 groups spanning 0.06–15 hours, 79,567 passed endpoint, speed and linearity cuts. A projected observer velocity screen over 28–400 au retained 53,738, including 11,719 with motion above three times an adopted uncertainty. Many are contaminants. No count here is a population estimate.
+* anchors.py separately includes singleton nights. Of 719 names/intervals meeting the station, span, displacement and coverage cuts, 336 admit a short-arc model with RMS below 0.42 arcsec. Range and radial velocity are profiled over a grid with a bound-speed constraint. Coarse ranges and single best fits can be misleading for short arcs. Apparent brightness and nominal range only prioritize follow-up.
+* RL00js0 was the brightest nominal H proxy among arcs with at least three nights in this screen. [GlimmerTrace's Rubin forum post](https://www.rubin.community/t/13108) already identified the 2026 alerts and the 2016 CFHT field. The published Rubin-C association RL00k8M also passed the screen.
+
+## Independent measurements of RL00js0
+
+We used the suggested field and four exposure IDs, without supplied CFHT centroids. recover.py uses CADC processed MegaCam images (program 16AD81), the main overlapping detector 16 and Gaia DR3 proper motions and parallaxes. Each frame has 135–152 reference stars after clipping. A local Gaussian fit estimates each centroid. Coordinates are ICRS degrees at UTC mid-exposure. A conservative 0.07 arcsec per axis was used in the orbit fit for all four measurements.
+
+| Exposure | MJD UTC | RA | Dec | Approx. S/N |
+|---|---:|---:|---:|---:|
+|1938240|57546.38506018|243.23921310|−8.43210996|8.3|
+|1938241|57546.38632528|243.23917761|−8.43212496|10.8|
+|1938242|57546.38759320|243.23915690|−8.43210025|10.1|
+|1938250|57546.39740084|243.23902479|−8.43209334|9.7|
+
+The source moves 0.67 arcsec west in 17.77 minutes. Maximal offset from trial motion is 0.091 arcsec, runner-up 0.310. Seven rotated trials give minima from 0.202 to 0.375. These controls do not calibrate a full false alarm probability.
+
+A Sun, planet systems and Pluto fit uses DE440s, light time, ground stations and a variational state transition matrix. UT1 is approximated by UTC, TDB by TT and polar motion is omitted. Using only 2016 CFHT and the 11 2025 MPC rows (0.13 arcsec per axis), predictions for June 8 and 12 land 0.264 and 0.330 arcsec from the Fink Rubin difference-stamp reference coordinates. These were held out of the fit. **Selection was not blind** because the original field choice used both alerts. They are from [Fink](https://doc.lsst.fink-broker.org/services/api/imagesearch/) with an adopted error of 0.15 arcsec each. Their reference coordinates are not independent remeasurements of the pixels.
+
+The joint 17-position fit gives radial RMS 0.139 arcsec and chi-square 20.53 for 28 degrees of freedom. At MJD 60860 TDB the barycentric ecliptic orbit has a = 99.523 ± 0.040 au, e = 0.40729 ± 0.00022, q = 58.988 ± 0.016 au and i = 39.7983 ± 0.0002 degrees. Uncertainties are formal, conditional on the association and adopted independent errors.
+
+Typical colour offsets and 0.14 mag per degree give approximate H_V = 5.42 with 0.18 mag scatter. The usual reflected-light conversion gives 316 km at albedo 0.12 and 414 km at 0.07. Crossing 400 km requires albedo around 0.075 or less at that H. There is no measured size or albedo. Novelty and independent coverage outside the selected epochs remain open.
+
+Data credits include MPC and contributing observers, NSF–DOE Rubin Observatory, Fink, CFHT/MegaPrime and CADC, ESA Gaia/DPAC, NASA/JPL DE440s and [planetary masses](https://ssd.jpl.nasa.gov/astro_par.html).

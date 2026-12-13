@@ -12,14 +12,14 @@ def model(which='joint'):
     f.cov=saved['cov']
     return f
 
-def footprints(f):
-    path=DATA/'ps1.csv'
+def footprints(f,folder=DATA):
+    path=folder/'ps1.csv'
     if path.exists():return pd.read_csv(path)
     # STScI batch endpoint. One trial coordinate every four days.
     t=np.arange(55000.,57070.,4.)
     co,cov,dist=f.predict(t,'F51')
     src=''.join('%.7f %.7f\n'%(x,y) for x,y in co)
-    cache=DATA/'ps1-list.txt'
+    cache=folder/'ps1-list.txt'
     if not cache.exists():
         r=requests.post(base+'ps1filenames.py',data={'type':'warp','filters':'grizy'},files={'file':('positions.txt',src)},timeout=180)
         r.raise_for_status()
@@ -35,7 +35,7 @@ def footprints(f):
     # Confirm each candidate skycell at the actual epoch in one request.
     epochs=d.drop_duplicates('mjd').sort_values('mjd')
     text=''.join('%.7f %.7f\n'%(r.pred_ra,r.pred_dec) for r in epochs.itertuples())
-    cache2=DATA/'ps1-check.txt'
+    cache2=folder/'ps1-check.txt'
     if not cache2.exists():
         time.sleep(3)
         r=requests.post(base+'ps1filenames.py',data={'type':'warp','filters':'grizy'},files={'file':('positions.txt',text)},timeout=180)
@@ -48,9 +48,9 @@ def footprints(f):
     e.to_csv(path,index=False)
     return e
 
-def retrieve(r,size=320):
-    p=DATA/r.shortname
-    assert p.parent==DATA and p.suffix=='.fits' and r.filename.startswith('/rings.')
+def retrieve(r,size=320,folder=DATA):
+    p=folder/r.shortname
+    assert p.parent==folder and p.suffix=='.fits' and r.filename.startswith('/rings.')
     if not p.exists():
         resp=requests.get(base+'fitscut.cgi',params={'ra':r.pred_ra,'dec':r.pred_dec,'red':r.filename,'size':size,'format':'fits'},timeout=150)
         resp.raise_for_status()

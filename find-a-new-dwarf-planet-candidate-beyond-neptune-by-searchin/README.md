@@ -154,3 +154,27 @@ Starting at MJD 60860 TDB, condition the 17-position solution and covariance on 
 For the three critical angles 6λ − λ_N − 5ϖ + 2kω with k = 0, 1, 2 we measured the span of each unwrapped angle and largest unsampled gap modulo 360 degrees. λ denotes mean longitude, λ_N Neptune's mean longitude, ϖ longitude of perihelion and ω argument of perihelion. In the forward run all three angles span at least 16,700 degrees for every orbit, with no gap above 0.18 degrees in the folded samples. No trajectory shows sustained full-interval libration by these tests. The nominal k = 0 span changes from 70,678 degrees to 70,676 degrees when halving the step.
 
 Across the 101 forward trajectories sampled perihelia stay between 58.97 and 60.23 au. Across the smaller backward sample they stay between 58.74 and 59.01 au. Peak absolute relative energy errors at 100,000-year checkpoints are below 7.4 × 10⁻⁷ in all runs. These tests support a detached orbit. They do not exclude temporary capture, other resonances, systematic astrometric errors or longer-term changes. Neither Pluto nor individual inner planets, stellar encounters or Galactic tides are modeled here.
+
+## Pairs of multi-night arcs and the possible GCT0247 overlap
+
+Run after fetch.py and anchors.py. The last four steps use 92 PS1 cutouts in a separate directory, with a split at 2012 January 1.
+
+```sh
+python pairs.py
+python second.py
+python second_stack.py
+python second_stack.py --test
+python second_report.py
+```
+
+We compared the 336 multi-night arcs pairwise, screening on time, magnitude, distance, angular rates and bound speed. Of 184 proposed pairs, six fit with positive semimajor axis, barycentric radius at least 28 au and radial RMS at most 0.45 arcsec. These are hypotheses. One pair already shared a name (cfeps5j) and two pairs give nearly retrograde coplanar orbits in crowded fields. Chance fits are common.
+
+The stand-out low-residual pair is S002102 and H407552 at W84, **excluding** unrelated observations with the same label at other observatories. Fourteen positions over five nights in 2013–14 give a 354-day fit with radial RMS 0.145 arcsec. With 0.18 arcsec per coordinate the nominal barycentric orbit at MJD 56500 TDB has a = 44.38 au, e = 0.086 and i = 9.501 degrees. The weakly determined radial speed dominates predictions. Linearized Gaussian draws have standard deviations 0.45 au, 0.039 and 0.0064 degrees respectively. The 2014 g reports range from 20 to 23.2 magnitudes, too inconsistent to infer size.
+
+We re-used the PS1 warp filter with approximate weights for g,r,i,z,y of 23.5, 22.7, 22.4, 22.3, 22.25. The template grid follows the most uncertain direction of the predicted position at MJD 55280, oriented toward decreasing right ascension. We interpolated full gravitational paths at half-standard-deviation intervals.
+
+* **Training** used 52 cutouts in 2012–14. The nominal score was 2.41. Scanning ±3 formal standard deviations gave a maximum of 5.27 at −1.15. Seven of 428 offset paths matched or exceeded it after the same scan.
+* **Test** used 40 2010–11 cutouts retrieved after freezing that peak. The fixed prediction failed, scoring 0.18 with 181 of 428 controls at least as high. Scanning a further ±0.20 produced 4.54 at −1.12, with 2 of 428 controls at least as high after this local scan. The difference between predictions is 2.23 arcsec at MJD 55280. The 2010 and 2011 subsets peak at −1.1175 and −1.1200. This is evidence for a nearby trajectory, subject to optimization.
+* **Exploratory combination** at −1.12 uses 66 frames and has score 5.79. Excluding a year gives 5.13 to 5.93. Those scores reuse the fitted data. The robust scales and empirical ranks are local diagnostics. No blind discovery significance or individual PS1 astrometry is inferred.
+
+At −1.12, a = 45.017 au, e = 0.1513, i = 9.509°, ascending node 223.899° and argument of perihelion 56.194°. [Gioele Cerati’s GCT0247](https://skydex.org/gct-archive-407-tnos) has the same first observation date (2013 March 16) with 44.974 au, 0.1497, 9.508°, 224.057° and 55.712° in the [versioned catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv). The match is suggestive but imperfect. Its epoch, phase and positions are absent from that table. The published 206–356 km range is below the challenge threshold. We do not claim priority, a secure identification or a new large object.

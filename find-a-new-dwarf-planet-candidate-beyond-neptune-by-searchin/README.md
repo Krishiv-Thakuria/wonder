@@ -178,3 +178,18 @@ We re-used the PS1 warp filter with approximate weights for g,r,i,z,y of 23.5, 2
 * **Exploratory combination** at −1.12 uses 66 frames and has score 5.79. Excluding a year gives 5.13 to 5.93. Those scores reuse the fitted data. The robust scales and empirical ranks are local diagnostics. No blind discovery significance or individual PS1 astrometry is inferred.
 
 At −1.12, a = 45.017 au, e = 0.1513, i = 9.509°, ascending node 223.899° and argument of perihelion 56.194°. [Gioele Cerati’s GCT0247](https://skydex.org/gct-archive-407-tnos) has the same first observation date (2013 March 16) with 44.974 au, 0.1497, 9.508°, 224.057° and 55.712° in the [versioned catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv). The match is suggestive but imperfect. Its epoch, phase and positions are absent from that table. The published 206–356 km range is below the challenge threshold. We do not claim priority, a secure identification or a new large object.
+
+## Independent brightness check using field stars
+
+After forced.py, run `python photometry.py`. This queries the [PS1 DR2 mean catalog](https://ps1images.stsci.edu/ps1_dr2_api.html) for field standards. All seven CFHT exposures use the wide gri.MP9605 passband. The target is measured at the four fitted 2016 positions and at the joint centroid offset from 2023. Each target and the selected comparison stars use the same local empirical point-spread function and planar sky projection. A clipped linear fit of zero point against PS1 g−r uses 53–70 Gaia-matched stars per frame with 0.016–0.026 mag residual scatter. The median zero point near g−r = 0.7 differs from the linear fit by less than 0.002 mag when averaged by night.
+
+We corrected the fluxes for heliocentric and observer distances and phase, then used inverse-variance weights in flux units. At a phase slope of 0.14 mag per degree and assumed PS1 g−r = 0.7 this gives the following estimates. The conversion uses the stellar relation V−r = 0.005 + 0.462(g−r) + 0.013(g−r)² from [Tonry et al. 2012, Table 6](https://arxiv.org/abs/1203.0297). The true reflected spectrum can differ.
+
+| Night | H in r | Formal flux error in mag | Approximate H in V | Diameter at albedo 0.12 | Albedo to reach 400 km |
+|---|---:|---:|---:|---:|---:|
+| 2016 | 5.285 | 0.036 | 5.620 | 288 km | ≤ 0.0624 |
+| 2023 | 5.264 | 0.087 | 5.599 | 291 km | ≤ 0.0636 |
+
+Omitting one exposure at a time gives H in V from 5.52 to 5.70. Varying g−r over 0.5, 0.7 and 0.9 and phase slope over 0, 0.14 and 0.25 gives H from 5.46 to 5.75 across both nights. The implied maximum albedo for a 400 km diameter spans 0.055–0.072. This grid illustrates model sensitivity. It does not bound the actual albedo.
+
+The earlier proxy from the 11 reported Rubin magnitudes is 0.18–0.20 mag brighter than the central CFHT estimates. In particular the formal errors omit rotation, blending, correlation, centroid selection and colour transformations. The 2016 individual measurements span 0.32 mag. We cannot infer a unique size or quantify a probability of being a dwarf planet.

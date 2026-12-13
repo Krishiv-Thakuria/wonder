@@ -193,3 +193,36 @@ We corrected the fluxes for heliocentric and observer distances and phase, then 
 Omitting one exposure at a time gives H in V from 5.52 to 5.70. Varying g−r over 0.5, 0.7 and 0.9 and phase slope over 0, 0.14 and 0.25 gives H from 5.46 to 5.75 across both nights. The implied maximum albedo for a 400 km diameter spans 0.055–0.072. This grid illustrates model sensitivity. It does not bound the actual albedo.
 
 The earlier proxy from the 11 reported Rubin magnitudes is 0.18–0.20 mag brighter than the central CFHT estimates. In particular the formal errors omit rotation, blending, correlation, centroid selection and colour transformations. The 2016 individual measurements span 0.32 mag. We cannot infer a unique size or quantify a probability of being a dwarf planet.
+
+## Known-object and shifted-duplicate audit
+
+Run after fetch.py and anchors.py. The second step spaces uncached archive calls at least 15 seconds apart.
+
+```sh
+python proximity.py
+python duplicate.py
+```
+
+For 336 arcs the first-position screen of the MPC distant catalog gave 87 neighbours within 450 arcsec across 68 arcs. Integrating each neighbour from its osculating elements gave three matches with all positions within 1 arcsec. These are 3850005 with 2018 FO76, /15Fu1R with 2015 FR561 and tnoa020 with 2025 HS114. The coarse gate and orbit uncertainties prevent an exhaustive identification.
+
+A strict positional gate misses another important problem. We compared 56 pairs (variation in separation below 12 arcsec or maximum separation below 120 arcsec) to the [published MPC measurements](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/get-obs/) by station and exposure time, within 1.5 seconds. Of 43 pairs sharing at least one exposure time, seven match the times of the entire short arc. Many solar system objects can share a single image. Two pairs also have offsets consistent with a fixed vector to better than 0.14 arcsec in all four exposures.
+
+| Isolated label | Published discovery | Median east offset | Median north offset | Largest deviation from median vector |
+|---|---|---:|---:|---:|
+| S70510D | (470308) 2007 JH43 | −0.051″ | +180.100″ | 0.119″ |
+| S70514A | (278361) 2007 JJ43 | +0.047″ | +180.000″ | 0.133″ |
+
+These are among the brightest nominal short arcs. The eight exposure times, station 675 and reported magnitudes agree with the discovery sequences. [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) places those objects roughly 180 arcsec away at those times, as expected for this discrepancy. We reject both as likely shifted copies. The cause of the offset is unknown.
+
+## Same-season links across names
+
+Run after fetch.py and tracks.py. The default run tests the sky itself. The commands here add 19 displaced controls.
+
+```sh
+python adjacent.py --n 19
+python refit.py --tag adj000
+```
+
+This variant allows one gap of 0.65–140 days and requires the other gap to exceed 140 days. The middle tracklet must differ in name from each neighbour. It uses the relaxed 14,027-night set with an H proxy limit of 7.3. Of 12,389,247 combinations after the initial pair cuts, 2,745 survived the orbital and name filters. The controls independently displace each tracklet by 120 arcsec. They produced 1,883–2,333 seeds. There is an excess of initial candidates.
+
+The full ITF search found extra support within 5 arcsec for 61 seeds. Only 14 gained support over 140 days from all three inputs, compared with 4–16 for the controls. Of the 60 seeds with usable station information, none passed both the joint and held-out RMS cuts of 0.30 and 0.50 arcsec. For the 14 with a remote additional season the minimum held-out RMS was 1.066 arcsec. The initial excess did not yield a validated discovery.

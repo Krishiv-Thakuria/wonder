@@ -58,13 +58,13 @@ class Link:
         self.tree=cKDTree(self.u)
         self.counts=np.zeros(6,dtype=np.int64)
 
-    def pairs(self,j):
+    def pairs(self,j,min_days=140):
         k=np.asarray(self.tree.query_ball_point(self.u[j],.95))
         dt=abs(self.t[k]-self.t[j])
         # Broad, deliberately conservative angular and distance envelopes.
         floor=np.maximum(self.lo[k],self.lo[j])
         ceiling=np.minimum(self.hi[k],self.hi[j])
-        keep=(dt>140)&(dt<9300)&(abs(self.m[k]-self.m[j])<=1.65)&(floor<ceiling+.005*dt+2)
+        keep=(dt>min_days)&(dt<9300)&(abs(self.m[k]-self.m[j])<=1.65)&(floor<ceiling+.005*dt+2)
         k,dt=k[keep],dt[keep]
         if not len(k): return k
         ro=np.maximum(25.,np.maximum(self.lo[j],self.lo[k])-.005*dt-1.5)
@@ -83,10 +83,19 @@ class Link:
         keep=norm(d[:,None]*U+O)<np.sqrt(2*SYSTEM/lower)*dt*1.3+.02
         return k[keep]
 
-    def search(self,j):
-        k=self.pairs(j)
+    def search(self,j,adjacent=False):
+        k=self.pairs(j,.65 if adjacent else 140)
         past=k[self.t[k]<self.t[j]]
         future=k[self.t[k]>self.t[j]]
+        if adjacent:
+            day1=self.t[j]-self.t[past]
+            day2=self.t[future]-self.t[j]
+            yield from self.combine(j,past[day1<=140],future[day2>140])
+            yield from self.combine(j,past[day1>140],future[day2<=140])
+        else:
+            yield from self.combine(j,past,future)
+
+    def combine(self,j,past,future):
         if not len(past) or not len(future):return
         self.counts[0]+=len(past)*len(future)
         B=self.b[j]

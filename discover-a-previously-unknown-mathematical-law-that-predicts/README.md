@@ -29,3 +29,15 @@ python devfit.py
 The screen compares projected directional means leaving one source/species cluster out at a time. The profile explores 252 alternative distance kernels. Both scripts use development data only. The initial development screen used a subset of the tables while others were in transit. Scripts without `--partial` require all development tables. The profile uses a more detailed local model than the final equation. Its purpose is to examine sensitivity, not to select a unique exponent.
 
 The first third of **each** time-ordered track calibrates a local scale, cadence and mean turn cosine. The hidden Markov benchmark fits lognormal lengths and signed von Mises turns in two states with up to 30 EM iterations per animal, then filters forward. It never smooths held-out states. This is transfer to new studies with a calibration prefix, not prediction for an animal with no history. Both the simple models and complex comparators see the same forecast origins. Tests cover heading signs, dateline crossing, cadence, missing fixes, information leakage, time offsets, aggregation, and a brute-force check of the hidden-state posterior.
+
+## Held-out evaluation
+
+[PROTOCOL.md](PROTOCOL.md) specifies the equation, baselines, weighting, exclusions and primary tests. The published `coefficients.json` allows direct evaluation without fitting the model again.
+
+```sh
+python evaluate.py test main double gap
+python evaluate.py reserve main double gap
+python inference.py test reserve
+```
+
+The files under `results/` contain per-track mean prediction errors, counts and group-level comparisons. No coordinates or animal names are included. A positive gain is the reduction in squared heading-vector error relative to the reference. The longer-step diagnostic conditions on an observed future length. The `past100` version only uses past lengths. The `gap` check moves the target one interval farther ahead while retaining the field coefficients. The daily terms are not used for the gap and double-interval checks.

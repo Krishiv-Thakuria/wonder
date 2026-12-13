@@ -58,3 +58,5 @@ The **stationary** simulation gives a 0.1245 improvement against the local model
 ![Sensitivity to different distance exponents](figures/profile.png)
 
 In the [development grid](profile.csv) the distance weight is 1/(1 + q^p) with q equal to distance divided by the median step, the radius parameter and lag raised to the displayed exponent. Larger exponents can trade off against smaller radii. The grid does not identify a universal power.
+
+See [external transfer](EXTERNAL.md) for five additional public deposits, credits and the exact replication commands.

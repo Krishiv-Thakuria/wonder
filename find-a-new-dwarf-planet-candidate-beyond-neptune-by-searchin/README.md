@@ -92,3 +92,29 @@ On the 2026-12-13 inputs, 815,295,556 combinations reached the initial pair scre
 refit.py fits native rows, predicts the unfit observations, then fits the combined set. Of the 124 seeds, 123 could be tested with ground station coordinates. One extra match was from the C51 spacecraft. None of the 123 achieved both a held-out RMS below 0.5 arcsec and joint RMS below 0.3 arcsec. The best joint RMS was 0.432 arcsec with a 1.30 arcsec miss. Multiple extra matches are tested together, so contamination can mask good subsets. No new reliable object emerged under these cuts.
 
 inject.py adds a numerical test using 2,000 isolated synthetic bound systems with four simulated nights (six-year baseline), three observations per night, 0.14 arcsec coordinate errors, H proxy 5 and 0–70 degree inclinations. Of these 1,999 passed the night selection on all visits, 1,998 generated a seed and 1,981 predicted the fourth position within 5 arcsec in at least one ordering. This checks the algebra under idealized observing conditions and shared two-body dynamics. It omits the survey limiting magnitude, confusion, missing visits, real selection effects, contaminants and perturbations. It does not measure detection completeness.
+
+## Earlier Pan-STARRS1 images (2010–2014)
+
+Run after forced.py. Allow time for two batch footprint queries and 105 sequential public FITS cutouts.
+
+```sh
+python ps1.py
+python ps1_measure.py
+python ps1_tests.py
+```
+
+Using the [PS1 image service](https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812251/PS1%2BImage%2BCutout%2BService), we sampled the trajectory every four days, then queried the actual predicted coordinates at each returned epoch. We downloaded 105 overlapping warp cutouts (320×320 pixels). We used the FITS time system, exposure and start time to compute UTC midpoints. The model is the 17-position fit corrected linearly for the 2023 CFHT position with 0.1 arcsec measurement errors. No PS1 measurement entered that orbit.
+
+The filter uses a Gaussian seeing core minus a broad Gaussian background, normalized by the local robust scatter. The per-image weight approximates the expected S/N from the header zero point, exposure and assumed g,r,i,z,y magnitudes 24.05, 23.28, 23.00, 22.90, 22.85. Contributions are clipped symmetrically at ±4. Of 105 cutouts, 74 supported filtering and **60 on 29 nights** had usable pixels at the nominal prediction. The image with the strongest individual score reached only 3.21.
+
+The nominal combined score is **5.33** robust scale units above the median of 428 comparison paths offset in the local tangent plane. Allowing shifts over ±3 formal standard deviations along the dominant prediction axis at MJD 55400 gives 5.77 at −0.625 standard deviations. Zero comparison paths match the optimized score after the same optimization. Axis sign depends on the eigenvector convention.
+
+These sensitivity checks use the fixed prediction and the same 60 target frames wherever possible. Equal weights give 4.06. Omitting one year at a time gives 4.54–5.20. Omitting one night gives 4.30–5.63. One of 100,000 resampled paths equals or exceeds the target when drawing independent blank or occupied control locations by night, requiring all contributing exposures within a night to share the offset and be valid there. This last calculation reuses a finite set of local sites and assumes independence across nights.
+
+**Interpretation.** The collective signal supports the earlier path. The reported robust scales are not Gaussian discovery significances or a survey-wide false-positive probability. Different visits may sample the same background source. There is no template subtraction here, or claim of single-exposure astrometry. PS1 positions are excluded from the orbit fit.
+
+PS1 data credit goes to the Pan-STARRS1 Surveys and contributing institutions, the Institute for Astronomy at the University of Hawaiʻi and STScI/MAST. See the [PS1 archive](https://panstarrs.stsci.edu/).
+
+### Size caveat
+
+The albedo required to reach 400 km is on the dark side for similar detached orbits. [Lacerda et al. 2014, Table 1](https://arxiv.org/abs/1406.1420) report a median of 0.17 for eight detached objects with a 68% interval of 0.08–0.37. Their sample is small and does not measure the albedo of this object. At 0.17 and the provisional H above, the diameter would be about 266 km. The trajectory evidence alone does not make this a secure dwarf planet candidate.

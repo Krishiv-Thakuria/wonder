@@ -54,6 +54,9 @@ def run(hold=False):
         grid=best+np.arange(-.20,.2001,.0025)
     else:
         grid=np.linspace(-3,3,601)
+    measure(f,rows,folder,part,grid,{'g':23.5,'r':22.7,'i':22.4,'z':22.3,'y':22.25})
+
+def measure(f,rows,folder,part,grid,mags):
     records=[]
     for r in rows.itertuples():
         p=folder/r.shortname
@@ -80,7 +83,7 @@ def run(hold=False):
         coord=((off[:,None,:]+centers).reshape(-1,2)@np.array([px-p0,py-p0])+p0).T[::-1]
         z=map_coordinates(field,coord,order=1)
         z[map_coordinates(good.astype(float),coord,order=1)<.999]=np.nan
-        mag={'g':23.5,'r':22.7,'i':22.4,'z':22.3,'y':22.25}[r.filter]
+        mag=mags[r.filter]
         wt=10**(.4*(h['FPA.ZP']-mag))*h['EXPTIME']/noise
         if not 0<wt<25:continue
         scores.append(z.reshape(len(off),len(grid)))
@@ -101,7 +104,7 @@ def run(hold=False):
     print('fixed',grid[fixed],score[0,fixed],'controls >= fixed',sum(score[1:,fixed]>=score[0,fixed]),'/',len(score)-1)
     print('max',grid[peak],score[0,peak],'controls >= max',sum(score[1:].max(axis=1)>=score[0,peak]),'/',len(score)-1)
     print('elements at max',{k:round(float(v),5) for k,v in elements(f.state+grid[peak]*mode(f)).items()})
-    if not hold: (folder/'prediction.txt').write_text('%.8f\n'%grid[peak])
+    if part=='train': (folder/'prediction.txt').write_text('%.8f\n'%grid[peak])
     d['fixed']=z[:,0,fixed]
     d['peak']=z[:,0,peak]
     for yr in sorted(d.year.unique()):

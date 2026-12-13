@@ -4,9 +4,9 @@ import pandas as pd
 from astropy.time import Time
 from sky import DATA
 
-def run():
-    d=pd.read_csv(DATA/'ps1-measure.csv')
-    a=np.load(DATA/'ps1-scores.npz')
+def run(folder=DATA):
+    d=pd.read_csv(folder/'ps1-measure.csv')
+    a=np.load(folder/'ps1-scores.npz')
     z=a['signal'][:,:,np.argmin(abs(a['grid']))]
     w=d.weight.values
     use=np.isfinite(z[:,0])

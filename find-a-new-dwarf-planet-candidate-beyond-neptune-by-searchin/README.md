@@ -226,3 +226,23 @@ python refit.py --tag adj000
 This variant allows one gap of 0.65–140 days and requires the other gap to exceed 140 days. The middle tracklet must differ in name from each neighbour. It uses the relaxed 14,027-night set with an H proxy limit of 7.3. Of 12,389,247 combinations after the initial pair cuts, 2,745 survived the orbital and name filters. The controls independently displace each tracklet by 120 arcsec. They produced 1,883–2,333 seeds. There is an excess of initial candidates.
 
 The full ITF search found extra support within 5 arcsec for 61 seeds. Only 14 gained support over 140 days from all three inputs, compared with 4–16 for the controls. Of the 60 seeds with usable station information, none passed both the joint and held-out RMS cuts of 0.30 and 0.50 arcsec. For the 14 with a remote additional season the minimum held-out RMS was 1.066 arcsec. The initial excess did not yield a validated discovery.
+
+## A full short arc plus one isolated night
+
+Run after fetch.py, tracks.py and anchors.py. The fit stage takes about 40 minutes on one CPU here. It records completed fits so it can resume with unchanged inputs. The final two steps are a separate PS1 test of one selected link. They can be run after fetch.py alone while the named rows remain available.
+
+```sh
+python bridge.py
+python extend.py
+python confirm.py
+python third.py
+python third_test.py
+```
+
+Bridge.py pairs the 336 full short arcs with single-night tracklets, including small time baselines. It solves for all six Cartesian components by projecting the two-body position onto the two tangent vectors of each measurement. Each iteration updates the Lagrange coefficients and light time. A weak prior on radial speed stabilizes near-degenerate systems. Of 1,312,591 proposed pairs, 27,215 gave bound initial fits with radial RMS below 0.55 arcsec and worst residual below 2 arcsec. No population completeness is implied.
+
+Extend.py indexes 8,809,284 optical positions in direction and time, then searches each orbit for observations more than 140 days away from both input epochs. A 30 arcsec cut gave 9,826 rows for 4,090 seeds, a 5 arcsec cut 226 rows for 150 seeds. Confirm.py expands the added night and single-night seed to all rows sharing their respective station and label within 90 days. After deduplication and initial motion and size cuts, 2,948 hypotheses remained. Gravitational fits to the first two seasons gave RMS below 0.56 arcsec for 2,941. Of the 2,312 with predictions within 100 arcsec RMS that underwent a joint fit, 330 were bound at radius above 28 au, joint RMS below 0.30 arcsec and worst residual below 0.75 arcsec. Of these, 326 used station 705 as the added data. None predicted the additional measurements within 0.50 arcsec RMS. Only one had an H proxy brighter than 6.5, with perihelion 5.64 au and a 13.6 arcsec prediction miss.
+
+One more plausible case is D54946 at W84 (eight positions in 2013 and one in 2014) with H441856 at T09 (four in 2015). The joint radial RMS is 0.117 arcsec, a = 43.663 au, q = 37.984 au, i = 11.631° and H proxy about 6.62. Omitting the single 2014 position gives a 1.26 arcsec prediction error with 1.32 arcsec major-axis uncertainty. Omitting 2015 gives a 3.33 arcsec RMS error. The 2014–15 subset cannot reliably predict 2013.
+
+An independent PS1 check used 92 earlier images from 2009–13. Of these, 64 images on 29 nights had usable pixels at the fixed prediction. It scored −1.36 robust scale units. Searching ±3 formal standard deviations along the largest covariance mode raised that to only 1.45, with 278 of 428 comparison paths doing at least as well. This provides no independent confirmation. Sensitivity at this brightness and possible systematic astrometric errors are limitations.

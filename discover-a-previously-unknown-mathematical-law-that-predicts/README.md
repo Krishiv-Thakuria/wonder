@@ -41,3 +41,20 @@ python inference.py test reserve
 ```
 
 The files under `results/` contain per-track mean prediction errors, counts and group-level comparisons. No coordinates or animal names are included. A positive gain is the reduction in squared heading-vector error relative to the reference. The longer-step diagnostic conditions on an observed future length. The `past100` version only uses past lengths. The `gap` check moves the target one interval farther ahead while retaining the field coefficients. The daily terms are not used for the gap and double-interval checks.
+
+## Falsification by simulation
+
+```sh
+python nulls.py
+python plot_controls.py
+```
+
+[Simulation results](results/nulls.csv) use 100 independent synthetic paths of 3,000 positions for each of 16 settings. The second evaluation uses the very same paths with a full interval separating forecast inputs from the scored displacement. See [nulls.py](nulls.py) for the generative equations and seeds. A free walk, a correlated velocity process, two fractional Gaussian walks, an inertial walk and several center-reverting walks have no explicit history of visited sites. The square reflects an unbounded walk at walls. The daily circle has an explicit time signal. Measurement-error examples add independent Gaussian noise. The refit columns show what happens when the linear models are trained afresh on the first 50 paths from each generator and evaluated without clipping on the other 50.
+
+![Model gains on paths without explicit memory of places](figures/controls.png)
+
+The **stationary** simulation gives a 0.1245 improvement against the local model. A current position east of the true fixed point will tend to have both older and future observations to its west. A strong comparator with spatial centers removes that gain. Confinement with persistent velocity still yields a small gain of about 0.0040 against the strong comparator. A gain alone cannot establish cognitive memory. Even a gap can leave geometrical effects from boundaries, so this check must be combined with others.
+
+![Sensitivity to different distance exponents](figures/profile.png)
+
+In the [development grid](profile.csv) the distance weight is 1/(1 + q^p) with q equal to distance divided by the median step, the radius parameter and lag raised to the displayed exponent. Larger exponents can trade off against smaller radii. The grid does not identify a universal power.

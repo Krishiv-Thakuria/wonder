@@ -1,0 +1,13 @@
+variant,iterations,mse,chosen
+nonlinear,40,0.8838729763648312,False
+nonlinear,100,0.8792707805397447,True
+nonlinear,200,0.880957103725617,False
+plus_field,40,0.8672096457594557,False
+plus_field,100,0.8635266706224676,True
+plus_field,200,0.8643710166660465,False
+plus_clock,40,0.8605076298625568,False
+plus_clock,100,0.8549494452092427,True
+plus_clock,200,0.855759608554955,False
+full_history,40,0.8604578240861609,False
+full_history,100,0.8536194703902926,True
+full_history,200,0.8537648822246456,False

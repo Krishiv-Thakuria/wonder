@@ -30,8 +30,17 @@ def download(key):
     url=f'https://zenodo.org/records/{id}/files/{quote(name)}?download=1'
     tmp=out.with_suffix('.part')
     print('Downloading',key,flush=True)
-    subprocess.run(['curl','-fsSL','--retry','3','--max-time','4200','--max-filesize','700000000',
-                    url,'-o',str(tmp)],check=True)
+    for attempt in range(4):
+        if tmp.exists() and md5(tmp)==checksum:
+            break
+        resume=['--continue-at','-'] if tmp.exists() and tmp.stat().st_size else []
+        result=subprocess.run(['curl','-fsSL','--retry','3','--max-time','4200',
+                               '--max-filesize','700000000',*resume,url,'-o',str(tmp)])
+        if result.returncode==0:
+            break
+        if result.returncode not in (18,28,56) or attempt==3:
+            result.check_returncode()
+        time.sleep(3)
     if md5(tmp)!=checksum:
         raise ValueError('Checksum mismatch '+key)
     tmp.rename(out)

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where do return bearings help? · Wonder</title>
+<style>
+:root{color-scheme:light dark;--paper:#f9f9f6;--ink:#173246;--muted:#526671;--rule:#cbd5d8;--up:#076b79;--down:#b34318;--soft:#e9efef;--active:#edf7f5}
+@media(prefers-color-scheme:dark){:root{--paper:#101b21;--ink:#edf4f6;--muted:#b3c5ca;--rule:#3d505a;--up:#65ced1;--down:#ffa680;--soft:#1b303b;--active:#183639}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,92%);margin:0 auto;padding:32px 0 68px}
+header{border-block:1px solid var(--ink);padding:16px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.mark,small{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+a{color:var(--up);text-underline-offset:3px}
+h1{font:normal clamp(2.15rem,5vw,3.55rem)/1.03 Georgia,serif;letter-spacing:-.04em;max-width:1050px;text-wrap:balance;margin:30px 0 12px}
+.intro{font-size:1.07rem;max-width:795px;margin:0 0 32px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+label{display:block;font-weight:600;font-size:.85rem}
+select,input{border:1px solid var(--rule);border-radius:5px;padding:10px 12px;background:var(--paper);color:var(--ink);font:inherit;font-weight:400;font-size:1rem;width:100%;margin-top:6px;min-height:46px}
+label{min-width:0}option{background:var(--paper)}
+#summary{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:23px 0 8px;font-variant-numeric:tabular-nums}
+.outcome{border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0;align-items:center}
+.big{font:normal 2.5rem/1.35 Georgia,serif;letter-spacing:-.025em}
+.caption,.method,.sub{color:var(--muted);font-size:.9rem}
+.method{max-width:900px;margin:3px 0 24px}
+.toolbar{display:flex;align-items:end;gap:18px;justify-content:space-between;border-top:1px solid var(--rule);padding:20px 0 14px}
+.toolbar label{width:min(330px,48%)}
+table{width:100%;border-collapse:collapse;font-size:.91rem;font-variant-numeric:tabular-nums}
+th{font-size:.78rem;letter-spacing:.03em;padding:12px 8px;background:var(--soft);font-weight:600;border-bottom:1px solid var(--rule);text-align:left}
+td{border-bottom:1px solid var(--rule);padding:13px 8px;vertical-align:middle}
+tr:hover td{background:var(--active)}
+.r{text-align:right;white-space:nowrap}
+td:first-child{font-weight:600;overflow-wrap:anywhere}
+i,.sub{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+div.scale{position:relative;height:12px;background:linear-gradient(90deg,transparent 49.6%,var(--rule) 49.6%,var(--rule) 50.4%,transparent 50.4%)}
+div.bar{position:absolute;top:2px;bottom:2px}
+.plus{color:var(--up)}.minus{color:var(--down)}
+footer{padding-top:24px;font-size:.88rem;color:var(--muted)}
+#count{font-size:.9rem;color:var(--muted);margin:10px 0}
+@media(max-width:800px){.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.outcome{display:block}.dist{display:none}main{width:94%}.big{font-size:2.1rem}.caption{font-size:.8rem}}
+@media(max-width:580px){.controls{grid-template-columns:1fr;gap:10px}.wide{display:none}th,td{padding:10px 4px}.toolbar{flex-wrap:wrap;gap:10px}.toolbar label{width:100%}table{font-size:.85rem}#summary{gap:12px}.big{font-size:1.75rem}main{padding-top:15px}.intro{font-size:1rem}.mark,small{font-size:.71rem}h1{margin-top:24px}.sub{font-size:.75rem}.caption{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark">Wonder &nbsp; / &nbsp; Animal movement</span><a href="https://github.com/Krishiv-Thakuria/wonder/tree/main/discover-a-previously-unknown-mathematical-law-that-predicts">Methods and code ↗</a></header>
+<h1>Where do return bearings help?</h1>
+<p class="intro">A direction back toward previously visited places can improve an animal’s next heading forecast. The effect varies across species and weakens when a full step separates the prediction from the movement.</p>
+<section class="controls" aria-label="Analysis choices">
+<label>Model comparison<select id="model">
+<option value="0">Add return bearings to the strong model</option>
+<option value="1">Add return bearings to local motion</option>
+<option value="2">Return rule vs correlated walk</option>
+<option value="3">Return rule vs switching walk</option>
+<option value="4">Growing vs fixed distance scale</option>
+</select></label>
+<label>Forecast cases<select id="scenario">
+<option value="main">Next step</option>
+<option value="double">Double the interval</option>
+<option value="gap">One-step gap</option>
+<option value="past100">Past steps over 100 m</option>
+<option value="long">All four steps over 100 m</option>
+<option value="hour">Hourly sampling</option>
+</select></label>
+<label>Study group<select id="group">
+<option value="">All groups</option><option value="B&lt;650">Birds, shorter range</option><option value="B&gt;650">Birds, longer range</option><option value="M&lt;25">Mammals, shorter range</option><option value="M&gt;25">Mammals, longer range</option><option value="Marine">Marine</option><option value="Rept.">Terrestrial reptiles</option>
+</select></label>
+</section>
+<div id="summary" aria-live="polite"></div>
+<p class="method">Positive values mean lower squared heading error. The two estimates weight study clusters equally, then studies within each cluster and tracks within each study. The strong model combines local motion, a switching model and fixed and moving centers. The four-step distance filter also uses the observed outcome. Table gains are absolute error reductions.</p>
+<section class="toolbar">
+<label>Find a study<input type="search" id="search" placeholder="Species, study or author"></label>
+<label>Table order<select id="order"><option value="gain">Largest gain first</option><option value="loss">Largest loss first</option><option value="name">Species name</option><option value="n">Most forecasts first</option></select></label>
+</section>
+<div id="count" role="status"></div>
+<table aria-label="Individual tracking studies">
+<thead><tr><th>Animal and source</th><th>Group</th><th class="r wide">Tracks</th><th class="r wide">Forecasts</th><th class="r wide">Model error</th><th class="r wide">Reference</th><th class="dist" style="width:15%">Error reduction</th><th class="r">Gain</th></tr></thead>
+<tbody id="studies"></tbody>
+</table>
+<footer>Row values are per-study means. The search and sort options affect only the table. Groups and source credits follow the MoveBench catalog. The test and reserve groups were separated before evaluation. These results do not identify a universal mechanism.</footer>
+</main>
+<script>
+"use strict";
+const archive=/* STUDY_DATA */;
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
+const sign=n=>n>=0?'+':'−';
+const make=(tag,text,cls='')=>{const node=document.createElement(tag);node.textContent=text;node.className=cls;return node};
+function update(){
+ const scenario=el('scenario').value, comparison=Number(el('model').value), group=el('group').value;
+ let rows=archive.filter(r=>(!group||r.group===group)&&r.cases[scenario]).map(r=>{
+    const q=r.cases[scenario], [loss,base]=q.scores[comparison];
+    return {...r,tracks:q.tracks,n:q.n,base,loss,gain:base-loss}
+ });
+ el('summary').replaceChildren();
+ for(const subset of ['test','reserve']){
+    const xx=rows.filter(v=>v.split===subset), clusters=new Map();
+    for(const row of xx){if(!clusters.has(row.cluster))clusters.set(row.cluster,[]);clusters.get(row.cluster).push(row)}
+    const vals=[...clusters.values()].map(block=>[mean(block.map(v=>v.gain)),mean(block.map(v=>v.base))]);
+    const card=make('div','','outcome'), number=make('div',''), detail=make('div','','caption');
+    number.append(make('small',subset+' group'));
+    if(vals.length){
+      const pct=100*mean(vals.map(v=>v[0]))/mean(vals.map(v=>v[1]));
+      number.append(make('div',sign(pct)+Math.abs(pct).toFixed(2)+'%','big '+(pct>=0?'plus':'minus')));
+      detail.append(make('div',vals.filter(v=>v[0]>0).length+' of '+vals.length+(vals.length===1?' cluster improved':' clusters improved')),make('div',fmt(xx.reduce((sum,v)=>sum+v.n,0))+' forecasts'));
+    }else{number.append(make('div','No cases','caption'))}
+    card.append(number,detail);el('summary').append(card)
+ }
+ const query=el('search').value.trim().toLowerCase();
+ rows=rows.filter(r=>[r.common,r.taxon,r.id,r.credit].join(' ').toLowerCase().includes(query));
+ rows.sort({gain:(a,b)=>b.gain-a.gain,loss:(a,b)=>a.gain-b.gain,name:(a,b)=>a.common.localeCompare(b.common),n:(a,b)=>b.n-a.n}[el('order').value]);
+ el('count').textContent=rows.length?fmt(rows.length)+' tracking '+(rows.length===1?'table':'tables')+' · '+fmt(new Set(rows.map(r=>r.taxon)).size)+(new Set(rows.map(r=>r.taxon)).size===1?' taxon label':' taxon labels'):'No matching studies';
+ const max=Math.max(.001,...rows.map(r=>Math.abs(r.gain)));
+ const body=el('studies');body.replaceChildren();
+ for(const r of rows){
+    const tr=make('tr',''), name=make('td',r.common);name.append(make('i',r.taxon));
+    const link=make(r.doi.startsWith('https://doi.org/')?'a':'span',r.credit,'sub');if(link.tagName==='A'){link.href=r.doi;link.rel='noreferrer'}
+    name.append(link);
+    const scale=make('td','','dist'), base=make('div','','scale'), bar=make('div','','bar');
+    const width=50*Math.abs(r.gain)/max;
+    bar.style.width=width+'%';bar.style.left=(r.gain>=0?50:50-width)+'%';bar.style.background=r.gain>=0?'var(--up)':'var(--down)';
+    base.append(bar);scale.append(base);scale.setAttribute('aria-hidden','true');
+    tr.append(name,make('td',r.split==='test'?'Test':'Reserve'),make('td',fmt(r.tracks),'r wide'),make('td',fmt(r.n),'r wide'),make('td',r.loss.toFixed(4),'r wide'),make('td',r.base.toFixed(4),'r wide'),scale,make('td',sign(r.gain)+Math.abs(r.gain).toFixed(4),'r '+(r.gain>=0?'plus':'minus')));
+    body.append(tr)
+ }
+}
+for(const id of ['model','scenario','group','order','search'])el(id).addEventListener('input',update);
+update();
+</script>
+</body>
+</html>

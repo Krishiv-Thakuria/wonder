@@ -254,3 +254,36 @@ Run `python static.py` after fetch.py. It checks TMO0350 against Gaia DR3, the P
 This 2004 September 1–2 sequence at station 673 gives a very bright nominal absolute magnitude solely because the nominal orbit reaches the range grid boundary. Solar elongation is 90.57–91.50 degrees. A stationary point gives 0.129 arcsec radial RMS. At line-of-sight distances of 30, 70 and 400 au, fitting the transverse parameters with zero radial speed gives 0.129, 0.126 and 0.125 arcsec. The six positions lack measurable evidence for a specific range.
 
 No catalog source was found within 5 arcsec in the Gaia or PS1 queries. There is extended light in the deep PS1 images. In the i stack the median level within 1 arcsec is 4.71 times the robust background scatter above the background median, and the 1–2 arcsec annulus is 4.77. The excess is still 1.97 in the 12–20 arcsec annulus. These are relative surface brightnesses, not significances of a moving source. The JPL comet search returned no match and the asteroid query timed out. The cause of these detections remains unclear. We exclude this label as evidence for an exceptionally large object.
+
+## A 2019 recovery and five-season prediction tests
+
+Run after forced.py. The first command retrieves one 325 MB public DECam mosaic, verifies its MD5 and retains only the predicted detector. It also obtains comparison images. The second line is optional for the broader archive audit.
+
+```sh
+python prediction.py --download
+python decam.py && python decam_measure.py && python background.py && python legacy.py
+```
+
+The image is [NOIRLab](https://astroarchive.noirlab.edu/) c4d_190514_040953_ooi_i_v1.fits.fz (DECam exposure 857769, CCD S18, i band, 90 seconds). The frozen 17-position orbit predicted RA 245.30512008°, Dec −10.36589056° at MJD 58617.17406106 UTC. A local calibration to 95 Gaia stars has residual scatter of 0.005 and 0.009 arcsec. The empirical PSF gives a fixed-position signal to noise ratio of 6.87. Eleven of 620 nearby offsets are at least as bright, including field sources.
+
+The fitted centroid is **245.30506490°, −10.36583230°** with estimated random error about 0.073 arcsec per coordinate. Its separation from the initial prediction is 0.287 arcsec. The independently measured CFHT 2023 position tightens the prediction. Using that position with the original dataset, and still excluding all DECam data, the predicted position misses by only **0.045 arcsec**.
+
+Background checks matter here. The corresponding i-band [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/description/) stack contains a peak. [Single-image cutouts](https://www.legacysurvey.org/viewer/urls) include the original exposure, so that peak cannot be counted as another detection. Using the supplied spatial PSF model and local robust flux scatter, exposure 857769 gives 5.80 at the fixed prediction and an approximate i magnitude of 22.93. The other i exposure in this cutout (987952, 2021 April 23) gives only 0.27 at the old position. Six usable g and r controls from 2014–19 are all below 1.2. The earlier PS1 i stack score there is −0.68. These checks disfavor a persistent bright background source. A single exposure cannot establish motion or exclude every transient.
+
+### Updated provisional orbit
+
+Combine the initial 17 positions with one CFHT 2023 position and one DECam 2019 position, each assigned 0.10 arcsec uncertainty per coordinate. We omit weaker DECam measurements and the PS1 stack. To test sensitivity to correlated calibration errors, the alternative fit adds a common Gaussian 0.08 arcsec offset per coordinate per year via generalized least squares. These are assumed noise models. Each prediction test reinitializes from the remaining data.
+
+| Season omitted | Positions | Predicted RMS in arcsec, independent errors | With shared errors |
+|---|---:|---:|---:|
+| 2016 | 4 | 0.146 | 0.137 |
+| 2019 | 1 | 0.045 | 0.042 |
+| 2023 | 1 | 0.075 | 0.058 |
+| 2025 | 11 | 0.192 | 0.191 |
+| 2026 | 2 | 0.171 | 0.161 |
+
+All five are omitted-fit checks. The 2019 and 2023 positions came from archival searches along the initial prediction. The others participated in selecting the original association. These tests do not measure survey-wide false alarm rates.
+
+With shared errors the joint radial RMS is 0.137 arcsec and chi-square 20.99 for 32 degrees of freedom. Formal barycentric ecliptic elements at MJD 60860 TDB are a = 99.5256 ± 0.0386 au, e = 0.407184 ± 0.000213, q = 59.0004 ± 0.0059 au, i = 39.79827 ± 0.00024°. The 2027 June 1 00:00 UTC geocentric astrometric prediction is RA 249.573834°, Dec −15.226465° with formal 1σ ellipse semiaxes 0.17 and 0.09 arcsec. The script writes further geocentric predictions to ephemeris.csv. For a specific observing site include diurnal parallax and the exact exposure time.
+
+This strengthens the association first proposed on the Rubin forum. It does not establish novelty or determine the albedo.

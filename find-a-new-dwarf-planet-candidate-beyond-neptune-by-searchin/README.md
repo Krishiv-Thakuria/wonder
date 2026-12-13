@@ -137,3 +137,20 @@ Lowering the motion threshold from 2.8 to 0.5 and raising the magnitude proxy ce
 * The remaining seed includes H329405, H317701 and y038904. Its radial RMS of 0.236 arcsec and nominal withheld RMS of 0.219 arcsec are deceptively good. The held-out measurements were taken only two days later and shared an identifier. Omitting all of 2025 instead gives a miss exceeding six degrees. Both 2025 positions agree with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) predictions for the known object (434194) 2003 FK127 within 0.138 and 0.244 arcsec respectively. The apparent new association is rejected.
 
 No new object passes this audit. Runtime seed numbers depend on the input and file ordering. Inspect tracklet names when comparing runs.
+
+## Long-term orbit check
+
+The nominal semimajor axis is near the 6:1 commensurability with Neptune. Test whether the orbit stays detached and whether any of the three leading eccentricity/inclination arguments librate over the entire simulation. This is conditional on the proposed link. Run after forced.py.
+
+```sh
+python -m pip install -r dynamics-requirements.txt
+python dynamics.py
+python dynamics.py --n 10 --dt 60 --tag step60
+python dynamics.py --n 10 --years -10000000 --dt -60 --tag past
+```
+
+Starting at MJD 60860 TDB, condition the 17-position solution and covariance on the 2023 measurement by one linear update. Use the resulting nominal orbit plus 100 Gaussian draws, RNG seed 2713. Convert the DE440s Sun, inner planets and Moon to a single inner barycentre. [REBOUND WHFast](https://rebound.hanno-rein.de/integrators/whfast/) integrates this body, the four giant planet systems and the massless tracers for 10 million years at steps of 120 days. Sample elements every 250 years. The first ten draws and nominal orbit also run at a 60-day step in both time directions.
+
+For the three critical angles 6λ − λ_N − 5ϖ + 2kω with k = 0, 1, 2 we measured the span of each unwrapped angle and largest unsampled gap modulo 360 degrees. λ denotes mean longitude, λ_N Neptune's mean longitude, ϖ longitude of perihelion and ω argument of perihelion. In the forward run all three angles span at least 16,700 degrees for every orbit, with no gap above 0.18 degrees in the folded samples. No trajectory shows sustained full-interval libration by these tests. The nominal k = 0 span changes from 70,678 degrees to 70,676 degrees when halving the step.
+
+Across the 101 forward trajectories sampled perihelia stay between 58.97 and 60.23 au. Across the smaller backward sample they stay between 58.74 and 59.01 au. Peak absolute relative energy errors at 100,000-year checkpoints are below 7.4 × 10⁻⁷ in all runs. These tests support a detached orbit. They do not exclude temporary capture, other resonances, systematic astrometric errors or longer-term changes. Neither Pluto nor individual inner planets, stellar encounters or Galactic tides are modeled here.

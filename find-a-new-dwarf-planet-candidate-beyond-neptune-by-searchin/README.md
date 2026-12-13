@@ -246,3 +246,11 @@ Extend.py indexes 8,809,284 optical positions in direction and time, then search
 One more plausible case is D54946 at W84 (eight positions in 2013 and one in 2014) with H441856 at T09 (four in 2015). The joint radial RMS is 0.117 arcsec, a = 43.663 au, q = 37.984 au, i = 11.631° and H proxy about 6.62. Omitting the single 2014 position gives a 1.26 arcsec prediction error with 1.32 arcsec major-axis uncertainty. Omitting 2015 gives a 3.33 arcsec RMS error. The 2014–15 subset cannot reliably predict 2013.
 
 An independent PS1 check used 92 earlier images from 2009–13. Of these, 64 images on 29 nights had usable pixels at the fixed prediction. It scored −1.36 robust scale units. Searching ±3 formal standard deviations along the largest covariance mode raised that to only 1.45, with 278 of 428 comparison paths doing at least as well. This provides no independent confirmation. Sensitivity at this brightness and possible systematic astrometric errors are limitations.
+
+## The apparently brightest outlier
+
+Run `python static.py` after fetch.py. It checks TMO0350 against Gaia DR3, the PS1 DR2 catalog and stacks, and JPL small-body identification.
+
+This 2004 September 1–2 sequence at station 673 gives a very bright nominal absolute magnitude solely because the nominal orbit reaches the range grid boundary. Solar elongation is 90.57–91.50 degrees. A stationary point gives 0.129 arcsec radial RMS. At line-of-sight distances of 30, 70 and 400 au, fitting the transverse parameters with zero radial speed gives 0.129, 0.126 and 0.125 arcsec. The six positions lack measurable evidence for a specific range.
+
+No catalog source was found within 5 arcsec in the Gaia or PS1 queries. There is extended light in the deep PS1 images. In the i stack the median level within 1 arcsec is 4.71 times the robust background scatter above the background median, and the 1–2 arcsec annulus is 4.77. The excess is still 1.97 in the 12–20 arcsec annulus. These are relative surface brightnesses, not significances of a moving source. The JPL comet search returned no match and the asteroid query timed out. The cause of these detections remains unclear. We exclude this label as evidence for an exceptionally large object.

@@ -2353,3 +2353,52 @@ Time and sky coverage are incomplete and some detections are excluded
 by the broker. `python b1_archive.py` queries the NOIRLab archive.
 `python b1_chips.py` requests four large individual mosaics, checks the
 archive digest and keeps the predicted chip. These downloads are optional.
+
+## Recovering bodies hidden among repeated source detections
+
+Two complementary searches address detections collapsed into catalog
+groups. Neighboring exposures can share an NSC object identifier even
+though a faint source is moving across the sky.
+
+**Blind six-night search.** After `python survey_api.py` run
+`python survey_groups.py && python group_search.py`. Seven overlapping
+cones cover the 2019 August and September DEEP B1 pointings. Include
+both individual detections and groups spanning under 0.27 day. Use
+centroids spanning under 0.075 day to generate four-night paths, rounding
+to the nearest two minutes for the first screen only. Add 60 seconds for
+the exposure midpoint and re-evaluate at the actual catalog mean times.
+The merged centroids can be biased, so interpret them as leads and use
+individual observations to make orbital measurements.
+
+* The seven cones yielded 314,377 rows including overlaps, with 136,302
+  selected and 23,480 of those merged. The geometry test screened
+  737,261,717 endpoint pairs, admitting 713 quartets. Require another
+  group along the path and refit. Sets of the same groups are counted
+  only once within a cone, but partial overlaps still occur.
+* Of 18 surviving sets, 13 recovered 12 distinct known bodies with
+  maximum catalog discrepancy 0.504″ or less. The five unmatched sets
+  overlap the same B1 trail. The most complete set had all 15 groups
+  across all six nights. This independently generates the trail from a
+  broader selection of the same data. It adds no separate new body.
+
+**Testing a previously known orbit.** Reproduce the initial W84
+control sample for tile 19 as above, then run
+`python survey_merged.py --name '2025 TW77'`. The published-only orbit
+selects candidate groups within 0.75″ during the six nights. Query the
+individual NSC measurements by group identifier, recover exact
+midpoints and retain at most one per exposure. Require a residual below
+0.60″, flags 0–3, magnitude error under 0.27 and width 0.55–2.5″.
+The cuts supersede the original TW77 singleton selection. Four of
+60 measurements were excluded, including the implausibly narrow
+detection previously flagged. This count concerns all recovered
+measurements, including the five original singleton rows.
+
+The [56 selected positions](measurements/tw77_merged.csv) cover all
+six nights, extending TW77 from 4.02 to 6.13 years. The prediction from
+the 42 published positions has 0.230″ RMS and 0.475″ maximum error on
+this sample. Holding out each new night in turn gives a maximum error
+of 0.389″. All 98 positions fit with 0.177″ RMS. The 2028 June formal
+one-sigma major axis falls from 0.407″ to 0.157″, or 0.178″ with each
+night's total weight capped. Selection used the original orbit, so the
+agreement is conditional on the stated search radius. These are
+proposed earlier observations of a known object.

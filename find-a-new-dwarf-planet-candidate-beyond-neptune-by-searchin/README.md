@@ -734,3 +734,13 @@ Run `python control_seasons.py` after mixed_control.py. First use only each rela
 | 2022 TW58 | 53.6–3476.5″ | 4 | 1.400–3.631″ |
 
 All ten real control triplets fail the one-arcsecond test somewhere. Adding the matched observations greatly improves predictions, and all omitted-season fits then have positive semimajor axis and radius above 28 au. Yet even the extended TW58 solutions miss at least one season by over 1 arcsec. Two seasons left after an omission can be insufficient to constrain range and range rate. Never use a large absolute miss as the sole reason to reject a sparse candidate. Look for additional seasons and compare the miss with realistic uncertainty.
+
+## Export the solution and check correlated residuals
+
+Run `python export_solution.py` after prediction.py. For a fresh reduction of the main orbit, the short route is fetch.py, recover.py, validate.py, footprints.py, forced.py, prediction.py --download and export_solution.py. The script checks state and covariance against updated.npz. It generates these files in the data directory.
+
+* rl00js0-positions.csv includes UTC MJD, observatory code, measured ICRS coordinates in degrees, their provenance, uncertainty assumptions and observed minus calculated tangent-plane components in arcseconds.
+* rl00js0-orbit.json contains the barycentric Cartesian state, epoch, units and 6 × 6 covariance.
+* rl00js0-omitted.csv and rl00js0-omitted-YEAR.npy contain the held-year scores and predictive covariance matrices in square arcseconds. Axes alternate east and north in the positions table order within each year.
+
+For each year, refit all other positions. Add the full propagated covariance across omitted times to the measurement covariance with 0.08 arcsec common error. Solve against its Cholesky factor before summing squared residuals. The 2016, 2019, 2023, 2025 and 2026 quadratic scores are respectively 2.029, 0.053, 0.164, 18.076 and 1.320 on 8, 2, 2, 22 and 4 coordinates. The largest individual radial miss is 0.488 arcsec in 2025. Overlapping training sets make the five tests dependent. Treat the scores as conditional on the adopted astrometric error model and the original selection.

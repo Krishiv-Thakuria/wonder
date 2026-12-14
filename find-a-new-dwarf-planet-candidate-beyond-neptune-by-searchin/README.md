@@ -3288,3 +3288,129 @@ For field 56, the annual bins start half a year after the January
 boundary. The `hold` field uses a fresh gravitational fit that omits
 all measurements in each night in turn, initialized at the full solution.
 This is an internal test. It does not supply new observations.
+
+## Independent recovery of 2013 TV158 in the dense field
+
+Twelve five- or six-position solutions in the gri block beginning
+at row 30,000 trace the same object. Those paths share
+[eight measurements](measurements/tv158.csv) on six nights. The
+eight-position gravitational fit has a 41.69-day span, 37.05 au
+radius and RMS 0.082 arcsec. The entire set agrees with the catalog
+orbit of (437360) 2013 TV158 to within 0.21 arcsec.
+
+When predicting unused nights from each separate fit, 20 matches
+were found. They are just three distinct positions. Two were used
+in other fits. The third, 106292_130495, is a z observation with
+catalog flag 2 which failed our original zero-flag requirement.
+A direct search within 1 arcsec of the known orbit through 5,333,360
+time-matched catalog rows confirms that one additional night.
+
+The [nine observations](measurements/tv158-all.csv) occupy seven
+nights. Removing public optical observations within half a day of
+any of the nine left 397 of 428 records. Fitting just those 397
+predicts the nine to 0.201 arcsec RMS, worst 0.274 arcsec. Five
+coincide with a public observation within five seconds. Four on
+three nights appear to be additional measurements, including the
+flagged point. They have not been submitted.
+
+Replay the blind fit and the independent catalog comparison
+
+```sh
+python survey_api.py
+python crowded_known.py --frozen
+c++ -std=c++17 -O3 parse.cpp -o data/parse
+python tv_follow.py --frozen
+```
+
+To rederive the associations use the field 28 search above. After
+`survey_chunks.py` and `quartet_profile.py` the commands below test
+each additional position by itself and all the extra positions
+together. The first pass uses two-body refits with RMS below 0.28
+arcsec and individual omission errors below 1.15 arcsec. The second
+requires negative energy, perihelion at least 10 au, RMS at most
+0.25 arcsec, and worst gravitational prediction error under one
+arcsecond when dropping each night in turn. The later checks require
+the original raw query and exposure table. Exact path indices can
+change as public data change.
+
+```sh
+python dense_validation.py
+python crowded_motion.py
+python crowded_confirmation.py
+python crowded_known.py
+python tv_follow.py
+```
+
+## Full gri search in field 28 and nearby control positions
+
+Recomputing all 275,412 selected detections gave an exact match to
+every one of the 3,436,544 bytes in the unfinished earlier file,
+including its last incomplete line. The earlier cutoff reproduces
+10,404 quartets. The full file has SHA-256
+`7b1d1b376104c0ba7781acf7574306d0364a3a9a562181f0012593f4790cc9dc`.
+The catalog and compiler can affect ordering or low digits.
+
+| Test | Count |
+| --- | ---: |
+| Endpoint combinations | 8,416,568,007 |
+| Quartets passing the initial motion test | 255,728 |
+| Orbit grids evaluated after initial quality cuts | 47,588 |
+| Elliptic fits with RMS at most 0.28 arcsec | 39,771 |
+| Fits with a possible extra night | 4,031 |
+| Refit trials including individual and combined extra positions | 4,401 |
+| Trials advanced to full gravitational fit | 357 |
+| Passing all whole-night omissions | 133 |
+| Distinct sets of measurements | 130 |
+
+The [complete summary](measurements/crowded-gri.csv) has one row per
+distinct set. One includes a point on a fast-moving track. Of the 129
+others, 12 trace 2013 TV158. We propagated the fitted orbits to unused
+visits, requiring a gap of more than 0.55 days from every fitted
+position, a field radius under 0.85°, separation from the image center
+under 1.07° and formal major-axis uncertainty below 1.5 arcsec.
+We compared each prediction with eight nearby locations on the same
+image, using all combinations of 0 and ±15 arcsec in the two tangent
+coordinates. A hit required a measured position within 1.5 arcsec
+and estimated V within 1.3 magnitudes.
+
+| Group | Predictions | Central hits | Mean per offset | Range of offset counts |
+| --- | ---: | ---: | ---: | ---: |
+| 2013 TV158 | 1,872 | 20 | 0 | 0 |
+| 117 unidentified sets | 43,275 | 27 | 26.375 | 20–31 |
+
+The counts share many exposures and some fitted positions. The
+known body gives an excess. The unidentified group as a whole
+looks consistent with accidental matches. The strongest internal
+five-night solution, at 66.8 au with a worst withheld error of
+0.103 arcsec, has no further match.
+
+Restoring the [27 central hits](measurements/gri-six.csv) from
+22 unidentified paths produced [32 refits](measurements/gri-refit.csv),
+including both separate and joint trials when more than one position
+matched. Five passed the fit and omitted-night tests. They represent
+three underlying paths at about 68, 133 and 167 au. All observations
+of each path remain in a single season. Two of seven measurements
+in the 167 au combination are flagged, and the i magnitudes span
+about 1.5 magnitudes. None of the five solutions has a nominal
+intersection within 15 arcsec among 8,809,284 anonymous optical
+records. Varying distance and radial velocity did not recover
+any full supporting groups either. These are unconfirmed associations.
+
+Replay the stored counts and refits. The last two commands are
+optional and require the large anonymous file.
+
+```sh
+python survey_api.py
+python crowded_report.py
+python crowded_six.py
+python fetch.py
+python crowded_history.py --frozen
+```
+
+After the field 28 processing described above, regenerate the
+tables with `python crowded_report.py --live` and
+`python crowded_six.py --live`. The optional
+`python survey_speed.py` compares the ordered output and counters
+with and without an index of sky-coordinate bins on six complete
+z visits. Running with `--jobs 2` before the gri stage ends can
+also prepare separate z blocks for the main job.

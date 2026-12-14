@@ -28,3 +28,19 @@ I also projected the fitted long-period coefficients onto the direction predicte
 I repeated the full three-stage search in [4,096 simulations](carm_controls.csv) with the original observing dates. In 18 of 2,048 velocity permutations, at least one stage achieved a ranking score as high as the observed 0.162. In 161 of 2,048 sign randomizations of residuals about the shorter sinusoid and trend, some stage matched it. For the second stage alone the counts were 9 and 14. Neither simulation reproduces time-correlated activity or adjusts for the selection of this field from 122 stars. The apparent agreement is too weak to establish a discovery.
 
 After the commands above, run `python gj3126.py && python spectral.py && python carm_null.py 4096`. The archive [identifies G 244-47 as GJ 3126](https://simbad.idia.ac.za/simbad/sim-id?Ident=%40205757&Name=G+244-47&submit=submit).
+
+## Does GJ 3126 show transits?
+
+The seven retrieved QLP sectors cover only one event at the original circular prediction of 105.279948 days and BTJD 439.52911. That sector 18 event measures just 78 ppm at an assumed duration of 0.18 days. A nontransiting orbit is entirely possible.
+
+For an exploratory timing search I refitted a velocity trend and sinusoids near 24.49 and 105 days over all available CARMENES nights. The best longer period shifted to 105.815 days. I allowed periods within nine units of the minimum chi-square, shifted each predicted center by as much as eight days and looked for pairs at three durations. The pair score is the weaker event's lower standardized depth across the two photometric reductions. [Best pairs](gj_pairs.csv) near 106.84 days give 4.60 for dips and 4.14 for brightenings at duration 0.11 days. Both signs select sectors 58 and 86.
+
+The fitted [dimming depths](gjrobust.txt) in corrected light are 651 and 1,302 ppm versus 2,304 and 3,590 ppm in aperture light. Of [six comparison stars](gj_near.txt) on the same detectors at the same times, none shows large positive depths on both dates. One comparison star also dips by 674 ppm in corrected light in sector 58. At the second event several comparison stars brighten. These comparisons cannot exclude target-specific instrumental effects. Only two dips emerge after tuning the period and phase. The velocity prediction did not prospectively identify them. This falls short of a credible transit detection.
+
+```sh
+python carmenes.py
+python archiveqlp.py gjsky.txt
+python gjlight.py
+python gjrobust.py
+python gj_near.py
+```

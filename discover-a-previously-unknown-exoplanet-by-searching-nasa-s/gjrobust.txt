@@ -1,0 +1,23 @@
+18 nearest days 0.0079 original [[13.  77.8]]
+24 nearest days 36.5757 original []
+25 nearest days 9.5338 original []
+52 nearest days 12.6742 original []
+58 nearest days 21.4095 original []
+85 nearest days 12.6634 original []
+86 nearest days 38.578 original []
+58 corrected BTJD 2889.14381 min, max [-6275.  2895.]
+mean 753
+median 738
+clipped [[ 23.  651.2]]
+58 aperture BTJD 2889.14381 min, max [-10447.   1816.]
+mean 2383
+median 2518
+clipped [[  23.  2304.4]]
+86 corrected BTJD 3637.02381 min, max [-3156.  2362.]
+mean 1277
+median 647
+clipped [[  30.  1301.7]]
+86 aperture BTJD 3637.02381 min, max [-5796.   -22.]
+mean 3000
+median 2518
+clipped [[  30.  3589.6]]

@@ -48,3 +48,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Ground-based search across 122 CARMENES velocity series](CARM.md)
 
 [Identifying a nearby binary despite a mismatched catalog period](NEIGHBOR.md)
+
+[Searching for additional signals in systems with reported planets or candidates](COMPANIONS.md)

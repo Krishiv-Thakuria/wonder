@@ -24,14 +24,16 @@ def locations(w, t):
     return x[0], y[0], x[1] - x[0], y[1] - y[0]
 
 
-def phot(row, inner, beta):
+def phot(row, inner, beta, positions=locations, outer=12, simulation=None):
     fn = Path("stamps", row["filefracday"] + ".fits")
     a, h = fits.getdata(fn, header=True)
-    x, y, u, v = locations(WCS(h), float(row["bjd"]))
+    x, y, u, v = positions(WCS(h), float(row["bjd"]))
     y0, x0 = np.indices(a.shape)
     r = np.hypot(x0 - x, y0 - y)
-    cut = (r > inner) & (r <= 12) & np.isfinite(a) & (a < 13000)
+    cut = (r > inner) & (r <= outer) & np.isfinite(a) & (a < 13000)
     z = a[cut].astype(float)
+    if simulation is not None:
+        z = simulation(z, h, x0[cut] - x - u, y0[cut] - y - v)
     r = r[cut]
     inc = x0[cut] - x
     dec = y0[cut] - y

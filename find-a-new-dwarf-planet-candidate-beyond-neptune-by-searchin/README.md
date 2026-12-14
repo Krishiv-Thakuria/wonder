@@ -957,3 +957,34 @@ The second route accepts pairs separated by 0.55–70 days. Require similar magn
 The control yields 18,167 alert pairs, 22,316,067 combinations after pair gates, 124,295 tentative orbits and 44,244 selected for prediction. Of these 324 have an additional isolated-file position within five arcsec. Refit the input measurements and require an added row within 0.60 arcsec. Refit only the close additional measurements, require a bound solution and joint RMS below 0.30 arcsec, then restore all other records sharing station and label within 90 days. The restoration is essential because selecting a single detection from a fast moving track can create a convincing false match.
 
 Twelve cases pass the initial joint fit, nine conflict with restored positions by over two arcsec. The other three all recover the **same** previously suggested RL00js0 association. The three seeds predict held measurements to 0.274–0.373 arcsec RMS. An adaptive gravitational refit on the restored thirteen positions gives 0.156 arcsec RMS and q = 59.24 au. The result identifies the two alerts 170507921720868918 and 170525486288470420 among thousands of reports. The three solutions share data and the control field was selected in advance. This tests the algorithm, with no claim of independent discovery.
+
+## Including a single position and a short visit
+
+After fetch.py and tracks.py, run the following. The first step includes the search for extra observations, rapid fit and adaptive integration. The last step samples Pan-STARRS paths for the two long-gap survivors. The indexed visits and seed numbers refer to the 2026-12-13 MPC file. A changed live archive can give different associations.
+
+```sh
+python lone.py --short
+python lone_check.py lone_short near_lone_short --stage season
+python lone_check.py lone_short near_lone_short --stage references
+python lone_check.py lone_short --stage stack
+```
+
+The 54,198 eligible visits include 2,413 with one position and 35,366 lasting over 0.06 and at most 0.12 hours. Each trial must include both kinds. The H proxy limit is 5.95. There were 13,246,169,227 combinations after pair gates and 2,199,736 tentative orbits. The numbers below count seeds. The same underlying observations can contribute to multiple seeds.
+
+| Extra observation gap | Seeds with a position within 5″ | Within 1″ | Passed prediction and joint fit | Conflict within 12 hours | Conflict within 90 days | Survive |
+|---|---:|---:|---:|---:|---:|---:|
+| More than 140 days | 14,595 | 758 | 100 | 90 | 98 | 2 |
+| 0.55–140 days | 77,298 | 2,091 | 255 | 30 | 179 | 76 |
+
+Require a bound fit beyond 28 au, prediction RMS below 0.50 arcsec, joint RMS below 0.30 arcsec and no conflicting same-label same-station observation above two arcsec. Reused labels can cause false vetoes. The largest discrepancy between the fast and adaptive solver's prediction RMS on the two shortlists was below 0.000002 arcsec. The 76 short-gap survivors represent 70 distinct observation sets. Removing one season at a time, 25 of the 76 yielded all three refits. None predicted all three within one arcsec. The best worst-case RMS among those 25 was 443.8 arcsec, with large uncertainties.
+
+### Long-gap image checks
+
+The long-gap survivors use seven positions in four seasons apiece. Both have a station 645 visit with a bright persistent source in the Legacy Surveys stack. Robust local scores are 105.5 and 141.1, both greater than all 284 comparison positions. The station V00 reference for 680163 was unavailable. The X05 reference for 1045875 had a score of −0.85. These checks suggest contamination and do not assign an identity to any one exposure.
+
+| Seed | Nominal q (au) | Inclination | H proxy | Worst omitted season | Usable PS1 at fixed path | Fixed score | Controls at least as high, fixed | Best score | Controls at least as high, optimized |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 680163 | 45.90 | 46.70° | 5.55 | 16.77″ | 47 | 0.414 | 134/428 | 1.598 | 136/428 |
+| 1045875 | 67.23 | 159.97° | 3.61 | 160.29″ | 38 | −0.571 | 305/428 | 1.387 | 273/428 |
+
+The optimized statistic uses the largest covariance mode from −3 to +3 standard deviations including the same optimization on the controls. Of 60 requested frames per seed, 52 and 51 respectively contributed somewhere in the search. Neither path is supported. A missed signal alone cannot exclude a faint object or a biased prediction.

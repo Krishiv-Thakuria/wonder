@@ -3649,3 +3649,60 @@ The input rows for each visit are assigned as a unit. To resume,
 retain completed files under `epoch/blocks28`. The remaining 52 z
 blocks and the other 51 ranked Galactic fields are open. None of the
 associations reported here has been submitted to the Minor Planet Center.
+
+## Eris as a control in the Zwicky Transient Facility archive
+
+I chose a circular field of radius 1.5° around (26.4°, −1.25°) because
+Eris crosses it. The search received no orbital elements, source IDs
+or predicted positions. The choice of field makes this a positive
+control. It cannot measure the discovery rate in unselected sky.
+
+The [ALeRCE TAP service](https://science.alerce.online/services/accessing-data-tap/)
+returned 38,333 positive [ZTF](https://www.ztf.caltech.edu/ztf-alert-stream.html)
+rows from objects spanning less than 0.6 day, with PSF magnitude
+between 14 and 22. I removed duplicate alert IDs, required magnitude
+above 15, error below 0.25 and a real/bogus score above 0.48 or deep
+score above 0.68. I excluded sources within 1.4 arcsec of a detection
+more than a day away. The 32,554 remaining positions cover 1,774
+exposure times. Positions use the broker's MJD and observatory I41.
+
+For four-night combinations within 55 days I applied the same
+projective geometry as for DECam with the observer changed to Palomar.
+A small C++ collector keeps a count and the best quartet per point,
+ranking by residual plus 2 divided by span in days. It groups sets
+that share a measurement. This avoids writing millions of repeated
+combinations to disk. It reproduces the original counts, support and
+group membership on 23,663 combinations from nine smaller tests.
+
+There were 3,478,405 accepted combinations but just nine groups with
+[661 distinct positions](measurements/ztf-control.csv) on 386 nights.
+Starting with the group covering most nights and adding one predicted
+group at a time gave a bound gravitational fit spanning 3,025.73 days
+with 0.1425 arcsec RMS. The fitted barycentric distance was 95.948 au
+at MJD 59130.517 TDB. After withholding each season and initializing
+the fit from a different season, the [omitted positions](measurements/ztf-omissions.csv)
+had 0.147 arcsec RMS and a maximum miss of 0.622 arcsec. These errors
+test repeat prediction conditional on group membership. Grouping and
+field selection used the whole survey. The tests do not demonstrate
+completeness at lower brightness or independence from selection.
+
+Only after linkage did the orbit check use the MPC catalog. Propagating
+(136199) Eris from its catalog orbit gives a 0.157 arcsec RMS difference
+from these positions. The formal uncertainties assume independent
+0.20 arcsec errors and can underestimate shared systematics.
+
+Run the saved checks with a C++17 compiler. The final two commands are
+optional for a live TAP search. Live rows and catalog orbits can change.
+
+```sh
+python survey_api.py
+python ztf_check.py
+python ztf_fit.py
+python ztf_tracks.py
+python ztf_fit.py --live
+```
+
+Data credit goes to the Zwicky Transient Facility and the ALeRCE
+broker. The saved rows are measurements used for this control, with
+their original alert and object identifiers. Sources with the same
+object ID can come from different exposures.

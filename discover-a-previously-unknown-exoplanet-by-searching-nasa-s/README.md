@@ -44,3 +44,5 @@ Data from NASA TESS, MAST, ExoFOP and NASA Exoplanet Archive. No new planet is c
 Run catalogs.py and download.py as above, then hosts.py and residual.py. Use a separate cache directory for each run if preserving results. Scripts expect their inputs in the current directory. The 44 targets in hosts.txt have at least four light curves in the sector range and a TOI marked CP, PC or KP under four Earth radii. The TOI ephemerides are masked before a box least squares search. Some masks miss known signals due to period drift or catalog inaccuracies. Five peaks per star are reported in residuals.csv, with a check against each final sector excluded from period fitting. SNR is a white-noise heuristic, not a false alarm probability.
 
 The preliminary period for TIC 146282666 failed direct extrapolation. See the [revised analysis and timing erratum](UPDATE.md) for the two historical sectors.
+
+[Ground-based search across 122 CARMENES velocity series](CARM.md)

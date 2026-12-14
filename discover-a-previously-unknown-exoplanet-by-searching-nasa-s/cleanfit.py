@@ -52,7 +52,7 @@ def summarize():
     # Eliminate the entire overlap by cutting the final short-period window.
     a = a[mask(a[:, 0]) & (abs(a[:, 0] - T - 10 * P) > 1)]
     q = chunks(a, P, T)
-    ep, per, d, frac, dep = fit(q)
+    ep, per, d, frac, dep = fit(q, P, T)
     keep = chunks(a, per, ep)
     out = amplitudes(keep, d, frac)
     write("clean.csv", out)

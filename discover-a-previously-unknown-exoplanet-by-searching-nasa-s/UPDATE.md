@@ -4,12 +4,14 @@
 
 **Correction to the first search.** The [ExoFOP record](https://exofop.ipac.caltech.edu/tess/target.php?id=146282666) lists a 722.26-day TOI but a [December 2 timing analysis by basayodelcastillo](https://exofop.ipac.caltech.edu/tess/get_file.php?id=1130824) links six events over a 28.896302-day period, reference BTJD 1398.33255. This matters. The final event in our preliminary fold lies only 0.076 days from their prediction. We exclude that entire window, as well as ±0.37 days around the long-period sequence.
 
-The resulting [12 fitted depths](clean.csv) average 275 ± 24 parts per million (ppm) in corrected photometry. Odd/even averages are 276 and 275 ppm. The half-phase mean is 13 ± 32 ppm. A linear baseline returns 248 ± 19 ppm and the uncorrected aperture series gives 201 ± 39 ppm with a linear baseline. These are standard errors across events. The same local dip statistic at 4,414 overlapping control phases away from transit never matched the central value. Those trials reuse data. They do not correct for searching many periods and stars.
+**Timing erratum to R5.** The initial version added fit offsets to the default parameters in follow.py instead of the seed used in cleanfit.py. Using the same seed throughout moves the reference time forward 25 minutes. The values and plot here use the corrected fit.
+
+The resulting [12 fitted depths](clean.csv) average 266 ± 20 parts per million (ppm) in corrected photometry. Odd/even averages are 267 and 265 ppm. The half-phase mean is 26 ± 28 ppm. A linear baseline returns 263 ± 19 ppm and the uncorrected aperture series gives 201 ± 48 ppm with a linear baseline. These are standard errors across events. The same local dip statistic at 4,414 overlapping control phases away from transit never matched the central value. Those trials reuse data. They do not correct for searching many periods and stars.
 
 | Conditional fit | Estimate |
 |---|---:|
-| Period | 9.994904 days |
-| Reference centre | BTJD 4187.9134 |
+| Period | 9.9949895 days |
+| Reference centre | BTJD 4187.93096 |
 | Total duration | 5.54 h |
 | Radius if on target | ~2.2 Earth radii |
 | Orbital scale | ~0.095 au |

@@ -1402,3 +1402,46 @@ prediction is 329.341718°, −6.893580° with a formal major sigma of 4.46
 arcsec, down from 17.75. No pre-2025 isolated position passed the same
 five-unit test. This brings the proposed single-season extensions to nine,
 with 41 alerts and an additional five-alert multi-season control.
+
+## Ranging all profiled triples and testing surviving visits
+
+The complete sequence below includes the original batch and its image tests.
+All fields apart from the dense field are covered. The batch suffix uses
+Python's exclusive upper end.
+
+```sh
+python fetch.py
+python -c "from fink_archive import run; run(0,1); run(2,86)"
+python fink_search.py
+python fink_orbits.py
+python fink_ranging.py
+python fink_history.py
+python fink_history_test.py
+python fink_history_test.py --mode stamps
+python fink_history_test.py --mode images
+python fink_ranging.py --first 33 --last 59
+python fink_history.py range33_59
+python fink_history_test.py range33_59
+python fink_ranging.py --first 59 --last 86
+python fink_history.py range59_86
+```
+
+| Field range | Short arcs | Trial states | Older visits | Accepted fits |
+|---|---:|---:|---:|---:|
+|0–32 excluding 1|753|1,526,636|15,968|25|
+|33–58|620|821,441|5,864|6|
+|59–85|13|29,298|341|0|
+
+Across 1,386 triples, 31 plausible two-season combinations had no extra
+isolated-file season within the second-pass tolerance. Twelve reference
+positions score above four for persistent light. One reference was missing.
+Only H271151, H314558 and H465053 passed the requirement to predict every
+omitted Rubin night to within one arcsec with a bound fit. H271151 and
+H465053 link to the same three alerts in different proposed orbits, showing
+the ambiguity.
+
+Their PS1 stacks at the predicted positions scored −0.12, 1.51 and −0.45
+respectively. Of 428 comparison paths, 234, 44 and 284 scored as high.
+Even after optimizing the orbit displacement, the corresponding counts were
+375, 309 and 82. The very large absolute scores at some scanned locations
+can arise when few frames contribute. Use the empirical comparison counts.

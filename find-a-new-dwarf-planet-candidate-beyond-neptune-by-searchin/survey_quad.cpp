@@ -51,7 +51,8 @@ inline bool range(XY dh,XY db,double dt,double& low,double& high){
     }
     return true;
 }
-extern "C" int quad(const Obs *p,int n,const char *filename,count_t *cnt,double maxspan){
+extern "C" int quad_range(const Obs *p,int n,const char *filename,count_t *cnt,double maxspan,
+                          int first_lo,int first_hi){
     vector<Visit> visits;
     for(int i=0;i<n;){
         int end=i+1;
@@ -65,6 +66,7 @@ extern "C" int quad(const Obs *p,int n,const char *filename,count_t *cnt,double 
     vector<Hit> inside;
     for(int iv=0;iv<(int)visits.size();iv++){
         auto first=visits[iv];
+        if(first.lo<first_lo||first.lo>=first_hi)continue;
         const auto& a=p[first.lo];
         for(int lv=iv+3;lv<(int)visits.size();lv++){
             auto last=visits[lv];
@@ -155,4 +157,8 @@ extern "C" int quad(const Obs *p,int n,const char *filename,count_t *cnt,double 
     }
     fclose(out);
     return 0;
+}
+
+extern "C" int quad(const Obs *p,int n,const char *filename,count_t *cnt,double maxspan){
+    return quad_range(p,n,filename,cnt,maxspan,0,n);
 }

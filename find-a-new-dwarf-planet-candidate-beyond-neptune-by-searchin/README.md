@@ -1986,3 +1986,86 @@ by public detection ID. A known object under 1.25″ away, faster than
 6″ per hour and consistent to within two magnitudes is a competing
 identification. A missing response has no evidentiary weight. Use
 `python season_identify.py` to summarize just the returned matches.
+
+## Removing persistent background sources from the earlier image controls
+
+The [Pan-STARRS mean table](https://catalogs.mast.stsci.edu/docs/panstarrs.html)
+shows a likely blend on one of the brightest MA352 nights. A source with
+82 detections and r = 19.69 lies just 0.744″ from the predicted position on
+MJD 56143. Its presence can inflate the earlier stacked signal. For MG352,
+a source with 53 detections at r = 20.82 lies 0.694″ from a prediction on
+MJD 56559.
+
+Run `python survey_mask.py --frozen` with the installed dependencies.
+For a live query use `python survey_mask.py --fetch`, and add `--export`
+to rebuild the small mask tables. They store the number of radii cleared
+at each offset and epoch, from 0 to 3. This avoids republishing the
+catalog and allows an offline cross-check.
+
+Query a circle of radius 45″ for each of 63 nights and retain objects
+with at least five detections. Drop a night if **any** exposure on that
+path lies within the veto radius. First require clean target nights, then
+apply the same veto at each shifted control on those nights. Controls
+must still have data on 80% of the remaining nights. At a 2″ exclusion
+radius the results are
+
+| Object | Positive nights | Fixed controls as high | Nights favoring forward motion | Motion controls as high |
+|---|---:|---:|---:|---:|
+|2025 MA352|25/27|0/197|19/22|0/70|
+|2025 MG352|27/31|0/401|11/21|22/241|
+
+The direction result for MA352 also survives 1.5″ and 3″ exclusions,
+although the 3″ cut leaves only 12 motion controls. The MG352 motion
+test remains inconclusive. This correction reduces reliance on bright
+blends. It cannot exclude persistent sources below the catalog threshold.
+
+## A rejected five-position association at a nominal 93 au
+
+**This is a false lead.** The small replay files preserve the original
+five positions and two unused test exposures even if the catalog order
+changes. From the activated environment run
+
+```sh
+python survey_api.py
+python season_case.py --astrometry-only
+python season_case.py
+```
+
+The final command requests two public Legacy Surveys cutouts. A full
+search replay uses tile 2, survey_seasons.py, season_fifth.py and
+season_support.py. Use `python season_images.py 0002-2215-38197 legacy`
+to check all requested visits on the original input ordering. If the
+ordering changes, match the [five source IDs](measurements/rejected-five.csv)
+before reusing a numerical index. The short replay avoids this dependency.
+
+* From 277,404 singletons, 25,443 passed the single-season quality tests
+  and 25,166 entered the two-window search. It produced 5,331 preliminary
+  fits, 2,257 surviving the two-body screen. One link included a fifth
+  detection with extraction flag 2. The five positions from 2013, 2016
+  and 2017 span 1,508.88 days. The formal trajectory is bound and fits
+  to 0.139″ RMS at 92.80 au with apparent inclination 68.3°. Refit after
+  leaving out each detection in turn and each prediction misses by
+  0.133–0.388″. The isolated 2017 point has an uncertainty ellipse with
+  a major axis of 1.81″ when excluded. These detections had already been
+  selected for agreement.
+* No sixth night passed the 3″ and 1.35 mag check in the same tile.
+  Thirty unused exposure centers were within 0.9°, predicted positional
+  error below 1″ and catalog depth at least one magnitude fainter. Gaps
+  and merging could account for missing catalog entries. The image test
+  avoids that ambiguity. For the two images below, the five-position
+  orbit predicts the positions with formal uncertainties near 0.13″.
+
+| Held DECam exposure | Band | Approx. predicted mag | Local 5σ limit | Measured score | Median injected score | One mag dimmer |
+|---|---|---:|---:|---:|---:|---:|
+|581222|z|20.46|22.77|1.54|39.05|16.50|
+|575752|g|21.57|23.83|−0.15|36.29|14.35|
+
+The last two columns use 256 draws per exposure from the projected
+orbital covariance plus 0.15″ calibration uncertainty in quadrature.
+Inject the normalized supplied stellar profile at the drawn coordinates
+and measure at the original prediction. Both brightness levels gave a
+score above five in every trial on each real background. These are tests
+of sensitivity at two fixed patches, with no additional source shot
+noise. Neither actual image contains the predicted bright source.
+A third usable r-band check in exposure 589707 gave a score of 0.34.
+Other requested images were unavailable or had no matching detector.

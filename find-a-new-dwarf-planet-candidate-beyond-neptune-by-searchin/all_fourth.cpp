@@ -3,6 +3,8 @@
 // entered into every cube-face cell it could reach within the search cone.
 #include <algorithm>
 #include <array>
+#include <string>
+#include <thread>
 #include <cmath>
 #include <vector>
 #include <cstdio>
@@ -87,13 +89,15 @@ struct Grid {
         idx.resize(offsets.back());
         for(uint32_t i=0;i<count;++i)cells(obs[i],[this,i](int k){idx[--offsets[k]]=i;});
     }
-    void test(const Seed &s,size_t seed,FILE *out,double limit)const{
+    void test(const Seed &s,size_t seed,FILE *out,double limit,bool nearby)const{
         Ellipse f(s);
         for(int t=0;t<bins;++t){
             const double center=lo+(t+.5)*step;
-            // Skip only when wholly contained in a vetoed interval.
-            if(std::abs(center-s.nights[0])<134||std::abs(center-s.nights[1])<134||
-               std::abs(center-s.nights[2])<134)continue;
+            // Pad the gap cut by half a time slab. The final test uses
+            // the original timestamp, including when windows overlap.
+            double delta=std::min({std::abs(center-s.nights[0]),
+                std::abs(center-s.nights[1]),std::abs(center-s.nights[2])});
+            if(nearby ? delta>146 : delta<134)continue;
             V body=f.at(center+.0008);
             if(!(dot(body,body)>400))continue;
             V v=mix(body,earth[t],1,-1);
@@ -109,7 +113,7 @@ struct Grid {
                 const Obs &q=obs[idx[i]];
                 if(dot(q.u,v)<1-.0085*.0085/2)continue;
                 double gap=std::min({std::abs(q.t-s.nights[0]),std::abs(q.t-s.nights[1]),std::abs(q.t-s.nights[2])});
-                if(gap<=140)continue;
+                if(nearby ? (gap<=.55||gap>140) : gap<=140)continue;
                 V dir=mix(f.at(q.t+.0008),q.o,1,-1);
                 V diff=mix(dir,q.u,1/std::sqrt(dot(dir,dir)),-1);
                 double sep=std::sqrt(dot(diff,diff))*AS;
@@ -119,18 +123,57 @@ struct Grid {
     }
 };
 int main(int argc,char **argv){
-    if(argc!=4&&argc!=5)return 1;
-    double limit=argc==5?std::atof(argv[4]):5.;
+    if(argc<4||argc>8)return 1;
+    bool nearby=argc>=6;
+    if(nearby&&std::string(argv[5])!="near")return 1;
+    double limit=argc>=5?std::atof(argv[4]):5.;
     if(!(limit>0&&limit<=60))return 4;
     Grid g(argv[1]);
     auto fp=std::fopen(argv[2],"rb");
+    if(!fp)return 2;
+    if(argc>=7){
+        // Share the read-only sky grid. Every worker owns one contiguous
+        // seed range, with original row numbering and a separate output.
+        size_t jobs=std::stoul(argv[6]),start=argc>=8?std::stoul(argv[7]):0;
+        if(!jobs||jobs>16)return 4;
+        if(std::fseek(fp,0,SEEK_END))return 3;
+        auto bytes=std::ftell(fp);
+        if(bytes<=0||bytes%sizeof(Seed))return 3;
+        size_t length=bytes/sizeof(Seed);
+        if(start>length)return 4;
+        std::rewind(fp);
+        std::vector<Seed> seeds(length);
+        if(std::fread(seeds.data(),sizeof(Seed),length,fp)!=length)return 3;
+        std::fclose(fp);
+        std::vector<std::thread> workers;
+        std::vector<int> errors(jobs,0);
+        for(size_t j=0;j<jobs;++j)workers.emplace_back([&,j](){
+            size_t begin=start+(length-start)*j/jobs;
+            size_t end=start+(length-start)*(j+1)/jobs;
+            std::string path=std::string(argv[3])+"."+std::to_string(j);
+            FILE *out=std::fopen(path.c_str(),"w");
+            if(!out){errors[j]=2;return;}
+            for(size_t k=begin;k<end;++k){
+                g.test(seeds[k],k,out,limit,true);
+                if((k-begin+1)%50000==0){
+                    std::fflush(out);
+                    std::fprintf(stderr,"worker %zu at %zu / %zu\n",j,k+1-begin,end-begin);
+                }
+            }
+            int fail=std::ferror(out);
+            if(std::fclose(out)||fail)errors[j]=3;
+            std::fprintf(stderr,"worker %zu finished [%zu,%zu)\n",j,begin,end);
+        });
+        for(auto &w:workers)w.join();
+        return *std::max_element(errors.begin(),errors.end());
+    }
     auto out=std::fopen(argv[3],"w");
     if(!fp||!out)return 2;
     std::fprintf(out,"seed,row,gap,sep\n");
     Seed s;
     size_t n=0;
     while(std::fread(&s,sizeof(s),1,fp)==1){
-        g.test(s,n++,out,limit);
+        g.test(s,n++,out,limit,nearby);
         if(n%20000==0){std::fprintf(stderr,"processed %zu\n",n);std::fflush(out);}
     }
     if(std::ferror(fp)||std::ferror(out))return 3;

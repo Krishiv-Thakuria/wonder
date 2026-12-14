@@ -689,3 +689,37 @@ The brightest of these ten stars is **Gaia DR3 4326202879457028352**, G = 15.87.
 | Exclude 2026 | 08:53:39 | +0.0348″ | 0.1526″ |
 
 The dense direct one-minute grid and a local line fit recover the nominal time within one second of the spline search. All nine tested fits, including each single-season omission, place the nominal line inside the projected Earth. Those fits share observations. The formal uncertainty is about **5,030 km** across the path and **9.5 minutes** along it. The star errors are approximated without their correlations. We neglect perspective acceleration and use the currently available leap-second table. ERFA flags 2029 dates as extrapolated. There is no guaranteed event or reliable ground track. Obtain new astrometry relative to Gaia, update the orbit, and calculate site-specific circumstances before planning a campaign. Multiple observed chords could constrain diameter without choosing an albedo.
+
+## All 2,716,289 seeds at nearby dates
+
+After fetch.py and tracks.py, run the following commands. The optional 4D tree comparison uses the files from pivot.py without the seeds-only option. These commands reuse completed seed batches, so keep every step on the same snapshot. The C++17 spatial search shares a read-only index across threads. The fit stage separates whole orbits into processes and retains their original indices. On a machine with less memory use fewer jobs. These commands use symbolic links inside the generated data directory.
+
+```sh
+python pivot.py
+python pivot.py --brief
+python near_epoch.py brief --stage scan --jobs 2
+python parallel_fit.py near_brief --jobs 2
+python near_epoch.py pivot --stage scan --jobs 4
+python parallel_fit.py near_pivot --jobs 4
+python season_veto.py
+```
+
+Look for extra positions within 5 arcsec of each trajectory and between 0.55 and 140 days from the nearest input visit. All matching positions enter together. There is no cut on the minimum separation before the rapid fit. We reran the best solutions with the adaptive integrator. These inputs include the earlier 165,000-orbit subset. The two independent spatial indexes agree on all 26,733 close-date matches in that subset to 0.000000002 arcsec. The serial and two-process fits for the three-short case give identical residuals on the 32 shortlisted hypotheses.
+
+| Quantity | Two short visits | Three short visits |
+|---|---:|---:|
+| Seed orbits | 2,312,643 | 403,646 |
+| Additional positions | 190,275 | 10,197 |
+| Orbits with a match | 101,667 | 5,283 |
+| At least one within 1 arcsec | 5,407 | 292 |
+| Initial fits | 101,666 | 5,283 |
+| Joint fits | 101,665 | 5,283 |
+| Positive a, r > 28 au and joint RMS < 0.30″ | 1,749 | 88 |
+| Held-out RMS also < 0.50″ | 527 | 32 |
+| Contradictory same-label positions within 90 days | 371 | 2 |
+| Remaining hypotheses | 156 | 30 |
+| Distinct sets of positions | 154 | 29 |
+
+These are proposed associations within a filtered sample. A short-gap prediction can look accurate even if an entire season of positions belongs to another source. For the last step, sort the measurements and split seasons at gaps greater than 140 days. Require three seasons and four remaining positions to attempt each omitted-season fit. Initialize from the original triplet, fit only the remaining observations and score all missing positions. Selection and initialization already used the observations, making this a consistency test.
+
+All 186 cases have three seasons and all 558 refits completed. Just seven individual omissions gave RMS below 0.50 arcsec. **No hypothesis predicted every omitted season within 1 arcsec.** Even the best worst-season RMS was 77.17 arcsec for the two-short sample and 234.93 arcsec for the three-short sample. Formal major axes often run to thousands of arcseconds after discarding an endpoint. The reduced orbits are very poorly constrained. The test leaves these associations unverified. Some real objects could also fail it.

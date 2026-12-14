@@ -101,3 +101,20 @@ python archiveqlp.py next360.txt
 python otherqlp.py --third
 python sector31.py
 ```
+
+## Stars 361–480
+
+Of 1,381 [ranked trial peaks](cohort480.csv), 466 dips and 439 brightenings pass rank three. Of those, [193 dips and 191 brightenings](prior480.csv) have at least three historical windows. No dip scores three by both historical measures, while one brightening does. The highest dip at TIC 339547085 reaches 2.44 at 1.8826 days. A brightening in the same star scores 4.08 at 1.2027 days.
+
+Across all 480 stars the [local checks](vetted480.csv) include 436 trials in 269 fields. TIC 449113075 at 6.0830 days shows 12 of 12 dips averaging 363 ppm. The half-cycle signal and competing 9.17-day brightening merit caution. No older two-minute files were available for this field in our list. See also the [longer-period search](LONG.md) and [sensitivity measurements](RECOVERY.md).
+
+```sh
+python sweep.py batch.tsv 480
+python vetquiet.py batch.tsv 480
+python cohort.py batch.tsv 360 480
+python recurrence.py batch.tsv 360 480 group
+mkdir -p prior
+(cd prior && python ../retrieve_old.py 360 480 && python ../recurrence.py ../batch.tsv 360 480 ../group ../oldfiles.txt)
+```
+
+The two ranked.csv outputs correspond to cohort480.csv and prior480.csv.

@@ -40,3 +40,17 @@ Repeat the commands above with sweep limit 240 and replace each range 0 120 with
 [Another 53 comparison stars](recovery360.csv) gave three dimming and three brightening peaks above the reference dimming score. No difference reached 5.91 in either direction. The largest dimming advantage was 4.87. Only 28 of 53 recovered the 266 ppm injection and none recovered the 100 ppm injection. Describing the entire search by the initial, quieter group's recovery rate would substantially overstate sensitivity.
 
 Use sweep limit 360 and range 240 360.
+
+## Full sample
+
+The [last 59 fields](recovery480.csv) give only nine recoveries at 266 ppm and zero at 100 ppm. Use sweep limit 480 and range 360 480. Run `python calibration_all.py` to aggregate all four tables.
+
+| Tested fields | 100 ppm recovered | 266 ppm recovered |
+|---:|---:|---:|
+|95|33|91|
+|64|8|53|
+|53|0|28|
+|59|0|9|
+|271 total|41|181|
+
+Across 1,084 scans, 16 unmodified fields reach the TOI-4298 dimming score and 17 reach it for brightenings. None reaches its 5.91 score gap in favor of dimming. Four reach that gap in favor of brightening. The comparison fields have different noise, brightness, sky positions and observing spans. The gap is an exploratory diagnostic and does not provide a calibrated confidence level.

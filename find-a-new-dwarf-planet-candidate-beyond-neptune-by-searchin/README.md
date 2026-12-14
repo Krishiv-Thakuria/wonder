@@ -1524,3 +1524,98 @@ The radial RMS when successively withholding 2015, 2019, 2025 and 2026
 is 0.353″, 0.145″, 0.181″ and 0.124″. Neither that fit nor the many
 nearby positions used as controls establishes the faint centroid on its
 own. The fourth-season interpretation depends on this image identification.
+
+## Pan-STARRS predictions before the earliest linked observations
+
+The 2017 and 2015 links give specific predictions for earlier images of
+2025 MA352 and 2025 MG352, respectively. Neither orbit uses Pan-STARRS
+pixels. After [fitting the three seasons](#three-archival-associations-extending-designated-arcs-by-years), run
+
+```sh
+python designated_ps1.py
+python ps1_repeat.py
+python ps1_repeat.py 2025_MG352
+python ps1_nights.py
+python ps1_alignment.py
+```
+
+The first pass requests 64 warps per object in order of night coverage,
+band and orbit uncertainty. The second uses every remaining eligible
+exposure at a different epoch. The two lists share many nights and can
+share background sources. The comparison below uses the **original**
+orbit for both lists, even though the first program also prints the peak
+on a grid along an uncertainty direction. The only grid point in the
+second pass is the original prediction.
+
+| Object | Pass | Requested | Passed frame tests | Valid at prediction | Weighted score | Controls at least as high |
+|---|---|---:|---:|---:|---:|---:|
+|2025 MA352|First|64|41|35|7.44|0/428|
+|2025 MA352|Remaining|70|46|35|5.55|0/428|
+|2025 MG352|First|64|54|44|3.91|0/428|
+|2025 MG352|Remaining|51|35|26|2.02|12/428|
+
+For an equal-night check, clip each filtered response to ±4, average by
+UTC day and give each day one vote. Compare with translated predictions
+on a 2.5″ grid extending to ±25″ on each axis, excluding the central
+5″ radius. Each control must cover at least 80% of the days. Scores are
+relative to the median and scaled median absolute deviation of the
+controls. These are descriptive ranks in a correlated field. They have
+no assumed Gaussian tail probabilities.
+
+| Object | Years | Positive days | Score | Controls at least as high | Lowest score omitting a year |
+|---|---|---:|---:|---:|---:|
+|2025 MA352|2010–2014|27/29|6.13|0/379|4.45|
+|2025 MG352|2009–2014|30/34|4.50|0/411|3.55|
+
+Both combined predictions still outrank every eligible control when any
+one year is removed. The single years vary widely in strength. For example
+MA352 in 2010 has 8/423 controls as high, and in 2013 has 0/285.
+
+As a separate centering diagnostic, interpolate the same filtered responses
+at common east and north shifts of ±1″ in 0.1″ steps. Keep patches valid
+across the entire grid and compare **maxima to maxima**. For MA352 the
+two peaks are (+0.1″, −0.1″) and (+0.2″, −0.1″). The combined peak in
+67 frames over 28 days is 0.224″ from the prediction, ahead of 355/355
+controls. For MG352 the two peaks disagree more, (−0.2″, +0.3″) and
+(+0.2″, +0.8″). The combined peak in 67 frames over 33 days is 0.316″
+from the prediction, ahead of 372/372 controls. No individual Pan-STARRS
+centroids enter the orbital solutions. A stacked response alone cannot
+establish detections on every contributing night or extend the formal arc.
+
+## Remaining DECam checks for MG352 and MZ351
+
+For a replay of all 17 requested visits, after the three-season solution run
+
+```sh
+python mz_images.py
+python mz_stack.py
+python mz_confirm.py
+python fink_cutouts.py --download
+python fink_four.py --additional
+```
+
+Three of nine MG352 visits and four of eight MZ351 visits supplied usable
+target measurements in the returned cutouts. The others gave retrieval
+errors or no usable matching exposure. A separate MA352 archive metadata
+request timed out. Missing measurements stay missing.
+
+* At the three-season prediction for **MG352**, the additional 2019 June 4
+  g image, 861884, gave 2.62, with 24 of 1,187 local positions as high.
+  At this sky location, 68 other visits reached at most 2.05. The fitted
+  offset was (+0.51″, −0.24″). The two g images alone beat 800 of 804
+  control translations. With the i image, all 804 scored lower than
+  the predicted path (score 5.20). We keep both weak g points out of
+  the fit. The two g centroids share a roughly half-arcsecond shift
+  eastward that deserves an independent calibration check.
+* For **MZ351**, images 993219, 987931, 860910 and 863500 gave 3.25,
+  1.17, −2.14 and 1.24. The combined score of 1.43 was equaled or
+  exceeded by 64 of 804 controls. Including the tentative 2023 DECam
+  point changes none of the four scores by more than 0.14. The 2019
+  predictions have large uncertainties of about 2.3″. These images
+  provide little evidence either way.
+
+The combined scores use every matched target exposure once. The program
+clips the individual responses to [−4, 5], sums with equal weight and
+standardizes relative to translated sums using the median and scaled
+median absolute deviation. Translations are in detector pixels. Exposure
+availability and the local comparison sample limit interpretation.

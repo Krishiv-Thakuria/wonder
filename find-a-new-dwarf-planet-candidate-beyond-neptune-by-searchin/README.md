@@ -849,3 +849,33 @@ In memory, plant 1,200 artificial movers in the detector images **before** spati
 | 25.5 | 200 | 9 | 100 | 8 |
 
 Here clear means valid original samples within 2.5 scale units of zero on all six training images. Across the entire footprint 568 of 1,200 matched an initial trial, 512 passed shape tests and 507 passed the check. The final counts at 40, 65, 100, 160 and 260 au were 105, 93, 107, 102 and 100 respectively out of 240 each. Distances and apparent magnitudes were varied independently. These artificial objects are unrelated to any candidate discovery.
+
+## Extending the orbit search to 140–2,000 au
+
+After installing requirements run
+
+```sh
+python fetch.py
+python tracks.py
+python far_control.py
+python far.py
+```
+
+The control can run independently after fetch.py. The archive search has resumable stages `--stage prepare`, `--stage seed`, `--stage follow`. Reuse batches only with identical inputs. It includes single positions and visits from 0.01 to 15 hours, including very uncertain rates above 8 arcsec/hour if they pass the endpoint and motion screens. The initial reflex envelope extends from 110 to 2,050 au. A total of 244,241 visits from 249 stations enter pair screening, including 2,413 singletons and 182,115 multi-position visits lasting at most 0.06 hours. Station 705 alone contributes 225,991. Unknown sites and codes 333 and C51 are excluded.
+
+The adaptive pair screen allows intervals of 110–11,000 days on either side of a middle visit and limits magnitude differences to 1.75. The C++ prefilter uses the projected differences in angular displacements and observer positions per time. A weak radial-speed prior stabilizes poorly conditioned solutions in far.py. For every range update we eliminate the range algebraically, estimate radial velocity from the orthogonal residual and restore the range. We use a scale of circular speed divided by the square root of three and an approximate 0.22 arcsec position error. Six iterations update two-body motion and differential light time. Require negative energy, range 140–2,000 au, normalized rate residual below 3.3 for each measured rate and endpoint disagreement under 1.3 arcsec. Single positions carry zero velocity weight. Counts overlap earlier results below about 440 au. This selection includes physically implausibly bright cases to test the method at very small apparent rates.
+
+### Synthetic orbit control for the distance search
+
+Simulate 6,000 separate orbits with 160–4,200 days on each side of the middle visit, and one withheld direction 150–540 days beyond the last visit. Draw sky directions, seven observing sites and prograde tangents, transverse speeds 0.55–1.18 and radial speeds −0.65 to 0.65 in units of local circular speed. Add independent position and angular-rate noise corresponding to 0.06, 0.16 or 0.30 arcsec errors, assuming a one-hour baseline. Use the same selection algorithm on the true triples. Compare the fourth-visit extrapolation with noiseless synthetic truth. This is a local test of the seed generator under its own two-body model. It assumes visits already exist and does not measure confusion, detectability or completeness on real data.
+
+| Radius (au) | Input | Pass seed tests | Predict within 5″ | Median error of seeds |
+|---:|---:|---:|---:|---:|
+| 150 | 1,000 | 981 | 909 | 0.490″ |
+| 225 | 1,000 | 989 | 924 | 0.510″ |
+| 350 | 1,000 | 982 | 947 | 0.470″ |
+| 550 | 1,000 | 978 | 966 | 0.411″ |
+| 900 | 1,000 | 983 | 975 | 0.308″ |
+| 1,600 | 1,000 | 991 | 985 | 0.255″ |
+
+All pairs passed. Of 5,904 retained triples, 5,706 predicted the fourth direction within 5 arcsec. The median errors among retained cases at increasing noise were 0.169, 0.383 and 0.710 arcsec.

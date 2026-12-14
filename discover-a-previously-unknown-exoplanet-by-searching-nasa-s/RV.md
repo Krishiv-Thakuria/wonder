@@ -35,3 +35,24 @@ python aliases.py
 The [Trifonov et al. archive](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/636/A74) supplied 210,862 of 212,562 rows. Truncated downloads led us to omit inclusive record ranges 5646–6234, 32543–32975 and 81292–81969. Rerunning uses the same ranges. The screen keeps unflagged finite corrected velocities with positive errors below 15 m/s, removes instrument medians, clips extreme values and combines nights by median. The initial cleaning uses all epochs. Of the stars, 255 had at least 60 usable nights and sufficient span. We chose the peak using the first 72% of nights and tested its waveform on the rest after separate trend removal.
 
 [Screen table](crossmatch.csv) includes name and 60″ positional matches to the NASA Exoplanet Archive composite table. A 2% period match tagged 54 stars, including known positive controls GJ 436 and HD 103720. Missing a tag cannot establish novelty. Some signals are already published without confirmation, are aliases, or originate from stellar rotation. No exhaustive literature search or independent telescope confirmation has been completed.
+
+## Independent velocity reductions and seasonal sensitivity
+
+The [DACE archive](https://dace.unige.ch/) returns two HARPS reductions of the same 74 spectra. I use equal observation sets and add 1.25 m/s to internal uncertainties in quadrature. Both have their highest residual peak at 72.35 days after a trend and instrument offsets. The peak survives a quadratic correction for Earth's projected velocity and, separately, linear controls for line asymmetry, width, contrast and two activity indicators. Standard and telluric-corrected fitted amplitudes are 1.49 and 1.56 m/s at the previously selected 72.30 days. Pre- and post-upgrade phase estimates differ by 0.06 and 0.11 radians respectively within each reduction.
+
+I held out each observing season in turn (April boundaries) and summed squared errors normalized by the adopted uncertainties. Smaller is better.
+
+| Model | Standard | Telluric-corrected |
+|---|---:|---:|
+| Offsets and trend | 133.69 | 134.54 |
+| Plus 72.30 days | 93.13 | 92.62 |
+| Plus exact fifth annual harmonic at 73.05 days | 110.32 | 109.47 |
+| Plus 40.57 days | 152.88 | 156.61 |
+| Plus first five annual harmonics | 327.26 | 479.55 |
+
+The flexible annual fit extrapolates poorly and removes much of even an idealized 72.30-day sinusoid at these timestamps. Its suppression of this signal is weak evidence against the lead. The periods were selected using the full data and the reductions share exposures. Seasonal errors and activity remain plausible. New spectra would be valuable.
+
+```sh
+python dace_velocity.py
+python yearcheck.py
+```

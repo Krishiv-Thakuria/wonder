@@ -17,13 +17,13 @@ def decam():
     print(r.status_code,len(r.content),r.text[:400],flush=True)
     if r.ok: (DATA/'decam.json').write_bytes(r.content)
 
-def find():
+def find(solution=None,folder=DATA):
     from orbit import Gravity
     from sky import AS,vec,tdb,observer,C,norm,lonlat,basis
     from astropy.time import Time
     import json,numpy as np,pandas as pd
-    st=np.load(DATA/'joint.npz')
-    at=Gravity(52000,62000).integrate(st['state'],60860.,52000,62000,True)
+    st=np.load(solution if solution is not None else DATA/'joint.npz')
+    at=Gravity(52000,62000).integrate(st['state'],float(st['epoch']) if solution is not None else 60860.,52000,62000,True)
     for instrument in ['T14','W84']:
         if instrument=='T14':
             d=pd.read_csv(DATA/'cadc.csv')
@@ -50,7 +50,7 @@ def find():
         sub=d[dist<(.84 if instrument=='T14' else 1.22)].sort_values('mjd')
         print(instrument,len(d),len(sub))
         print(sub[['id','mjd','pred_ra','pred_dec','dist','sigmax','exposure','band']].round(5).to_string(index=False)[:2700])
-        sub.to_csv(DATA/f'{instrument}.csv',index=False)
+        sub.to_csv(folder/f'{instrument}.csv',index=False)
 
 if __name__=='__main__':
     if not (DATA/'cadc.csv').exists(): cadc()

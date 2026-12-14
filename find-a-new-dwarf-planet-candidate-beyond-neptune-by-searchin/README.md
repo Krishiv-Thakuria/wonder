@@ -1225,3 +1225,45 @@ relative to the assumed errors may reflect conservative weighting and
 selection. Each cone folder contains a generated -robust.json with the
 orbit and ephemeris covariance and a -positions.csv with each raw position
 and signed joint and withheld residuals.
+
+## An independent DECam exposure for 2025 MZ351
+
+After the three-season search, run the following. Downloading a DECam
+detector can require the whole compressed mosaic. The three downloads here
+total about one GB. Only the target detector is kept after MD5 verification.
+The script includes the NOIRLab file identifiers and exposure midpoints.
+Use the optional --search flag on mz_images.py to repeat the archive
+footprint queries as well.
+
+```sh
+python mz_images.py
+python mz_stack.py
+python mz_confirm.py
+```
+
+In two January 2025 r exposures the three-season prediction gave weak
+signals of 0.13 and 0.08. In the 90-second i exposure
+**c4d_230414_081846_ooi_i_v1.fits.fz**, CCD N12, at MJD 60048.34689080 UTC
+the Lowell and Rubin fit predicted 247.13804880°, −12.99424078° with a
+formal major sigma of 0.195 arcsec. Using 519 Gaia ties and an empirical
+stellar profile, the measured position was 247.13803274°, −12.99421637°,
+a 0.104 arcsec separation. The east and north centroid errors from the fit
+were 0.108 and 0.093 arcsec. At this fixed position the model signal was
+6.65 times its nominal error. **14 of 620** nearby positions equaled or
+exceeded it. Correlated background and field stars make the empirical check
+important. The combined deep reference score was only 0.33. The request for
+individual comparison visits at this coordinate failed.
+
+Scanning instead from the two Rubin seasons alone, the 2023 frame peaked at
+−0.28 along the major uncertainty direction. After applying the same scan
+and clipping to comparison paths, 168 of 432 equaled or exceeded the peak.
+This scan alone would be inconclusive. The Lowell positions supply the
+independent constraint. The download and subsequent measurement took place
+during the orbit search. No DECam position was used to choose the Lowell
+association.
+
+Treating the new centroid as tentative with 0.20 arcsec per axis gives
+27 observations, RMS 0.097 arcsec and maximum 0.209 arcsec. Omitting each
+of DECam, Lowell, 2025 Rubin and 2026 Rubin in turn gives RMS 0.104,
+0.159, 0.158 and 0.420 arcsec respectively. DECam and Lowell both observed
+in 2023, so the number of distinct seasons stays at three.

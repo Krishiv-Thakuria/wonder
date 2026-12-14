@@ -18,3 +18,13 @@ python carm_test.py
 ```
 
 The archive queries can change over time. A missing DACE identifier or too few usable nights skips that comparison.
+
+## GJ 3126 follow-up
+
+At the original period of 105.279948 days, deleting any one HIRES night leaves a positive fractional improvement between 0.063 and 0.266. Six SOPHIE nights, below the original count threshold, show an improvement of 0.038 that stays positive in each deletion. These small series are encouraging but the period matters. Increasing the period by a day gives −0.151 on HIRES with the same phase at the CARMENES reference time. Joint local fitting of both sinusoids to all 51 CARMENES nights moves the long period to 105.82 days, with an approximate local error of 0.40 days.
+
+I also projected the fitted long-period coefficients onto the direction predicted from the first 36 nights. The corrected and uncorrected series give 2.37 and 2.43, and the cross-correlation velocity multiplied by 1,000 gives 2.23. The difference between the first and last thirds of the 42 usable spectral orders gives 0.41 ± 0.88 using clipped inverse variance weights or 0.31 ± 1.23 using medians. Errors here come from omitting individual nights. Agreement across reductions of the same spectra cannot establish a planet. Activity and observing cadence remain concerns.
+
+I repeated the full three-stage search in [4,096 simulations](carm_controls.csv) with the original observing dates. In 18 of 2,048 velocity permutations, at least one stage achieved a ranking score as high as the observed 0.162. In 161 of 2,048 sign randomizations of residuals about the shorter sinusoid and trend, some stage matched it. For the second stage alone the counts were 9 and 14. Neither simulation reproduces time-correlated activity or adjusts for the selection of this field from 122 stars. The apparent agreement is too weak to establish a discovery.
+
+After the commands above, run `python gj3126.py && python spectral.py && python carm_null.py 4096`. The archive [identifies G 244-47 as GJ 3126](https://simbad.idia.ac.za/simbad/sim-id?Ident=%40205757&Name=G+244-47&submit=submit).

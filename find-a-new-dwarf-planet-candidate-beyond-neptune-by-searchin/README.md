@@ -879,3 +879,56 @@ Simulate 6,000 separate orbits with 160–4,200 days on each side of the middle 
 | 1,600 | 1,000 | 991 | 985 | 0.255″ |
 
 All pairs passed. Of 5,904 retained triples, 5,706 predicted the fourth direction within 5 arcsec. The median errors among retained cases at increasing noise were 0.169, 0.383 and 0.710 arcsec.
+
+## A real recovery and a stationary coincidence
+
+After installing the dependencies run
+
+```sh
+python fetch.py
+python field_download.py west14 east14
+python blind_catalog.py west14 east14
+python blind_tracks.py west14 east14
+python blind_recovery.py --outside
+```
+
+The 2014 exposures are public CFHT MegaPrime images from program 14AP05. West14 has 107,051 peaks from 83 calibrated detector regions on seven images. East14 has 122,912 peaks from 96 regions on eight. The earlier search for three separate peaks yields two west14 tracks and four east14 tracks, with no link joining the two three-exposure nights in either original box.
+
+The most significant east14 triple had a minimum signal-to-noise ratio of 87.1, a mean G proxy of 21.08 and motion of −3.126 and +0.945 arcsec per hour east and north. Its 3.43-hour span determines motion much better than distance. A single bound fit from the broad profile (approximately 34–53 au) predicts the two earlier check positions to 0.086 and 0.102 arcsec. The predicted path for the other triple is **outside** the original box. The optional `--outside` step downloads three additional cutouts at positions predicted from the single night. We had already checked the identity and seen the published observations when we obtained these cutouts. These are a follow-up test of the fixed algorithm.
+
+| Exposure | Midpoint UTC MJD | RA (deg) | Dec (deg) | Error from one-night prediction |
+|---:|---:|---:|---:|---:|
+| 1705890 | 56783.407751 | 238.397005 | −11.980047 | training |
+| 1705905 | 56783.474621 | 238.395579 | −11.979628 | training |
+| 1705920 | 56783.550676 | 238.393960 | −11.979148 | training |
+| 1705709 | 56782.466376 | 238.416608 | −11.985997 | 0.086″ |
+| 1705710 | 56782.470960 | 238.416518 | −11.985961 | 0.102″ |
+| 1704845 | 56777.413114 | 238.519945 | −12.018386 | 0.875″ |
+| 1704858 | 56777.464433 | 238.518901 | −12.018053 | 0.885″ |
+| 1704871 | 56777.516174 | 238.517840 | −12.017719 | 0.872″ |
+
+The [Minor Planet Center](https://minorplanetcenter.net/db_search/show_object?object_id=444745) identifies this source as **(444745) 2007 JF43**. Propagating the catalog orbit with planetary perturbations gives offsets of 0.017–0.055 arcsec. All eight epochs match published station 568 observations to within half a second. The independent image centroids agree with those published positions at 0.071 arcsec radial RMS. This validates an actual recovery of a known object. It is excluded from discovery claims.
+
+The west14 triple near 232.636°, −12.345° also admits a bound solution. Both endpoint locations 3.66 arcsec apart have peaks within 0.35 arcsec in every training exposure and again on the check night. This explains the apparent movement as a switch between stationary sources. Missing pixels at these positions in the other three-exposure visit disabled the original static veto.
+
+## Testing actual movement within each visit
+
+Run shift_map.py, shift_search.py and shift_check.py on each field, then run
+
+```sh
+python shift_motion.py north21 west14 east14
+python shift_inject.py north21 west14 east14
+```
+
+For each night, compare the score at each endpoint with the opposite endpoint on the same image. Require a mean gain above 1.25 units per night, with neither difference below −0.25. On extra images require a peak with a declining profile at a 0.72 arcsec radius. Require at least two passing images if available. Both extra images in east14 are from a single night. These cuts were developed after viewing north21 and west14 and can suppress very slow motion. The simulation gives one indication of sensitivity.
+
+| Field and direction | Distinct trials | Profile passes | Motion passes | Extra-image shape passes among profile passes | Pass both |
+|---|---:|---:|---:|---:|---:|
+| north21 forward | 4,970 | 704 | 26 | 0 | 0 |
+| north21 reversed | 9,902 | 1,502 | 41 | 0 | 0 |
+| west14 forward | 35,843 | 2,035 | 22 | 6 | 0 |
+| west14 reversed | 26,477 | 2,226 | 27 | 5 | 0 |
+| east14 forward | 43,889 | 711 | 11 | 0 | 0 |
+| east14 reversed | 19,054 | 138 | 15 | 0 | 0 |
+
+Across the three original fields, the stricter criteria recover 478, 274 and 303 distinct simulated sources respectively out of 1,200 in each field. In west14 and east14 there were no recoveries of the simulated sources at G proxy 25 or 25.5. The stricter test applies only within the common map. It cannot recover the known east14 object across the full six days because its first three positions lie outside the map.

@@ -7,7 +7,7 @@ import numpy as np,pandas as pd
 
 targets=[('pivot',310744),('pivot',2012667),('pivot',133728),('brief',285957)]
 additional=[('seconds',9558),('seconds',23494)]
-def run(sample=targets):
+def run(sample=targets,limit=48):
     for tag,seed in sample:
         f,raw,st=candidate(tag,seed)
         dest=DATA/('archive-'+str(seed))
@@ -20,7 +20,7 @@ def run(sample=targets):
             d=d.sort_values(['priority','sigmax','mjd'])
             # Prefer a diversity of nights before taking a second exposure.
             d['repeat']=d.groupby(d.mjd.astype(int)).cumcount()
-            d=d.sort_values(['repeat','priority','sigmax','mjd']).head(48)
+            d=d.sort_values(['repeat','priority','sigmax','mjd']).head(limit)
             print('selected',len(d),flush=True)
             d.to_csv(dest/'requested.csv',index=False)
             for r in d.itertuples():

@@ -25,6 +25,10 @@ def listing(ra,dec):
         yield dict(ra=ra,dec=dec,band=b,exp=int(e),chip=c,exptime=float(t),mjd=float(m)+float(t)/172800.)
 
 def setup(label):
+    if label.startswith('near_brief_'):
+        from survivors import candidate
+        f,raw,_=candidate('near_brief',int(label.split('_')[-1]))
+        return f,raw['mjd']
     if label=='d54':return three()
     if label=='gct':return two()
     s=pd.read_csv(DATA/'W84.csv')

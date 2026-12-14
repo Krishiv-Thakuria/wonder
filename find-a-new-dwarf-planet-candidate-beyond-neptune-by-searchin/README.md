@@ -2,6 +2,13 @@
 
 Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
 
+## Main findings
+
+* The strongest association, RL00js0, was already proposed by [GlimmerTrace](https://www.rubin.community/t/13108). We measured it in archival images and fit [19 positions across five seasons](#updated-provisional-orbit). No previously unreported object satisfies all discovery criteria here.
+* [Sixteen flux measurements](#colour-and-diameter-of-the-leading-object) give an estimated 292 km diameter at albedo 0.12. Reaching 400 km requires about 0.064 or less. A [possible stellar occultation in April 2027](#a-possible-size-measurement-from-a-future-stellar-occultation) motivates new astrometry.
+* Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
+* To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
+
 ## Run
 
 Use Python 3.14, a C++17 compiler, curl and gzip. From this folder run the commands below. The downloads are public. No account is required.
@@ -744,3 +751,33 @@ Run `python export_solution.py` after prediction.py. For a fresh reduction of th
 * rl00js0-omitted.csv and rl00js0-omitted-YEAR.npy contain the held-year scores and predictive covariance matrices in square arcseconds. Axes alternate east and north in the positions table order within each year.
 
 For each year, refit all other positions. Add the full propagated covariance across omitted times to the measurement covariance with 0.08 arcsec common error. Solve against its Cholesky factor before summing squared residuals. The 2016, 2019, 2023, 2025 and 2026 quadratic scores are respectively 2.029, 0.053, 0.164, 18.076 and 1.320 on 8, 2, 2, 22 and 4 coordinates. The largest individual radial miss is 0.488 arcsec in 2025. Overlapping training sets make the five tests dependent. Treat the scores as conditional on the adopted astrometric error model and the original selection.
+
+## Image follow-up of the close-date links
+
+After the full near-date scans, run the commands below. Station 705 supplies most of the short visits. First check the other stations against deep Legacy Surveys images, using each group of measurements at its mean direction. For the 156 two-short solutions, prioritize q > 25 au and inclination < 80°, or H proxy < 3. The latter includes some very eccentric and retrograde solutions. Reused positions allow one cutout to test several links.
+
+```sh
+python near_sources.py near_brief
+python near_sources.py near_pivot --priority
+python near_follow.py
+python near_follow.py --retro
+python near_follow.py --retro --decam
+python retro_background.py
+python quiet_field.py
+python quiet_field.py --second
+```
+
+* Of the 30 three-short solutions, 28 have at least one non-705 field with a positive score above four. The remaining Subaru fields are H478985 (−0.39) and H207624 (−45.43). The latter has severe background structure.
+* The 42 distinct priority fields in the two-short sample cover 93 of 156 associations, including 42 with the perihelion and inclination cut. For 91 of 93 at least one field scored above four. The exceptions are H319125 and P21WAdl. At the other positions used by the H319125 solution the scores are −0.94, +0.51 and +6.64. This last value is for 13ffe1, the additional observation invoked to support the link. Deep images can include light from an input exposure. These are contamination checks.
+* The two prograde three-short solutions tested first had the largest perihelion and the best short-gap prediction among prograde solutions with q > 30 au. The next two are the retrograde cases with weak or negative fixed reference flux. For each, as well as the H319125 solution, we requested 48 PS1 images. The smaller P21WAdl follow-up requests 14.
+
+| Sample and seed | Usable PS1 exposures at prediction | Fixed score | Best score | Optimized controls as high out of 428 |
+|---|---:|---:|---:|---:|
+| Three short 304357 | 29 | 0.32 | 1.78 | 122 |
+| Three short 64632 | 30 | −2.59 | 2.00 | 231 |
+| Three short 257140 | 27 | 1.39 | 1.60 | 76 |
+| Three short 290428 | 33 | 0.10 | 1.90 | 114 |
+| Two short 1933576 | 31 | −0.25 | 0.87 | 374 |
+| Two short 1747828 | 10 | −2.62 | 2.33 | 47 |
+
+For retrograde seeds 257140 and 290428 we also tried 12 Legacy Surveys single-image requests each. Twelve of the 24 returned server errors. Usable measurements were available in six DECam exposures for the former and three for the latter. No measurement of 257140 exceeded 1.67 robust scatter units. One striking r-band score of 7.22 for 290428 in DECam exposure 369833 on S5 had only 3 of 747 nearby scores as high. Testing the same celestial position more than two days away reveals persistent light. Median fixed scores for 47 comparison exposures in g, r, i and z are 3.24, 5.56, 5.59 and 4.09. The other two moving-path scores were 0.79 and 1.32. This provides no reliable motion confirmation. All image searches have finite depth and selected coverage.

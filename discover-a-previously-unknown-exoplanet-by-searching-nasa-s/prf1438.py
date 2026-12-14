@@ -7,12 +7,16 @@ from scipy.ndimage import map_coordinates
 import time, re, requests
 
 
-def response(name):
+def response(name, center=(280.923772, 74.93784)):
     h = fits.getheader(name)
     a = fits.getheader(name, 2)
     cam, ccd = h["CAMERA"], h["CCD"]
-    x, y = WCS(a).all_world2pix(280.923772, 74.93784, 0)
-    col, row = x + a["CRVAL1P"], y + a["CRVAL2P"]
+    x, y = WCS(a).all_world2pix(*center, 0)
+    if "CRVAL1P" in a:
+        col, row = x + a["CRVAL1P"], y + a["CRVAL2P"]
+    else:
+        b = fits.getheader(name, 1)
+        col, row = x + b["1CRV4P"], y + b["2CRV4P"]
     part = f"cam{cam}_ccd{ccd}"
     base = f"https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_s0004/{part}/"
     index = Path(part + ".html")

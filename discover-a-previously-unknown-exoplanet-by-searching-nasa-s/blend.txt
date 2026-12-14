@@ -1,0 +1,36 @@
+(4187.93096, 9.99498949, 0.23076) quadratic
+sectors,counts [(3, 2), (30, 2), (104, 2), (105, 3), (106, 2), (107, 1)]
+target vs neighbor score, fitted ppm [41.56 30.32] [225.1 167.4]
+observed score difference 11.24 omit one sector [9.24, 10.63, 9.22, 11.02, 5.02, 10.97]
+inject 0 quantiles [ 2.73 10.98 19.68] fraction at or above observed 0.4805
+inject 1 quantiles [-24.77 -14.77  -5.14] fraction at or above observed 0.0
+(4187.93096, 9.99498949, 0.23076) True
+sectors,counts [(3, 2), (30, 2), (104, 2), (105, 3), (106, 2), (107, 1)]
+target vs neighbor score, fitted ppm [34.59 24.88] [209.  154.6]
+observed score difference 9.7 omit one sector [7.84, 9.03, 8.57, 9.44, 4.57, 9.08]
+inject 0 quantiles [ 2.72 10.7  19.31] fraction at or above observed 0.5767
+inject 1 quantiles [-24.07 -14.35  -4.98] fraction at or above observed 0.0
+(4187.93096, 9.99498949, 0.23076) False
+sectors,counts [(3, 2), (30, 2), (104, 2), (105, 3), (106, 2), (107, 1)]
+target vs neighbor score, fitted ppm [ 6.54 13.41] [161.6 215.7]
+observed score difference -6.88 omit one sector [-7.17, -7.4, 1.04, -6.43, -7.39, -6.76]
+inject 0 quantiles [-1.96  1.77  5.63] fraction at or above observed 0.9999
+inject 1 quantiles [-6.58 -2.18  1.91] fraction at or above observed 0.96
+(1398.33255, 28.896302, 0.295) quadratic
+sectors,counts [(3, 1), (30, 1), (104, 1), (105, 1), (106, 1)]
+target vs neighbor score, fitted ppm [38.62 21.72] [327.6 214.2]
+observed score difference 16.91 omit one sector [17.06, 16.09, 10.3, 13.72, 10.26]
+inject 0 quantiles [ 4.   13.06 22.42] fraction at or above observed 0.2389
+inject 1 quantiles [-28.39 -17.02  -6.96] fraction at or above observed 0.0
+(1398.33255, 28.896302, 0.295) True
+sectors,counts [(3, 1), (30, 1), (104, 1), (105, 1), (106, 1)]
+target vs neighbor score, fitted ppm [36.61 21.14] [324.9 215.8]
+observed score difference 15.47 omit one sector [15.56, 14.72, 9.02, 12.65, 9.78]
+inject 0 quantiles [ 3.67 12.4  21.63] fraction at or above observed 0.2813
+inject 1 quantiles [-26.98 -16.11  -6.31] fraction at or above observed 0.0
+(1398.33255, 28.896302, 0.295) False
+sectors,counts [(3, 1), (30, 1), (104, 1), (105, 1), (106, 1)]
+target vs neighbor score, fitted ppm [13.38 13.96] [340.1 323. ]
+observed score difference -0.58 omit one sector [0.45, -0.51, -0.24, -1.64, -0.59]
+inject 0 quantiles [-2.05  2.14  6.49] fraction at or above observed 0.8596
+inject 1 quantiles [-7.4  -2.55  2.07] fraction at or above observed 0.2446

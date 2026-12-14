@@ -1361,3 +1361,44 @@ with 11 of 428 translated scans at least as high. Freezing that displacement
 and re-centering on it in 52 different exposures from already sampled
 nights gave 28 useful positions, a score of 0.31 and 170 of 428 controls
 as high. No independently supported new association emerged.
+
+### Dense field and a ninth proposed second season
+
+A shorter replay for fields 1 and 65 uses the following commands from the
+standard environment. The ordinary triple profiler will explicitly skip
+the dense field. Its separate search uses the full list of kinematic
+triples. Use a fresh data directory for this subset if you want to keep
+the previous nine-object summary unchanged.
+
+```sh
+python fetch.py
+python -c "from fink_archive import fetch,cones,time; fetch(*cones()[1],1800); time.sleep(30); fetch(*cones()[65])"
+python fink_search.py
+python fink_dense.py
+python fink_dense_test.py
+python fink_orbits.py
+python fink_recover.py --all-fields
+python fink_precovery.py
+```
+
+The 0.5 degree radius field centered on 150.1°, +2.1° had 16,889 selected
+detections over 27 nights. Require that all four subsets of three appear
+among 115,707 kinematic triples. Of 593 such quartets only three had a bound
+grid fit with RMS below 0.21 arcsec and H proxy at most eight. One lies
+within 0.16 arcsec of 2025 YC23 over four nights. At least one of those
+observations already appears in the catalog record. In the other two cases,
+free fits including extra supporting alerts go hyperbolic. Joining them
+to the nearest short-arc designations, 2014 WZ625 and 2026 DK64, gives
+unacceptable residuals. A four-point fit alone cannot exclude bound
+solutions, but neither reaches three seasons or has a plausible size here.
+
+In field 65, four additional alerts spanning three nights plausibly extend
+2025 MF350 from 67.85 to 385.97 days. Rubin identifiers in time order are
+170604724945944982, 170653051772731471, 170653059557359773 and
+170657489843388452. The 19 earlier observations predict the first new point
+with a 16.61 arcsec offset. Adding it predicts the other three to at most
+0.143 arcsec. The joint RMS is 0.101 arcsec. The June 1 2027 geocentric
+prediction is 329.341718°, −6.893580° with a formal major sigma of 4.46
+arcsec, down from 17.75. No pre-2025 isolated position passed the same
+five-unit test. This brings the proposed single-season extensions to nine,
+with 41 alerts and an additional five-alert multi-season control.

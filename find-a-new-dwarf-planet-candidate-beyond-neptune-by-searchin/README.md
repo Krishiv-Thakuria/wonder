@@ -3112,3 +3112,70 @@ python survey_fields.py
 python survey_chunks.py --tile 28 --jobs 3
 python quartet_profile.py --tile 28
 ```
+
+## Linking three seasons through a middle pair
+
+The previous two-window method needed a pair of nights in each of
+two seasons. Here one early position and one late position can suffice
+around a pair of nights in a middle season. The pair is separated by
+1.45 to 120 days. Each other position has a gap of 180 to 1,250 days
+from the nearer member of the pair. Total span is at most 1,950 days.
+The four dates must occupy three different year bins with the two
+middle dates in the same bin. For these winter fields we split at
+MJD 51544 plus integer multiples of 365.25 days.
+
+For a middle pair we bound inverse distance using an escape-speed
+margin. For each outside position eliminate transverse velocity,
+bound perspective and acceleration terms, and solve the resulting
+quadratic inequality in inverse distance. Intersect the intervals on
+both sides before the four-position orbit screen. The approximations
+can reject true associations. We refine candidates with elliptic drift
+and iterated light time. Those with RMS below 0.30 arcsec and radius
+above 50 au can predict a separate night among the wider sample.
+Each match within 2.5 arcsec and 1.35 magnitudes goes through the
+full gravitational fit. A passing five-position fit needs negative
+energy and RMS below 0.25 arcsec. Multiple paths may share positions.
+
+### Controls for the three-season search
+
+```sh
+python survey_api.py
+python bridge_inject.py
+python bridge_control.py
+python survey_fields.py
+python bridge_control.py --full
+```
+
+* The [cadence sample](measurements/plane-times.csv) consists of the
+  first selected time on each of 57 nights near (269°, −28.5°).
+  The geometric test samples from 53,975 eligible combinations.
+  Simulate 20,000 elliptic orbits at 55 to 350 au, using the same
+  noiseless positions and random deviates at each noise level.
+  Of the 11,292 trajectories entirely inside a 0.74° circle, the
+  initial matcher recovered 11,292 with no added position error,
+  11,236 with 0.12 arcsec per coordinate and 10,973 with 0.25 arcsec.
+  This measures conditional linkage when all four detections exist.
+  It omits chip gaps, catalog losses, stellar confusion and subsequent
+  cuts. Only 341 of 5,000 simulations in the nearest bin (55 to 80 au)
+  stayed inside that circle. Field boundaries are a serious limitation.
+* Using ten measured positions of Gonggong, all 26 eligible paths
+  survived the first two orbit screens. The blind control uses field
+  103, outside the plane sample. Its 18,157 wide detections included
+  3,769 meeting the stricter selection, eight of them Gonggong.
+  Of 35 paths, 19 reached the extra-night search. There were 80
+  passing five-position fits, all using Gonggong positions. These
+  represent nine distinct detections of one previously known object.
+  Their fitted radii ranged from 87.788 to 87.851 au.
+
+The Galactic plane search ranks fields by cadence, depth and
+ecliptic latitude. It uses a 23.5 magnitude limit in the NSC query.
+Select stars or unresolved objects with zero flags, axis ratio above
+0.65, width between 0.68 and 1.42 times seeing, error below 0.13 mag
+and estimated V below 22.5. No prior positions of known bodies enter
+the matching. Root directory for these runs is `data/epoch/galactic`.
+
+```sh
+python galactic_fields.py --stop 4
+python middle_pair.py --stop 4
+python bridge_inject.py --freeze
+```

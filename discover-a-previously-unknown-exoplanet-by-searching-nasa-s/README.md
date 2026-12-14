@@ -59,3 +59,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Searching for additional signals in systems with reported planets or candidates](COMPANIONS.md)
 
 [Joint searches across years with one recent sector reserved](JOINT.md)
+
+[Historical tests of faint neighbors in Pan-STARRS data](PS1.md) · [Prior detections in the TESS pipeline](TRIGGERS.md)

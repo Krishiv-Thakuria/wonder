@@ -1,0 +1,4 @@
+source,sectors,n,draws,target_wins,neighbor_wins,reach_margin,reach_power,reach_gap,reach_distance,reach_north,boundary
+empty,29,40,5000,790,1769,0,0,525,4861,1697,3947
+target,29,40,5000,3246,1754,191,2603,839,1512,397,33
+neighbor,29,40,5000,363,4637,0,3490,3347,3307,35,46

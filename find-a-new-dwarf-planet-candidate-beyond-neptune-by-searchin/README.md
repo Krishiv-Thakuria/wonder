@@ -2269,3 +2269,87 @@ python b1_full.py
   distance, with no phase correction. At geometric albedo 0.12 the
   implied diameter is about 105 km, or 182 km at 0.04. Reaching 400 km
   would require about 0.0083. No direct size measurement exists here.
+
+## Earlier images extend the B1 association to four seasons
+
+The [extended measurements](measurements/b1_extended.csv) combine 54
+positions on nine nights during 2017, 2019, 2020 and 2021. They span
+1,505.94 days. The [projected positions](measurements/b1_extended_forecast.csv)
+include two ways to weight repeated observations. B1 refers to the
+survey field and is not a designation. The body still looks much too
+faint to meet the challenge's size threshold.
+
+### Two images from 2017 August 20
+
+The earlier 26-position orbit predicted the location in two independent
+DECam exposures on the same night. I queried the
+[Legacy Surveys viewer](https://www.legacysurvey.org/viewer/)
+for 21 prospective earlier exposures in descending order of estimated
+visual depth. Seven target images returned measurable pixels. The four
+from 2016 gave extreme signed scores from −3,456 to +351 and are unusable.
+The one 2018 z image scored 2.90 and is excluded. The only retrieved
+2017 pair gave the following [measurements](measurements/b1_pair.csv).
+
+| Exposure | Band | Fixed-position score | Approximate magnitude | Fitted position minus prediction, east and north |
+|---|---|---:|---:|---|
+|669465|r|5.85|23.16|−0.017″, +0.108″|
+|669466|g|3.52|24.39|−0.164″, +0.101″|
+
+The score is the fitted flux above median divided by a robust local
+noise estimate. Use the supplied point spread function with a local
+background plane. First test fixed predictions. Only then fit the
+centroids. The two signed scores sum to 6.62 after division by √2,
+versus at most 3.96 on 568 common translated positions at radii 4–14″.
+The controls overlap and these images were selected from a larger set.
+This rank is a local check, with no survey significance assigned.
+At the target coordinates the 15 comparison exposures outside that
+night all score below 1.59. The weaker g position is supporting evidence.
+Keeping just r with the previous 26 positions gives 0.140″ RMS and
+predicts the g centroid to 0.191″. The two observations are only about
+136 seconds apart. Their own motion is inconclusive.
+
+### Reopening the catalog groups
+
+Fifteen catalog objects near the five-point path contain 31 individual
+measurements across six nights in 2019. Five were in the original fit.
+The other 26 lie within 0.48″ of the 26-position orbit with RMS 0.199″.
+The expanded orbit assumes 0.20″ per coordinate. Its residual RMS is
+0.164″. It gives a distance of 40.708 au, semimajor axis 42.629 au,
+perihelion 38.646 au and inclination 13.724°. Refitting after omitting
+each entire season gives the following errors, in arcseconds.
+
+| Omitted season | Positions | Prediction RMS | Maximum | RMS with night weights capped |
+|---|---:|---:|---:|---:|
+|2017|2|0.249|0.298|0.184|
+|2019|44|0.369|0.807|0.369|
+|2020|4|0.176|0.297|0.164|
+|2021|4|0.140|0.250|0.141|
+
+The observations were selected using predictions, so cross-validation
+does not independently establish the identity. For 2020 the omitted
+RMS exceeds the formal prediction error, which omits measurement noise.
+Capping each night's total weight at that of a single observation
+changes the 2027 September formal major axis from 1.63″ to 3.09″.
+
+After installing the requirements, reproduce the fit using
+`python survey_api.py && python b1_extended.py --frozen`.
+To remeasure just the two image cutouts use
+`python survey_api.py && python b1_pair.py`.
+For the original larger workflow, after the B1 search run
+
+```sh
+python survey_b1.py --objects
+python b1_members.py
+python b1_early.py
+python b1_pair.py
+python b1_extended.py
+```
+
+Additional public-data checks are separate. `python b1_alerts.py`,
+`python b1_link.py alerts` and `python b1_late.py` test the Rubin
+sample. None of 21,326 distinct source rows in the nine cones fell
+within even ten formal standard deviations of the 26-position orbit.
+Time and sky coverage are incomplete and some detections are excluded
+by the broker. `python b1_archive.py` queries the NOIRLab archive.
+`python b1_chips.py` requests four large individual mosaics, checks the
+archive digest and keeps the predicted chip. These downloads are optional.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="454" viewBox="0 0 980 454">
+<title>Within-night motion in earlier Pan-STARRS images</title>
+<desc>MA352 peaks near predicted speed, with a much higher response than a stationary path. MG352 has a shallower peak.</desc>
+<rect width="980" height="454" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="40" fill="#12263c" font-size="26" font-weight="700" text-anchor="start">Which speed best aligns the images?</text>
+<text x="32" y="70" fill="#516375" font-size="17" font-weight="400" text-anchor="start">Mean filtered response across the first and last exposure of each night</text>
+<line x1="87.0" y1="347" x2="727.0" y2="347" style="stroke:#dae2ea;stroke-width:1;stroke-dasharray:none"/>
+<text x="73" y="352" fill="#516375" font-size="14" font-weight="400" text-anchor="end">0.0</text>
+<line x1="87.0" y1="265.5" x2="727.0" y2="265.5" style="stroke:#dae2ea;stroke-width:1;stroke-dasharray:none"/>
+<text x="73" y="270.5" fill="#516375" font-size="14" font-weight="400" text-anchor="end">0.5</text>
+<line x1="87.0" y1="184" x2="727.0" y2="184" style="stroke:#dae2ea;stroke-width:1;stroke-dasharray:none"/>
+<text x="73" y="189" fill="#516375" font-size="14" font-weight="400" text-anchor="end">1.0</text>
+<line x1="87.0" y1="102.5" x2="727.0" y2="102.5" style="stroke:#dae2ea;stroke-width:1;stroke-dasharray:none"/>
+<text x="73" y="107.5" fill="#516375" font-size="14" font-weight="400" text-anchor="end">1.5</text>
+<line x1="151.0" y1="102.5" x2="151.0" y2="347" style="stroke:#dae2ea;stroke-width:1;stroke-dasharray:4 5"/>
+<text x="151.0" y="368" fill="#516375" font-size="14" font-weight="400" text-anchor="middle">−2</text>
+<line x1="279.0" y1="102.5" x2="279.0" y2="347" style="stroke:#909fb0;stroke-width:1;stroke-dasharray:4 5"/>
+<text x="279.0" y="368" fill="#516375" font-size="14" font-weight="400" text-anchor="middle">−1</text>
+<line x1="407.0" y1="102.5" x2="407.0" y2="347" style="stroke:#909fb0;stroke-width:1;stroke-dasharray:4 5"/>
+<text x="407.0" y="368" fill="#516375" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="535.0" y1="102.5" x2="535.0" y2="347" style="stroke:#909fb0;stroke-width:1;stroke-dasharray:4 5"/>
+<text x="535.0" y="368" fill="#516375" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="663.0" y1="102.5" x2="663.0" y2="347" style="stroke:#dae2ea;stroke-width:1;stroke-dasharray:4 5"/>
+<text x="663.0" y="368" fill="#516375" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<text x="279.0" y="389" fill="#12263c" font-size="14" font-weight="600" text-anchor="middle">Reversed</text>
+<text x="407.0" y="389" fill="#12263c" font-size="14" font-weight="600" text-anchor="middle">Stationary</text>
+<text x="535.0" y="389" fill="#12263c" font-size="14" font-weight="600" text-anchor="middle">Predicted</text>
+<text x="407" y="428" fill="#12263c" font-size="16" font-weight="600" text-anchor="middle">Displacement relative to the orbital prediction</text>
+<path style="fill:none;stroke:#006f78;stroke-linejoin:round;stroke-width:3.5" d="M 87.00,277.67 L 93.40,277.38 L 99.80,277.48 L 106.20,277.60 L 112.60,277.09 L 119.00,276.46 L 125.40,275.69 L 131.80,274.68 L 138.20,272.34 L 144.60,269.65 L 151.00,267.05 L 157.40,264.27 L 163.80,261.15 L 170.20,257.88 L 176.60,254.63 L 183.00,253.15 L 189.40,252.05 L 195.80,250.79 L 202.20,249.91 L 208.60,249.82 L 215.00,250.30 L 221.40,250.58 L 227.80,250.60 L 234.20,251.01 L 240.60,251.71 L 247.00,251.90 L 253.40,251.56 L 259.80,251.17 L 266.20,250.77 L 272.60,250.11 L 279.00,249.36 L 285.40,248.10 L 291.80,247.09 L 298.20,246.51 L 304.60,245.73 L 311.00,244.22 L 317.40,242.73 L 323.80,241.37 L 330.20,240.10 L 336.60,238.20 L 343.00,235.82 L 349.40,233.53 L 355.80,231.32 L 362.20,229.17 L 368.60,226.82 L 375.00,224.60 L 381.40,222.51 L 387.80,220.60 L 394.20,218.85 L 400.60,216.84 L 407.00,214.30 L 413.40,211.69 L 419.80,209.12 L 426.20,206.13 L 432.60,201.98 L 439.00,197.35 L 445.40,192.50 L 451.80,186.83 L 458.20,180.25 L 464.60,173.09 L 471.00,165.79 L 477.40,158.67 L 483.80,151.39 L 490.20,144.27 L 496.60,138.99 L 503.00,134.22 L 509.40,130.13 L 515.80,126.49 L 522.20,123.42 L 528.60,120.71 L 535.00,119.04 L 541.40,118.20 L 547.80,118.08 L 554.20,119.07 L 560.60,121.85 L 567.00,125.68 L 573.40,129.64 L 579.80,134.31 L 586.20,138.95 L 592.60,143.79 L 599.00,148.77 L 605.40,153.86 L 611.80,158.20 L 618.20,162.49 L 624.60,167.10 L 631.00,171.54 L 637.40,175.47 L 643.80,179.36 L 650.20,183.26 L 656.60,186.86 L 663.00,190.41 L 669.40,193.75 L 675.80,196.87 L 682.20,199.73 L 688.60,202.77 L 695.00,205.91 L 701.40,208.68 L 707.80,211.12 L 714.20,213.31 L 720.60,215.43 L 727.00,217.60"/>
+<circle cx="547.8" cy="118.07776330000002" r="5.5" fill="#006f78" stroke="white" stroke-width="1.5"/>
+<line x1="756" y1="133" x2="778" y2="133" style="stroke:#006f78;stroke-width:4;stroke-dasharray:none"/>
+<text x="788" y="139" fill="#006f78" font-size="18" font-weight="700" text-anchor="start">2025 MA352</text>
+<text x="788" y="165" fill="#516375" font-size="15" font-weight="400" text-anchor="start">24 nights</text>
+<text x="788" y="189" fill="#12263c" font-size="15" font-weight="600" text-anchor="start">Peak at 1.10×</text>
+<path style="fill:none;stroke:#a84a12;stroke-linejoin:round;stroke-width:3.5" d="M 87.00,296.03 L 93.40,294.34 L 99.80,292.68 L 106.20,291.15 L 112.60,289.66 L 119.00,287.99 L 125.40,286.57 L 131.80,284.92 L 138.20,283.26 L 144.60,281.58 L 151.00,280.24 L 157.40,279.05 L 163.80,277.82 L 170.20,276.68 L 176.60,275.84 L 183.00,275.19 L 189.40,274.60 L 195.80,273.93 L 202.20,273.36 L 208.60,272.99 L 215.00,272.70 L 221.40,272.53 L 227.80,272.46 L 234.20,272.19 L 240.60,271.92 L 247.00,271.88 L 253.40,271.84 L 259.80,271.92 L 266.20,271.66 L 272.60,271.38 L 279.00,271.17 L 285.40,270.81 L 291.80,270.46 L 298.20,269.81 L 304.60,269.22 L 311.00,268.68 L 317.40,268.19 L 323.80,267.72 L 330.20,267.12 L 336.60,266.64 L 343.00,266.07 L 349.40,265.53 L 355.80,265.04 L 362.20,264.61 L 368.60,264.26 L 375.00,263.73 L 381.40,263.10 L 387.80,262.21 L 394.20,261.18 L 400.60,260.04 L 407.00,258.86 L 413.40,257.78 L 419.80,256.55 L 426.20,255.36 L 432.60,254.11 L 439.00,253.21 L 445.40,252.14 L 451.80,251.00 L 458.20,249.75 L 464.60,248.48 L 471.00,247.25 L 477.40,245.92 L 483.80,244.58 L 490.20,243.14 L 496.60,241.77 L 503.00,240.69 L 509.40,239.55 L 515.80,238.40 L 522.20,237.31 L 528.60,236.74 L 535.00,236.47 L 541.40,236.60 L 547.80,236.91 L 554.20,237.43 L 560.60,238.55 L 567.00,239.80 L 573.40,241.14 L 579.80,242.55 L 586.20,244.12 L 592.60,245.96 L 599.00,247.90 L 605.40,249.73 L 611.80,251.58 L 618.20,253.17 L 624.60,254.66 L 631.00,256.13 L 637.40,257.59 L 643.80,258.97 L 650.20,259.86 L 656.60,260.64 L 663.00,261.32 L 669.40,261.85 L 675.80,261.99 L 682.20,261.93 L 688.60,261.80 L 695.00,261.83 L 701.40,261.84 L 707.80,261.56 L 714.20,261.37 L 720.60,261.15 L 727.00,260.97"/>
+<circle cx="535.0" cy="236.471774175" r="5.5" fill="#a84a12" stroke="white" stroke-width="1.5"/>
+<line x1="756" y1="250" x2="778" y2="250" style="stroke:#a84a12;stroke-width:4;stroke-dasharray:none"/>
+<text x="788" y="256" fill="#a84a12" font-size="18" font-weight="700" text-anchor="start">2025 MG352</text>
+<text x="788" y="282" fill="#516375" font-size="15" font-weight="400" text-anchor="start">21 nights</text>
+<text x="788" y="306" fill="#12263c" font-size="15" font-weight="600" text-anchor="start">Peak at 1.00×</text>
+</g></svg>

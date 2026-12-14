@@ -9,6 +9,14 @@ Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
 
+## A separate three-season association
+
+A [five-night trail in the DEEP B1 field](#a-three-season-orbit-in-b1)
+links four groups of anonymous observations across 2019–2021. The
+26-position fit tracks a likely smaller body beyond Neptune. Its
+identity remains provisional. The same survey yielded [possible arc
+extensions for four known bodies](#four-likely-extensions-of-known-orbits-in-the-independent-controls).
+
 ## Additional searches and image evidence
 
 The follow-up proposes second seasons for nine designated objects and
@@ -2179,3 +2187,85 @@ two seconds and 1.25″. The five-position fit gives a radial RMS of
 span roughly 38–48 au on the coarse grid. A short arc leaves substantial
 uncertainty about the orbit. The previously studied survey field and
 a missing identification in our search do not establish novelty.
+
+## A three-season orbit in B1
+
+**Provisional linkage, likely too small for the challenge.** The five
+points in the previous section line up with four separate groups of
+anonymous observations. [The 26-position table](measurements/b1.csv)
+and [a fitted state and covariance](measurements/b1_state.json) allow
+a small replay without downloading the full anonymous file.
+
+```sh
+python survey_api.py
+python b1_full.py --frozen
+```
+
+The data span 767.92 days on seven nights. The DECam observing code
+is W84. In the table `line` is the input line in the archived anonymous
+file, or zero for NSC. UTC MJD and position in degrees are followed by
+the fit residual, the error predicting the omitted group and the
+propagated one-sigma major axis in arcseconds. The four omitted groups
+are NSC 2019, anonymous 2019, 2020 and 2021. The two sources for 2019
+sample different exposures from the same DEEP sequence. Neighboring
+measurements may share calibration errors.
+
+| Omitted data | Rows | Prediction RMS | Largest error | Median formal major axis |
+|---|---:|---:|---:|---:|
+|2019 HvxF1et and Hy1e2Ao|13|0.161″|0.376″|0.141″|
+|2019 NSC single detections|5|0.142″|0.244″|0.093″|
+|2020 IALN1Km|4|3.970″|4.089″|2.736″|
+|2021 IYfp1LY|4|14.204″|14.355″|10.155″|
+
+The residual RMS of the full gravitational fit is 0.142″.
+At MJD 58736.203438 TDB, the barycentric distance is 40.708 au,
+semimajor axis 42.632 au, eccentricity 0.09355, inclination 13.724°
+and perihelion 38.644 au. Assuming independent errors of 0.20″ per
+coordinate, 10,000 covariance draws give 95% ranges 42.615–42.649 au
+for the semimajor axis and 38.589–38.699 au for perihelion.
+[Geocentric predictions](measurements/b1_forecast.csv) show the
+effect of capping each night at the weight of a single position.
+This roughly doubles the formal major axis in September 2026 to 8.64″.
+The 2019 series provides most of the short-term curvature information.
+With only the two later single nights, an unconstrained optimizer finds
+an unbound solution that misses the 2019 points by up to 400″.
+
+### From isolated detections to a testable linkage
+
+The following reruns the larger search on a clean checkout.
+
+```sh
+python fetch.py
+python survey_fields.py
+python survey_download.py --start 19 --stop 20
+python survey_match.py --wide
+python survey_b1.py --itf
+python b1_link.py nsc itf
+python b1_conflicts.py
+python b1_orbit.py --lookup
+python b1_full.py
+```
+
+* Search the five-night fit's family of 13,224 bound states in a broad
+  sky window. The prefilter retained 6,670 of 973,826 anonymous rows.
+  Fitting one extra point was easy, with 2,020 provisional six-point
+  fits. Use each to predict a seventh point. Ordered pairs overlap.
+* Five pairs of distinct names survived the seven-point screen.
+  Refit all observations of each group within half a day. Only
+  IALN1Km and IYfp1LY fit together at 0.136″ RMS across 13 points.
+  The four other alternatives have RMS values of 15.95–34.30″.
+  The initial 13-point orbit predicts each of the other two groups
+  in 2019 within 0.38″. These were located after fitting the trajectory.
+  The tests measure consistency after selection.
+* There were no seventh points in the earlier NSC singleton sample in
+  tile 19. Of the 20 nearest approximate Distant.txt orbits screened
+  by full integration in each year, the closest predicted position
+  remained more than 199″ away. This comparison can miss inaccurate
+  or unpublished orbits. These data were observed by DEEP. A prior
+  internal linkage or publication under another identifier is possible.
+* The seven nightly medians give a rough absolute visual magnitude of
+  7.81 using VR + 0.10 and the reported V magnitudes. We used the
+  observer distance and barycentric distance as a proxy for heliocentric
+  distance, with no phase correction. At geometric albedo 0.12 the
+  implied diameter is about 105 km, or 182 km at 0.04. Reaching 400 km
+  would require about 0.0083. No direct size measurement exists here.

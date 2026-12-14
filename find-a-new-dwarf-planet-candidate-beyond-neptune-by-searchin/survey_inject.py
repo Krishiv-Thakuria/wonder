@@ -16,10 +16,10 @@ def dates(tile):
                      if 3.<=q[-1]-q[0]<=130. and np.min(np.diff(q))>.56])
 
 
-def simulate(tile,n,rng):
+def simulate(tile,n,rng,ts=None):
     center=trial[tile][:2]
     local=basis(vec(*center))
-    ts=dates(tile)
+    if ts is None:ts=dates(tile)
     t=ts[rng.integers(len(ts),size=n)]
     epochs,ix=np.unique(t.ravel(),return_inverse=True)
     o=observer(epochs,'W84')[ix].reshape(n,4,3)@local.T

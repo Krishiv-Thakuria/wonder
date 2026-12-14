@@ -46,3 +46,13 @@ The first discovery timing failed when projected back several years. To measure 
 The corrected series peaks at 9.99515 days, with historical sector averages 236 and 293 ppm. Only 97 shifted trials reach its score. Raw aperture averages at this period are 245 and 234 ppm, but an alternative at 10.01905 days marginally beats it and 3,579 trials reach the raw maximum. The corrected series supports the alignment more strongly. The trial fractions describe a retrospective phase comparison with true signals potentially present. They cannot measure the false alarm probability of the complete multi-star search.
 
 Run `python oldnull.py` after retrieving lead.txt products. See also the [excluded overlap](OVERLAP.md) and [neighbor tests](BLEND.md).
+
+## Searching a wider range of periods
+
+After masking the revised 28.896302-day signal, I searched the six sectors together using twenty-minute averages, a running median and six box durations. Of 176,046 trial periods from 0.72 to 18 days, the highest-scoring dimming was at 9.994852 days (score 13.22, fitted box depth 224 ppm). The half-period scored 10.64. The best brightening scored 7.31. The scores assume white noise and are useful for ranking only.
+
+I then repeated the entire period and duration scan on each of [512 control series](broad_controls.csv). Half randomly flip the sign of two-day blocks. Half shift the flux by an independent random number of samples in each sector, wrapping the ends. The first preserves the observing gaps and the second retains many of the original dips but can distort their timing across gaps. Neither control preserves every property of the data.
+
+None reached the observed peak. The highest scores were 11.02 for sign flips and 9.31 for shifts. This supports a coherent dimming in this field. The field was chosen after a wider search. These controls cannot establish survey-wide significance, distinguish an eclipse from a transit, or provide independent confirmation.
+
+Run `python products.py lead.txt && python broad.py && python blind_null.py 512`. The last step can take tens of minutes and resumes from blind_trials.csv.

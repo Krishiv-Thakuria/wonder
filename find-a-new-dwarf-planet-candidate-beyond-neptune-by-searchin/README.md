@@ -318,3 +318,39 @@ After footprints.py, run `python legacy.py && python legacy_test.py`. This uses 
 | 987950 | i | 1.50 | 23.76 |
 
 For each exposure use the supplied PSF image, subtract a fitted planar sky and normalize by the robust scatter of local aperture placements. Weight by expected signal at g = 24.1 or i = 23.0 and clip contributions at ±4. Shift the filter by the same integer pixel offsets in each detector, preserving the subpixel phases. Of 492 comparison paths, none equalled the nominal robust score of 5.79, or the score of 4.67 after excluding 857769. The three g exposures together scored 4.52. Inverse-variance averaging of flux gives approximate g = 24.19 ± 0.22 and i = 23.08 ± 0.19 with random errors only. The visits are not simultaneous. These comparisons support the association, without providing a calibrated global significance, independent additional object, or single-visit positions for the weak signals.
+
+## Single-exposure tests of the other two proposed tracks
+
+These are targeted searches with incomplete coverage. After fetch.py use the commands below to reconstruct the subset of cutouts that was available during this run. The short replay is enough to test the DECam scores and orbit. To compare with PS1, first run second.py, second_stack.py and second_stack.py --test as above.
+
+```sh
+python targeted.py d54 gct
+python refine.py
+python follow.py --replay
+python crosscheck.py
+```
+
+For a fresh field search after forced.py, run the following before the replay. The [Legacy Surveys DR10 viewer](https://www.legacysurvey.org/viewer/) can fail to return a usable image even when its listings show the field. The script logs failures and skips missing data. Run follow.py without --replay after refine.py to regenerate the follow-up listing.
+
+```sh
+python revisit.py
+python sweep.py
+python sweep_test.py
+```
+
+The listing search samples every 18 days with a minimum field separation of half a degree, followed by epoch, exposure, angular and uncertainty cuts. There were 21 fields for D54946, 19 for S002102 and 29 for RL00js0. Query one position per selected UTC date and score every usable matching exposure there. There were no usable additional exposures for RL00js0 in this search. The separate checks in second_coverage.py found 14 potential CFHT fields for S002102, with 11 outside the rectangular screen and three just off the returned detector. NOIRLab archive queries and the separate NSC DR2 probe in nsc.py were inconclusive due to service errors.
+
+### D54946 with H441856
+
+Four of five images on previously used dates have a signal over six times the local scatter. That checks the source on the input dates only. For other dates the 24 queries yielded 14 usable images. For all 14 the fixed and optimized scores were 1.64 and 3.14. Requiring a gap above 140 days leaves 11 images with scores of 0.02 and 1.50. Of 268 displaced paths, 217 scored at least as high after the same optimization on those 11 images. This search provides no independent long-baseline support. Image depth, gaps and orbit uncertainty limit this test.
+
+### S002102 with H407552, possible GCT0247
+
+The earlier PS1 search suggested a displacement of −1.12 along its uncertainty direction. For scheduling we reduced the standard deviation in that direction to one percent of its initial value. This was an assumed scale. At the most distant retrieved DECam epoch we selected the remaining dominant mode and tested displacements along it from −3 to +3 in steps of 0.025. For the seven usable exposures from 16 queries, the score rose from −1.38 to 7.01 at −2.925. None of 268 displaced control paths reached it after the same optimization. The five images more than 140 days from the earlier positions and the published last night gave 4.98 with two controls as high. The score uses clipped local PSF fluxes and robust comparison scatter. It is sensitive to background sources.
+
+* At the optimized path, exposures 511918 and 511919 show strong persistent flux at the same sky position on other nights. Exposure 635580 has severe bright contamination. None enters the orbit fit.
+* The other four exposures 510296, 634011, 803341 and 803700 have positive point sources and low median reference flux. Use their actual centroids with uncertainties of 0.10 arcsec added in quadrature to the formal centroid errors. The combined 18-position fit has radial RMS 0.239 arcsec. At MJD 56500 TDB, a = 44.9657 ± 0.0050 au, q = 38.2407 ± 0.0060 au, e = 0.14956 ± 0.00011 and i = 9.50854 ± 0.00013°. Errors are formal. Omitting the four positions one by one gives misses of 0.88, 2.26, 0.26 and 0.46 arcsec. This warns against relying on the smallest nominal uncertainties.
+* The updated orbit uses no PS1 centroids. It gives a fixed-path score of 6.82 on 65 usable earlier PS1 images with none of 428 controls as high. Those images influenced the original search path, so this reuses evidence.
+* A further search at the frozen 18-position predictions returned seven usable cutouts on two previously unused dates in 2015. Exposure 414204 scored 5.25. Exposures 420132 and 420133 scored 7.02 and 6.43. Median off-date scores at their locations are below 0.2 in absolute value. The other four range from −0.79 to 2.97.
+
+The orbit is very close to the published GCT0247 in several elements. The difference in node and argument of perihelion still requires explanation. The dates and approximate orbit alone cannot establish a unique match to a catalog lacking phase and individual measurements. We give priority to the earlier report in interpreting this result.

@@ -29,6 +29,10 @@ def extract(f):
         ok &= abs((t - e + p / 2) % p - p / 2) > max(0.08, 1.8 * d)
     data = np.column_stack([t, star, sky, u, v])[ok]
     h.close()
+    return detrend(data)
+
+
+def detrend(data):
     blocks = []
     for z in np.split(data, np.where(np.diff(data[:, 0]) > 0.35)[0] + 1):
         if len(z) < 400:
@@ -62,13 +66,11 @@ def extract(f):
     return np.vstack(blocks)
 
 
-def search(data, tag):
+def search(data, tag, exe="direct1438"):
     b = io.StringIO()
     np.savetxt(b, data, fmt="%.12g")
     r = np.loadtxt(
-        io.BytesIO(
-            subprocess.check_output(["./direct1438"], input=b.getvalue().encode())
-        )
+        io.BytesIO(subprocess.check_output(["./" + exe], input=b.getvalue().encode()))
     )
     rows = []
     for sign, j in [(1, 1), (-1, 4)]:
@@ -84,7 +86,7 @@ def search(data, tag):
                 print(tag, sign, p, sc, e, w, flush=True)
             if len(peaks) >= 30:
                 break
-    write("direct1438_" + tag + ".csv", rows)
+    write(exe + "_" + tag + ".csv", rows)
 
 
 if __name__ == "__main__":

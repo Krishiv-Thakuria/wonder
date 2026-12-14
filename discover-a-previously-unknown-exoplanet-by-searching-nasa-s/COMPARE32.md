@@ -30,3 +30,13 @@ Take the top four per sign and field plus any additional score above six. Refit 
     c++ -O3 -std=c++17 resonant.cpp -o resonant
     python broadgrid.py
     python unbinned32.py
+
+## Why TOI-1741 stays secondary
+
+TIC 198206613. A 21.01246546 day sequence with BTJD 1697.95288 midpoint and 0.070 day duration was the strongest local dip in this field. Masking the cataloged 10.94 day signal and the longer 198.312 day pipeline times still gives [33 positive depths in 38 windows](event1741.csv), averaging 218 ± 35 ppm. The two parities give 163 ± 49 and 286 ± 44 ppm. Half phase is flat. But the [width and baseline checks](test1741.txt) show bright shoulders beside the dip and substantial sensitivity to width. At 0.15 day duration the result is 49 ± 27 ppm.
+
+A second unrestricted search on SAP aperture flux with a spline baseline does **not** place this period among the [top 30 distinct dips](direct1741_all.csv) from 0.7–30 days. A brightening scores 6.89 against the best dip at 6.77. The archive coverage search at the target position returned no unsearched TESS sectors. Keep this as a low-priority lead.
+
+    python test1741.py
+    c++ -O3 -std=c++17 direct1741.cpp -o direct1741
+    python direct1741.py

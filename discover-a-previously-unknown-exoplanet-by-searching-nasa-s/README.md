@@ -18,6 +18,8 @@ Pink identified the Kepler leads on Wonder. I wrote separate extraction and vali
 
 [Low-noise star search and inverted controls](SWEEP.md) · [Corrected TOI-4298 light curve](clean-fold.png) · [Kepler-334 light curve](short3.png)
 
+[Timing matches on other stars](CLOCKS.md) · [Tests with every third sector withheld](SPLIT109.md) · [TOI-6257 source map](position6257.png)
+
 ## Initial TESS search in sectors 98–109
 
 The 12 single-sector [SPOC threshold crossing tables](https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html) yielded 13,948 rows. After an exact TIC veto against ExoFOP TOIs and community TOIs and the NASA Exoplanet Archive composite planet table, 83 stars passed the exploratory cuts in screen.py. This is a selection of previously triggered signals, not a novel planet list. Missing identifiers and unlisted binaries can survive the veto.

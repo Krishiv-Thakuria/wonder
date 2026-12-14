@@ -3762,3 +3762,64 @@ python ztf_sweep.py --stop 6
 python ztf_review.py --stop 6
 python ztf_controls.py --live
 ```
+
+## Two nearby nights at either end of a sparse arc
+
+I used the Sedna control to design a search for a pair of nights
+1.4–9 days apart, plus two other nights at one end of the timeline.
+The two remaining gaps must each exceed 175 days, with total span at
+most 1,200 days. Seasons are year bins centered approximately on
+opposition. A bound on orbital speed gives the range of inverse
+distances allowed by the pair. I intersected that interval with
+those allowed by both additional dates, then applied a perspective
+and gravity correction. Unlike the previous test, this search
+keeps objects whose positivity flag is missing until the original
+detections can be checked.
+
+Of 38,189 eligible positions, 14,423 short pairs survived motion
+cuts. The search found 12,496 three-season quartets, including 6,622
+with bound two-body solutions beyond 53 au and RMS below 0.34 arcsec.
+One of these joined the four positions previously identified as near
+Sedna. A full gravitational fit places them near 84.11 au with
+0.167 arcsec RMS over 771 days. All four are positive detections.
+Three are associated with 90377 in the broker's Solar System table.
+This is a retrospective test designed around a known missed object.
+The individual orbit elements are poorly constrained by four points.
+
+For all 6,622 hypotheses I searched 8,573,147 additional exposure
+predictions inside the field, excluding a margin of 20 arcsec.
+The [measured offsets](measurements/sparse-nearby.csv) give 28
+matches within 2.5 arcsec. Eight controls displaced by 11 arcsec on one
+or both axes gave 23–40 each. The [28 refits and one control](measurements/sparse-trials.csv)
+use [113 positive detections](measurements/sparse-photometry.csv).
+The [full-fit results](measurements/sparse-refit.csv) include three
+trials below 0.30 arcsec RMS for bound paths with perihelion above
+8 au. Two use the very same points. The other predicts every omitted
+point within 0.862 arcsec despite a 2.13 magnitude range in the
+approximate V proxy.
+
+The [broker's cross-matches](measurements/sparse-solar.csv) explain
+why the low errors alone do not suffice. All 24 distinct five-point
+sets contain at least two different designations within the 1.5
+arcsec threshold in [ALeRCE's ZTF Solar System table](https://tap.alerce.online/tableinfo/ztf.ss_ztf).
+The last example has five different matches. These associations
+are useful evidence of contamination and are not independent orbit
+determinations. A missing cross-match provides no evidence of novelty.
+
+Replay the short list from the saved points, including both C++
+stages, the offset comparison and the full gravitational refits.
+The small subset cannot recreate the full survey denominator.
+
+```sh
+python survey_api.py
+python ztf_case.py
+```
+
+Rebuild the field with the live ALeRCE service.
+
+```sh
+python ztf_sparse.py
+python ztf_extra.py
+python ztf_follow.py --control
+python ztf_identify.py --live
+```

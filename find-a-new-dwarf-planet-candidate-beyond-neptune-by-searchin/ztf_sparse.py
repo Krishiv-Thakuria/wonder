@@ -36,8 +36,8 @@ def seasons(t,ra):
     return np.rint((t-51544.5)/365.25-((ra-100.)%360.)/360.).astype(int)
 
 
-def trial(f,d,center,out,gap=9.,span=1200.,minimum=1.4):
-    p=coords(d,center)
+def trial(f,d,center,out,gap=9.,span=1200.,minimum=1.4,projection=coords):
+    p=projection(d,center)
     assert np.all(np.diff(p[:,0])>=0)
     p=np.ascontiguousarray(p,dtype='f8')
     n=np.zeros(6,dtype='i8')

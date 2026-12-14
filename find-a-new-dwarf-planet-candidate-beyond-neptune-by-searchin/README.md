@@ -3823,3 +3823,87 @@ python ztf_extra.py
 python ztf_follow.py --control
 python ztf_identify.py --live
 ```
+
+## Testing outside the field with night-long alert groups
+
+I split the public [ALeRCE ZTF archive](https://science.alerce.online/services/accessing-data-tap/)
+by detection count. The first sample requires at least two detections
+within a span of 0.012 to 0.4 day. I used the reported mean position
+and the midpoint of that time interval as a proxy for one measurement.
+These coordinates need checking against the individual alerts. The
+other sample has exactly one detection per object ID. Here an object
+ID describes an alert association. A moving body can produce many IDs.
+
+In six control cones of radius 5.5 degrees I rejected negative and
+recurrent sources, retained indeterminate signs for later checks and
+searched for four dates within 105 days. I linked the best supported
+groups in each field without using the known orbit. I then predicted
+the single alerts in the original 1.5 degree cones. The position gate
+was 1.25 arcsec. A new date here means a different integer UTC MJD.
+
+| Control | Training positions | Matching single alerts | Alerts on new dates | New dates | RMS of matches |
+|---|---:|---:|---:|---:|---:|
+| Eris | 123 | 337 | 332 | 253 | 0.159″ |
+| Makemake | 50 | 237 | 232 | 149 | 0.091″ |
+| Orcus | 11 | 72 | 72 | 60 | 0.446″ |
+
+Eight shifted paths per orbit yielded zero matches. These are selected
+controls and the RMS is conditional on passing the gate. Sedna,
+Gonggong and Varuna had only 1, 0 and 7 eligible positions respectively
+near the expected track, with no recovered group for any of the three.
+See the [counts](measurements/nightly-tests.csv), [training positions](measurements/nightly-train.csv)
+and [matched alerts](measurements/nightly-test.csv). The column V in
+the training table is a constant used in the geometric search.
+
+### Sedna across the cone boundary
+
+The reverse experiment started with the 6,622 four-date paths from the
+smaller Sedna field. I tested 489 independent alert groups between 1.5
+and 5.5 degrees. There were 1,371,252 in-field predictions after the
+time and footprint cuts. A fixed 20″ radius missed Sedna. After
+inspecting this failure on the control I widened the preliminary
+radius to 210″ and recomputed the [156 close approaches](measurements/ellipse-tests.csv)
+using gravitational integration and propagated covariance.
+
+The screen requires a bound orbit, perihelion above 8 au, RMS below
+0.34″, minor and major prediction errors below 2″ and 40″ and a
+two-dimensional normalized offset below 3. I add 0.20″ per coordinate
+in quadrature for the new observation. I also tested shifts of ±15,
+±30, ±45 and ±60 arcsec along the minor axis. Both the tuning and the
+finite outer radius limit statistical interpretation.
+
+* The sole unshifted match lay 33.653″ away. The two prediction
+  uncertainties were 31.812″ and 0.544″, giving a normalized offset
+  of 1.059. The later group contains two positive detections. Fitting
+  the six individual positions on five nights over 1,810.09 days gives
+  0.267″ RMS at 84.12 au. The independent catalog orbit of Sedna
+  predicts all six to 0.310″ RMS.
+* One shifted test also passed. The corresponding pair contains
+  one negative difference detection. Its ID cannot serve as a pair
+  of confirmed positive measurements.
+
+See the [shortlist](measurements/ellipse-short.csv), [input](measurements/ellipse-inside.csv),
+[external groups](measurements/ellipse-targets.csv) and
+[original detections](measurements/ellipse-photometry.csv). These
+calibration runs do not establish a new object.
+
+Replay the fitted paths and qualifying predictions with the saved data.
+
+```sh
+python survey_api.py
+python ztf_transfer.py
+python ztf_external_check.py
+```
+
+For a live rebuild, after the basic orbit inputs, run the commands
+below. The archive can change. A full search also needs a C++17 compiler.
+
+```sh
+python ztf_sweep.py --stop 6
+python ztf_nightly.py --stop 6
+python ztf_transfer.py --live
+python ztf_sparse.py
+python ztf_outside.py
+python ztf_ellipse.py
+python ztf_external_check.py --live
+```

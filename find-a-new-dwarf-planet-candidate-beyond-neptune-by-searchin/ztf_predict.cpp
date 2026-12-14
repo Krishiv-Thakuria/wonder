@@ -6,6 +6,10 @@
 #include <cstdio>
 using namespace std;
 constexpr double AS=206264.80624709636, C=173.1446326846693;
+#ifndef COARSE_SEARCH
+#define COARSE_SEARCH 20.0
+#endif
+constexpr double radius_search=COARSE_SEARCH;
 struct V {
     double x,y,z;
     V operator+(V b)const{return {x+b.x,y+b.y,z+b.z};}
@@ -65,11 +69,11 @@ extern "C" int extra(const State* s,int n,const Exposure* exp,int m,const Target
             if(x*x+y*y>radius*radius)continue;
             stats[1]++;
             const Target* end=p+(int)e.stop;
-            const Target* near=lower_bound(p+(int)e.start,end,x-20.,
+            const Target* near=lower_bound(p+(int)e.start,end,x-radius_search,
                     [](Target a,double b){return a.x<b;});
-            for(;near<end && near->x<=x+20.;near++){
+            for(;near<end && near->x<=x+radius_search;near++){
                 double dx=near->x-x,dy=near->y-y;
-                if(dx*dx+dy*dy>400.)continue;
+                if(dx*dx+dy*dy>radius_search*radius_search)continue;
                 stats[2]++;
                 fprintf(f,"%d,%ld,%.9g,%.9g\n",i,(long)(near-p),dx,dy);
                 if(stats[2]>250000){fclose(f);return 3;}

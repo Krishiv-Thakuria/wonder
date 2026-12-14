@@ -641,3 +641,32 @@ Run `python photometry.py && python colors.py` after the complete DECam and back
 The combined fit has more scatter than expected. Its formal Δχ² = 1 profile gives g−r from 0.507 to 0.757 and H in V from 5.534 to 5.657. Treating a 0.20 mag shift per night as a shared error, linearized at H in r of 5.30, moves the H in V profile to 5.535–5.770. Leaving each night out in turn gives best fits 5.547–5.644. These ranges omit unknown spectral deviations, rotation within nights and possible blends. A stellar colour proxy inferred from non-simultaneous observations cannot determine surface composition.
 
 For the combined central estimate the reflected-light relation gives 452 km at geometric albedo 0.05, 413 km at 0.06, 358 km at 0.08, 292 km at 0.12 and 245 km at 0.17. [Lacerda et al. 2014](https://arxiv.org/abs/1406.1420) find a dark group near 0.05 among objects beyond Neptune, while their small detached sample has a much higher median of 0.17. We have no basis for assigning this particular body to the dark group. A thermal size or a stellar occultation would be more informative than selecting a favourable albedo.
+
+## Direct tests of the six apparently viable remote links
+
+After both short-visit searches and fast_visits.py, run these steps.
+
+```sh
+python survivor_ps1.py
+python survivor_ps1.py --seconds
+python survivor_ps1.py --holdout
+python alternate.py
+python check_seconds.py
+```
+
+We requested 48 Pan-STARRS warp cutouts per orbit. The motion search steps from −3 to +3 formal standard deviations along a single covariance direction, in 0.025 increments. A score is relative to 428 displaced trajectories, each optimized over the same range. Many visits have masks or insufficient pixels.
+
+| Search and seed | Usable at prediction | Fixed score | Highest score | Controls at least as high after search |
+|---|---:|---:|---:|---:|
+| pivot 310744 | 31 | 1.00 | 1.78 | 131 |
+| pivot 2012667 | 34 | −0.75 | 3.80 | 0 |
+| pivot 133728 | 29 | 0.55 | 1.54 | 177 |
+| brief 285957 | 30 | 0.40 | 2.05 | 81 |
+| seconds 9558 | 26 | 0.33 | 1.31 | 149 |
+| seconds 23494 | 25 | 0.66 | 1.30 | 158 |
+
+Only 2012667 gave an interesting displaced maximum. The best path was +2.55 formal standard deviations. The first sample already spanned all available dates, so the next check uses 60 different exposures with overlapping nights. Among 33 usable exposures at that displaced position the score fell to 1.11 with 53 controls as high. Allowing an additional ±0.20 increased the score to 1.37 with 66 controls as high. The first maximum was selected from a search across multiple candidates and shifts. We find no confirmation.
+
+For 9558, eight measurements under six labels fall within 0.55 arcsec of the H488852 location during 2.54 hours. Their scatter around a common position is 0.148 arcsec RMS. The candidate predicts motion of 2.70 arcsec. Even after fitting a constant displacement, its residual RMS is 0.997 arcsec. Finding those measurements by angular proximity favours a stationary interpretation, but the consistency across labels and brightness warrants rejecting the link. For 23494, 40 distinct DECam comparison frames at H370766 in 2013–20 have positive median scores in g, r, i and z of 2.42, 2.80, 2.80 and 2.31. The extra cutout requests at H488852 and H214665 returned server errors. Astrometric compatibility alone cannot establish that these detections belong to a single moving source.
+
+Of eight additional JPL field queries, H488852 and H214665 returned no matching records. The other six timed out. There is no complete identification check for these links.

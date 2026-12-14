@@ -1815,3 +1815,116 @@ inside the query circle, including just 97 of the 1,000 at 30–50 au. Among
 those 3,377, the noisy recoveries were 3,207 and 2,799. This is conditional
 on being given all four measurements. It does not test catalog merging,
 magnitude limits, blends, masks, contamination or spatial completeness.
+
+## A recovered trans-Neptunian object and a false bright orbit
+
+To reproduce the two four-night paths below, first
+run survey_api.py and survey_fields.py, then
+
+```sh
+python survey_download.py --start 3 --stop 4
+python survey_download.py --start 6 --stop 7
+python survey_match.py
+python survey_fit.py
+python survey_refs.py 3
+python survey_refs.py 6
+python survey_veto.py 6 --skybot
+```
+
+The fit starts at the first light-time-corrected position and estimates
+a velocity from the last position and a solar acceleration term. Then it
+integrates the full gravitational model with a free six-component state
+and adopted 0.20″ errors per coordinate. For catalog comparison, first
+find the nearest osculating MPC distant orbit at an intermediate epoch,
+then integrate that orbit to the four actual exposure midpoints.
+The sky positions determine the fit. Photometry only provides an
+order-of-magnitude size screen.
+
+**Blind recovery in tile 3.** Four NSC sources 103161_7430, 103160_9321,
+103671_7915 and 103671_8031 fall on a path spanning 51.83 days, starting
+at MJD 58324.295231. Of 41,865 singletons, 10,783 passed. Only one quartet
+survived. Its gravitational fit has 0.054″ radial RMS and a first-epoch
+barycentric distance of 39.71 ± 1.42 au (formal local error). The integrated
+orbit of **(861890) 2014 OF394** predicts the four positions to 0.097″ RMS
+and 0.140″ maximum. The abbreviated arc alone does not constrain the
+semimajor axis securely. This is a positive control for the entire blind
+search.
+
+**False bright orbit in tile 6.** The sole surviving quartet among 16,323
+selected sources looks interesting on a brightness screen. Over 80.81
+days a formal fit gives 46.17 au, 103° inclination, a visual absolute
+magnitude proxy of 4.09 and a nominal 583 km at albedo 0.12. That
+interpretation fails. The gravitational residual is 0.473″ RMS with a
+maximum of 0.726″. All four deep reference scores are small (−0.65 to
++0.81), so stationary light alone would not have rejected the association.
+
+| NSC detection | Exposure | [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/) at W84 | Offset |
+|---|---:|---|---:|
+|99573_9036|229675|(372968) 2011 BP152|0.248″|
+|100085_8615|238919|No usable reply|—|
+|100596_9642|243474|(142017) 2002 PB173|0.079″|
+|100595_10475|257216|(144249) 2004 CV82|0.188″|
+
+The third position also has a direct motion check. A similarly bright
+NSC source, 100596_9725, appears in exposure 243487 just 0.45659 hours
+later, 10.671″ away. The observed motion (−20.64, −10.97) arcsec/hour
+agrees with SkyBoT's (−20.60, −10.98). Three separate main-belt
+asteroids are sufficient to reject this association.
+
+### Measuring which known objects enter the sample
+
+After the survey fields and search have run, use `python survey_expected.py`
+and `python survey_control.py`. A separate all-sky screen matches approximate
+known-body directions to DECam pointings and estimates whether an object
+could be bright enough. The check then integrates the candidate catalog
+orbits to each actual exposure and looks for a returned NSC singleton
+within 1″ at the matching epoch. It reports counts before and after
+quality cuts. A predicted field crossing can land in a chip gap or a
+blend, have the wrong predicted magnitude, or have an uncertain orbit.
+The coverage model by itself establishes no detection.
+
+## Three nights with one close pair
+
+Run the following after survey_api.py and survey_fields.py to reproduce
+a real control that the four-night approach cannot recover.
+
+```sh
+python survey_download.py --start 5 --stop 6
+python survey_match.py --paired
+python survey_fit.py --sub paired
+python survey_bound.py
+python survey_report.py
+```
+
+Allow exactly one gap from 18 minutes to 0.4 days and require the other
+two gaps to be at least 0.55 days. Use the same sky and speed tests.
+In tile 5, 21,011 of 88,757 single detections passed the photometric,
+time, location and image quality tests. Of 52,760 trial quartets, four
+passed. They overlap. All four predict one extra sighting and produce
+the same set of five positions over 56.71 days.
+
+| Seed | Bound distance (au) | Approximate supported range (au) | Fitted RMS | Error on extra sighting |
+|---|---:|---:|---:|---:|
+|0|41.04|39.27–45.29|0.075″|0.352″|
+|1|41.06|39.35–45.29|0.075″|0.352″|
+|2|43.03|39.20–45.73|0.130″|0.129″|
+|3|43.10|39.20–45.81|0.118″|0.186″|
+
+The independent integrated catalog orbit for **(612213) 2001 FK185**
+predicts all five positions to within 0.192″. The extra observation for
+each fit is a nearby visit selected for agreement and belongs to another
+seed. These tests do not constitute a withheld independent season.
+Free fits to these short arcs favor hyperbolic states. One would
+incorrectly suggest 86.8 au and a diameter above 500 km. The bound
+screen uses the Arc profile from anchors.py with 1,400 depths between
+28 and 400 au, 35 radial speeds and a local refinement. Reported ranges
+are the approximate coarse support at Δχ² below 9, with the best point
+included. Do not extrapolate these single-season best fits without
+propagating the large distance uncertainty.
+
+For an empirical comparison, `python survey_scramble.py --count 24 --stop 30`
+translates all sources from one local night together by a random vector
+of length 30–180″, uniform in area. Directions and lengths differ by night
+and by trial. The within-night motion, order, brightness and pointing
+density are preserved locally. This estimates accidental matches at fixed
+search settings. No new detections are inferred from shifted trials.

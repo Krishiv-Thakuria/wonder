@@ -7,10 +7,11 @@ from survey_api import ROOT,write
 from survey_download import fields
 from pixels import project
 
-def build():
-    exe=ROOT/'survey_quad.so'
+def build(paired=False):
+    exe=ROOT/('survey_paired.so' if paired else 'survey_quad.so')
+    flags=['-DWITH_PAIR'] if paired else []
     exe.parent.mkdir(exist_ok=True,parents=True)
-    subprocess.run(['c++','-std=c++17','-O3','-shared','-fPIC','survey_quad.cpp','-o',str(exe)],check=True)
+    subprocess.run(['c++',*flags,'-std=c++17','-O3','-shared','-fPIC','survey_quad.cpp','-o',str(exe)],check=True)
     f=ct.CDLL(str(exe.resolve())).quad
     f.argtypes=[ct.c_void_p,ct.c_int,ct.c_char_p,ct.c_void_p,ct.c_double]
     f.restype=ct.c_int
@@ -89,14 +90,14 @@ def search(fn,i,field,exp=None,sub='pairs'):
     (dest/f'{i:04d}.json').write_text(json.dumps(stats))
     print(i,len(raw),len(d),cnt.tolist(),'sec',round(time.monotonic()-start,2),flush=True)
 
-def watch(minutes=0,rough=False):
-    fn=build()
+def watch(minutes=0,rough=False,paired=False):
+    fn=build(paired)
     if rough:exp=None
     else:
         from survey_fields import exposures
         exp=exposures().sort_values('mjd').reset_index(drop=True)
     end=time.time()+minutes*60
-    sub='provisional' if rough else 'pairs'
+    sub='provisional' if rough else ('paired' if paired else 'pairs')
     failed=set()
     while True:
         for i,field in fields():
@@ -112,5 +113,6 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--minutes',type=float,default=0)
     cli.add_argument('--rough',action='store_true')
+    cli.add_argument('--paired',action='store_true')
     a=cli.parse_args()
-    watch(a.minutes,a.rough)
+    watch(a.minutes,a.rough,a.paired)

@@ -1074,3 +1074,59 @@ positions. None predicted another isolated record in a third season.
 These tracks can include chance alignments. Several share the same Rubin
 triple or the same archival visit, and a sparse grid and finite prediction
 tolerances limit completeness.
+
+## Proposed recoveries of eight one-season objects and a control
+
+These six fields reproduce the supported short arcs found in the first
+part of the survey. Download, search, then group detections by designation.
+The group finder takes the nearest catalog prediction within 180 arcsec
+and requires a triple predicting an additional point within 0.6 arcsec.
+Two reports on the same night are allowed. Merge sets with at least three
+common detections. The old orbits are fitted only after this selection.
+
+```sh
+python fetch.py
+python fink_recover.py --download
+python fink_search.py
+python fink_orbits.py
+python fink_recover.py
+```
+
+The 2026 alerts had zero solar-system identifier in the Fink responses.
+This does not establish that nobody else has connected them. The last row
+is an already multi-season control. Each other designation had one season
+in the MPC snapshot. Adding the first new alert to each old fit predicted
+all remaining reports to within 0.316 arcsec. These tests use data selected
+for consistency. They do not measure a survey false positive probability.
+
+The first two time spans are in days. The maximum held error omits every
+new report within 0.4 days of the test point. The predictions are geocentric
+RA and Dec in degrees on 2027 June 1 at 00 UTC. The final column gives the
+formal major-axis error before and after adding the alerts. All errors and
+radial RMS are in arcsec. See the assumptions in the MZ351 section.
+
+| Designation | Earlier span | Joint span | Added nights | RMS | Max held | RA | Dec | Earlier → joint sigma |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|2025 MZ351|28.9|356.1|4|0.098|0.133|252.159937|-15.704558|422.72 → 2.90|
+|2025 MG352|67.1|388.0|3|0.149|0.155|335.777796|-14.809937|9.54 → 4.02|
+|2025 OJ342|69.0|370.1|3|0.153|0.118|315.405786|-18.020213|88.61 → 3.33|
+|2025 MA352|86.9|388.1|3|0.109|0.076|318.487603|-23.713414|26.63 → 2.23|
+|2025 NW188|86.9|384.1|4|0.129|0.084|317.233557|-21.255378|29.93 → 2.91|
+|2025 LM3|108.8|400.0|3|0.188|0.188|324.159617|-13.259282|7.33 → 1.62|
+|2025 LU2|108.8|400.0|3|0.188|0.156|324.999920|-13.156153|5.91 → 1.36|
+|2025 MM348|108.8|400.0|3|0.175|0.146|325.346569|-14.109226|5.13 → 1.61|
+|2025 MV399|2232.9|2569.9|4|0.107|0.157|304.562142|-20.029842|0.19 → 0.13|
+
+### Alert identifiers for independent verification
+
+| Designation | Rubin diaSourceId in time order |
+|---|---|
+|2025 MZ351|170450754789704092, 170503521730298219, 170507921761239504, 170525486278508796|
+|2025 MG352|170635519325634581, 170635527647133714, 170653054461280306, 170653062245908550, 170666286427144436|
+|2025 OJ342|170591507860422878, 170591514839744618, 170635502443561249, 170666261125005342|
+|2025 MA352|170635501334692028, 170635508314013862, 170648686300233996, 170666288473440626, 170666295452762377|
+|2025 NW188|170591529345745039, 170635501712179279, 170635508691501120, 170644242547868130, 170648686353711508|
+|2025 LM3|170591523291267247, 170591530270589177, 170644255254511801, 170648660841332800, 170648667820654687|
+|2025 LU2|170591523311190188, 170591530290512162, 170644255278104735, 170648660848672891, 170648667827994827|
+|2025 MM348|170591523305947294, 170591530285269206, 170644255269191762, 170648667862597647|
+|2025 MV399|170591520819773959, 170631096139514115, 170644228571398750, 170644235550720585, 170666260527841867|

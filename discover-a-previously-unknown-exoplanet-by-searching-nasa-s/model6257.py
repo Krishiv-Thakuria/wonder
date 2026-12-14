@@ -79,7 +79,7 @@ def binned(samples, col):
     return t, project(y), sec, n, w, project, minutes
 
 
-def fit(b, mode, rep, col, group):
+def fit(b, mode, rep, col, group, orbit=None):
     t, y, sec, n, w, project, minutes = b
     rng = np.random.default_rng(625722 + rep)
     mass, R, T = 1.262, 1.31864, 6353.0
@@ -103,6 +103,11 @@ def fit(b, mode, rep, col, group):
         bounds = [(-1.8, 1.8), (-1.8, 1.8), (0, 0.98), (0.20, 0.999), (2.0, 8.0)]
         x0 = [-0.5, 0.25, 0.10, 0.44, 5.6]
 
+    if orbit is not None:
+        assert mode == "neighbor"
+        x0 = x0[:4]
+        bounds = bounds[:4]
+
     def shape(q):
         if mode == "target":
             k = q[3] * 0.01
@@ -121,8 +126,14 @@ def fit(b, mode, rep, col, group):
         else:
             k = q[3]
             impact = np.sqrt(q[2]) * (1 + k)
-            h = q[4]
-            z = np.sqrt(impact**2 + ((1 + k) ** 2 - impact**2) * (2 * grid / h) ** 2)
+            if orbit is not None:
+                z = orbit(impact)
+                h = 2 * np.interp(1 + k, z, grid)
+            else:
+                h = q[4]
+                z = np.sqrt(
+                    impact**2 + ((1 + k) ** 2 - impact**2) * (2 * grid / h) ** 2
+                )
             depth = occult(z, k, 0.4, 0.2) * 1.0e6 * ratio / (1 + ratio)
         return depth, k, impact, h
 

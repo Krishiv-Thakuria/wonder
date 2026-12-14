@@ -603,3 +603,26 @@ Each exposure gets an empirical PSF and local linear background subtraction. Com
 For the quiet subset require absolute PS1 stack scores below 2.5 in g, r and i at the fixed prediction. This drops 2019 August 22 and 2021 September 18. It is a sensitivity check with the same offsets, without applying a quiet-sky selection to each control. An additional 100,000 draws of random offsets independently by night, preserving the within-night pairing, never reached the original sum. These reused local grids cannot give a survey-wide probability.
 
 On 2019 June 8 the two centroids differ by (−0.123, +0.302) arcsec in east and north, with approximate random errors (0.231, 0.220). Expected motion is (−0.348, +0.008). The stationary and moving χ² values are 2.17 and 2.74. This pair alone cannot establish motion. The aggregate supports the association, with some exposures already measured above using Legacy Surveys products. Count each underlying exposure once. No new points from this test were added to the 19-position orbit.
+
+## Extra measurements within 140 days of a seed
+
+Run after fetch.py and tracks.py. The first two commands can reuse earlier pivot seed files made from the same archive. The 4D tree and cube search use independent indexes with the same underlying trajectory approximation.
+
+```sh
+python pivot.py
+python all_fourth.py pivot
+python pivot.py --verify
+python wide_refs.py
+python wide_follow.py
+```
+
+The 165,000 selected low-loss solutions with q > 25 au, inclination < 80° and radius ≥ 35 au produced 1,256 position matches more than 140 days away, identical to the all-seed cube search. The largest separation difference was below 0.000000001 arcsec. A further test used measurements 0.55–140 days from the nearest of the three seed visits. These often fall in an existing season. Of 13,304 orbits with a match, 730 have a match within 1 arcsec. Full gravity fitting retains 388 bound with radius above 28 au and joint RMS below 0.30 arcsec. Of 91 also predicting the extra observations within 0.50 arcsec RMS, 70 contradict other same-visit positions by over 2 arcsec.
+
+The 21 remaining hypotheses all use station T09. One label, H488841, occurs in eight solutions. At the 21 distinct T09 labels the Legacy Surveys fixed source scores range from 4.88 to 334.90, indicating substantial background light. We separately tested the two most interesting links at previously unused Pan-STARRS epochs. For each we requested 48 images, preferring distinct dates and r or i.
+
+| Wide seed | Selection | Usable at prediction | Fixed score | Best score within ±3 formal standard deviations | Control paths as high after optimization |
+|---|---|---:|---:|---:|---:|
+| 160786 | Brightest H proxy, 2.63 | 29 | 1.05 | 1.77 | 140 / 428 |
+| 102448 | Best held-out RMS, 0.143″ | 28 | −0.35 | 1.81 | 202 / 428 |
+
+Neither test confirms the association. In particular the attractive brightness of 160786 depends on the large inferred distance and the assumption that the measured light belongs to a moving object. Its closest other-label Subaru detections disagree with the path by up to 1.42 arcsec.

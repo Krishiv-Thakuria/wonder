@@ -3607,3 +3607,45 @@ python red_follow.py --fetch
 After running the raw search, `python crowded_offsets.py --collect`
 regenerates the comparison data. The compact checks use the stored
 tables and do not need either of the last two commands.
+
+## Six more z blocks
+
+The [next six blocks](measurements/z-next-blocks.csv) yielded 124,639
+quartets and [85 more distinct sets](measurements/z-next-audit.csv).
+Three include fast movers. The other 82 gave 13 central matches in
+28,092 tests versus 13–19 at each offset. Only one of the
+[14 more refits](measurements/z-next-refit.csv) passed. Its
+[six z positions](measurements/z-next-positions.csv) span 127.85
+days, with 0.222 arcsec RMS and a worst withheld error of 0.898
+arcsec. Its distance near the fit epoch is 69.91 au. Two positions
+are flagged and the magnitudes span 1.73. The nominal trajectory
+has no matches in the anonymous archive. A [wider search](measurements/z-next-history.json)
+tested 146 nearby orbital states, with 21 observations in the search
+region and no supporting group. These positions cover only one season.
+
+Across all 24 of 76 completed z blocks, 405 starting visits contain
+143,749 detections. From 446,239 quartets I retained 332 distinct
+sets, seven with fast tracks. The remaining 325 yielded 77 matches
+in 124,075 predictions, compared with 68–84 at displaced positions.
+Of 85 total extension trials, ten passed and nine used distinct sets
+of observations. None has support from another season. The earlier
+18-block comparison is kept separately so that its trial selection
+and control counts stay reproducible.
+
+Run `python survey_api.py` and `python red_extension.py` for the
+additional refits or `python verify_extension.py` for all 19 checks.
+To repeat the full live history search at the same checkpoint,
+run the field 28 pipeline through the same 24 blocks and then
+
+```sh
+python red_blocks.py --freeze
+python crowded_six.py --live --band z
+python fetch.py
+python crowded_history.py --band z
+python red_extension.py --live
+```
+
+The input rows for each visit are assigned as a unit. To resume,
+retain completed files under `epoch/blocks28`. The remaining 52 z
+blocks and the other 51 ranked Galactic fields are open. None of the
+associations reported here has been submitted to the Minor Planet Center.

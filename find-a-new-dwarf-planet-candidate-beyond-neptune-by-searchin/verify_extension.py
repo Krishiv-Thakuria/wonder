@@ -20,7 +20,8 @@ tests=[
     ('crowded_six.py --band z','trials 71'),
     ('crowded_neighbors.py','anchors 71'),
     ('crowded_offsets.py','band z trials 568'),
-    ('red_follow.py','combined 7 flagged 3')
+    ('red_follow.py','combined 7 flagged 3'),
+    ('red_extension.py','new trials 14 added sets 1')
 ]
 
 

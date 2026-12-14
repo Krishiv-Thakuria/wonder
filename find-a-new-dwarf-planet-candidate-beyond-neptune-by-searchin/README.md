@@ -723,3 +723,14 @@ Look for extra positions within 5 arcsec of each trajectory and between 0.55 and
 These are proposed associations within a filtered sample. A short-gap prediction can look accurate even if an entire season of positions belongs to another source. For the last step, sort the measurements and split seasons at gaps greater than 140 days. Require three seasons and four remaining positions to attempt each omitted-season fit. Initialize from the original triplet, fit only the remaining observations and score all missing positions. Selection and initialization already used the observations, making this a consistency test.
 
 All 186 cases have three seasons and all 558 refits completed. Just seven individual omissions gave RMS below 0.50 arcsec. **No hypothesis predicted every omitted season within 1 arcsec.** Even the best worst-season RMS was 77.17 arcsec for the two-short sample and 234.93 arcsec for the three-short sample. Formal major axes often run to thousands of arcseconds after discarding an endpoint. The reduced orbits are very poorly constrained. The test leaves these associations unverified. Some real objects could also fail it.
+
+### How reliable is an omitted-season test?
+
+Run `python control_seasons.py` after mixed_control.py. First use only each relabelled control triplet. Then add every remote observation matched to that triplet and repeat. The second run uses only the subset actually linked by the pipeline.
+
+| Object | Three-visit fits, range of worst-season RMS | Seasons after extension | Extended fits, range of worst-season RMS |
+|---|---:|---:|---:|
+| 2017 HT119 | 555.4–892.6″ | 7 | 0.245–0.324″ |
+| 2022 TW58 | 53.6–3476.5″ | 4 | 1.400–3.631″ |
+
+All ten real control triplets fail the one-arcsecond test somewhere. Adding the matched observations greatly improves predictions, and all omitted-season fits then have positive semimajor axis and radius above 28 au. Yet even the extended TW58 solutions miss at least one season by over 1 arcsec. Two seasons left after an omission can be insufficient to constrain range and range rate. Never use a large absolute miss as the sole reason to reject a sparse candidate. Look for additional seasons and compare the miss with realistic uncertainty.

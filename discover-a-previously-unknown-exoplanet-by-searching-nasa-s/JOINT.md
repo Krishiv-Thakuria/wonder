@@ -29,3 +29,22 @@ python joint_report.py 0 120
 python jointcheck.py 0 120
 python jointwaves.py checks120.csv
 ```
+
+## Two timing aliases toward TIC 187463816
+
+The two peaks in the first group line up with two eclipse sequences if their identities are swapped between the earlier and later seasons. I posted this prediction before viewing the intervening sector 38. I specified a shared period of 13.02183 days with centers at BTJD 1603.865 and 1607.49. Their unequal spacing is compatible with an eccentric binary.
+
+* [Original six sectors](paired.txt) give 11 usable events per sequence. Corrected depths are 172 ± 35 and 172 ± 31 ppm. The aperture centroid components of lost light are 3.98 ± 0.82 and 4.16 ± 1.16 milliarcseconds west, with north components consistent with zero. A joint timing fit gives 13.021814 days. Allowing the sequences their own periods near this value hardly changes the fit.
+* [Separate sector 38](west.txt) has two usable events in the second sequence at 211 and 190 ppm in detrended photometry and 266 and 192 ppm in aperture photometry. At the competing 13.003-day prediction the same sector returns −24 and 26 ppm in detrended data. The first shared-period sequence has just one usable event at 27 ppm detrended and 164 ppm in aperture data. The competing 13.041-day timing has no usable window.
+* Dividing centroid shift by fractional depth suggests an origin about 24″ west. Gaia DR3 sources 5879436737867959680 and 5879436742203037312 lie about 26″ west and 0.7″ and 3.8″ north respectively. There are hundreds of sources near this field. This crude position estimate cannot identify the exact source.
+
+These data favor a displaced eclipsing binary. The shared period is a hypothesis, and the intermediate test covers few events. I would exclude both peaks as planet leads.
+
+```sh
+python products.py westproducts.txt
+python paired.py
+python westcheck.py
+python gaia_west.py
+```
+
+The last command queries the Gaia DR3 public archive. Use a clean folder without duplicate copies of the six products.

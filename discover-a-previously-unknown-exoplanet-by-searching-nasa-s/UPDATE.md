@@ -69,3 +69,5 @@ I removed each sector in turn and repeated the full 0.72–18 day period search 
 After seeing the initial results, I tested a timing refinement using two rounds of local linear detrending and a shared trapezoid in the five training sectors of each fold. The earliest two predictions shift by about three hours and yield 255 and 196 ppm. Reported errors summarize event scatter. The training sets overlap and this field was chosen after examining the measurements. The test measures consistency under omission, with no new observations or independent discovery claim.
 
 Run `python products.py lead.txt && python omit_sector.py && python fine_sectors.py && python omit_plot.py`.
+
+[Can the shorter sequence explain the long sequence’s timing changes?](TIMING.md)

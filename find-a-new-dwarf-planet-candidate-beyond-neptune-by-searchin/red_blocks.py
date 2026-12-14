@@ -41,7 +41,12 @@ def run(live,freeze):
     if live and not freeze:
         v=harvest().set_index('block').loc[a.block]
         assert (v.values==a.set_index('block').values).all()
+    visits=pd.read_csv('measurements/z-visits.csv')
+    assert (visits.block==(visits.rows.cumsum()-visits.rows)//6000*6000).all()
+    blocks={int(x[6:]) for x in a.block}
+    group=visits[visits.block.isin(blocks)]
     print('blocks',len(a),'out of 76')
+    print('starting visits',len(group),'rows',int(group.rows.sum()),'of',int(visits.rows.sum()))
     print(a.drop(columns=['block']).sum().to_dict())
     ids=None
     if live or freeze:

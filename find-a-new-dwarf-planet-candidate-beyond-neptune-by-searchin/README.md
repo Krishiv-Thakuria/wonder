@@ -3500,7 +3500,9 @@ python galactic_case.py --frozen --itf
 I used z-band detections to construct initial paths, then allowed all
 available filters when testing other nights. Of 455,390 selected rows
 on 177 nights in field 28, the [first 18 completed blocks](measurements/z-blocks.csv)
-own 108,000 possible starting rows. The blocks were scheduled by
+own [300 starting visits](measurements/z-visits.csv) containing
+108,692 detections. Each entire visit belongs to the block containing
+its first row. The blocks were scheduled by
 estimated workload. They are a nonrandom subset of 76 blocks.
 The search used the rest of the field for later positions.
 
@@ -3552,3 +3554,98 @@ to select the saved blocks, followed by
 `python red_blocks.py --freeze` writes a new snapshot under the work
 directory once all completed blocks have been audited.
 `python crowded_neighbors.py --fetch` repeats the live catalog query.
+
+## Do accidental matches survive gravitational fitting?
+
+I kept the same seeds, exposure times and filter limits from the
+completed gri search and first 18 z blocks. I excluded known and
+fast paths before making [the comparison](measurements/comparison-hits.csv).
+For each of eight displacements on the 15 arcsec grid I subtracted
+the displacement in the same tangent plane from each matching
+[observation](measurements/comparison-six.csv). I then repeated
+the full fit and omitted-night checks on those synthetic positions.
+With multiple matches I tested each separately and the group together.
+
+| Search | Fit attempts across all offsets including zero | Distinct passing sets at zero | Counts at eight displaced locations |
+| --- | ---: | ---: | --- |
+| gri | 265 | 5 | 4, 2, 3, 1, 4, 6, 3, 1 |
+| z | 568 | 8 | 12, 5, 5, 6, 8, 11, 8, 8 |
+
+All 103 zero-offset trials reproduce the original fit RMS and
+decisions. The [833 fit results](measurements/comparison-refit.csv)
+count several combinations on the same path. The z controls average
+7.875 distinct passing sets. Five controls produced at least as many
+as the real data. The best z fit at 0.062 arcsec is tighter than the
+best in any of the eight comparisons. The small number of overlapping
+controls limits any significance estimate.
+
+To check that fit for further support I also searched the public
+catalog without requiring a single detection or the original quality
+cuts. I allowed objects spanning less than half a day and corrected
+the start times of matched singletons to mid-exposure. Of
+[498 predictions on 57 other dates](measurements/red-180-dates.csv)
+and [3,581 nearby objects](measurements/red-180-objects.csv), 695
+entries had compatible dates. Only one was within 1.5 arcsec. That
+was the already tested flagged source 106804_309525 at 0.558 arcsec.
+Combining it with the other six puts three flagged measurements in
+the seven-point fit and misses one withheld night by 1.096 arcsec.
+The 57 dates are in or near the original season. This provides no
+new independent confirmation or reliable size estimate.
+
+Replay the two comparisons. The optional refit repeats all 833
+solutions from the stored measurements. The fetch option repeats
+the live query with local survey metadata.
+
+```sh
+python survey_api.py
+python crowded_offsets.py
+python red_follow.py
+python crowded_offsets.py --refit
+python red_follow.py --fetch
+```
+
+After running the raw search, `python crowded_offsets.py --collect`
+regenerates the comparison data. The compact checks use the stored
+tables and do not need either of the last two commands.
+
+## Six more z blocks
+
+The [next six blocks](measurements/z-next-blocks.csv) yielded 124,639
+quartets and [85 more distinct sets](measurements/z-next-audit.csv).
+Three include fast movers. The other 82 gave 13 central matches in
+28,092 tests versus 13–19 at each offset. Only one of the
+[14 more refits](measurements/z-next-refit.csv) passed. Its
+[six z positions](measurements/z-next-positions.csv) span 127.85
+days, with 0.222 arcsec RMS and a worst withheld error of 0.898
+arcsec. Its distance near the fit epoch is 69.91 au. Two positions
+are flagged and the magnitudes span 1.73. The nominal trajectory
+has no matches in the anonymous archive. A [wider search](measurements/z-next-history.json)
+tested 146 nearby orbital states, with 21 observations in the search
+region and no supporting group. These positions cover only one season.
+
+Across all 24 of 76 completed z blocks, 405 starting visits contain
+143,749 detections. From 446,239 quartets I retained 332 distinct
+sets, seven with fast tracks. The remaining 325 yielded 77 matches
+in 124,075 predictions, compared with 68–84 at displaced positions.
+Of 85 total extension trials, ten passed and nine used distinct sets
+of observations. None has support from another season. The earlier
+18-block comparison is kept separately so that its trial selection
+and control counts stay reproducible.
+
+Run `python survey_api.py` and `python red_extension.py` for the
+additional refits or `python verify_extension.py` for all 19 checks.
+To repeat the full live history search at the same checkpoint,
+run the field 28 pipeline through the same 24 blocks and then
+
+```sh
+python red_blocks.py --freeze
+python crowded_six.py --live --band z
+python fetch.py
+python crowded_history.py --band z
+python red_extension.py --live
+```
+
+The input rows for each visit are assigned as a unit. To resume,
+retain completed files under `epoch/blocks28`. The remaining 52 z
+blocks and the other 51 ranked Galactic fields are open. None of the
+associations reported here has been submitted to the Minor Planet Center.

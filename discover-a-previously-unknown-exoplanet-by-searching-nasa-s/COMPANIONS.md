@@ -70,3 +70,24 @@ The first signal weakens relative to the recent 117 ppm estimate. The second is 
 python early_hosts.py 229455001 219857012 236817690
 python earlier_test.py 229455001 219857012 236817690
 ```
+
+## All 93 hosts
+
+The [full ranking](companions93.csv) retains 441 dip trials and 427 brightening trials. Of those, 322 and 305 respectively had usable events in the last sector. Seventeen dimmings and six brightenings scored at least two there. When requiring two or more usable events, ten of 166 dimmings score at least two and ten score below minus two. This symmetry is a warning about the apparent excess.
+
+I tested **all** 23 qualifying predictions using 347 earlier files from those 20 stars. I held the periods, epochs and durations fixed. [None](held93.csv) reached a score of two again. The historical test includes previously checked predictions, so the counts overlap earlier reports.
+
+| Sign | Periods | Earlier windows | Highest score | Median score |
+|---|---:|---:|---:|---:|
+| Dimming |17|654|1.83|−0.53|
+| Brightening |6|324|0.68|−0.05|
+
+TIC 159418353 at 2.54659 days led the recent ranking with a reserved-sector score of 5.83 over four events. Its 110 older windows give a mean of 0.02 ppm. TIC 317597583 had two recent periods at 1.525 and 5.264 days, both with reserved scores above 2.8. Their historical scores are 1.41 and −0.83. Long extrapolation can lose real signals with imperfect periods. These results test the predictions as recorded.
+
+```sh
+python companions.py additional.tsv 93
+python companion_report.py 93
+python held93.py
+```
+
+The last command only needs the committed trial table and file list. It retrieves the earlier observations and can run separately.

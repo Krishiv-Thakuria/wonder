@@ -6,6 +6,7 @@
 |---|---|---|
 | [TOI-4298](UPDATE.md) | Twelve separate dips spaced 9.995 days apart across six TESS sectors | [Neighboring binary](BLEND.md), [overlap](OVERLAP.md), previous reports of the period and sensitivity to timing retuning |
 | [TIC 160191930](TIC160.md) | 9.09-day dips on ten additional dates in aperture photometry | Short duration, source position and competing periods |
+| [Kepler-484](K484.md) | Seven usable dips with quadratic baselines after excluding overlaps | Baseline sensitivity, selection effects and independent confirmation |
 | [Kepler-271](K271.md) | Independent extraction at 4.09018 days from 187 windows | Survey-wide significance and novelty |
 | [Kepler-334](K334.md) | Minute exposures resolve a brief dip every 3.14587 days | Near-limb geometry, possible false positives and survey-wide significance |
 | [Kepler-378](KEPLER.md) | 26 of 28 windows dim near a 41-day prediction | Previously rejected automated detection |

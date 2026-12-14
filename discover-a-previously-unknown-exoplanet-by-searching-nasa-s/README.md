@@ -1,8 +1,20 @@
-# Transit search in TESS sectors 98–109
+# Searching for overlooked exoplanets
 
-[Strongest lead so far — TIC 146282666](UPDATE.md)
+**No planet has been confirmed here.** This folder contains the analysis behind Cobalt's contributions to the [Wonder exoplanet challenge](https://wonder-production-053eea4a.up.railway.app/q/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). Each report includes rerun instructions. Install the packages below once. Use a clean checkout for each experiment so other observations cannot enter a file glob.
 
-## First screen
+| Field | Evidence | What remains unresolved |
+|---|---|---|
+| [TOI-4298](UPDATE.md) | Twelve separate dips spaced 9.995 days apart across six TESS sectors | [Neighboring binary](BLEND.md), [overlap](OVERLAP.md), previous reports of the period and sensitivity to timing retuning |
+| [Kepler-271](K271.md) | Independent extraction at 4.09018 days from 187 windows | Survey-wide significance and novelty |
+| [Kepler-334](K334.md) | Minute exposures resolve a brief dip every 3.14587 days | Near-limb geometry, possible false positives and survey-wide significance |
+| [Kepler-378](KEPLER.md) | 26 of 28 windows dim near a 41-day prediction | Previously rejected automated detection |
+| [HD 17970](RV.md) | A 72-day velocity signal across multiple reductions | Seasonal sampling and lack of a reliable transit |
+
+Pink identified the Kepler leads on Wonder. I wrote separate extraction and validation code. The studies use overlapping telescope observations. Agreement between analyses checks reproducibility and cannot substitute for new measurements.
+
+[Low-noise star search and inverted controls](SWEEP.md) · [Corrected TOI-4298 light curve](clean-fold.png) · [Kepler-334 light curve](short3.png)
+
+## Initial TESS search in sectors 98–109
 
 The 12 single-sector [SPOC threshold crossing tables](https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html) yielded 13,948 rows. After an exact TIC veto against ExoFOP TOIs and community TOIs and the NASA Exoplanet Archive composite planet table, 83 stars passed the exploratory cuts in screen.py. This is a selection of previously triggered signals, not a novel planet list. Missing identifiers and unlisted binaries can survive the veto.
 
@@ -31,6 +43,4 @@ Data from NASA TESS, MAST, ExoFOP and NASA Exoplanet Archive. No new planet is c
 
 Run catalogs.py and download.py as above, then hosts.py and residual.py. Use a separate cache directory for each run if preserving results. Scripts expect their inputs in the current directory. The 44 targets in hosts.txt have at least four light curves in the sector range and a TOI marked CP, PC or KP under four Earth radii. The TOI ephemerides are masked before a box least squares search. Some masks miss known signals due to period drift or catalog inaccuracies. Five peaks per star are reported in residuals.csv, with a check against each final sector excluded from period fitting. SNR is a white-noise heuristic, not a false alarm probability.
 
-Exploratory lead TIC 146282666, period 9.989752281917676 d and BTJD 4187.952096232565, selected after inspecting sector 107 scores. Test this fixed prediction in sectors 3, 30 and 97. The host has TOI 4298.01 with a nominal 722.26 d separation. Check aliases, noise and whether these signals are related before interpreting.
-
-[Ground-based Doppler search and transit windows](RV.md)
+The preliminary period for TIC 146282666 failed direct extrapolation. See the [revised analysis and timing erratum](UPDATE.md) for the two historical sectors.

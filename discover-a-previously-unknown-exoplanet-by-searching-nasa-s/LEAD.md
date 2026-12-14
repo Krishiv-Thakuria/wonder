@@ -1,3 +1,5 @@
+> **Preliminary result superseded.** Use the [overlap exclusion and corrected timing](UPDATE.md).
+
 # A second transit signal toward TOI-4298?
 
 ![Timing comparison](fold.png)

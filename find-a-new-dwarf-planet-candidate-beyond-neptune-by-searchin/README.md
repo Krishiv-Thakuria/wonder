@@ -9,6 +9,24 @@ Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
 
+## Additional searches and image evidence
+
+The follow-up proposes second seasons for nine designated objects and
+[earlier matches for three of them](#three-archival-associations-extending-designated-arcs-by-years).
+For **2025 MA352**, 21 of 24 nights favor the predicted direction of
+motion. For **2025 MG352**, a weaker peak near the expected speed is
+also consistent with a stationary source.
+
+![Mean response to different motion speeds for MA352 and MG352](measurements/speed.svg)
+
+* [Audit 140 measurements offline](#inspect-the-published-measurements)
+  with `python3 verify_ps1.py`. Run `python3 plot_ps1.py` to draw the chart.
+* [Check motion](#does-the-source-move-within-each-night) and
+  [propagate orbital uncertainty](#sensitivity-to-orbital-uncertainty).
+* [Search MegaCam images directly](#blind-two-night-search-in-megacam-images),
+  [test three-season Rubin links](#full-rubin-field-sample-and-three-season-tests)
+  or [inspect the distant search](#results-at-1402000-au-in-real-isolated-observations).
+
 ## Run
 
 Use Python 3.14, a C++17 compiler, curl and gzip. From this folder run the commands below. The downloads are public. No account is required.
@@ -1685,3 +1703,33 @@ Pairs give the endpoints, displacement and both orders. The static
 column is restricted to pairs that survive the entire speed test.
 Speed tables give the mean response versus factor for all pairs,
 same-filter pairs and separations of at least 0.5″ and 1″.
+
+## Sensitivity to orbital uncertainty
+
+After the 140 cutouts are available, use `python ps1_uncertainty.py`.
+The two projection tables store the 2 × 6 sky derivative in arcseconds
+multiplied by the Cholesky factor of the fitted state covariance. Each
+row lists the six east coefficients followed by the six north coefficients.
+To regenerate them from the three-season solutions, add `--export`.
+For 16 test states per object the largest difference between the linear
+prediction and a new gravitational integration was under 0.00009″.
+
+Draw 2,048 standard normal six-vectors using seed 4242. For a given draw,
+use **the same vector for every epoch** to preserve the correlations.
+Repeat both endpoint orders and each translated control. Report each
+draw's mean forward minus reversed response with at least 80% of nights
+valid. For the averaged control test, require 80% of draws per night and
+80% of nights per path. The zero-perturbation check is separate.
+
+| Object | Positive draws | Middle 95% of differences | Mean across draws and nights | Controls at least as high |
+|---|---:|---:|---:|---:|
+|2025 MA352|1,984/2,048|−0.025 to 0.802|0.565|0/188|
+|2025 MG352|2,046/2,048|0.067 to 0.245|0.184|11/212|
+
+These draws reuse the same pixels. The fraction with a positive difference
+measures sensitivity to orbit perturbations only. It cannot be interpreted
+as the probability that a source is real. MG352 illustrates this limitation.
+A small positive difference is stable under its narrower orbit errors, but
+eleven nearby paths show at least as much improvement. For MA352 some
+plausible orbits lose the motion signal, yet the averaged response remains
+stronger than all eligible comparison paths.

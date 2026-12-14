@@ -814,3 +814,38 @@ For north21 at 241.345°, −5.465° we measured 225,725 peaks in 494,332,527 pi
 Use only the two three-exposure visits to propose paths. Veto sources within 0.45 arcsec of any peak from the other visit, apply width and signal cuts and pair endpoints at 0.25–8 arcsec/hour. Test the apparent rate against the projected observatory motion and a loose escape-speed envelope. Require a middle peak within 0.42 arcsec and fit a weighted straight line to the three positions. Then use the independent nightly rates to propose two-night fits with the short-arc range profiler. The extra nights do not enter any of these cuts.
 
 For the first six exposures, 136,520 peaks became 14,546 compact transients. We considered 12,444 endpoint pairs, of which 1,076 passed the projected velocity test. Thirteen had a middle peak. Two triples on the first night and five on the second passed the line and magnitude cuts. No pair linked across the five-day gap. In particular, passing a permissive rate cut does not establish a bound orbit. Faint sources, close star crossings, edge losses and poorly sampled motion can all fail this test.
+
+## Digital tracking, reversed motion and injected sources
+
+After field_download.py and blind_catalog.py, run
+
+```sh
+python shift_map.py north21
+python shift_search.py north21
+python shift_check.py north21
+python shift_inject.py north21
+```
+
+No source position or orbit is supplied to the search. The last command is a separate sensitivity test. Repeat with west14 or east14 for the other two areas. The maps take about 65–72 MB per exposure. The C++ search library is built on demand. Keep maps for just one field at a time on a small disk. The score maps can always be regenerated from the cutouts.
+
+* The image response is a difference of two Gaussians with widths equal to 1 and 3.8 times the fitted stellar width. Normalize by the robust scatter, mask defective regions and interpolate onto a 0.24 arcsec grid. The code checks inverse coordinate interpolation against direct evaluations.
+* Seed endpoints are peaks above 3.5 scale units in any one exposure on each of two nights. A static template from the other visit is used to remove fixed objects. Search rate and direction relative to the projected velocity of the telescope. Include sub-night changes in observatory position. Sample all six images on a trial path. Require five available samples, four above two, a minimum sum on each visit and a clipped sum divided by the square root of the sample count of at least nine. These are ranking scores. They have **no Gaussian significance interpretation**.
+* Group near-identical paths, screen distances via the minimum speed connecting the endpoint directions, then require a compact peak in the aligned samples on each night. Reverse the motion and observer curvature as an artifact control. This control can be asymmetric in real data.
+* Only after these cuts, try 11 inverse ranges in the permitted interval and evaluate additional exposures. This is a search over correlated trials. The check criterion for north21 is a score above two on at least two of the four extra nights at the best combined score. The output also gives the median over range. For the two 2014 fields the extra exposures belong to just one additional night.
+
+For north21, 618,912,055 endpoint combinations gave 42,110,447 inside the rate envelope, 6,198 over the score cut and 4,970 distinct trials. Of these 3,250 passed the distance check and 704 passed the shape, signal and flux tests. The corresponding reversed counts were 9,902 distinct, 6,490 with admissible distance and 1,502 after shape cuts. Many paths lie along narrow bands of declination. No forward trial had two check nights above two. One reversed track did. Detector artifacts and missing coverage dominate the raw counts. This is a negative result for this selection.
+
+### Sensitivity on the same sky
+
+In memory, plant 1,200 artificial movers in the detector images **before** spatial filtering and registration. Use the same astrometric calibration. Simulate circular prograde motion with inclination directions up to 50° from the local ecliptic tangent, including observer parallax and light time. Draw starting points uniformly conditional on all positions falling inside the square. No exclusions for chips, masks or stars. The sources are noise-free Gaussian additions with the measured width and an approximate G-like zero point for each detector. The experiment omits trailing, color terms, variability, additional photon noise and non-Gaussian wings. It measures sensitivity to these specific implants only. A recovery must agree within 0.60 arcsec at both endpoints.
+
+| G proxy | Planted | Recovered after checks | Clear subset | Recovered in clear subset |
+|---:|---:|---:|---:|---:|
+| 22.5 | 200 | 101 | 99 | 74 |
+| 23.5 | 200 | 105 | 98 | 82 |
+| 24.0 | 200 | 89 | 101 | 77 |
+| 24.5 | 200 | 105 | 109 | 92 |
+| 25.0 | 200 | 98 | 115 | 87 |
+| 25.5 | 200 | 9 | 100 | 8 |
+
+Here clear means valid original samples within 2.5 scale units of zero on all six training images. Across the entire footprint 568 of 1,200 matched an initial trial, 512 passed shape tests and 507 passed the check. The final counts at 40, 65, 100, 160 and 260 au were 105, 93, 107, 102 and 100 respectively out of 240 each. Distances and apparent magnitudes were varied independently. These artificial objects are unrelated to any candidate discovery.

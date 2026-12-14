@@ -29,3 +29,20 @@ Run from this folder after installing the README dependencies. The control scrip
 5. Flag only if at least six windows occur across at least three sectors, the weaker held score is at least three, any single sector can be removed while retaining at least two, and the fraction of simulated maxima reaching the observed score is at most 0.05 with a plus-one correction. The primary rule applies only to the top prediction of each sign per field. Additional peaks can qualify only against the broader comparison. Report both comparisons, including failures.
 
 These are screening diagnostics. They assume that shifting time preserves a useful comparison to nuisance signals. They do not account for every form of coherent astrophysical variability, undetected blends or repeated choices among earlier searches. Every survivor still needs independent follow-up.
+
+## Fixed sample for the new search
+
+The catalog and manifests yielded 218 eligible fields comprising 5,805 two-minute files. We selected the first 60 according to the rule above. The [frozen sample](sample109.csv) contains 1,228 training and 612 test files. All 1,840 names are distinct, with no files in the preceding light curve downloads. Each system has 10 to 44 files. Fourteen have more than one reported small planet or candidate. The observations span sectors 1 to 102, with different coverage by target. An absence from the preceding downloads does not imply that other researchers have never studied those sectors.
+
+Rebuild the sample with live catalogs using the commands below in a separate checkout. A manifest request can time out. Run files109.py again to retry missing sectors. The two-minute names are parsed as text. No downloaded command is run.
+
+    python catalogs.py
+    python files109.py
+    python choose109.py
+
+To run the locked search, use the committed sample. Repeat the training fetch if any files are missing. The compact extraction retains only valid times, corrected and raw measurements and hashes. The scan runs on any complete fields and resumes as more become available. Real test data are reserved until training predictions are published.
+
+    c++ -std=c++17 -O3 phase109.cpp -o phase109
+    python test109.py
+    python compact109.py train
+    python scan109.py

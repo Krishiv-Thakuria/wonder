@@ -5,12 +5,12 @@ from pathlib import Path
 from measure import write
 
 
-def tic():
-    path = Path("cone1438.json")
+def tic(tic_id=229650439, ra=280.923772, dec=74.93784, depth=107e-6, tag="1438"):
+    path = Path(f"cone{tag}.json")
     if not path.exists():
         payload = {
             "service": "Mast.Catalogs.Tic.Cone",
-            "params": {"ra": 280.923772, "dec": 74.93784, "radius": 0.035},
+            "params": {"ra": ra, "dec": dec, "radius": 0.035},
             "format": "json",
             "pagesize": 300,
             "page": 1,
@@ -24,7 +24,7 @@ def tic():
         assert "data" in r.json()
         path.write_bytes(r.content)
     rows = json.loads(path.read_text())["data"]
-    v = next(q for q in rows if int(q["ID"]) == 229650439)
+    v = next(q for q in rows if int(q["ID"]) == tic_id)
     out = []
     for q in rows:
         if q["Tmag"] is None:
@@ -41,11 +41,11 @@ def tic():
                 separation=np.hypot(x, y),
                 tmag=q["Tmag"],
                 flux_ratio=ratio,
-                required_loss=107e-6 / ratio,
+                required_loss=depth / ratio,
             )
         )
     out.sort(key=lambda q: q["separation"])
-    write("neighbors1438.csv", out)
+    write(f"neighbors{tag}.csv", out)
     print(
         "TIC",
         len(out),
@@ -61,10 +61,10 @@ def tic():
     )
 
 
-def gaia():
+def gaia(target=("TOI1438", 280.923772, 74.93784)):
     for name, x, y in [
         ("control", 207.453977, -63.504977),
-        ("TOI1438", 280.923772, 74.93784),
+        target,
     ]:
         r = requests.get(
             "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
@@ -89,9 +89,9 @@ def gaia():
         )
 
 
-def cheops():
+def cheops(target=("TOI1438", 280.9238, 74.9376)):
     url = "https://cheops-webapp-pg.obsuksprd2.unige.ch/search"
-    for name, x, y in [("HD209458", 330.795, 18.884), ("TOI1438", 280.9238, 74.9376)]:
+    for name, x, y in [("HD209458", 330.795, 18.884), target]:
         r = requests.get(
             url,
             params={

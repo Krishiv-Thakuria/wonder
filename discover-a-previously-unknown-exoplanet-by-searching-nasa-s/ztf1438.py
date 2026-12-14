@@ -25,14 +25,14 @@ def read(path, url, params):
     return list(csv.DictReader(f.open()))
 
 
-def prepare():
+def prepare(tag="1438"):
     a = read(
-        "exp1438.csv",
+        f"exp{tag}.csv",
         "https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci",
         dict(POS=f"{ra},{dec}", ct="csv"),
     )
     z = read(
-        "ztf1438.csv",
+        f"ztf{tag}.csv",
         "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves",
         dict(POS=f"CIRCLE {ra} {dec} 0.00042", FORMAT="csv"),
     )
@@ -82,7 +82,7 @@ def summarize(a):
             )
 
 
-def pairs(a):
+def pairs(a, inner=42, outer=135, both=False):
     good = [
         v
         for v in a
@@ -90,14 +90,18 @@ def pairs(a):
         and float(v["seeing"]) < 3.5
         and float(v["maglimit"]) > 19.5
     ]
-    central = [v for v in good if abs(v["dt"]) <= 42]
+    central = [
+        v
+        for v in good
+        if abs(v["dt"]) <= inner and (not both or abs(v["old"]) <= inner)
+    ]
     used = set()
     for v in sorted(central, key=lambda v: abs(v["dt"])):
         b = [
             w
             for w in good
-            if abs(w["dt"]) > 135
-            and abs(w["old"]) > 135
+            if abs(w["dt"]) > outer
+            and abs(w["old"]) > outer
             and w["filefracday"] not in used
             and all(v[k] == w[k] for k in ("filtercode", "field", "rcid"))
         ]

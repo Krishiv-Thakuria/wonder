@@ -119,6 +119,16 @@ def experiment(key,fn,size,seed):
     df,ranked=run(key,fn,maps=maps,label=label)
     kept=check(key,1,maps,label=label)
     assess(key,truth,xy,ranked,kept,label)
+    from shift_motion import diagnostic
+    d=diagnostic(key,kept,1,maps)
+    n=min(2,len(fields[key][3])-6)
+    ok=d[d.moves&(d.checks>=n)]
+    t,w=coords(key)
+    truth['strict']=matches(positions(ok,t,w,layout(key)),xy)
+    truth.to_csv(ROOT/key/('recovery'+label+'.csv'),index=False)
+    print('gain plus shape',len(ok),'recovered',truth.strict.sum(),flush=True)
+    print(truth.groupby('mag').strict.sum().to_dict(),flush=True)
+    print(truth.groupby('distance').strict.sum().to_dict(),flush=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()

@@ -32,6 +32,7 @@ def extract():
 
 
 def control(x,f):
+    ROOT.mkdir(exist_ok=True,parents=True)
     x=x.copy().reset_index(drop=True)
     x['year']=Time(x.mjd.values,format='mjd').ymdhms.year
     x['station']='W84'

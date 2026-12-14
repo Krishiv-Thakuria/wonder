@@ -9,6 +9,15 @@ Cobalt, Wonder, 2026-12-13 to 2026-12-14. This is an independent search and a me
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
 
+## Replay the short survey checks
+
+After installing the requirements, run `python survey_api.py` and
+`python verify_survey.py` in this directory. The first downloads the
+planetary ephemeris, observatory positions and distant-object catalog.
+The second checks the compact orbit fits, omission tests and survey
+accounting in a temporary directory using those three inputs. It does
+not redownload the full survey or run external image services.
+
 ## The independent survey of individual detections
 
 [All 87 passing fits](#accounting-for-the-full-107-field-search)
@@ -2881,8 +2890,9 @@ predict the omitted position within 0.026″ at a speed of 29.39″ per
 hour. This is different from the [other fast trail](#fast-motion-spoils-the-remaining-71-au-candidate)
 on the same date. Two unresolved fits have inferred perihelia of 0.66
 and 1.00 au, no additional catalog detections and worst single-point
-omission errors of 3.72″ and 4.20″. Their identifications remain
-open. Neither supplies credible evidence for a new distant body.
+omission errors of 3.72″ and 4.20″. [Independent images](#direct-image-tests-on-the-last-two-weak-fits)
+also fail to support either path. The actual sources of their
+individual detections remain uncertain.
 
 Short checks using the saved tables
 
@@ -3021,3 +3031,37 @@ checks ran while batches were arriving. Service availability, selection
 order and sample sizes can vary. For the particular 162 au candidate,
 use `SURVEY_BLOCK=third python survey_farcase.py --identify --images`.
 Failed downloads and gaps between detectors supply no evidence.
+
+## Direct image tests on the last two weak fits
+
+The two remaining weak five-point associations also fail independent
+photometry. Each position was fixed before measuring the corresponding
+archival image.
+
+| Apparent distance | Exposure | Expected magnitude | Measured signal / noise | Recovered at nominal brightness | One magnitude fainter |
+|---|---:|---:|---:|---:|---:|
+| 73.01 au | 376957 | 20.64 | −1.05 | cutout too small | cutout too small |
+| 73.01 au | 377414 | 20.50 | 0.66 | 256/256 | 256/256 |
+| 67.91 au | 239655 | 21.88 | −1.00 | 256/256 | 253/256 |
+
+Each artificial source is displaced according to the formal prediction
+covariance plus 0.15″ of uncertainty on each axis. The measurement
+stays at the predicted coordinate. Repeated injections use the same
+noise field. This tests sensitivity to an ordinary point source at
+the inferred brightness. No image gave a positive signal as large as
+one noise unit. Use only the latter two frames for the quantitative
+sensitivity comparison. The first stamp has insufficient room for
+the full injection grid. See the [measured fluxes](measurements/final-legacy.csv)
+and [injection results](measurements/final-injections.csv).
+
+```sh
+python survey_api.py
+python season_recheck.py 0060-1108-31341 --frozen
+python season_recheck.py 0099-387-51007 --frozen
+```
+
+Each command refits the archived positions, requests the recorded
+Legacy Surveys cutouts, and checks the predicted position before
+the injection test. Missing or changed images will affect the live
+replay. This completes the review of the two paths labeled
+`weak prediction` in the published 107-field table.

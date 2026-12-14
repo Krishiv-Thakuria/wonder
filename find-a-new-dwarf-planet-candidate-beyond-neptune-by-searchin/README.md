@@ -2706,3 +2706,50 @@ tries each point more than nine minutes away at a projected speed
 between 6 and 100 arcsec/hour. Successive linear fits use radii of
 0.75″, 0.55″ and 0.45″. The reported fit uses the largest group with
 one position per timestamp. Network failures carry no evidentiary weight.
+
+## Expanded search for extensions of known orbits
+
+Across 107 fields the search found 52 proposed positions outside the
+published time spans of 28 objects by at least 90 days. The [full
+table](measurements/extension107.csv) includes weak one-night associations.
+The [summary](measurements/extension107-summary.csv) records their
+uncertainties. No position matches a W84 entry in the anonymous file to
+within both two seconds and 1.25″.
+
+**Eight objects have the strongest evidence.** The original orbit alone
+has a match within 0.4″ on at least two nights in the common footprint.
+For each object, none of 16,384 translated paths yielded as many matches
+on as many nights. The translations use the same exposures and angular
+tolerance, with offsets of 3–60″. These are local comparisons after
+selection. They are not a global estimate of false discoveries.
+
+| Object | Proposed positions | New nights | Time span in years, before → after | Worst held error |
+|---|---:|---:|---:|---:|
+| 2015 GA58 | 2 | 2 | 2.35 → 3.33 | 0.140″ |
+| 2015 GS50 | 5 | 2 | 2.99 → 3.95 | 0.376″ |
+| 2015 GU56 | 3 | 2 | 2.35 → 3.33 | 0.335″ |
+| 2015 HC195 | 4 | 3 | 12.26 → 13.20 | 0.235″ |
+| 2015 HG199 | 2 | 2 | 11.13 → 13.13 | 0.138″ |
+| 2015 KF176 | 2 | 2 | 11.09 → 11.98 | 0.258″ |
+| 2019 JP152 | 5 | 4 | 7.11 → 13.19 | 0.188″ |
+| 2025 TW77 | 5 | 2 | 4.02 → 6.13 | 0.350″ |
+
+The table includes the earlier four results and uses singleton detections
+only. For 2025 TW77 the separate analysis of grouped detections includes
+the same five positions. Across these eight objects the original
+predictions miss by at most 0.432″. For 2015 GS50, four of the five
+measurements meet the 0.4″ comparison cutoff. Removing a full added
+night at a time, the largest error across the 28 is 0.376″. The sum of
+19 nights counts different objects separately.
+
+```sh
+python survey_api.py
+python survey_extension_replay.py
+python survey_extension_replay.py --all
+```
+
+The replay retrieves the latest public astrometry, compiles the optical
+record parser, and uses the saved NSC input rows. A later archive may
+already contain some of these dates. To redo the spatial comparisons
+after the 107-field survey, run `python survey_control.py`, then
+`python survey_extend.py` and `python survey_extension_checks.py --itf`.

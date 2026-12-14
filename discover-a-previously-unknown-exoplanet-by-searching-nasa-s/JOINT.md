@@ -48,3 +48,31 @@ python gaia_west.py
 ```
 
 The last command queries the Gaia DR3 public archive. Use a clean folder without duplicate copies of the six products.
+
+## Next 240 fields and separate dates
+
+I repeated the joint search on groups 121–240 and 241–360. Respectively 64 and 53 targets have two-minute data in earlier seasons. For trials with two or more reserved-sector events the two groups give 6/86 and 8/96 dimming scores of at least two. Brightenings give 5/95 and 4/105. The trials within each field are correlated.
+
+I selected nine fields for additional checks, including some where no separate dates were available. I excluded all full-frame QLP sectors already used in the two-minute search. The retrieval did not return products for sector 28 of TIC 197982694 and sector 12 of TIC 425796196. The table includes every field with a usable separate event. Positive depths indicate dimming. Both reductions share underlying images.
+
+| TIC | Separate events | Corrected mean ppm | Aperture mean ppm | Positive aperture depths |
+|---|---:|---:|---:|---:|
+| [160191930](TIC160.md) |10|107|135|10|
+|197982694|12|16|−7|5|
+|292303138|11|−32|−45|5|
+|425796196|12|1|−3|6|
+|446278163|4|115|81|2|
+
+The 4.85949-day signal at TIC 425796196 looked compelling in the initial local fits, with 22 positive events out of 23. The twelve other dates average essentially zero at the same timing. For TIC 446278163 the two corrected events in sector 38 average −58 ppm and the two in sector 65 average 288 ppm. This is inconclusive. Only TIC 160191930 has consistent raw dips in the additional dates.
+
+[Group 240 events](qlp240.csv) · [Group 360 events](qlp360.csv) · [Initial checks 240](checks240.csv) · [Initial checks 360](checks360.csv)
+
+```sh
+for hi in 240 360
+do
+  python archiveqlp.py follow$hi.txt
+  python joint_qlp.py $hi
+done
+```
+
+To regenerate the search tables first, use the first-group commands above with sweep limit 360 and ranges 120 240 and 240 360, using the corresponding checks file for jointwaves.py.

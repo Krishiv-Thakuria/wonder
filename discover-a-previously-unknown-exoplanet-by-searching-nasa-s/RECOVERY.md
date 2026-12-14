@@ -34,3 +34,9 @@ I kept the 5.91 score difference fixed for [the next 64 fields](recovery240.csv)
 At 266 ppm, 53 of 64 recover the injected period and timing. At 100 ppm, eight do. The TIC 160191930 field recovers only the deeper injection. Without injections its strongest peak here is 8.8315 days with score 6.82. The shorter 9.0868-day transit template from the separate joint search did not win this scan.
 
 Repeat the commands above with sweep limit 240 and replace each range 0 120 with 120 240.
+
+## Rows 241–360
+
+[Another 53 comparison stars](recovery360.csv) gave three dimming and three brightening peaks above the reference dimming score. No difference reached 5.91 in either direction. The largest dimming advantage was 4.87. Only 28 of 53 recovered the 266 ppm injection and none recovered the 100 ppm injection. Describing the entire search by the initial, quieter group's recovery rate would substantially overstate sensitivity.
+
+Use sweep limit 360 and range 240 360.

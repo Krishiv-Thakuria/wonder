@@ -24,7 +24,7 @@ def retrieve(k, ra, dec):
         dirs = "/".join(id[i : i + 4] for i in range(0, 16, 4))
         url = f"https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:HLSP/qlp/s{s:04d}/{dirs}/{name}"
         time.sleep(1.5)
-        r = requests.get(url, timeout=60)
+        r = requests.get(url, timeout=240)
         print(s, r.status_code, len(r.content), flush=True)
         if r.content.startswith(b"SIMPLE"):
             Path(name).write_bytes(r.content)

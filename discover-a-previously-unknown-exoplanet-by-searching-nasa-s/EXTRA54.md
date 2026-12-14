@@ -20,3 +20,13 @@ Before a separate check, archived the three predictions in [extras54.csv](extras
     python catalogs.py
     python archive1438.py
     python notices54.py
+
+## Frozen evaluation
+
+The [540 predictions](predictions54.csv) were committed in [fbd2517](https://github.com/Krishiv-Thakuria/wonder/commit/fbd2517407b195193a5b462bb83dfd2947011582) and posted as R85 before the held evaluation. The earlier sectors give [three passing dips and six passing rises](held54.csv). Of 270 predictions in each direction, 151 dips and 168 rises met both the training and held-count requirements.
+
+All passing dips are on TIC 293954617. Their periods are multiples of 1.4068 days. The corresponding increases in light are stronger, including 22 positive rises in 22 windows at 2.8137 days. That pattern requires an explanation beyond a simple planetary transit. The other passing rise is on TIC 391903064. None of the 36 fields with fully uncached held files passed in the dip direction.
+
+TIC 317597583 reached 2.80 on eight held windows at 4.57377 days, below the predetermined threshold of 3. Its separate FFI measurements are interesting but do not modify the rule. The pipeline had already flagged this period, and the existing TOI has another period. No new candidate qualifies from this screen.
+
+    python held54.py

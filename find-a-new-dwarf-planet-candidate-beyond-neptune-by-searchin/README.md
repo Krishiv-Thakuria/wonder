@@ -13,7 +13,7 @@ Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a
 
 A [blind search in the DEEP B1 field](#a-three-season-orbit-in-b1)
 linked four groups of anonymous observations. Two earlier years of
-images gave a [55-position orbit and a direct identification](#five-seasons-and-a-prior-report-for-the-b1-object).
+images gave a [five-season orbit and a direct identification](#five-seasons-and-a-prior-report-for-the-b1-object).
 The object is the previously reported **GCT0280** from Gioele Cerati’s
 catalog. The same survey yielded [possible arc extensions for four
 known bodies](#four-likely-extensions-of-known-orbits-in-the-independent-controls).
@@ -2507,7 +2507,7 @@ archive image is sufficient for the 55-position fit.
 ```sh
 python survey_fields.py
 python b1_archive.py
-python b1_chips.py --minutes 0.01
+python b1_chips.py --count 1
 python b1_confirm.py
 python b1_full.py --frozen
 python b1_neighbors.py
@@ -2560,3 +2560,42 @@ python survey_dr370.py --frozen
 This command fixes the six DECam measurements and retrieves the current
 public optical observations and anonymous tracks. The reference data can
 change. The broader search below describes how to find the input groups.
+
+## Motion between two 2018 visits to GCT0280
+
+DECam exposure 772278 on September 12 gives a second image of the
+object, on detector S15 with 71 Gaia ties and 68 stellar profiles.
+The fixed signal is 5.37 times the noise. No entry in the local NSC
+object search was within 5″ of this position. This supplies a test of
+motion even where the catalog missed a source.
+
+| Quantity | East | North |
+|---|---:|---:|
+| Displacement predicted by the 2019–21 orbit | −345.034″ | −130.512″ |
+| Measured displacement over 4.9401 days | −345.185″ | −130.466″ |
+
+The vector difference is **0.158″** over 369.018″ of measured motion.
+For a local check, translate both predicted positions by the same
+offset and fit the profile at the exact fractional pixel coordinates
+without optimizing the center. Of 16,384 translations from 3 to 60
+arcsec, 58 were as strong on the first exposure and 150 on the second.
+None were as strong on both. These nearby offsets share pixels. The
+counts are a diagnostic of background contamination and are unsuitable
+for assigning a global discovery probability.
+
+The 2017 plus 2019–2021 fit predicts the two new centroids to 0.173″
+and 0.021″. Including both images gives [56 positions](measurements/b1_motion.csv)
+on eleven nights with 0.163″ RMS. Leave out each full year in turn
+and the largest individual error is 0.653″. The two September images
+are held out of the prediction used to test motion. GCT0280 remains
+the prior identification.
+
+```sh
+python survey_api.py
+python b1_motion.py
+# Full pixel replay
+python b1_archive.py
+python b1_chips.py --count 2 --minutes 240
+python b1_confirm.py
+python b1_motion.py --pixels
+```

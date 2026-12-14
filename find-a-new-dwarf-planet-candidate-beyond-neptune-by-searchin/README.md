@@ -1300,3 +1300,64 @@ on repeat attempts. The table reports the final pass.
 The denominator is 428 translated paths in each comparison. At least
 22 controls were as high as even the strongest fixed prediction, and at
 least 23 beat or tied each optimized peak. No corroborating detection.
+
+## Full Rubin field sample and three-season tests
+
+From the activated environment use the following to request the sample and
+run all stages. The pipeline needs several GB of memory and disk, a C++17
+compiler, and time for public archive requests. An interrupted download can
+be resumed by repeating the first two field commands. Fink queries are
+spaced out. Field 1 returned a gateway error at 4,320 arcsec. Use only
+1,800 arcsec there. Two other queries required a second attempt.
+
+```sh
+python fetch.py
+python tracks.py
+python -c "from fink_archive import run; run(0,1); run(2,86)"
+python fink_gaps.py
+python fink_search.py
+python fink_orbits.py
+python fink_pairs.py
+python fink_follow.py
+python fink_audit.py
+python fink_summary.py
+python fink_tests.py
+python fink_holdout.py
+```
+
+Across 86 responses, 46 were empty. Empty responses say nothing about
+moving objects in those fields. From 411,018 records the screen retained
+162,952 alerts. The search tested 312,874,222 endpoint pairs and generated
+128,167 candidate triples. Field 1 alone contributed 115,707 triples. It
+exceeded both ordinary limits of 20,000 triples and two million candidate
+pairs. The summary flags this field as missing from those downstream steps.
+See the separate four-night search below.
+
+The other fields produced 1,386 profiled triples and 1,540,764 pairs of
+alerts. Combining the pairs with isolated older visits tested 2,781,129,270
+combinations and generated 8,185,758 trial orbits. Of 3,424,601 selected
+orbits, 22,298 intersected an additional isolated row and 509 passed the
+initial fits. Restoring all same-station, same-label positions within 90 days
+eliminated 402 with direct conflicts. Another 12 failed numerical accuracy
+or orbital cuts. Of 95 surviving fits, 89 had extra data near a training
+visit. Only six had a third separated season.
+
+| Field and seed | Earlier labels | RMS when 2026 omitted, arcsec | PS1 fixed score | Of 428 controls at least as high |
+|---|---|---:|---:|---:|
+|2 / 86070|H368864, H488844|1664.62|−0.377|281|
+|16 / 9323|0bf151, 0efc04|1256.18|0.827|80|
+|50 / 9629|0e208f, 0bff5b|946.24|−0.684|317|
+|67 / 5096|0b87e3, 0f263f|298.85|0.162|185|
+|67 / 9614|12fc2f, 0bd24d|283.22|−0.108|233|
+|85 / 16439|0bf597, 0efe7a|1074.76|1.222|45|
+
+The enormous extrapolation errors reflect poor constraints from the old
+visits. They do not by themselves falsify an association. We also checked
+stationary templates and genuinely separate PS1 pixels. The first case
+is unbound without 2026, and H368864 lies near a persistent source. The
+second Rubin report in field 16 sits on a bright template source.
+Scanning the uncertainty direction for that path gave a peak at −2.825,
+with 11 of 428 translated scans at least as high. Freezing that displacement
+and re-centering on it in 52 different exposures from already sampled
+nights gave 28 useful positions, a score of 0.31 and 170 of 428 controls
+as high. No independently supported new association emerged.

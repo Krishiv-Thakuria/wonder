@@ -19,7 +19,9 @@ def series():
     for f in sorted(glob.glob("*381614400*_llc.fits")):
         a = fits.getdata(f, 1)
         t = a["TIME"]
-        y = a["KSPSAP_FLUX"].astype(float)
+        y = a["KSPSAP_FLUX" if "KSPSAP_FLUX" in a.columns.names else "DET_FLUX"].astype(
+            float
+        )
         ok = (a["QUALITY"] == 0) & np.isfinite(t + y)
         yield (
             int(f.split("_s0")[1].split("-")[0]),

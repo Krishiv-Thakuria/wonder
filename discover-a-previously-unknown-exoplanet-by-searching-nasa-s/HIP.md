@@ -14,3 +14,12 @@ python hipcheck.py
 ```
 
 The plot uses separate local linear fits to visualize the data. The reported depths use a tapered window and simultaneous linear pointing terms. The script compares with no pointing terms and with quadratic terms.
+
+## Two additional sectors at the preannounced timing
+
+I recorded the recent detection and older checks on Wonder before opening QLP photometry for this target. Sectors 66 and 93 add four usable windows. The standard detrended QLP series gives 28 and −21 ppm in sector 66, then 47 and 99 ppm in sector 93. The combined mean is 38 ± 25 ppm. The raw aperture estimates are 49, 15, 45 and 40 ppm. All four are positive, but four events are too few for a precise uncertainty estimate. The two flux products share measurements. Sector 39 includes negative depths in QLP even though its two-minute corrected data give positive estimates. Independent coverage is suggestive at best.
+
+```sh
+python archiveqlp.py hipsky.txt
+python hipqlp.py
+```

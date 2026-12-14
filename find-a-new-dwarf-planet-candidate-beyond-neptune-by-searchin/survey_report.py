@@ -64,5 +64,6 @@ def summarize(mode,limit=305):
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--stop',type=int,default=305)
+    cli.add_argument('--sub',nargs='+',default=['pairs','paired'])
     args=cli.parse_args()
-    for mode in ('pairs','paired'):summarize(mode,args.stop)
+    for mode in args.sub:summarize(mode,args.stop)

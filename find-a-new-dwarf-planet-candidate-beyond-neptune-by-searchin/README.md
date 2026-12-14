@@ -3223,3 +3223,68 @@ python survey_fields.py
 python field56.py --short
 python field56_check.py
 ```
+
+## The 209 au false positive and a three-season audit
+
+The middle-pair search in field 56 used 27,717 selected positions on
+124 nights and the wider 151,197-position sample for the extra night.
+Among 239,783 preliminary paths, 239,765 met the three-season
+condition and 62,692 passed elliptic refinement. Searching 64,734,409
+path and exposure combinations gave 2,606 potential extra positions
+and 162 passing gravitational fits. Here is the [audit of all
+162](measurements/bridge56-audit.csv).
+
+* There are 147 distinct sets of five measurements. Of these,
+  89 give perihelia under 10 au and were set aside. Of the remaining
+  58, only five predict every withheld night within an arcsecond.
+  Three of those five include at least one position on a fast track
+  supported by three or more other measurements on the same night.
+* The [two remaining paths](measurements/bridge56.csv) give nominal
+  radii of 209.42 and 130.88 au. We searched the original 354,991
+  time-matched catalog detections, without repeating the shape cuts,
+  for observations on other nights. Across 1,514 qualifying predictions
+  there were no matches within 1.5 arcsec and 1.3 magnitudes. This
+  negative catalog test alone does not exclude a real object.
+* The first fit spans 2013 to 2018 and gives an RMS of 0.220 arcsec.
+  Its worst omitted night misses by only 0.705 arcsec. But its
+  2013 position 93654_25919 coincides with asteroid (496641) 2015 XU179.
+  SkyBoT returned a separation of 0.52 arcsec. Independently, the
+  [JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
+  [DECam prediction](measurements/horizons496641.csv) is 0.021 arcsec
+  from the measurement, with V = 21.217. The predicted angular rate
+  is 25.32 arcsec per hour versus 0.60 for the distant fit.
+  The 209 au association is rejected.
+* A scan of 8,809,284 anonymous optical records near the nominal path
+  yielded three points within 15 arcsec, all from H454919. Restoring
+  its five measurements gives 12.46 arcsec per hour and no convincing
+  link. The second five-position orbit remains unconfirmed. It gives a
+  perihelion near 18.65 au and a retrograde inclination of about 113°.
+  We have no independent image detection supporting it.
+
+Short replay with the saved measurements, followed by optional live
+ephemeris and anonymous archive tests
+
+```sh
+python survey_api.py
+python bridge_images.py --frozen --frames 0
+python bridge_horizons.py
+python bridge_horizons.py --live
+python fetch.py
+python bridge_horizons.py --itf
+```
+
+To rerun the complete field 56 search and checks
+
+```sh
+python survey_api.py
+python survey_fields.py
+python field56.py
+python bridge_audit.py
+python crowded_confirmation.py --field 56
+```
+
+The survey uses a higher path limit than the small plane fields.
+For field 56, the annual bins start half a year after the January
+boundary. The `hold` field uses a fresh gravitational fit that omits
+all measurements in each night in turn, initialized at the full solution.
+This is an internal test. It does not supply new observations.

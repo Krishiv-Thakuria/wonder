@@ -53,6 +53,7 @@ def negative(s):
 def refine(s,dt,obs,truth):
     # Vectorized small corrections with an approximate state derivative.
     # Reintegrate after each correction. Retain the best bound iterate.
+    ncoord=2*truth.shape[1]
     frame=basis(truth)[:,:,:2,:]
     good=negative(s)
     best=s.copy()
@@ -67,8 +68,8 @@ def refine(s,dt,obs,truth):
         loss[ids[improve]]=rms[improve]
         best[ids[improve]]=s[ids[improve]]
         J=AS*frame[ids]/r[:,:,None,None]
-        design=np.concatenate([J,J*(T/365.25)[:,:,None,None]],axis=3).reshape(-1,8,6)
-        d=np.linalg.pinv(design,rcond=1.e-9)@(-residual.reshape(-1,8,1))
+        design=np.concatenate([J,J*(T/365.25)[:,:,None,None]],axis=3).reshape(-1,ncoord,6)
+        d=np.linalg.pinv(design,rcond=1.e-9)@(-residual.reshape(-1,ncoord,1))
         dx=d[:,:,0]
         dx[:,3:]/=365.25
         trial=s[ids]+dx

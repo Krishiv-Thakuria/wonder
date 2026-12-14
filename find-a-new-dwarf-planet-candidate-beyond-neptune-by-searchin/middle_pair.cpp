@@ -74,7 +74,7 @@ extern "C" int bridge(const Obs *p,int n,const char *filename,count_t *cnt,doubl
                     if(!profile(p[i],a,b,p[l],g,w,rms,v))continue;
                     cnt[7]++;
                     fprintf(out,"%d,%d,%d,%d,%.14g,%.14g,%.7g,%.7g\n",i,j,k,l,g,w,rms,v);
-                    if(cnt[7]>150000){fclose(out);return 2;}
+                    if(cnt[7]>600000){fclose(out);return 2;}
                 }
             }
         }

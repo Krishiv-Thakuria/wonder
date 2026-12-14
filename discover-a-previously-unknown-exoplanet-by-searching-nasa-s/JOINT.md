@@ -76,3 +76,34 @@ done
 ```
 
 To regenerate the search tables first, use the first-group commands above with sweep limit 360 and ranges 120 240 and 240 360, using the corresponding checks file for jointwaves.py.
+
+## Last 120 fields and follow-up of longer spacings
+
+Of 59 stars with older observations in the fourth group, 108 dip trials and 102 brightening trials had at least two usable reserved dates. Eleven and thirteen respectively scored at least two. Considering only the highest-ranked trial per sign in each field with that coverage, the counts are one of 40 and four of 39.
+
+I followed [five of the joint fits](follow480.txt) and [four additional predictions](sky_pair.txt) using separate QLP epochs. Seven fields have usable windows. As above the positions and periods are held fixed. TIC 121714456 lacks a retrieved sector 32 product and TIC 339547085 has no new sector. These are checks of specific periods, which can lose phase across a multiyear gap.
+
+| TIC | Windows | Positive aperture depths | Aperture mean ppm | Corrected mean ppm |
+|---|---:|---:|---:|---:|
+|139328314|2|1|38|−16|
+|304069565|8|3|−141|−152|
+|394496655|31|12|−35|−26|
+|419610523|5|4|38|35|
+|438730645|8|5|54|55|
+|449113075|16|10|68|−23|
+|616335579|4|1|−73|−14|
+
+TIC 616335579 showed eleven positive depths out of eleven at 9.35114 days in the two-minute data. The TESS headers put the star's share of the light in the aperture near 19% in sector 29 and 34% in sectors 103–106. The [Gaia field](gaia616.csv) contains two bright stars only about 1.8 arcseconds apart, with similar proper motions and parallaxes. The [TIC entries](tic616.tsv) include two identifiers referring to the brighter Gaia source. Four separate QLP dates offer little support for the prediction. No confident planet identification emerges from the 74 new windows.
+
+[Joint search](joint480.csv) · [Local checks](checks480.csv) · [Wave removal](waveschecks480.csv) · [Separate windows](qlp480.csv) · [Additional trials](extraqlp.csv)
+
+```sh
+python archiveqlp.py follow480.txt
+python archiveqlp.py sky_pair.txt
+python joint_qlp.py 480
+python extraqlp.py
+python identity616.py
+python near616.py
+```
+
+The first-group search can be repeated with sweep limit 480 and range 360 480 for this last group.

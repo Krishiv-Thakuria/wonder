@@ -1,0 +1,102 @@
+[
+  {
+    "tile": 32,
+    "raw": 53745,
+    "wide": 29875,
+    "kept": 8751,
+    "pair": 336798,
+    "quads": 13004,
+    "seasons": 13004,
+    "colors": 4404,
+    "refined": 1738,
+    "predictions": 140075,
+    "hits": [
+      10,
+      12,
+      14,
+      12,
+      15,
+      14,
+      18,
+      15,
+      12
+    ],
+    "trials": 9,
+    "passes": 1
+  },
+  {
+    "tile": 42,
+    "raw": 63593,
+    "wide": 32048,
+    "kept": 9363,
+    "pair": 227642,
+    "quads": 18390,
+    "seasons": 18390,
+    "colors": 6141,
+    "refined": 2383,
+    "predictions": 215097,
+    "hits": [
+      20,
+      17,
+      23,
+      9,
+      16,
+      13,
+      15,
+      33,
+      19
+    ],
+    "trials": 20,
+    "passes": 1
+  },
+  {
+    "tile": 104,
+    "raw": 59322,
+    "wide": 33695,
+    "kept": 9573,
+    "pair": 387244,
+    "quads": 20206,
+    "seasons": 20206,
+    "colors": 6816,
+    "refined": 2588,
+    "predictions": 276597,
+    "hits": [
+      31,
+      19,
+      22,
+      12,
+      8,
+      18,
+      13,
+      19,
+      16
+    ],
+    "trials": 28,
+    "passes": 1
+  },
+  {
+    "tile": 103,
+    "raw": 29222,
+    "wide": 18157,
+    "kept": 3769,
+    "pair": 24606,
+    "quads": 93,
+    "seasons": 93,
+    "colors": 27,
+    "refined": 15,
+    "predictions": 588,
+    "hits": [
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "trials": 15,
+    "passes": 12
+  }
+]

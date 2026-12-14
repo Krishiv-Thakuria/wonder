@@ -3907,3 +3907,88 @@ python ztf_outside.py
 python ztf_ellipse.py
 python ztf_external_check.py --live
 ```
+
+## Three false positives with five nights apiece
+
+I adapted the Sedna search to the NOIRLab Source Catalog at W84. The
+initial pair can be 1.4 to 65 days apart at either end of a four-date
+arc of up to 1,800 days. The other two nights must have gaps of at
+least 175 days. I require three observing seasons, a range above
+53 au after elliptic refinement, RMS under 0.30″ and a spread below
+or equal to 1.35 mag after approximate color adjustments. The search
+then predicts a fifth night within 2.5″ and 1.35 mag of the seed
+median. The fifth night can extend the arc. I refit each distinct set
+with gravity and omit each night in turn.
+
+These are [four selected fields](measurements/edge-examples.json)
+from a continuing search. They illustrate two ways to reject apparently
+bright objects. None of the three new associations holds up. All
+12 passing five-position sets in the control field use only nine
+previously recovered observations of Gonggong.
+
+| Field | Arc in days | Nominal distance | RMS | Worst omitted night | Evidence against association |
+|---|---:|---:|---:|---:|---|
+| 32 | 2,189 | 155.77 au | 0.198″ | 0.761″ | 2012 SQ47 and 2007 ET133, two independent nondetections |
+| 42 | 1,124 | 104.19 au | 0.179″ | 0.528″ | 2009 TM15 and 2009 ST44, motion on the final night |
+| 104 | 1,475 | 106.78 au | 0.196″ | 0.502″ | Fast pair, three independent nondetections, one blended point |
+
+For field 32 the [SkyBoT matches](measurements/edge-asteroids.csv)
+have offsets of 0.086″ and 0.237″. Both predicted visual magnitudes
+are within 0.03 of the approximate V estimates. For field 42, the
+exposures immediately before and after 578976 independently predict
+the middle position to 0.065″. They give 39.37″ per hour versus 1.43″
+for the purported distant body. In field 104 two consecutive images
+give 15.82″ per hour versus 1.13″. The possible 2008 ST345 match has
+a large reported positional error of 12.18″. Treat that identification
+as tentative. None of the three paths has a nominal counterpart
+within the 15″ preliminary window in the 8,809,284-row anonymous archive.
+
+I requested other nights from the [Legacy Surveys viewer](https://www.legacysurvey.org/viewer/).
+The positions were fixed before measuring the flux. Each injection
+adds a point source displaced using the formal orbit covariance and
+0.15″ extra uncertainty per axis. Each column counts recoveries
+above five noise units in 256 trials on the same background.
+
+| Field | Exposure | Expected mag | Actual signal / noise | Nominal | One mag fainter |
+|---|---:|---:|---:|---:|---:|
+| 32 | 239349 | 21.00 | −0.27 | 256 | 256 |
+| 32 | 696268 | 20.76 | −0.03 | 256 | 256 |
+| 104 | 251817 | 21.55 | −1.38 | 249 | 230 |
+| 104 | 499397 | 21.55 | 1.31 | 256 | 256 |
+| 104 | 372567 | 21.55 | 0.46 | 256 | 256 |
+
+Three prior attempts in field 32 lacked the target frame in the
+returned data. The first request in field 104 failed. Only the five
+usable frames enter the comparison. See the [field 32](measurements/edge-32-8-injections.csv)
+and [field 104](measurements/edge-104-16-injections.csv) measurements,
+[orbit inputs](measurements/edge-positions.csv), [paths](measurements/edge-paths.csv)
+and [adjacent images](measurements/edge-support.csv).
+
+Run the first two commands to check the fits, motion, predicted
+coordinates and recorded recovery counts. The last two repeat the
+image requests and injections.
+
+```sh
+python survey_api.py
+python south_examples.py
+python south_images.py 32 8 --replay
+python south_images.py 104 16 --replay
+```
+
+To rerun the matching from the live catalog, use
+`python survey_fields.py` followed by the commands below. The
+optional audit requires the anonymous archive from `python fetch.py`.
+The live SkyBoT response can change. Exposure and trial IDs refer to
+the saved run.
+
+```sh
+for i in 32 42 103 104
+do
+    python survey_download.py --start "$i" --stop "$((i+1))"
+    python south_edge.py --start "$i" --stop "$((i+1))"
+done
+for i in 32 42 104
+do
+    python south_audit.py "$i" --remote
+done
+```

@@ -14,3 +14,17 @@ python companion_report.py 10
 ```
 
 Check for failed downloads before summarizing. The first command resumes by target.
+
+## Independent velocity check on TOI-1670
+
+I applied the frozen 22.95616-day timing to 65 measurements in Table A2 of [Tran et al. (2022)](https://arxiv.org/abs/2203.04334). This test assumes a circular orbit with a negative velocity slope at transit. It fits instrument offsets and adds the authors' estimated jitter in quadrature. The other three catalog periods are nuisance terms, without assuming all three are planets.
+
+| Nuisance model | Trial amplitude in m/s | Fraction of alternate phases scoring at least as well |
+|---|---:|---:|
+| Circular, catalog timing | 7.46 ± 3.81 | 0.167 |
+| Free phase | 8.65 ± 4.04 | 0.139 |
+| Free phase plus first harmonics for the two inner reported periods | 10.93 ± 4.30 | 0.045 |
+
+The errors are conditional linear-fit estimates. In the simplest fit, omitting any single observation leaves an amplitude between 5.83 and 8.83 m/s. The Tull series supplies 86% of the signed projection and 59% of the weight after removing nuisance terms. Only 616 of 50,000 independent sign flips of the fitted residuals reach the observed projection, but those tests assume independent symmetric noise and ignore the search over photometric signals. Different velocity models reuse the same measurements. This weak agreement cannot validate the transit or provide a reliable mass.
+
+Run `python tran.py && python tran_controls.py`. The first command reads the published table from the arXiv source archive. The measurements stay local.

@@ -781,3 +781,18 @@ python quiet_field.py --second
 | Two short 1747828 | 10 | −2.62 | 2.33 | 47 |
 
 For retrograde seeds 257140 and 290428 we also tried 12 Legacy Surveys single-image requests each. Twelve of the 24 returned server errors. Usable measurements were available in six DECam exposures for the former and three for the latter. No measurement of 257140 exceeded 1.67 robust scatter units. One striking r-band score of 7.22 for 290428 in DECam exposure 369833 on S5 had only 3 of 747 nearby scores as high. Testing the same celestial position more than two days away reveals persistent light. Median fixed scores for 47 comparison exposures in g, r, i and z are 3.24, 5.56, 5.59 and 4.09. The other two moving-path scores were 0.79 and 1.32. This provides no reliable motion confirmation. All image searches have finite depth and selected coverage.
+
+## Follow-up with single-position visits
+
+The same contributor continued after the initial 36 reports. This is a new search using existing code, without an independent replication claim. Run `python fetch.py && python tracks.py && python lone.py`. The optional `python lone.py --short` searches a disjoint additional set.
+
+Group the original optical rows by station, label and gaps over half a day. Of 3,533 groups containing one position, 2,413 have a supported station, magnitude between 0 and 30 and MJD between 48000 and 61500, excluding 333 and C51. Give them no velocity weight. Their directions can constrain distances in three-visit combinations. Pair them with each other and with measured longer visits including low-motion-significance cases. Require at least one singleton. Use an H proxy below 6.6. Search all other measured positions in the archive around the predicted fourth epoch.
+
+The 16,419 longer visits plus these singletons generated 848,279,021 combinations after pair filtering. Of 60,920 resulting seeds, 50,088 have one singleton, 9,822 have two and 1,010 have three. There is very little independent information in a fit to just three directions.
+
+| Support gap from closest seed visit | Orbits within 5″ | Within 1″ | Low joint RMS, bound and r > 28 au | Also prediction RMS < 0.5″ | Still consistent within 90 days |
+|---|---:|---:|---:|---:|---:|
+| Over 140 days | 201 | 5 | 2 | 0 | 0 |
+| 0.55 to 140 days | 3,402 | 118 | 46 | 22 | 0 |
+
+All 22 nearby apparent links conflict with other positions under the same station and label within 90 days. Twelve conflict within half a day. Even the smallest maximum discrepancy among those 22 is 41.9 arcsec. Label reuse limits the significance of this veto. No new orbit is established here.

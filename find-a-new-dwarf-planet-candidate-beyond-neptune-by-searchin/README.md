@@ -525,3 +525,28 @@ python survivor_refs.py --seconds
 * ultra.py adds 2,397 longer visits with motion significance at most 0.5 and 121 shorter visits outside station 705 to the 14,027 longer visits. It requires at least one new member and an H proxy below 6.1. Of 146,168,333 combinations, 2,059 survive the iterative orbit filter. Seven have support more than 140 days from every seed night. None has a supporting position within 1 arcsec or a joint fit below 0.30 arcsec.
 * fast_visits.py takes one extra short visit and two longer visits. It includes 18,761 station 705 visits with rates below 8 arcsec/hour and 374 from other stations with higher rates allowed by the measurement error model. The H proxy limit is 5.8. Of 8,257,930,294 combinations, 29,541 pass the iterative filter. The remote search finds 520 positions for 335 seeds, with 22 seeds within 1 arcsec. Nine pass the joint residual, bound and radius gates, four also pass the held-out test and two of those miss other same-visit measurements by over 77 arcsec.
 * The other two solutions rely on H370766 or H488852 from station T09. Deep DR10 images give strong signals at both old locations. There is also strong background structure at 12a05d, with negative filtered flux. On omitting the most discrepant year, the two solutions miss by 2.52 and 19.70 arcsec respectively. The formal prediction uncertainties are large. H214665 is shared between two incompatible fits, the one using H370766 and pivot 2012667.
+
+## Displaced-sky calibration with 99 trials
+
+Run after fetch.py and tracks.py. Each trial rotates each selected night by two arcminutes along an independent random tangent direction, keeping the original cadence, rates, magnitudes and station distribution. The result counts below are numbers of seeds. The last row instead counts distinct unordered pairs of labels and stations. For a new label use the closest seed in time as its partner.
+
+```sh
+python experiment.py --n 99
+python experiment.py --report
+python nearby_null.py
+```
+
+| Quantity | Archive | Control mean | Rank fraction |
+|---|---:|---:|---:|
+| Three-visit seeds | 1,770 | 1,745.38 | 0.21 |
+| q > 25 au and inclination < 60° | 170 | 172.94 | 0.64 |
+| H proxy < 5.6 | 500 | 513.65 | 0.84 |
+| Rate loss < 3 | 8 | 9.25 | 0.81 |
+| Additional matched epoch > 140 days away | 15 | 10.39 | 0.10 |
+| Remote match within 1 arcsec | 0 | 0.46 | 1.00 |
+| Match 0.55–30 days away | 106 | 7.48 | 0.01 |
+| Near match sharing label and station | 88 | 0.23 | 0.01 |
+| Near matches only to other labels | 18 | 7.25 | 0.02 |
+| Distinct near pairs with different labels | 10 | 5.68 | 0.06 |
+
+Rank fraction is one plus the number of equally high or higher control counts, divided by 100. Nine controls produced at least as many remote matches. The conspicuous excess at short gaps mostly reflects repeated observations under the same name. All 106 have a matching seed observatory. Several seeds share one pair of names, including the H430117 and H495294 pair. The pair count includes every different-label match even if the same seed also has a same-label match. These are exploratory, correlated diagnostics. The perturbations preserve local crowding only approximately. They do not measure a global discovery significance.

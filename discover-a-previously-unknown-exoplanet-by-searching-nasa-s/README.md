@@ -50,3 +50,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Identifying a nearby binary despite a mismatched catalog period](NEIGHBOR.md)
 
 [Searching for additional signals in systems with reported planets or candidates](COMPANIONS.md)
+
+[Joint searches across years with one recent sector reserved](JOINT.md)

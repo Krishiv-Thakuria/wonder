@@ -2402,3 +2402,49 @@ one-sigma major axis falls from 0.407″ to 0.157″, or 0.178″ with each
 night's total weight capped. Selection used the original orbit, so the
 agreement is conditional on the stated search radius. These are
 proposed earlier observations of a known object.
+
+## A second deceptive fit at 105 au
+
+Another five-night association, `0007-348-12861`, covers 1,497 days in
+2013, 2016 and 2017. Its apparent distance is 105.37 au and its
+gravitational fit has 0.157 arcsec radial RMS. The last point is a
+single-season observation. Leaving it out moves the prediction by
+2.20 arcsec with an 8.83 arcsec formal major-axis uncertainty. The fit
+has little predictive power for that last season.
+
+The three available independent 2014 DECam images give a stronger test.
+The formal uncertainty at each prediction is 0.13–0.14 arcsec. The
+replay uses exactly the five positions and the three tested images.
+For each image it adds 256 artificial point sources one at a time at
+random offsets from the fixed prediction, using the orbital covariance
+plus 0.15 arcsec per axis. It tests the same coordinate every time.
+
+| DECam exposure | Band | Predicted magnitude | Observed signal / noise | Recovered above five times noise | One magnitude fainter |
+|---|---|---:|---:|---:|---:|
+| 367539 | z | 20.83 | −0.61 | 256/256 | 0/256 |
+| 369833 | r | 21.21 | 1.52 | 256/256 | 256/256 |
+| 370628 | r | 21.21 | −0.73 | 256/256 | 256/256 |
+
+Reject this association under the usual point-source and brightness
+assumptions. The draws use the same three noise realizations. They
+measure sensitivity conditional on those pixels. The two red images
+supply the decisive check. Failed requests and missing detectors
+contribute no negative evidence.
+
+The earlier 93 au case also fails a Pan-STARRS check. Of 64 requested
+images, 35 on 26 nights give usable measurements at the fixed prediction.
+The combined score is −1.14 with 373/428 controls at least that high.
+Even scanning the main uncertainty direction gives 1.21 with 280/428
+controls as high after the same scan.
+
+```sh
+python survey_api.py
+python season_case.py --second --astrometry-only
+python season_case.py --second
+python season_case.py --ps1
+```
+
+The final command needs both image services and can take over an hour.
+Live services can return different subsets. CSV inputs in
+`measurements/rejected105-*.csv` preserve the detections and the target
+exposures used in the table.

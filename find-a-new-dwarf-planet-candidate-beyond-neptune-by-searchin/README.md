@@ -3500,7 +3500,9 @@ python galactic_case.py --frozen --itf
 I used z-band detections to construct initial paths, then allowed all
 available filters when testing other nights. Of 455,390 selected rows
 on 177 nights in field 28, the [first 18 completed blocks](measurements/z-blocks.csv)
-own 108,000 possible starting rows. The blocks were scheduled by
+own [300 starting visits](measurements/z-visits.csv) containing
+108,692 detections. Each entire visit belongs to the block containing
+its first row. The blocks were scheduled by
 estimated workload. They are a nonrandom subset of 76 blocks.
 The search used the rest of the field for later positions.
 
@@ -3552,3 +3554,56 @@ to select the saved blocks, followed by
 `python red_blocks.py --freeze` writes a new snapshot under the work
 directory once all completed blocks have been audited.
 `python crowded_neighbors.py --fetch` repeats the live catalog query.
+
+## Do accidental matches survive gravitational fitting?
+
+I kept the same seeds, exposure times and filter limits from the
+completed gri search and first 18 z blocks. I excluded known and
+fast paths before making [the comparison](measurements/comparison-hits.csv).
+For each of eight displacements on the 15 arcsec grid I subtracted
+the displacement in the same tangent plane from each matching
+[observation](measurements/comparison-six.csv). I then repeated
+the full fit and omitted-night checks on those synthetic positions.
+With multiple matches I tested each separately and the group together.
+
+| Search | Fit attempts across all offsets including zero | Distinct passing sets at zero | Counts at eight displaced locations |
+| --- | ---: | ---: | --- |
+| gri | 265 | 5 | 4, 2, 3, 1, 4, 6, 3, 1 |
+| z | 568 | 8 | 12, 5, 5, 6, 8, 11, 8, 8 |
+
+All 103 zero-offset trials reproduce the original fit RMS and
+decisions. The [833 fit results](measurements/comparison-refit.csv)
+count several combinations on the same path. The z controls average
+7.875 distinct passing sets. Five controls produced at least as many
+as the real data. The best z fit at 0.062 arcsec is tighter than the
+best in any of the eight comparisons. The small number of overlapping
+controls limits any significance estimate.
+
+To check that fit for further support I also searched the public
+catalog without requiring a single detection or the original quality
+cuts. I allowed objects spanning less than half a day and corrected
+the start times of matched singletons to mid-exposure. Of
+[498 predictions on 57 other dates](measurements/red-180-dates.csv)
+and [3,581 nearby objects](measurements/red-180-objects.csv), 695
+entries had compatible dates. Only one was within 1.5 arcsec. That
+was the already tested flagged source 106804_309525 at 0.558 arcsec.
+Combining it with the other six puts three flagged measurements in
+the seven-point fit and misses one withheld night by 1.096 arcsec.
+The 57 dates are in or near the original season. This provides no
+new independent confirmation or reliable size estimate.
+
+Replay the two comparisons. The optional refit repeats all 833
+solutions from the stored measurements. The fetch option repeats
+the live query with local survey metadata.
+
+```sh
+python survey_api.py
+python crowded_offsets.py
+python red_follow.py
+python crowded_offsets.py --refit
+python red_follow.py --fetch
+```
+
+After running the raw search, `python crowded_offsets.py --collect`
+regenerates the comparison data. The compact checks use the stored
+tables and do not need either of the last two commands.

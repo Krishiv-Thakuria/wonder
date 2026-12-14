@@ -18,7 +18,9 @@ tests=[
     ('galactic_null.py --frozen','passing fits 19'),
     ('red_blocks.py','predictions 95983'),
     ('crowded_six.py --band z','trials 71'),
-    ('crowded_neighbors.py','anchors 71')
+    ('crowded_neighbors.py','anchors 71'),
+    ('crowded_offsets.py','band z trials 568'),
+    ('red_follow.py','combined 7 flagged 3')
 ]
 
 

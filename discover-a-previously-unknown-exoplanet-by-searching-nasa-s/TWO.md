@@ -21,3 +21,21 @@ Run the offline check first. Download the K2 measurements with the second comman
     python catalogs.py
     python files109.py
     python twosky.py
+
+## How the K2 search works
+
+Use quality-zero exposures with measured pointing and both raw and corrected flux. Check the sky position within eight arcseconds. Convert BKJD to BTJD by subtracting 2167 days. Remove catalog windows and isolated gross outliers. For the second flux series use a slow running median, then estimate the pointing error in the residuals from the median of 28 neighbors in pointing and time. Exclude neighbors less than 0.4 day away. Subtract that estimate from raw flux. The two reductions share the same observations.
+
+Evaluate local dimming against a line through two sidebands, at 15-minute increments. Standardize separately for each observing campaign, duration and flux product by median and robust scatter, clip to ±5 and average the two products. Use a grid spaced by 0.016 day divided by the total span in log period. Test two fractions of the expected central transit duration, including the exposure length in quadrature, rounded to six widths between one and six hours. Reject periods within 0.2 percent of selected multiples and fractions of catalog periods.
+
+Fold each campaign separately with a common period and phase. Require at least six events overall and at least two campaigns with two events or more and a signed sum divided by square root of event count of at least 1.25. Rank by that same measure over all campaigns. Keep up to eight peaks of each sign per field with relative spacing of at least 0.001. Scores are rankings. The [first 31 fields](ROLL.md) reveal how large they can be for instrumental signals.
+
+The test in testk2.py checks both signs against an independent NumPy fold on 11 periods. A separate synthetic star with noisy flux, missing data, stellar variability and pointing drift had a 460 ppm transit at 7.6312384 days. The largest dip score recovered 7.6312278 days. Its predicted center was within 12 minutes after 510 orbits. This single simulation checks the implementation. It does not measure completeness.
+
+    c++ -std=c++17 -O3 twoscan.cpp -o twoscan
+    python testk2.py
+    python campaigns.py
+    python k2search.py
+    python blindk2.py
+
+The control search takes 35 stars in the sample with a single K2-named catalog entry and all their listed periods in range. Remove all period exclusions and masks, then run the same search. Only after ranking compare with the known periods and catalog transit times. These recovery controls have no role in ranking the search for additional planets.

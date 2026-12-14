@@ -1,6 +1,6 @@
 # Transit search in TESS sectors 98–109
 
-[Strongest lead so far — TIC 146282666](LEAD.md)
+[Strongest lead so far — TIC 146282666](UPDATE.md)
 
 ## First screen
 

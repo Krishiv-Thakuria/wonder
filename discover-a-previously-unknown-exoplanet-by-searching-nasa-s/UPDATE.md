@@ -1,0 +1,38 @@
+# TOI-4298 field • twelve events survive an overlap check
+
+![Revised fit](clean-fold.png)
+
+**Correction to the first search.** The [ExoFOP record](https://exofop.ipac.caltech.edu/tess/target.php?id=146282666) lists a 722.26-day TOI but a [December 2 timing analysis by basayodelcastillo](https://exofop.ipac.caltech.edu/tess/get_file.php?id=1130824) links six events over a 28.896302-day period, reference BTJD 1398.33255. This matters. The final event in our preliminary fold lies only 0.076 days from their prediction. We exclude that entire window, as well as ±0.37 days around the long-period sequence.
+
+The resulting [12 fitted depths](clean.csv) average 275 ± 24 parts per million (ppm) in corrected photometry. Odd/even averages are 276 and 275 ppm. The half-phase mean is 13 ± 32 ppm. A linear baseline returns 248 ± 19 ppm and the uncorrected aperture series gives 201 ± 39 ppm with a linear baseline. These are standard errors across events. The same local dip statistic at 4,414 overlapping control phases away from transit never matched the central value. Those trials reuse data. They do not correct for searching many periods and stars.
+
+| Conditional fit | Estimate |
+|---|---:|
+| Period | 9.994904 days |
+| Reference centre | BTJD 4187.9134 |
+| Total duration | 5.54 h |
+| Radius if on target | ~2.2 Earth radii |
+| Orbital scale | ~0.095 au |
+| Equilibrium temperature | ~1,050 K |
+
+Radius assumes a dark body, negligible dilution and a uniform stellar disk. Temperature assumes zero Bond albedo and full redistribution. We use the SPOC header radius 1.22059 solar, effective temperature 6090 K and log g 4.322. **Duration is a concern.** The longest central circular transit under those assumptions is about 4.65 h. Eccentricity, an incorrect stellar density, a different source or poor shape modelling could explain the discrepancy. No physical planet fit or validation follows from the trapezoid alone.
+
+## Pixel test
+
+Using TESS target pixels, subtract a per-cadence sky estimate and fit the dimming in each pixel alongside local quadratic and optional pointing terms. Fit a translated median stellar image to each event deficit. The mean position relative to the target is about 4.6″ west and 6.0″ south with pointing terms, versus 2.7″ west and 4.3″ north without. Individual fits scatter substantially. The pointing-corrected mean template amplitude is 286 ± 48 ppm. The smallest apertures are unstable. A Gaia DR3 neighbor (4967249906843757568, G 15.73) lies roughly 5″ west, well within a pixel. **These fits cannot identify the host.** Test the blend with higher resolution data. The script uses the preliminary shape, excluding cycle 10. Pixel fits are sensitivity checks on the same data.
+
+## Provenance
+
+Single-sector SPOC triggers for this TIC include 9.0772 d, 18.3425 d, 13.3718 d and 22.1285 d. The 9.0772 d trigger begins near BTJD 1389.33 and the 13.3718 d trigger near 4187.93. These individual dips were therefore already detected. The question is whether the 9.995 d linkage has been reported and whether its source is planetary. The ExoFOP planet table and selected public SPOC tables checked here do not establish novelty.
+
+Run from a fresh checkout after installing dependencies from README.md.
+
+```sh
+python products.py lead.txt
+python cleanfit.py
+python pixels.py
+python localize.py
+python history.py
+```
+
+The pixel test needs roughly 300 MB. The optional history script queries selected MAST TCE tables for older data. The six new-segment and historical light curves are listed individually in lead.txt. The earlier [13-event result](LEAD.md) remains available for comparison. No additional planet has been confirmed.

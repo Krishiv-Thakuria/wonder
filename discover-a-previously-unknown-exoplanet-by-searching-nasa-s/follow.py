@@ -92,7 +92,7 @@ def summary(group, a):
         )
 
 
-def plot(a, t0, p, d, frac, amp):
+def plot(a, t0, p, d, frac, amp, filename="fold.png"):
     fig, axs = plt.subplots(
         2, 2, figsize=(11, 7), sharex=True, sharey=True, facecolor="#fcfaf4"
     )
@@ -135,7 +135,7 @@ def plot(a, t0, p, d, frac, amp):
         "NASA TESS  •  30-minute bins, nominal errors  •  Same exposures in both flux reductions  •  Host attribution unverified",
         fontsize=10,
     )
-    fig.savefig("fold.png", dpi=155)
+    fig.savefig(filename, dpi=155)
 
 
 if __name__ == "__main__":

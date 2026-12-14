@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from sky import DATA, AS, observer, vec, basis, rows, norm
 
-def tracklets(obs,ultra=False,extra=False):
+def tracklets(obs,ultra=False,extra=False,distant=False):
     # No assumptions about name reuse across observatories or dates. Split
     # visits at 12 h gaps, then reject any chain spanning more than 15 h.
     i=np.lexsort((obs['mjd'],obs['code'],obs['name']))
@@ -19,6 +19,7 @@ def tracklets(obs,ultra=False,extra=False):
     if ultra:
         ok=(n>=2)&(dt>.01)&(dt<=.06)&(t[start]>=48000)&(obs['code'][i[start]]!=b'705')
     if extra:ok=(n>=2)&(dt>.01)&(dt<=.06)&(t[start]>=48000)
+    if distant:ok=(n>=2)&(dt>.01)&(dt<15)&(t[start]>=48000)
     first=i[start[ok]]
     last=i[(start+n-1)[ok]]
     # Cheap screen at ~1.5 times a bound body's maximal 30 au motion.
@@ -55,10 +56,11 @@ def tracklets(obs,ultra=False,extra=False):
                          hours=dt[ok][good],rms=rms,vx=vx,vy=vy,lever=np.sqrt(wt)))
     df['speed']=np.hypot(vx,vy)
     speeds=(df.speed<8)
+    if distant:speeds=np.isfinite(df.speed)
     if extra:speeds=(speeds==(df.code=='705'))
     return df[(df.rms<.65)&speeds&(df.name!='')].reset_index(drop=True),obsid
 
-def reflex(df):
+def reflex(df,low=28,high=400):
     """Fit projected observer velocity, retaining the allowed transverse speed
     of the object at each trial distance. Velocities in arcsec/hour."""
     t=df.mjd.to_numpy()
@@ -70,7 +72,7 @@ def reflex(df):
     vel=df[['vx','vy']].to_numpy()
     err=np.maximum(np.where(np.isin(st,['X05','W84','T14','568','F51','F52']),.14,.25),df.rms.to_numpy())/df.lever.to_numpy()
     # Outside the solar system's escape envelope by no more than ~3 sigma.
-    r=np.geomspace(28,400,200)
+    r=np.geomspace(low,high,200)
     mis=np.hypot(vel[:,0,None]-ref[:,0,None]/r,vel[:,1,None]-ref[:,1,None]/r)
     gap=mis-(AS/24*np.sqrt(2*.000296/r)/r)
     allowed=gap<3*err[:,None]+.04

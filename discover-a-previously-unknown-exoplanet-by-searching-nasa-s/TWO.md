@@ -39,3 +39,26 @@ The test in testk2.py checks both signs against an independent NumPy fold on 11 
     python blindk2.py
 
 The control search takes 35 stars in the sample with a single K2-named catalog entry and all their listed periods in range. Remove all period exclusions and masks, then run the same search. Only after ranking compare with the known periods and catalog transit times. These recovery controls have no role in ranking the search for additional planets.
+
+## Removing the spacecraft pattern
+
+The [12-cadence signal](ROLL.md) motivated a supplemental analysis while the K2 files were still arriving. For each predicted depth in a campaign, subtract the median of the depth estimates displaced by 1 to 10 pointing cycles before and after that time. Use 12 times 0.020433603 days for the approximate cycle, interpolate between adjacent valid samples and require at least six usable offsets. Standardize again and rerun the identical search grid. This can attenuate true planets with commensurate periods. The initial series is kept unchanged.
+
+The first 16 available controls included K2-124 b from a download test and 15 other systems reached in EPIC order. No period or mask for any known signal was supplied to either search. Compare a period with any reported period to within 0.1 percent. Separately require the initial and final predictions across the K2 span to land within half the sum of the observed and reported durations, using a single choice of the catalog ephemeris and matching cycle counts. The latter is the timing check.
+
+| Method | Top period | Any of eight periods | Top timing | Any of eight timings |
+|---|---:|---:|---:|---:|
+| Initial | 9 | 9 | 9 | 9 |
+| Subtract repeating structure | 9 | 11 | 9 | 10 |
+
+K2-332 b returned at rank six with 17.70673 days and overlapping timing. The new match on K2-269 b was period-only. These [known-object results](earlypair.csv) are a development check and this small subset was chosen by file availability. The comparison does not establish that one approach works better in general.
+
+### Supplemental test rule established before TESS retrieval
+
+Report the original predictions and tests exactly as planned. Publish the supplemental predictions before examining the same TESS files. For these additional trials, require the broad test against the maximum across **both** lists, all ranks, all fields and both signs using identical sector shifts. There is no special allowance for the top prediction in the supplement. The two methods share stars, observations and much of the analysis. Their agreement cannot count as independent verification. Neither exercise corrects for every search in this project.
+
+The first command is offline. The next two check the independent TESS scoring implementation with synthetic data, then rerun the 16 controls after the K2 download and compilation above. The synthetic signal on four later sectors produced ten usable windows, and the negative control failed as expected. No TESS measurements from the 126 systems are used by these commands.
+
+    python comparek2.py --offline
+    python testmission.py
+    python comparek2.py

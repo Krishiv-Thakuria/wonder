@@ -176,11 +176,13 @@ def events(blocks, p, width, phase, sign):
     return out
 
 
-def predict(row, data):
+def predict(row, data, transform=None):
     origin = np.floor(min(v[0][0] for v in data.values())) - 1.0
     span = max(v[0][-1] for v in data.values()) - origin
     g = grid_for(row, span)
     blocks = blocks_for(data, origin)
+    if transform is not None:
+        transform(blocks)
     peaks = scan(blocks, g)
     candidates = []
     windows = []

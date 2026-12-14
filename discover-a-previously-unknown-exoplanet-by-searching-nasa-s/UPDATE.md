@@ -56,3 +56,16 @@ I then repeated the entire period and duration scan on each of [512 control seri
 None reached the observed peak. The highest scores were 11.02 for sign flips and 9.31 for shifts. This supports a coherent dimming in this field. The field was chosen after a wider search. These controls cannot establish survey-wide significance, distinguish an eclipse from a transit, or provide independent confirmation.
 
 Run `python products.py lead.txt && python broad.py && python blind_null.py 512`. The last step can take tens of minutes and resumes from blind_trials.csv.
+
+## Predicting one sector at a time
+
+![Omission predictions](omitted.png)
+
+I removed each sector in turn and repeated the full 0.72–18 day period search on the remaining five, without specifying the short period. In all six folds the highest-scoring period fell between 9.99451 and 9.99529 days. I used each fold's timing to fit local linear baselines and depths in the excluded data. Positive depths mean dimming.
+
+* [Initial scan](omitted.csv) gives 11 of 12 corrected depths positive, mean 203 ± 34 ppm. In particular, the first two predictions are late, with fitted depths of 2 and −35 ppm.
+* [Refined timing](refined.csv) gives 12 of 12 positive, mean 254 ± 20 ppm. Raw aperture photometry gives 11 of 12 positive, mean 198 ± 45 ppm. The discrepant event at BTJD 4197.92 also produced an unusually large centroid displacement in the [neighbor check](BLEND.md).
+
+After seeing the initial results, I tested a timing refinement using two rounds of local linear detrending and a shared trapezoid in the five training sectors of each fold. The earliest two predictions shift by about three hours and yield 255 and 196 ppm. Reported errors summarize event scatter. The training sets overlap and this field was chosen after examining the measurements. The test measures consistency under omission, with no new observations or independent discovery claim.
+
+Run `python products.py lead.txt && python omit_sector.py && python fine_sectors.py && python omit_plot.py`.

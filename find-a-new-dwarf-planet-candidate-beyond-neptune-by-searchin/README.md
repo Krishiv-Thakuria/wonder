@@ -626,3 +626,18 @@ The 21 remaining hypotheses all use station T09. One label, H488841, occurs in e
 | 102448 | Best held-out RMS, 0.143″ | 28 | −0.35 | 1.81 | 202 / 428 |
 
 Neither test confirms the association. In particular the attractive brightness of 160786 depends on the large inferred distance and the assumption that the measured light belongs to a moving object. Its closest other-label Subaru detections disagree with the path by up to 1.42 arcsec.
+
+## Colour and diameter of the leading object
+
+Run `python photometry.py && python colors.py` after the complete DECam and background measurements. This fits an effective PS1 stellar colour to the fluxes. It does not assume that g−r is 0.7. For all nine DECam frames, force the PSF at the **18-position solution excluding all DECam astrometry**, with no per-frame recentering. Use the larger of pixel noise and robust scatter over local offsets. Derive a zero point and colour slope separately from 47–128 PS1 stars per exposure. At each trial colour, solve for a single positive flux scale after accounting for distance and phase. Include the seven CFHT fluxes as a second test. Use the approximate stellar V conversion cited above.
+
+| Data at phase slope 0.14 mag/degree | Effective g−r | H in V | χ² / degrees of freedom | Maximum albedo for 400 km |
+|---|---:|---:|---:|---:|
+| DECam only | 0.602 | 5.661 | 7.79 / 7 | 0.0601 |
+| DECam g and i only | 0.647 | 5.630 | 7.12 / 5 | 0.0618 |
+| DECam and CFHT | 0.628 | 5.593 | 24.41 / 14 | 0.0639 |
+| Quiet DECam and CFHT | 0.633 | 5.592 | 23.50 / 12 | 0.0640 |
+
+The combined fit has more scatter than expected. Its formal Δχ² = 1 profile gives g−r from 0.507 to 0.757 and H in V from 5.534 to 5.657. Treating a 0.20 mag shift per night as a shared error, linearized at H in r of 5.30, moves the H in V profile to 5.535–5.770. Leaving each night out in turn gives best fits 5.547–5.644. These ranges omit unknown spectral deviations, rotation within nights and possible blends. A stellar colour proxy inferred from non-simultaneous observations cannot determine surface composition.
+
+For the combined central estimate the reflected-light relation gives 452 km at geometric albedo 0.05, 413 km at 0.06, 358 km at 0.08, 292 km at 0.12 and 245 km at 0.17. [Lacerda et al. 2014](https://arxiv.org/abs/1406.1420) find a dark group near 0.05 among objects beyond Neptune, while their small detached sample has a much higher median of 0.17. We have no basis for assigning this particular body to the dark group. A thermal size or a stellar occultation would be more informative than selecting a favourable albedo.

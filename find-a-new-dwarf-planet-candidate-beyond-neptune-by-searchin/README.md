@@ -796,3 +796,21 @@ The 16,419 longer visits plus these singletons generated 848,279,021 combination
 | 0.55 to 140 days | 3,402 | 118 | 46 | 22 | 0 |
 
 All 22 nearby apparent links conflict with other positions under the same station and label within 90 days. Twelve conflict within half a day. Even the smallest maximum discrepancy among those 22 is 41.9 arcsec. Label reuse limits the significance of this veto. No new orbit is established here.
+
+## Blind two-night search in MegaCam images
+
+The following search starts with the images and observing cadence. It needs no orbit or asteroid list as input. From the activated environment run
+
+```sh
+python field_download.py north21
+python blind_catalog.py north21
+python blind_tracks.py north21
+```
+
+The first command requests public processed MegaPrime cutouts from [CADC](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/), logs a SHA-256 per file and downloads the station table and DE440s if absent. A transient archive failure can be retried by running it again. Allow about 1.2 GB for north21 including the peak lists. The selected fields in field_download.py have multiple nights with three exposures each and additional check nights in the earlier CADC footprint query. Each image uses the UTC exposure midpoint, a local quadratic adjustment to [Gaia DR3](https://www.cosmos.esa.int/web/gaia/dr3) per usable detector, and an approximate Gaia G zero point. The sky boxes returned for a circle can include their corners. Partial detectors often have too few reference stars. The registered area varies by exposure.
+
+For north21 at 241.345°, −5.465° we measured 225,725 peaks in 494,332,527 pixels on 112 usable detector regions of ten 320-second exposures from 21AC13. This includes 7,960 reference-star matches, counting repeats. The median of the larger of the two per-axis robust scatters on a detector was 0.032 arcsec. This measures internal calibration consistency. It excludes absolute systematics and errors on faint centroids.
+
+Use only the two three-exposure visits to propose paths. Veto sources within 0.45 arcsec of any peak from the other visit, apply width and signal cuts and pair endpoints at 0.25–8 arcsec/hour. Test the apparent rate against the projected observatory motion and a loose escape-speed envelope. Require a middle peak within 0.42 arcsec and fit a weighted straight line to the three positions. Then use the independent nightly rates to propose two-night fits with the short-arc range profiler. The extra nights do not enter any of these cuts.
+
+For the first six exposures, 136,520 peaks became 14,546 compact transients. We considered 12,444 endpoint pairs, of which 1,076 passed the projected velocity test. Thirteen had a middle peak. Two triples on the first night and five on the second passed the line and magnitude cuts. No pair linked across the five-day gap. In particular, passing a permissive rate cut does not establish a bound orbit. Faint sources, close star crossings, edge losses and poorly sampled motion can all fail this test.

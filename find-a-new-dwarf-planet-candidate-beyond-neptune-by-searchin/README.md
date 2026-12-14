@@ -1619,3 +1619,69 @@ clips the individual responses to [−4, 5], sums with equal weight and
 standardizes relative to translated sums using the median and scaled
 median absolute deviation. Translations are in detector pixels. Exposure
 availability and the local comparison sample limit interpretation.
+
+## Does the source move within each night?
+
+Two views of the sky on a single night can test motion even when the
+object is too faint for a reliable single-exposure centroid. Use the
+first and last valid exposures, evaluate **both** sky positions in
+**both** frames, and subtract the mean response with positions swapped
+from the mean response in the predicted order. With this subtraction,
+a stationary scene under identical observing conditions cancels. Differences
+in filters, noise and seeing can still affect the test.
+
+| Object | Nights favoring predicted order | Controls as high | Same filter only | Motion ≥0.5″ | Motion ≥1″ |
+|---|---:|---:|---:|---:|---:|
+|2025 MA352|21/24|0/225|18/21|16/16|7/7|
+|2025 MG352|12/23|17/240|12/21|8/13|3/5|
+
+Each night contributes once, including nights with very little motion.
+The displacement cuts are descriptive subsets. The full set is the primary
+comparison. Applying the same test to translated predictions requires
+at least 80% of these nights. For the same-filter subset the counts are
+0/315 and 4/267. The two objects differ substantially in strength.
+
+**Speed check.** Keep each pair's predicted midpoint fixed and multiply
+the displacement by a common factor from −2.5 to +2.5 in steps of 0.05.
+Compare only samples valid on the entire grid. Give each night equal
+weight and resample whole nights 20,000 times using seed 352.
+
+| Object | Pairs | Reversed | Stationary | Predicted | Peak factor | Middle 95% of resampled peaks | Controls with as much gain over stationary |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|2025 MA352|24|0.599|0.814|1.399|1.10|0.95 to 1.20|0/181|
+|2025 MG352|21|0.465|0.541|0.678|1.00|−1.65 to 2.50|24/323|
+
+The three responses are mean clipped filter outputs. Two MG352 pairs
+cross masks during the speed scan. The resampling intervals measure
+variation among these particular nights conditional on the prior orbit,
+the selected images and the sampled grid. MG352 reaches the grid boundary.
+Its within-night motion is inconclusive. MA352 shows strong evidence of
+motion consistent with the proposed link to a **known** object. Neither
+test establishes object size.
+
+### Inspect the published measurements
+
+* Run `python3 verify_ps1.py` in this folder with just the standard
+  library. It recomputes the nightly ranks, motion ranks and best speeds
+  from [the small measurement tables](measurements/). No downloads are needed.
+* With the dependencies installed, `python replay_ps1.py --fetch` requests
+  just the 140 contributing public PS1 cutouts and remeasures fixed and
+  swapped positions. This uses the saved orbital predictions and checks
+  the observation midpoints. The cached replay matched all 140 file hashes
+  and reproduced the measurements to better than 0.000001. The public
+  archive can regenerate FITS headers, so a byte hash may change.
+* For a complete rebuild, follow [the PS1 procedure](#pan-starrs-predictions-before-the-earliest-linked-observations),
+  then run `python ps1_motion.py`, `python ps1_speed.py` and
+  `python ps1_export.py`. Export updates the local tables. Compare them
+  with the pinned commit if live inputs have changed.
+
+Each frames table lists public file names, SHA-256 of the retrieved
+320-pixel cutout, requested and midpoint sky positions in degrees,
+UTC MJD, the model's major-axis uncertainty in arcseconds, filter,
+exposure set and clipped response. The fixed and motion tables have
+one column per integer UTC MJD and one row per offset in arcseconds.
+The first row is the target. Blanks denote masked or missing values.
+Pairs give the endpoints, displacement and both orders. The static
+column is restricted to pairs that survive the entire speed test.
+Speed tables give the mean response versus factor for all pairs,
+same-filter pairs and separations of at least 0.5″ and 1″.

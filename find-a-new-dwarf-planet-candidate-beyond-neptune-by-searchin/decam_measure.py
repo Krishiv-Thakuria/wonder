@@ -12,8 +12,9 @@ from gaia import fetch_gaia
 from forced import Frame,combine
 from decam import subset
 
-def measure(r):
-    filename=DATA/(r.id+'.target.fits')
+def measure(r,return_frame=False,filename=None):
+    radius=720 if filename is None else 1450
+    if filename is None: filename=DATA/(r.id+'.target.fits')
     hd=fits.open(filename)
     h=hd[0]
     hdr=h.header
@@ -25,18 +26,21 @@ def measure(r):
     t=r.mjd # dateobs_center in archive metadata, mid-exposure
     print('DECam',r.id,hdr.get('EXTNAME'),r.exposure,r.band,round(x),round(y),flush=True)
     # Operate on a local field, preserving the full-frame WCS and pixel origin.
-    a,b=max(0,int(x)-720),max(0,int(y)-720)
+    if min(x,y,h.shape[1]-x,h.shape[0]-y)<25:
+        hd.close()
+        raise ValueError('edge or off detector')
+    a,b=max(0,int(x)-radius),max(0,int(y)-radius)
     raw=h.data.astype(float)
     off=raw==0
     raw[~np.isfinite(raw)]=0
-    im=raw[b:int(y)+720,a:int(x)+720]
+    im=raw[b:int(y)+radius,a:int(x)+radius]
     floor=1000-np.median(im)
     h.data=(raw+floor).astype('f4')
     h.data[off]=0
-    d=sources(h.data[b:int(y)+720,a:int(x)+720])
+    d=sources(h.data[b:int(y)+radius,a:int(x)+radius])
     d.x+=a
     d.y+=b
-    g=fetch_gaia(*np.round(pred,3),.085)
+    g=fetch_gaia(*np.round(pred,3),.085 if radius==720 else .155)
     g=g[(g.ruwe<1.4)&(g.phot_g_mean_mag>13)].reset_index(drop=True)
     ref=gaia_xy(g,t,pred)
     xy=project(w.all_pix2world(d[['x','y']].values,0),pred)
@@ -45,6 +49,9 @@ def measure(r):
     d['east'],d['north']=u.T
     d['gaia']=np.where(use,g.source_id.values[i],-1)
     fr=Frame(h,d,fit,pred,pred)
+    if return_frame:
+        hd.close()
+        return fr
     flux,err,sn=fr.measure(np.zeros(2))
     xy=np.mgrid[-12:13,-12:13].reshape(2,-1).T*3.
     xy=xy[norm(xy)>4]

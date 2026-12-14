@@ -354,3 +354,71 @@ The earlier PS1 search suggested a displacement of −1.12 along its uncertainty
 * A further search at the frozen 18-position predictions returned seven usable cutouts on two previously unused dates in 2015. Exposure 414204 scored 5.25. Exposures 420132 and 420133 scored 7.02 and 6.43. Median off-date scores at their locations are below 0.2 in absolute value. The other four range from −0.79 to 2.97.
 
 The orbit is very close to the published GCT0247 in several elements. The difference in node and argument of perihelion still requires explanation. The dates and approximate orbit alone cannot establish a unique match to a catalog lacking phase and individual measurements. We give priority to the earlier report in interpreting this result.
+
+## Seven years of astrometry for the likely GCT0247 counterpart
+
+Run the image replay after fetch.py. This route does not require downloading the PS1 warps. It uses public full detector downloads, Gaia DR3, PS1 DR2 stars and the frozen cutout list. Large external queries can time out. Resume by running the same command again.
+
+```sh
+python targeted.py gct
+python refine.py
+python follow.py --replay
+python direct.py
+python margin.py
+python detector_cal.py
+python manyfit.py
+python catalog_check.py
+```
+
+The viewer lists 14 further candidate detectors within 0.001° of the refined sky query. Eight are well inside a detector and two very near an edge. Four lie off the requested chip. We also remeasure the four training cutouts and seven additional 2015 cutouts on full detectors. One of the latter is too close to the edge. The pipeline fits for a local transform to Gaia stars and builds an empirical PSF. Keep the 13 interior measurements with fixed-position S/N ≥ 5, without cutting on fitted offset. Four of the 13 replace earlier cutout positions. The images are the same and should only be counted once. We place these positions here for comparison with future public astrometry. Times are mid-exposure, coordinates ICRS in degrees and σ is per coordinate in arcseconds before the shared term.
+
+| DECam exposure and CCD | MJD UTC | RA | Dec | Adopted σ |
+|---|---:|---:|---:|---:|
+| 414204-N18 | 57078.33202054 | 163.16501182 | -1.85959223 | 0.155 |
+| 420132-N5 | 57091.14937333 | 162.94669705 | -1.76759766 | 0.127 |
+| 420133-N5 | 57091.15004479 | 162.94666746 | -1.76760981 | 0.121 |
+| 425284-N6 | 57109.11247805 | 162.65601711 | -1.62904046 | 0.142 |
+| 510296-N29 | 57398.35056819 | 164.85140327 | -2.39243865 | 0.118 |
+| 607968-S10 | 57762.31771952 | 165.91676702 | -2.72947871 | 0.109 |
+| 607969-S10 | 57762.31868975 | 165.91674294 | -2.72948298 | 0.117 |
+| 634011-S27 | 57839.11430651 | 164.77802179 | -2.30842925 | 0.122 |
+| 803341-N15 | 58467.29415056 | 168.13161915 | -3.37156159 | 0.120 |
+| 803700-N15 | 58468.30672659 | 168.13228805 | -3.37465873 | 0.129 |
+| 819550-N16 | 58518.27955244 | 167.75730945 | -3.33525233 | 0.147 |
+| 828155-N9 | 58541.28300553 | 167.39354857 | -3.20345811 | 0.106 |
+| 850311-S11 | 58599.96973327 | 166.51505872 | -2.75858382 | 0.186 |
+
+Add 14 ITF positions with σ = 0.18 arcsec and a common 0.08 arcsec per year and coordinate for all measurements. At MJD 56500 TDB the fitted barycentric elements are a = 44.9729 ± 0.0034 au, q = 38.2398 ± 0.0055 au, e = 0.149715 ± 0.000121 and i = 9.50847 ± 0.00015°. The 27-position radial RMS is 0.234 arcsec. The earlier year omissions again expose errors larger than the formal covariance implies.
+
+| Omitted year | Count | Prediction RMS in arcsec |
+|---|---:|---:|
+| 2013 | 5 | 0.752 |
+| 2014 | 9 | 0.453 |
+| 2015 | 4 | 0.154 |
+| 2016 | 1 | 0.203 |
+| 2017 | 3 | 0.130 |
+| 2018 | 2 | 0.198 |
+| 2019 | 3 | 0.177 |
+
+On the [published](https://skydex.org/gct-archive-407-tnos) final GCT0247 night, exposure 828155 on CCD N9 has S/N 13.40 with 36 Gaia ties. Its offset is 0.183 arcsec from the original 18-position forecast and 0.117 arcsec from the separate 2013–18 fit. Exposure 850311 in April 2019 is later than the published arc. The earlier fit predicts it within 0.112 arcsec. JPL SB Identification gives only one asteroid, 129 arcsec away, in the 2019 February 27 field and no asteroid in the 2021 field. No comet matched either query.
+
+### 2021 March 4 edge check
+
+The 2021 i-band positions are near two different detector boundaries. We remove the varying background using the median along the detector edge and compare PSF scores to offsets parallel to that edge. Exposure 970982 on N23 scores 6.19 with four of 254 controls as high. Exposure 970983 on S29 scores 4.26 with zero of 162 as high. There is an abrupt bias change at the S29 edge. Its last nine columns are masked. The 27-position fit predicts the two measured positions to 0.038 and 0.322 arcsec respectively. The relative motion disagrees by 0.36 arcsec over 118 seconds. The pair is suggestive but has unreliable astrometry. Neither enters the fit. The 2027 March 15 geocentric prediction at 00:00 UTC is 175.96029°, −5.82567° with formal major-axis σ of 1.26 arcsec.
+
+### Size sensitivity
+
+The fixed-position fluxes in 15 interior g, r and i exposures are calibrated to approximate PS1 r using 6–18 local stars per image and linear colour terms. This includes weak and null detections. At g−r = 0.7 and a 0.14 mag per degree phase slope, the approximate H in V is 6.43 with 0.04 mag formal random error. Separate g, r and i determinations give 6.45, 6.44 and 6.40. Calibration scatter reaches 0.12 mag on one exposure. Rotation and spectral differences are additional uncertainties. Changing g−r from 0.5 to 0.9 gives H from 6.37 to 6.55. The central value implies about 198 km at albedo 0.12. Reaching 400 km would take an albedo around 0.030 or lower. There is no measured albedo.
+
+### Why the angles differ
+
+Run `python conventions.py` after fetch.py to test a possible explanation for the angular discrepancy on separate objects. Run `python conventions.py --target` after manyfit.py to include the 27-position solution. This downloads a pinned [SkyDex catalog and public ADES tables](https://github.com/macrogrants/skydex/tree/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos). Credit for the control astrometry and catalog goes to Gioele Cerati.
+
+The catalog is described as barycentric. A comparison suggests that its **two angular columns more often agree with heliocentric elements near the final reported date**. We used the ten wave 2 files labelled catalog_objects. The test deduplicates by label, time and station, excludes GCT0247, requires nine positions over 1,000 days, a final observation within a day of the listed end and catalog a between 15 and 110 au. A catalog distance scale initializes the fit. Keep RMS below 0.5 arcsec. Some rows in the published orbit solutions may be absent from the public files.
+
+| Absolute angular residual | Median using barycentre | Median using Sun | Cases closer using Sun |
+|---|---:|---:|---:|
+| Ascending node | 0.07482° | 0.00036° | 27 of 28 |
+| Argument of perihelion | 0.27810° | 0.00670° | 25 of 28 |
+
+For GCT0247 at MJD 58541 TDB the differences in node and argument of perihelion are −0.15803° and +0.97148° using the barycentre. Using the Sun gives **−0.00090° and +0.00219°**. The barycentric differences in a, e and i are −0.00104 au, +0.000018 and +0.00050°. The observation dates, physical orbit and this pattern in unrelated entries make a common identity highly likely. The calculation tests numerical agreement and does not establish how the catalog was assembled. Direct comparison with the original GCT0247 positions would be preferable.

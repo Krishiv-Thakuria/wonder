@@ -39,9 +39,9 @@ def observations():
     sd=[.07]*4+[.10,.10]+[.13]*len(a)+[.15,.15]
     return pd.DataFrame(dict(mjd=d,code=code,ra=co[:,0],dec=co[:,1],sigma=sd,year=[t.year for t in Time(d,format='mjd').datetime]))
 
-def fit(d,common=0.,start=None):
+def fit(d,common=0.,start=None,epoch=60860.,radius=64.):
     f=Fit(d.mjd.values,d.code.values,d.ra.values,d.dec.values,d.sigma.values,
-          epoch=60860.,limits=(54000,63000))
+          epoch=epoch,limits=(54000,63000))
     same=np.equal.outer(d.year.values,d.year.values)
     L=np.linalg.cholesky(np.diag(d.sigma.values**2)+common**2*same)
     def fun(st):
@@ -50,7 +50,7 @@ def fit(d,common=0.,start=None):
         j=AS*np.einsum('nij,njk->nik',f.axes,du)
         f.J=solve_triangular(L,j.reshape(len(d),-1),lower=True).reshape(-1,6)
         return solve_triangular(L,f.res,lower=True).ravel()
-    x=f.initial(64.) if start is None else start
+    x=f.initial(radius) if start is None else start
     opt=least_squares(fun,x,jac=lambda _:f.J,x_scale='jac',ftol=1.e-11,xtol=1.e-14,max_nfev=50)
     if not opt.success:raise RuntimeError(opt.message)
     f.state=opt.x

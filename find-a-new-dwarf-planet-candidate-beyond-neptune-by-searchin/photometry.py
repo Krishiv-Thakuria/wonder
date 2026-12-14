@@ -57,10 +57,10 @@ def zp(fr,stars):
         use=abs(dy)<max(.06,3*scatter)
     return b,slope,scatter,int(use.sum()),np.median(y[use&(abs(x-.7)<.25)])
 
-def geometry(t,f):
+def geometry(t,f,code='T14'):
     # Light from the object, Sun and observer at the emission/reception times.
     T=tdb(t)
-    o=observer(t,'T14')
+    o=observer(t,code)
     at=f.g.integrate(f.state,f.epoch,T.min()-4,T.max()+3)
     te=T
     for _ in range(4):

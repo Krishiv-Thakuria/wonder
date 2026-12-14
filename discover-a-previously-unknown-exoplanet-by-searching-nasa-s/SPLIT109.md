@@ -46,3 +46,5 @@ To run the locked search, use the committed sample. Repeat the training fetch if
     python test109.py
     python compact109.py train
     python scan109.py
+
+A [training-only investigation of L 98-59](L98.md) identifies a nearby eclipsing star under all six dip predictions. The locked test still includes the original six.

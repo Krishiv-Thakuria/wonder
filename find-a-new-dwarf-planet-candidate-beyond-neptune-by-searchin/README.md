@@ -1733,3 +1733,85 @@ A small positive difference is stable under its narrower orbit errors, but
 eleven nearby paths show at least as much improvement. For MA352 some
 plausible orbits lose the motion signal, yet the averaged response remains
 stronger than all eligible comparison paths.
+
+## Searching single detections in the NOIRLab Source Catalog
+
+This search starts over with the [NOIRLab Source Catalog, second release](https://datalab.noirlab.edu/data/nsc).
+There are no required MPC tracklets, Rubin alerts, within-night pairs or
+known orbits. The [recent northern search](https://www.preprints.org/manuscript/202611.2314/v1)
+motivated the choice of source catalog. Here the sky centers are south
+of +3° and the search solves a four-night geometry directly.
+
+From the activated environment above, run
+
+```sh
+python survey_api.py
+python survey_fields.py
+python survey_download.py --stop 2
+python survey_match.py
+python survey_inject.py
+```
+
+Only the station list, JPL DE440s and the MPC distant catalog are needed
+from the earlier downloads. The distant catalog is for checking survivors.
+The SQL calls use the public guest mode documented in the
+[Data Lab client](https://datalab.noirlab.edu/docs/api/_modules/dl/authClient.html).
+The server sometimes takes several minutes to respond. Successful files
+are cached. Repeating the command skips these and retries missing ones.
+The code stops after repeated errors. It also stops on rate limits.
+
+**Field selection.** From 141,544 DECam exposure records with a restricted
+declination, ecliptic latitude, duration and filter range, rank fields on
+a half-degree grid using distinct deep nights, the concentration of those
+nights in 92–105 day windows, limiting depth and proximity to the ecliptic.
+The code keeps up to 300 separated centers. Estimated coverage uses a
+circle around each pointing. Chip gaps are not modeled in that estimate.
+Tiles 0 through 4 are separate pilot fields. The two development fields
+are centered at (38.7°, −4.7°) and (12°, −4°), radii 0.28° and 0.5°.
+
+Query objects with exactly one detection and one photometric measurement.
+This specifically targets isolated appearances at different sky positions.
+The selection loses any moving body that shares an association with other
+detections. Reject flagged, extremely elongated, imprecise or poorly
+measured sources. Match times to the DECam exposure list within 0.432 s,
+check the field radius, apply a seeing cut and add half the integration
+time. Filter offsets provide an approximate visual magnitude for broad
+consistency cuts only.
+
+**Four-night geometry.** In the tangent plane let h be the measured
+two-coordinate position, o the observer and b = o_xy − h o_z. For an
+object at line-of-sight coordinate Z the transverse barycentric position
+is h Z + b. For each pair of endpoints 3–130 days apart, bound g = 1/Z
+by the maximum speed of a bound orbit and an initial depth range of
+26–1,800 au. Use the resulting sky interval to search intermediate visits
+in order of projected x. At fractional time f, an intermediate position
+gives the two-coordinate residual
+
+```text
+A = h_mid − (1−f) h_first − f h_last
+B = b_mid − (1−f) b_first − f b_last
+C = (t_mid − t_first) (h_mid − h_last)
+residual = A + g B + w C
+```
+
+Here w is the fractional line-of-sight speed. Fit both intermediate
+positions together with a penalty on w, an escape-speed screen and a
+0.75″ RMS ceiling. Each of the four visits must be separated by at least
+0.55 days. The approximation serves to find seeds for orbital tests.
+Distances are poorly constrained when the parallactic curvature is small.
+
+| Pilot tile | Retrieved | Used | UTC nights | Endpoint pairs | Passed speed bound | Intermediate hits | Four-night seeds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|0|6,474|1,452|49|135,499|5,697|7|0|
+|1|17,900|4,839|57|1,385,463|64,782|102|0|
+
+**Geometric injection test.** Sample 5,000 bound two-body trajectories on
+quartets drawn from the two actual schedules. Use topocentric observers,
+iterated light time, random velocity directions and log-uniform ranges in
+five bins. Reuse each trajectory with three levels of position error.
+All 5,000 exact cases passed. With 0.12″ noise per coordinate 4,826 passed,
+and with 0.25″ noise 4,388 passed. Only 3,377 had all four true positions
+inside the query circle, including just 97 of the 1,000 at 30–50 au. Among
+those 3,377, the noisy recoveries were 3,207 and 2,799. This is conditional
+on being given all four measurements. It does not test catalog merging,
+magnitude limits, blends, masks, contamination or spatial completeness.

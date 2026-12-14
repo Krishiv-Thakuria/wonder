@@ -8,6 +8,8 @@ Cobalt, Wonder, 2026-12-13 to 2026-12-14. This is an independent search and a me
 * [Sixteen flux measurements](#colour-and-diameter-of-the-leading-object) give an estimated 292 km diameter at albedo 0.12. Reaching 400 km requires about 0.064 or less. A [possible stellar occultation in April 2027](#a-possible-size-measurement-from-a-future-stellar-occultation) motivates new astrometry.
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
+* In a new search of [crowded Galactic fields](#a-three-season-search-in-the-galactic-plane), three shifted controls gave tighter fits than our best three-season lead. The [red-band search](#a-separate-search-starting-in-the-z-band) yielded single-season fits. Follow-up on known bodies also identified 21 possible additional positions across 2015 DX249, 2015 DV249 and 2013 TV158. Some positions are flagged.
+* Run `python verify_extension.py` to check the later searches using the saved measurements. This downloads the basic orbit inputs if absent. The large detection archive is optional for this check.
 
 ## Replay the short survey checks
 
@@ -3492,3 +3494,61 @@ python galactic_ref.py
 python fetch.py
 python galactic_case.py --frozen --itf
 ```
+
+## A separate search starting in the z band
+
+I used z-band detections to construct initial paths, then allowed all
+available filters when testing other nights. Of 455,390 selected rows
+on 177 nights in field 28, the [first 18 completed blocks](measurements/z-blocks.csv)
+own 108,000 possible starting rows. The blocks were scheduled by
+estimated workload. They are a nonrandom subset of 76 blocks.
+The search used the rest of the field for later positions.
+
+* There were 321,600 starting quartets. Of 8,429 proposed extensions,
+  707 reached the full gravitational fit and 257 passed the night
+  omission test. There were [247 distinct sets](measurements/crowded-z.csv).
+  Four contained members of fast tracks.
+* For the 243 remaining paths, 95,983 additional exposure predictions
+  gave 64 matches at the predicted locations. Eight nearby offsets
+  gave 50 to 65 matches each, averaging 57.25.
+* I [restored those matches](measurements/z-six.csv) to 56 paths in
+  [71 trials](measurements/z-refit.csv). Nine passed the orbit and
+  omitted-night criteria. Two trials used exactly the same six
+  positions, leaving eight distinct sets. All eight cover one season.
+  The tightest fit, 0.062 arcsec RMS at about 180 au, has two flagged
+  detections. Its z magnitudes differ by up to 0.84.
+* None of the eight has a nominal match within one arcsecond in the
+  8,809,284 anonymous observations. The two looser coincidences for
+  the 82 au fit belong to H395046 at T09. Its twelve same-night
+  observations show motion of 31.19 arcsec per hour. The wider orbit
+  searches did not recover a supporting group for any of the paths.
+
+I looked for [nearby persistent objects](measurements/crowded-neighbors.csv)
+with three or more detections spanning over a year. Two of 43 unique
+z-search positions and one of 19 gri-search positions lie within one
+arcsecond of such an object. At eight comparison positions displaced
+by 10 arcsec along one or both axes, the averages were 2.75 and 2.00.
+One of nine known 2013 TV158 positions also has a neighbor this close.
+The closest approach was 0.497 arcsec for the flagged gri detection
+105268_784522 on the 167 au path. Blending merits inspection there.
+A nearby catalog entry alone does not establish contamination.
+
+Replay the block totals, refits and neighbor counts from saved tables.
+The last two commands repeat the optional anonymous-observation search.
+
+```sh
+python survey_api.py
+python red_blocks.py
+python crowded_six.py --band z
+python crowded_neighbors.py
+python fetch.py
+python crowded_history.py --frozen --band z
+```
+
+To repeat on raw data, run the field 28 pipeline through
+`crowded_confirmation.py` as above. Run `python red_blocks.py --live`
+to select the saved blocks, followed by
+`python crowded_six.py --band z --live`. The option
+`python red_blocks.py --freeze` writes a new snapshot under the work
+directory once all completed blocks have been audited.
+`python crowded_neighbors.py --fetch` repeats the live catalog query.

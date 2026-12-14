@@ -32,3 +32,5 @@ Data from NASA TESS, MAST, ExoFOP and NASA Exoplanet Archive. No new planet is c
 Run catalogs.py and download.py as above, then hosts.py and residual.py. Use a separate cache directory for each run if preserving results. Scripts expect their inputs in the current directory. The 44 targets in hosts.txt have at least four light curves in the sector range and a TOI marked CP, PC or KP under four Earth radii. The TOI ephemerides are masked before a box least squares search. Some masks miss known signals due to period drift or catalog inaccuracies. Five peaks per star are reported in residuals.csv, with a check against each final sector excluded from period fitting. SNR is a white-noise heuristic, not a false alarm probability.
 
 Exploratory lead TIC 146282666, period 9.989752281917676 d and BTJD 4187.952096232565, selected after inspecting sector 107 scores. Test this fixed prediction in sectors 3, 30 and 97. The host has TOI 4298.01 with a nominal 722.26 d separation. Check aliases, noise and whether these signals are related before interpreting.
+
+[Ground-based Doppler search and transit windows](RV.md)

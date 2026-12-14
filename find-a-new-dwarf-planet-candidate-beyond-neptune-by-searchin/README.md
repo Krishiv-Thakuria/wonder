@@ -3706,3 +3706,59 @@ Data credit goes to the Zwicky Transient Facility and the ALeRCE
 broker. The saved rows are measurements used for this control, with
 their original alert and object identifiers. Sources with the same
 object ID can come from different exposures.
+
+## A lighter single-alert search and its limits
+
+The wider ZTF pass uses only the [broker's object table](https://science.alerce.online/services/accessing-data-tap/).
+For a single detection the mean position and first epoch give a
+position and time without a join on the detection table. Only
+`ndet=1` and a positive difference flag enter this initial screen.
+The search removes repetitions within 1.4 arcsec across more than a
+day. A constant placeholder in the shared geometry array disables
+magnitude differences. It must never be used as real photometry.
+
+To test this cheaper search I selected six fields of radius 1.5°
+around known bodies. The [field ledger](measurements/ztf-stages.csv)
+counts 226,900 singletons before cuts and 201,554 after. The search
+joined four-night paths within 75 days. To limit accidental bridges
+I fit the most frequently linked half of each group with five or
+more nights, starting with at least six positions if available.
+I re-admitted measurements near the fit and joined agreeing groups
+as in the earlier test. Only after fitting did I compare the result
+with the target orbit. A match here means within 1.25 arcsec of
+the numerical propagation. Eight offset paths displaced by 12 arcsec
+along one or both axes gave zero matches across the six fields.
+
+| Target | Nearby singletons before cuts | In groups | Recovered in one orbit | Groups joined | Orbit RMS in arcsec |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Eris | 337 | 311 | 311 | 8 | 0.151 |
+| Sedna | 4 | 0 | 0 | 0 | — |
+| Gonggong | 0 | 0 | 0 | 0 | — |
+| Makemake | 237 | 237 | 237 | 5 | 0.081 |
+| Orcus | 76 | 76 | 76 | 4 | 0.211 |
+| Varuna | 42 | 37 | 31 | 2 | 0.174 |
+
+All 655 positions retained in these four orbits match the relevant
+control. This tests performance in the chosen fields. The 696 matches
+are a conditional denominator, heavily weighted toward the brightest
+objects. Missing alerts and the other loss mechanisms make it
+inappropriate to extrapolate a detection efficiency for the outer
+Solar System. Sedna had two nearby detections four days apart and
+two others in different years. One of the four has an unspecified
+positivity flag. The four-night window cannot recover that pattern.
+
+The [saved subset](measurements/ztf-members.csv) contains the union
+of grouped rows and catalog matches, sufficient to refit and check
+the associations. It excludes the rest of the background. Repeat
+the six live queries to regenerate the field counts and background
+comparison. Default calls are sequential and paced. Use a fresh
+data directory for a new catalog snapshot.
+
+```sh
+python survey_api.py
+python ztf_controls.py
+# Optional live search
+python ztf_sweep.py --stop 6
+python ztf_review.py --stop 6
+python ztf_controls.py --live
+```

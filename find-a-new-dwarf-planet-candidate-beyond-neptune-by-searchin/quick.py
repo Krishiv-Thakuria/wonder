@@ -60,7 +60,7 @@ def measure(tag,dt):
     e,a,s=subset(tag)
     folder=DATA/tag
     original=rows()
-    ix=np.load(DATA/'obsid.npy')
+    ix=np.load((folder if (folder/'obsid.npy').exists() else DATA)/'obsid.npy')
     # Cache the native row number for every training position.
     start=s.start.to_numpy()
     n=s.n.to_numpy()

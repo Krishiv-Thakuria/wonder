@@ -24,6 +24,9 @@ def run(tag,strict=False):
     print('shortlist',len(good),'below .5 held',sum(good.held<.5),flush=True)
     if not len(good):return
     tracks,idx=load()
+    if (folder/'obsid.npy').exists():
+        tracks=s
+        idx=np.load(folder/'obsid.npy')
     data=rows()
     order=np.argsort(data['name'],kind='stable')
     sorted_names=data['name'][order]

@@ -481,3 +481,47 @@ The analytic prefilter in pivot.cpp starts from a three-direction linear approxi
 | Three short | 8,637,064,268 | 403,646 | 3,290 | 2,485 | 137 | 2,483 |
 
 These are overlapping hypotheses. A common name, a formally bound orbit or a single additional match can arise by chance. Individual visits can refer to different objects.
+
+### Testing the 102 apparent matches
+
+After the two short-visit searches, run these scripts. The new queries are for images of the original detection positions and stationary comparison sources. They need no PS1 warp downloads.
+
+```sh
+python survivors.py
+python survivor_refs.py
+python stationary.py
+```
+
+| Search | Positive a, r > 28 au and joint RMS < 0.30″ | Also held-out RMS < 0.50″ | Additional positions disagree by > 2″ within 12 hours | Within 90 days, including the first 12 hours | Remaining |
+|---|---:|---:|---:|---:|---:|
+| Two short | 746 | 86 | 80 | 83 | 3 |
+| Three short | 552 | 16 | 15 | 15 | 1 |
+
+The adaptive integrator was rerun on all 1,298 low joint RMS cases. For each association, check all other positions with the same station and temporary label. A conflicting position is a veto for this search. Some labels can be reused.
+
+Every remaining association depends on station 645 photometry and astrometry from 1998–2003. At **all four** of those locations the independent PS1 DR2 mean catalog contains a persistent source. The [Legacy Surveys](https://www.legacysurvey.org/acknowledgment/) deep images show strong light at all four locations. The scripts score a fixed filter across available g, r, i and z images relative to 284 offset placements. The ranks include stars and galaxies. The column headed “other positions” counts placements at least as bright.
+
+| Run and seed | Earliest label | PS1 detections | PS1 separation | Other positions | Largest RMS when omitting a whole year |
+|---|---|---:|---:|---:|---:|
+| pivot 310744 | s1a3a0 | 45 | 0.422″ | 1 | 29.13″ |
+| pivot 2012667 | s3dd12 | 63 | 0.368″ | 1 | 38.75″ |
+| pivot 133728 | s12fc4 | 44 | 0.243″ | 0 | 120.86″ |
+| brief 285957 | s3f751 | 46 | 0.121″ | 0 | 10.01″ |
+
+For all four the initial additional visit was in 2005 or 2006. Errors grow when omitting the endpoints instead, sometimes with very large nominal uncertainties. No additional ITF rows match within 5 arcsec of the fitted paths. Some nearby rows outside that window appear in the diagnostics. The MPC distant catalog screen gives no close identification. One Gaia query failed. A background source can coincide with a real moving object. However, these links have no reliable evidence for motion at station 645, reported magnitude spreads of 2.13–4.15 mag, and poor validation across the endpoints. We reject all four as discovery evidence.
+
+### Additional visits between 36 and 216 seconds
+
+After fetch.py and tracks.py, the following runs use separate native-row indices. cadence_probe.py gives the initial visit counts. The first search adds nights where the apparent motion was very weak and the second checks further short visits in crowded fields.
+
+```sh
+python cadence_probe.py
+python ultra.py
+python fast_visits.py
+python check_seconds.py
+python survivor_refs.py --seconds
+```
+
+* ultra.py adds 2,397 longer visits with motion significance at most 0.5 and 121 shorter visits outside station 705 to the 14,027 longer visits. It requires at least one new member and an H proxy below 6.1. Of 146,168,333 combinations, 2,059 survive the iterative orbit filter. Seven have support more than 140 days from every seed night. None has a supporting position within 1 arcsec or a joint fit below 0.30 arcsec.
+* fast_visits.py takes one extra short visit and two longer visits. It includes 18,761 station 705 visits with rates below 8 arcsec/hour and 374 from other stations with higher rates allowed by the measurement error model. The H proxy limit is 5.8. Of 8,257,930,294 combinations, 29,541 pass the iterative filter. The remote search finds 520 positions for 335 seeds, with 22 seeds within 1 arcsec. Nine pass the joint residual, bound and radius gates, four also pass the held-out test and two of those miss other same-visit measurements by over 77 arcsec.
+* The other two solutions rely on H370766 or H488852 from station T09. Deep DR10 images give strong signals at both old locations. There is also strong background structure at 12a05d, with negative filtered flux. On omitting the most discrepant year, the two solutions miss by 2.52 and 19.70 arcsec respectively. The formal prediction uncertainties are large. H214665 is shared between two incompatible fits, the one using H370766 and pivot 2012667.

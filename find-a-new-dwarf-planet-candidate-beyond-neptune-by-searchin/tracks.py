@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from sky import DATA, AS, observer, vec, basis, rows, norm
 
-def tracklets(obs):
+def tracklets(obs,ultra=False,extra=False):
     # No assumptions about name reuse across observatories or dates. Split
     # visits at 12 h gaps, then reject any chain spanning more than 15 h.
     i=np.lexsort((obs['mjd'],obs['code'],obs['name']))
@@ -16,6 +16,9 @@ def tracklets(obs):
     n=np.diff(np.r_[start,len(t)])
     dt=24*(t[start+n-1]-t[start])
     ok=(n>=2)&(dt>.06)&(dt<15)&(t[start]>=35000)
+    if ultra:
+        ok=(n>=2)&(dt>.01)&(dt<=.06)&(t[start]>=48000)&(obs['code'][i[start]]!=b'705')
+    if extra:ok=(n>=2)&(dt>.01)&(dt<=.06)&(t[start]>=48000)
     first=i[start[ok]]
     last=i[(start+n-1)[ok]]
     # Cheap screen at ~1.5 times a bound body's maximal 30 au motion.
@@ -51,7 +54,9 @@ def tracklets(obs):
                          code=first['code'].astype(str),mjd=mid,ra=ra,dec=dec,mag=mag,
                          hours=dt[ok][good],rms=rms,vx=vx,vy=vy,lever=np.sqrt(wt)))
     df['speed']=np.hypot(vx,vy)
-    return df[(df.rms<.65)&(df.speed<8)&(df.name!='')].reset_index(drop=True),obsid
+    speeds=(df.speed<8)
+    if extra:speeds=(speeds==(df.code=='705'))
+    return df[(df.rms<.65)&speeds&(df.name!='')].reset_index(drop=True),obsid
 
 def reflex(df):
     """Fit projected observer velocity, retaining the allowed transverse speed

@@ -3,7 +3,7 @@
 from hipcheck import *
 
 
-def check(t, y):
+def check(t, y, P=P, E=E, D=D):
     out = []
     for n in np.unique(np.rint((t - E) / P)):
         x = (t - E - n * P) / D

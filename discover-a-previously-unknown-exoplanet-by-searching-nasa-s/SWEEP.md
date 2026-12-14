@@ -56,3 +56,14 @@ python sweep.py batch.tsv 240
 python cohort.py batch.tsv 120 240
 python recurrence.py batch.tsv 120 240 group
 ```
+
+## Cross-checking weaker recurrences
+
+The QLP series cover several of the same epochs as the two-minute data. I label those as overlap in otherqlp.py. At unchanged timing, the separate sector 65 series toward TIC 400701350 gives −23 ± 21 ppm across four windows, and the separate sector 12 toward TIC 42748763 gives 32 ± 30 ppm across fifteen. Neither is persuasive. TIC 144651951 has only overlapping sector 4 photometry in the retrieved QLP files. Its sector 31 file returned HTTP 404.
+
+See also [the HIP 82633 lead](HIP.md) and [the displaced signal in the second group](RAPID.md).
+
+```sh
+python archiveqlp.py othersky.txt
+python otherqlp.py
+```

@@ -2069,3 +2069,61 @@ of sensitivity at two fixed patches, with no additional source shot
 noise. Neither actual image contains the predicted bright source.
 A third usable r-band check in exposure 589707 gave a score of 0.34.
 Other requested images were unavailable or had no matching detector.
+
+## Four likely extensions of known orbits in the independent controls
+
+The known-object audit turned up [twelve measurements](measurements/arc_positions.csv)
+on two nights each, outside four objects' published arcs. These are proposed
+associations in the public NOIRLab Source Catalog DR2. They require image
+checks before submission. There is no claim of priority. The anonymous
+observation file is incomplete, and previously analyzed positions may
+exist under other designations.
+
+| Object | NSC tile | Additional observations | Old → joint years | Predicted RMS | Max when one night held out | Joint RMS | Motion measured / predicted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|2025 TW77|19|5 in 2019|4.02 → 6.13|0.208|0.350|0.193|66.823 / 66.909|
+|2015 GU56|9|3 in 2018|2.35 → 3.33|0.190|0.335|0.093|29.315 / 29.237|
+|2015 GA58|9|2 in 2018|2.35 → 3.33|0.174|0.140|0.097|32.481 / 32.411|
+|2015 HG199|23|2 in 2013|11.13 → 13.13|0.183|0.138|0.132|72.476 / 72.512|
+
+Angular quantities are arcseconds. The prediction column uses only
+the previously reported positions from the Minor Planet Center. Motion
+compares total displacement between the first and last NSC positions
+with the same orbit prediction. The [fit summaries](measurements/arc_changes.csv)
+include geocentric formal one-sigma major axes on 2028 June 1 UTC.
+For TW77 this falls from 0.407 to 0.184 arcsec, or to 0.214 if each
+added night has only the weight of one observation. Assumed errors are
+0.15 arcsec for Rubin and 0.20 elsewhere. The small errors omit possible
+systematics. In particular, inspect exposure 891487 for a compact artifact
+(width 0.44 arcsec in 1.59 arcsec seeing) and 891540 for a blend
+(about a magnitude brighter than the median). The NSC seeing, magnitude,
+error, exposure start identifier and midpoint in UTC MJD are in the table.
+RA and Dec are in degrees. East and north give observed minus predicted.
+
+Reproduce with the standard dependencies. The full anonymous file is
+optional and large. To skip it, replace the first line by
+`python survey_api.py` and omit `--itf`.
+
+```sh
+python fetch.py
+python survey_fields.py
+for i in 9 19 23; do python survey_download.py --start "$i" --stop "$((i+1))"; done
+python survey_match.py
+python survey_expected.py
+python survey_control.py
+python survey_extend.py
+python survey_extension_checks.py --itf
+```
+
+The first pass looks for matches within 1″ in years outside the
+Distant.txt range. Check the actual observation history and require
+more than 90 additional days. No W84 observation in the frozen anonymous
+file matches within two seconds and 1.25″. The position check counts
+unique exposures within 0.4″ of the prior orbit, excluding predictions
+within 62″ of a tile edge. We tested 16,384 nearby paths per object by
+adding a common displacement sampled uniformly by area over 3–60″ to
+all predicted positions. At most one exposure matched any translated
+path, compared with two to five on the actual paths. This is a local
+check after selection. It gives no survey-wide false-alarm probability.
+Single-night coincidences are excluded from the table. Catalogs evolve,
+so later runs may see revised arcs or additional observations.

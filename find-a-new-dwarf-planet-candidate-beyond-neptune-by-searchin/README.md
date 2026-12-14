@@ -3649,3 +3649,177 @@ The input rows for each visit are assigned as a unit. To resume,
 retain completed files under `epoch/blocks28`. The remaining 52 z
 blocks and the other 51 ranked Galactic fields are open. None of the
 associations reported here has been submitted to the Minor Planet Center.
+
+## Eris as a control in the Zwicky Transient Facility archive
+
+I chose a circular field of radius 1.5° around (26.4°, −1.25°) because
+Eris crosses it. The search received no orbital elements, source IDs
+or predicted positions. The choice of field makes this a positive
+control. It cannot measure the discovery rate in unselected sky.
+
+The [ALeRCE TAP service](https://science.alerce.online/services/accessing-data-tap/)
+returned 38,333 positive [ZTF](https://www.ztf.caltech.edu/ztf-alert-stream.html)
+rows from objects spanning less than 0.6 day, with PSF magnitude
+between 14 and 22. I removed duplicate alert IDs, required magnitude
+above 15, error below 0.25 and a real/bogus score above 0.48 or deep
+score above 0.68. I excluded sources within 1.4 arcsec of a detection
+more than a day away. The 32,554 remaining positions cover 1,774
+exposure times. Positions use the broker's MJD and observatory I41.
+
+For four-night combinations within 55 days I applied the same
+projective geometry as for DECam with the observer changed to Palomar.
+A small C++ collector keeps a count and the best quartet per point,
+ranking by residual plus 2 divided by span in days. It groups sets
+that share a measurement. This avoids writing millions of repeated
+combinations to disk. It reproduces the original counts, support and
+group membership on 23,663 combinations from nine smaller tests.
+
+There were 3,478,405 accepted combinations but just nine groups with
+[661 distinct positions](measurements/ztf-control.csv) on 386 nights.
+Starting with the group covering most nights and adding one predicted
+group at a time gave a bound gravitational fit spanning 3,025.73 days
+with 0.1425 arcsec RMS. The fitted barycentric distance was 95.948 au
+at MJD 59130.517 TDB. After withholding each season and initializing
+the fit from a different season, the [omitted positions](measurements/ztf-omissions.csv)
+had 0.147 arcsec RMS and a maximum miss of 0.622 arcsec. These errors
+test repeat prediction conditional on group membership. Grouping and
+field selection used the whole survey. The tests do not demonstrate
+completeness at lower brightness or independence from selection.
+
+Only after linkage did the orbit check use the MPC catalog. Propagating
+(136199) Eris from its catalog orbit gives a 0.157 arcsec RMS difference
+from these positions. The formal uncertainties assume independent
+0.20 arcsec errors and can underestimate shared systematics.
+
+Run the saved checks with a C++17 compiler. The final two commands are
+optional for a live TAP search. Live rows and catalog orbits can change.
+
+```sh
+python survey_api.py
+python ztf_check.py
+python ztf_fit.py
+python ztf_tracks.py
+python ztf_fit.py --live
+```
+
+Data credit goes to the Zwicky Transient Facility and the ALeRCE
+broker. The saved rows are measurements used for this control, with
+their original alert and object identifiers. Sources with the same
+object ID can come from different exposures.
+
+## A lighter single-alert search and its limits
+
+The wider ZTF pass uses only the [broker's object table](https://science.alerce.online/services/accessing-data-tap/).
+For a single detection the mean position and first epoch give a
+position and time without a join on the detection table. Only
+`ndet=1` and a positive difference flag enter this initial screen.
+The search removes repetitions within 1.4 arcsec across more than a
+day. A constant placeholder in the shared geometry array disables
+magnitude differences. It must never be used as real photometry.
+
+To test this cheaper search I selected six fields of radius 1.5°
+around known bodies. The [field ledger](measurements/ztf-stages.csv)
+counts 226,900 singletons before cuts and 201,554 after. The search
+joined four-night paths within 75 days. To limit accidental bridges
+I fit the most frequently linked half of each group with five or
+more nights, starting with at least six positions if available.
+I re-admitted measurements near the fit and joined agreeing groups
+as in the earlier test. Only after fitting did I compare the result
+with the target orbit. A match here means within 1.25 arcsec of
+the numerical propagation. Eight offset paths displaced by 12 arcsec
+along one or both axes gave zero matches across the six fields.
+
+| Target | Nearby singletons before cuts | In groups | Recovered in one orbit | Groups joined | Orbit RMS in arcsec |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Eris | 337 | 311 | 311 | 8 | 0.151 |
+| Sedna | 4 | 0 | 0 | 0 | — |
+| Gonggong | 0 | 0 | 0 | 0 | — |
+| Makemake | 237 | 237 | 237 | 5 | 0.081 |
+| Orcus | 76 | 76 | 76 | 4 | 0.211 |
+| Varuna | 42 | 37 | 31 | 2 | 0.174 |
+
+All 655 positions retained in these four orbits match the relevant
+control. This tests performance in the chosen fields. The 696 matches
+are a conditional denominator, heavily weighted toward the brightest
+objects. Missing alerts and the other loss mechanisms make it
+inappropriate to extrapolate a detection efficiency for the outer
+Solar System. Sedna had two nearby detections four days apart and
+two others in different years. One of the four has an unspecified
+positivity flag. The four-night window cannot recover that pattern.
+
+The [saved subset](measurements/ztf-members.csv) contains the union
+of grouped rows and catalog matches, sufficient to refit and check
+the associations. It excludes the rest of the background. Repeat
+the six live queries to regenerate the field counts and background
+comparison. Default calls are sequential and paced. Use a fresh
+data directory for a new catalog snapshot.
+
+```sh
+python survey_api.py
+python ztf_controls.py
+# Optional live search
+python ztf_sweep.py --stop 6
+python ztf_review.py --stop 6
+python ztf_controls.py --live
+```
+
+## Two nearby nights at either end of a sparse arc
+
+I used the Sedna control to design a search for a pair of nights
+1.4–9 days apart, plus two other nights at one end of the timeline.
+The two remaining gaps must each exceed 175 days, with total span at
+most 1,200 days. Seasons are year bins centered approximately on
+opposition. A bound on orbital speed gives the range of inverse
+distances allowed by the pair. I intersected that interval with
+those allowed by both additional dates, then applied a perspective
+and gravity correction. Unlike the previous test, this search
+keeps objects whose positivity flag is missing until the original
+detections can be checked.
+
+Of 38,189 eligible positions, 14,423 short pairs survived motion
+cuts. The search found 12,496 three-season quartets, including 6,622
+with bound two-body solutions beyond 53 au and RMS below 0.34 arcsec.
+One of these joined the four positions previously identified as near
+Sedna. A full gravitational fit places them near 84.11 au with
+0.167 arcsec RMS over 771 days. All four are positive detections.
+Three are associated with 90377 in the broker's Solar System table.
+This is a retrospective test designed around a known missed object.
+The individual orbit elements are poorly constrained by four points.
+
+For all 6,622 hypotheses I searched 8,573,147 additional exposure
+predictions inside the field, excluding a margin of 20 arcsec.
+The [measured offsets](measurements/sparse-nearby.csv) give 28
+matches within 2.5 arcsec. Eight controls displaced by 11 arcsec on one
+or both axes gave 23–40 each. The [28 refits and one control](measurements/sparse-trials.csv)
+use [113 positive detections](measurements/sparse-photometry.csv).
+The [full-fit results](measurements/sparse-refit.csv) include three
+trials below 0.30 arcsec RMS for bound paths with perihelion above
+8 au. Two use the very same points. The other predicts every omitted
+point within 0.862 arcsec despite a 2.13 magnitude range in the
+approximate V proxy.
+
+The [broker's cross-matches](measurements/sparse-solar.csv) explain
+why the low errors alone do not suffice. All 24 distinct five-point
+sets contain at least two different designations within the 1.5
+arcsec threshold in [ALeRCE's ZTF Solar System table](https://tap.alerce.online/tableinfo/ztf.ss_ztf).
+The last example has five different matches. These associations
+are useful evidence of contamination and are not independent orbit
+determinations. A missing cross-match provides no evidence of novelty.
+
+Replay the short list from the saved points, including both C++
+stages, the offset comparison and the full gravitational refits.
+The small subset cannot recreate the full survey denominator.
+
+```sh
+python survey_api.py
+python ztf_case.py
+```
+
+Rebuild the field with the live ALeRCE service.
+
+```sh
+python ztf_sparse.py
+python ztf_extra.py
+python ztf_follow.py --control
+python ztf_identify.py --live
+```

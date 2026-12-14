@@ -46,3 +46,5 @@ Run catalogs.py and download.py as above, then hosts.py and residual.py. Use a s
 The preliminary period for TIC 146282666 failed direct extrapolation. See the [revised analysis and timing erratum](UPDATE.md) for the two historical sectors.
 
 [Ground-based search across 122 CARMENES velocity series](CARM.md)
+
+[Identifying a nearby binary despite a mismatched catalog period](NEIGHBOR.md)

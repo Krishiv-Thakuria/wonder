@@ -1,0 +1,12 @@
+offset and total 18.61982835949277 6.973368119975021 19.882803400769603
+72 measurements 2.0 rejected
+faintest rows: time, mag, offset in minutes, flag
+[[259.96069     19.316241    22.3590481    0.        ]
+ [209.902208    19.048962   -34.98686062   0.        ]
+ [740.599465    18.972102    57.94001101   1.        ]
+ [209.976207    18.862925    71.57169938   1.        ]
+ [259.88666     18.798034   -84.2441519    0.        ]]
+within 90 minutes 5
+faintest fractional loss 0.41757232903029073
+control phases 154
+catalog period 9.9994989780446

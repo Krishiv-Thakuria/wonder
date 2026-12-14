@@ -67,3 +67,20 @@ See also [the HIP 82633 lead](HIP.md) and [the displaced signal in the second gr
 python archiveqlp.py othersky.txt
 python otherqlp.py
 ```
+
+## Second group, historical scoring
+
+[Older measurements for stars 121–240](prior240.csv) include 249 dim predictions and 275 bright ones with at least two historical windows. An apparent match on TIC 139829027 at 8.454 days has only 1 ± 28 ppm in the newer point-corrected local fits, a warning about preprocessing. TIC 343403758 shows broad variability across most of its 3.806-day cycle. Two more leads were checked against full-frame dates beyond the historical two-minute data.
+
+* TIC 220347064 at 4.70483 days gives 12 ± 70 and −5 ± 36 ppm in QLP sectors 27 and 67. The standard sector 94 product was unavailable.
+* TIC 123320241 at 17.66487 days has only two additional usable windows, both in sector 3. The detrended mean is 46 ppm, well below the recent search depth of about 130 ppm. Sector 30 has no usable window under these cuts. The small number of events and multiple trial periods prevent a strong inference.
+
+```sh
+python sweep.py batch.tsv 240
+python cohort.py batch.tsv 120 240
+mkdir -p prior
+(cd prior && python ../retrieve_old.py 120 240 && python ../recurrence.py ../batch.tsv 120 240 ../group ../oldfiles.txt)
+python archiveqlp.py nextsky.txt
+python otherqlp.py --second
+python checksecond.py
+```

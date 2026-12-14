@@ -1581,3 +1581,41 @@ controls. For MG352 the two peaks disagree more, (−0.2″, +0.3″) and
 from the prediction, ahead of 372/372 controls. No individual Pan-STARRS
 centroids enter the orbital solutions. A stacked response alone cannot
 establish detections on every contributing night or extend the formal arc.
+
+## Remaining DECam checks for MG352 and MZ351
+
+For a replay of all 17 requested visits, after the three-season solution run
+
+```sh
+python mz_images.py
+python mz_stack.py
+python mz_confirm.py
+python fink_cutouts.py --download
+python fink_four.py --additional
+```
+
+Three of nine MG352 visits and four of eight MZ351 visits supplied usable
+target measurements in the returned cutouts. The others gave retrieval
+errors or no usable matching exposure. A separate MA352 archive metadata
+request timed out. Missing measurements stay missing.
+
+* At the three-season prediction for **MG352**, the additional 2019 June 4
+  g image, 861884, gave 2.62, with 24 of 1,187 local positions as high.
+  At this sky location, 68 other visits reached at most 2.05. The fitted
+  offset was (+0.51″, −0.24″). The two g images alone beat 800 of 804
+  control translations. With the i image, all 804 scored lower than
+  the predicted path (score 5.20). We keep both weak g points out of
+  the fit. The two g centroids share a roughly half-arcsecond shift
+  eastward that deserves an independent calibration check.
+* For **MZ351**, images 993219, 987931, 860910 and 863500 gave 3.25,
+  1.17, −2.14 and 1.24. The combined score of 1.43 was equaled or
+  exceeded by 64 of 804 controls. Including the tentative 2023 DECam
+  point changes none of the four scores by more than 0.14. The 2019
+  predictions have large uncertainties of about 2.3″. These images
+  provide little evidence either way.
+
+The combined scores use every matched target exposure once. The program
+clips the individual responses to [−4, 5], sums with equal weight and
+standardizes relative to translated sums using the median and scaled
+median absolute deviation. Translations are in detector pixels. Exposure
+availability and the local comparison sample limit interpretation.

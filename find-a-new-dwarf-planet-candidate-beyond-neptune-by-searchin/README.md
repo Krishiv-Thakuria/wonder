@@ -287,3 +287,34 @@ All five are omitted-fit checks. The 2019 and 2023 positions came from archival 
 With shared errors the joint radial RMS is 0.137 arcsec and chi-square 20.99 for 32 degrees of freedom. Formal barycentric ecliptic elements at MJD 60860 TDB are a = 99.5256 ± 0.0386 au, e = 0.407184 ± 0.000213, q = 59.0004 ± 0.0059 au, i = 39.79827 ± 0.00024°. The 2027 June 1 00:00 UTC geocentric astrometric prediction is RA 249.573834°, Dec −15.226465° with formal 1σ ellipse semiaxes 0.17 and 0.09 arcsec. The script writes further geocentric predictions to ephemeris.csv. For a specific observing site include diurnal parallax and the exact exposure time.
 
 This strengthens the association first proposed on the Rubin forum. It does not establish novelty or determine the albedo.
+
+## Mixed-cadence search including very short visits
+
+After fetch.py and tracks.py, allow about an hour on one CPU. For a new run, start in a fresh data directory. sparse_validate.py imports the state column names from bridge.py and needs no outputs from the bridge search.
+
+```sh
+python sparse.py
+python sparse_validate.py
+python sparse_audit.py
+```
+
+Earlier triplet scans excluded visits spanning at most 0.12 hours. This scan combines exactly one of 35,366 such visits with two of the 14,027 longer ones. It requires two gaps above 140 days and uses an H proxy limit of 6.1. The initial pair cuts left **14,504,460,389** candidate combinations. The dry-run counter also records 68,900,551,502 combinations containing two short visits. Those were excluded from the orbit solver.
+
+* The two-body filters retained 94,631 seeds. The full position index returned 4,505 with another observation within 5 arcsec, 994 with one over 140 days from every input visit, and 32 with a remote match within 1 arcsec.
+* After station checks we fitted 993 using the original astrometry and full gravity. Five met the bound, radius and 0.30 arcsec joint RMS gates. One met the additional held-out 0.50 arcsec RMS gate.
+* The apparent winner combined 0b3a48, H360867 and t913005 with one H261432 observation. It gave 0.267 arcsec joint RMS and a 0.249 arcsec miss on the additional point. Other observations at the same observatory with the same label, 16.5 and 120.3 minutes later, missed by **7.13 and 53.95 arcsec**. We reject that association.
+* Three more of the top five also miss same-visit observations by over 6 arcsec. The remaining one has a 0.569 arcsec prediction miss, perihelion 17.5 au and inclination 162°. None passes the full audit. In a crowded archive, testing the rest of the visit is an important check on apparently precise single-position predictions.
+
+## Additional DECam signals from individual Legacy Surveys images
+
+After footprints.py, run `python legacy.py && python legacy_test.py`. This uses only public small cutouts. The comparison is independent of the full-mosaic reduction code, but the pixels for a given exposure are shared. The 11 non-VR footprint queries provided five distinct usable time matches within 0.0002 day of the archived midpoint.
+
+| Exposure | Band | Fixed position score | Approximate mag |
+|---|---|---:|---:|
+| 857769 | i | 5.80 | 22.93 |
+| 860455 | g | 2.04 | 24.50 |
+| 863510 | g | 3.70 | 23.98 |
+| 889132 | g | 2.84 | 24.20 |
+| 987950 | i | 1.50 | 23.76 |
+
+For each exposure use the supplied PSF image, subtract a fitted planar sky and normalize by the robust scatter of local aperture placements. Weight by expected signal at g = 24.1 or i = 23.0 and clip contributions at ±4. Shift the filter by the same integer pixel offsets in each detector, preserving the subpixel phases. Of 492 comparison paths, none equalled the nominal robust score of 5.79, or the score of 4.67 after excluding 857769. The three g exposures together scored 4.52. Inverse-variance averaging of flux gives approximate g = 24.19 ± 0.22 and i = 23.08 ± 0.19 with random errors only. The visits are not simultaneous. These comparisons support the association, without providing a calibrated global significance, independent additional object, or single-visit positions for the weak signals.

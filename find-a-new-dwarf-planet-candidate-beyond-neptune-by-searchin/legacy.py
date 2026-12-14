@@ -47,7 +47,7 @@ def frames(tgz):
                     else:psf=None
                     yield r,data[1].header,data[1].data.astype(float),psf
 
-def score(frame,rd,offset=None):
+def score(frame,rd,controls=None):
     r,h,im,psf=frame
     with warnings.catch_warnings():
         warnings.simplefilter('ignore',FITSFixedWarning)
@@ -58,7 +58,6 @@ def score(frame,rd,offset=None):
     yy,xx=np.mgrid[-n:n+1,-n:n+1]
     X,Y=xx.ravel(),yy.ravel()
     # Fit the PSF with an independent local planar background.
-    U,V=X+x-round(x),Y+y-round(y)
     if psf is not None:
         kernel=map_coordinates(psf,[Y+round(y)-y+(psf.shape[0]-1)/2,X+round(x)-x+(psf.shape[1]-1)/2])
     else:
@@ -78,6 +77,16 @@ def score(frame,rd,offset=None):
     flux=vals[0]-np.median(other)
     err=mad(other)
     zp=r['ccdzpt']+2.5*np.log10(r['exptime'])
+    if controls is not None:
+        # Keep the same sub-pixel phase while translating the filter by
+        # integer pixels. Sample the same detector offsets across visits.
+        cx=round(x)+controls[:,0]
+        cy=round(y)+controls[:,1]
+        use=(cx>=n)&(cy>=n)&(cx<im.shape[1]-n)&(cy<im.shape[0]-n)
+        vals=np.full(len(cx),np.nan)
+        trial=im[cy[use,None]+Y,cx[use,None]+X]
+        vals[use]=(trial@k-np.median(other))/err
+        return vals
     return dict(exp=int(r['expnum']),chip=r['ccdname'],band=r['filter'],mjd=r['mjd_obs']+r['exptime']/172800.,
                 sn=flux/err,flux=flux,err=err,cal=zp,mag=zp-2.5*np.log10(flux) if flux>0 else np.nan,
                 n=len(other),exceed=sum(other>=vals[0]),x=x,y=y,model=psf is not None)

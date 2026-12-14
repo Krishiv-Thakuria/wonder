@@ -24,6 +24,9 @@ struct Obs {
 };
 struct Visit {int lo,hi;};
 struct Hit {int j; XY a,b,c;};
+#ifdef VISIT_BINS
+#include "survey_bins.hpp"
+#endif
 constexpr double A=206264.80624709636; // arcsec per radian
 constexpr double vesc=.02436; // sqrt(2 GM) in AU^1.5/day
 constexpr double gmin=1./1800, gmax=1./26.;
@@ -60,6 +63,11 @@ extern "C" int quad_range(const Obs *p,int n,const char *filename,count_t *cnt,d
         visits.push_back({i,end});
         i=end;
     }
+#ifdef VISIT_BINS
+    vector<VisitBins> bins;
+    bins.reserve(visits.size());
+    for(auto v:visits)bins.emplace_back(p,v);
+#endif
     auto out=fopen(filename,"w");
     if(!out)return 1;
     fprintf(out,"i,j,k,l,g,w,rms,speed\n");
@@ -104,7 +112,11 @@ extern "C" int quad_range(const Obs *p,int n,const char *filename,count_t *cnt,d
                         double stretch=dt*maxw;
                         double radius=(tol+spread+stretch*mag(target-p[l].h))/
                                       (1-abs(r.oz)*hi-stretch);
+#ifdef VISIT_BINS
+                        int j0=bins[jv].start(p,q,target.x-radius);
+#else
                         int j0=lower_bound(p+q.lo,p+q.hi,target.x-radius,cmp)-p;
+#endif
                         for(int j=j0;j<q.hi&&p[j].h.x<=target.x+radius;j++){
                             if(abs(p[j].h.y-target.y)>radius)continue;
                             if(abs(p[j].m-p[i].m)>1.36||abs(p[j].m-p[l].m)>1.36)continue;

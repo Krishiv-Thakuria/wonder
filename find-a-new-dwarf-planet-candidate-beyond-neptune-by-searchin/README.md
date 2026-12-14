@@ -1928,3 +1928,61 @@ of length 30–180″, uniform in area. Directions and lengths differ by night
 and by trial. The within-night motion, order, brightness and pointing
 density are preserved locally. This estimates accidental matches at fixed
 search settings. No new detections are inferred from shifted trials.
+
+## Two pairs in separate observing windows
+
+This search permits a large gap even when there are only two usable
+detections per season. It is independent of the earlier four-night seeds.
+Reuse the survey setup and the first two fields above. Run
+
+```sh
+python season_recovery.py
+python survey_seasons.py
+python season_fifth.py
+python season_identify.py --skybot
+```
+
+The first command is a geometric control. The other three use real fields
+already downloaded and processed by survey_match.py. For a longer campaign
+the field, matching and validation programs accept a `--minutes` option.
+The default is a single pass except for the downloader. Live query replies
+and exact catalog identities can change.
+
+**Projection.** Begin with two pairs of single detections 2–105 days apart
+within each pair. Require at least 140 days from the end of one pair to the
+start of the other and a total span of at most 1,200 days. Require a visual
+magnitude proxy below 23.8 and a spread within 1.15 mag. Bound the possible
+depth of each pair separately. Reject a third sighting only after allowing
+for the radial component of velocity and approximate solar curvature.
+Over the remaining combinations, eliminate the transverse velocity using
+the first and last positions and the two-body Lagrange coefficients f and
+g, expanded to low order. Iterate the depth and radial fit four times.
+The final screen covers about 54–1,800 au with a 0.85″ residual threshold
+in the intermediate-position test. The code is a search heuristic with
+finite speed, magnitude, footprint and sampling cuts.
+
+**Control.** Generate 10,000 trajectories as in survey_inject.py using the
+actual pilot dates with this new spacing. Select the 7,485 starting at
+60–1,200 au. The geometric screen retained all 7,485 exact cases, 7,084
+with 0.12″ independent positional errors per coordinate and 6,210 with
+0.25″ errors. Of 7,058 wholly within a nominal 0.86° circle, the
+corresponding counts are 7,058, 6,657 and 5,783. These are conditional
+geometry tests using four supplied positions. They do not measure how
+often four usable catalog entries exist.
+
+**Fifth sighting.** Reconstruct the starting state, propagate the orbit
+with elliptic two-body motion, update the six Cartesian parameters using
+approximate derivatives and retain the best bound iterate. For trials
+under 0.30″ RMS beyond 50 au, return to the full set of raw singletons
+in the tile, allowing flagged sources. Check predicted positions on
+exposures over half a day from the four input sightings. Require separation
+under 2.5″ and rough visual magnitudes within 1.35. Refit all five with the
+full gravitational integrator. Save bound fits under 0.25″ RMS for further
+checks. Five positions selected in this way can still be coincidences.
+The fifth was selected for agreement and is included in the fit.
+
+The SkyBoT audit queries one position at a time, caching the observations
+by public detection ID. A known object under 1.25″ away, faster than
+6″ per hour and consistent to within two magnitudes is a competing
+identification. A missing response has no evidentiary weight. Use
+`python season_identify.py` to summarize just the returned matches.

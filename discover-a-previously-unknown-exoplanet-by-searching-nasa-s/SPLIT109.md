@@ -1,0 +1,31 @@
+# Search for additional planets on separate dates
+
+The aim is to predict a signal on dates excluded from the search. Three well-studied fields serve as development checks. Their light curves have already been analyzed here. They cannot provide fresh confirmation of a discovery.
+
+## Development checks
+
+Split each field's two-minute sectors chronologically, withholding the second, fifth, eighth and so on. In each case the top [training dip](training_control109.csv) lands near the expected period. In TOI-6257 a brightening outranks it. Keep the new training period, width and epoch exactly as found. No use of improved times from older analyses in the tests below.
+
+| Host | Predicted days | Training score | Held windows | Held corrected | Held raw | Worst after leaving out one sector | Pass |
+|---|---:|---:|---:|---:|---:|---:|---|
+| TOI-1630 | 4.573793 | 7.66 | 14 | 4.76 | 4.40 | 3.20 | Yes |
+| TOI-1438 | 2.461797 | 7.00 | 110 | 2.91 | 2.93 | 2.24 | No |
+| TOI-6257 | 11.666780 | 6.22 | 7 | 2.09 | 1.89 | 1.16 | No |
+
+The only signal to pass was [already flagged by a telescope pipeline](EXTRA54.md). TOI-1438 falls below the fixed minimum score even though just 82 of 8,192 shifts of the six top predictions of either sign scored as high. The corresponding count for TOI-6257 was 886. The results make the two leads less persuasive under this split. One cannot combine these trial fractions with earlier ones as independent evidence. See the [table of all predictions](held_control109.csv), [event measurements](events_control109.csv) and [trial maxima](shifts_control109.csv).
+
+Run from this folder after installing the README dependencies. The control script downloads the public TESS files and saves only time, raw flux and corrected flux for good cadences. A C++17 compiler is required. The small synthetic check compares the C++ scores with an independent NumPy fold and checks local depths on sloping baselines.
+
+    c++ -std=c++17 -O3 phase109.cpp -o phase109
+    python test109.py
+    python controls109.py
+
+## Plan for different stars, before opening their light curves
+
+1. Read the public light curve manifests for sectors 1 through 109 as text. Use the ExoFOP TOI and community catalogs and the NASA Exoplanet Archive planet table. Skip the earlier host lists and quiet-star sample. Select systems with a reported small planet or candidate, at least ten two-minute files and at least 24 sectors between the first and last sector numbers. The first 60 eligible systems ordered by stellar radius squared times a brightness penalty divided by the square root of sector count enter this test. Exact cuts and the sensitivity proxy are in [choose109.py](choose109.py).
+2. Withhold every third sector beginning with the second. Search only the other dates. Mask catalog transit windows, excluding known periods and selected harmonics. Use the same time and quality cuts for corrected and raw photometry. The search itself uses corrected data. Measure the contrast between a central window and the line joining sideband means. Standardize by the median and robust scatter for each sector and duration, then clip symmetrically at 4.5.
+3. Search from 0.72 to 25 days on a logarithmic grid with 20-minute phase spacing. Test two fractions of a central circular transit duration, rounded to a bank of widths from 0.04 to 0.30 days. Use at least eight windows. The score is the signed sum of local standardized depths divided by the square root of event count. Retain six peaks per sign per host with relative period separation of at least 0.001. Publish predictions before fetching the reserved data.
+4. On reserved sectors, use each fixed prediction on both raw and corrected flux. Keep the lower score and recompute after excluding each sector. Use 8,192 trials with independent time offsets per sector, uniform over 0 to 27 days, shared between simultaneous stars, signs, products and periods. For each trial take the largest weaker score over the survey. Use both signs. The primary comparison includes the top prediction per sign per field. A separate broader comparison covers all six per sign. Include all predictions in the simulated maxima regardless of coverage.
+5. Flag only if at least six windows occur across at least three sectors, the weaker held score is at least three, any single sector can be removed while retaining at least two, and the fraction of simulated maxima reaching the observed score is at most 0.05 with a plus-one correction. The primary rule applies only to the top prediction of each sign per field. Additional peaks can qualify only against the broader comparison. Report both comparisons, including failures.
+
+These are screening diagnostics. They assume that shifting time preserves a useful comparison to nuisance signals. They do not account for every form of coherent astrophysical variability, undetected blends or repeated choices among earlier searches. Every survivor still needs independent follow-up.

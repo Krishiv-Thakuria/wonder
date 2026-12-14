@@ -8,7 +8,7 @@ short = (4187.93096, 9.99498949, 0.23076)
 long = (1398.33255, 28.896302, 0.295)
 
 
-def sector(f, target=short, point=True):
+def sector(f, target=short, point=True, contrast=False):
     s, w, t, cube, u, v = read(f)
     y, x = np.indices(cube.shape[1:])
     cx, cy = w.wcs.crpix - 1
@@ -37,6 +37,11 @@ def sector(f, target=short, point=True):
     nb = (35.98641205914, -34.10913237214)
     off = (np.array(nb) - w.wcs.crval) * 3600 * [np.cos(np.deg2rad(nb[1])), 1]
     templates = np.array([profile(0, 0), profile(*off)])
+    if contrast == "gradient":
+        gradients = [(profile(*delta) - profile(*(-delta))) / 2 for delta in np.eye(2)]
+        return s, t, b, u, v, np.array([templates[0], *gradients])
+    if contrast:
+        return s, t, b, u, v, templates
     ep, p, d = target
 
     def image(mid):

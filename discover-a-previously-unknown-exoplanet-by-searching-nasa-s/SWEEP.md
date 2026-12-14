@@ -17,3 +17,26 @@ The search reserves each last sector, folds binned ten-minute photometry from th
 [First 72 results](first72.csv) includes 61 peaks after basic coverage, duration and positive test-score cuts plus local baseline checks. Train, test and half use approximate white noise. Stat and rawstat divide mean local depth by its standard error across events in corrected and raw aperture flux. Weak is the lowest corrected statistic dropping one event. Valid and held describe usable local windows and mean depth in the reserved sector. Multiple peaks can arise from a single variable star.
 
 Several apparently strong repetitions fail a simple isolation check. TIC 166713554 shows a wave near six times the frequency of its proposed 7.04-day orbit. TIC 65324756 shows a wave near seven times that of its 4.52-day orbit. Both waves are visible with the predicted dips excluded. TIC 241528192 has a wave near 35 times its proposed orbital frequency and a strong brightening halfway between predicted dips. These patterns make all three poor planet leads. They motivate modeling variability and testing older data.
+
+## Paired sign test on the first 120
+
+I aligned light curves by detector cadence, discarded intervals lacking coverage and intervals with extreme median deviations across stars, and fitted an ensemble reference excluding each target. I removed up to ten prominent Fourier modes per sector, using clipped flux to reduce sensitivity to large excursions. The code then searches the entire recent interval twice, once for dips and once for brightenings, with identical duration and period limits. No recent sector is reserved in this test.
+
+The ranking takes the minimum of the box score, a locally baselined score and the event mean divided by its observed standard error. It subtracts a penalty for a strong half-phase excursion. The rank is a comparison statistic. It has no calibrated probability interpretation.
+
+| Rank at least | Dim peaks | Bright peaks |
+|---|---:|---:|
+| 4 | 180 | 185 |
+| 5 | 40 | 44 |
+| 6 | 2 | 4 |
+| 7 | 0 | 0 |
+
+The two top dim peaks, TIC 455077230 and TIC 71150631, do not stand apart from the controls. [All ranked peaks](cohort120.csv) include multiple peaks per star. To reproduce from the fixed input list, run in the challenge folder with README dependencies.
+
+```sh
+python sweep.py batch.tsv 120
+python cohort.py batch.tsv 0 120
+python recurrence.py batch.tsv 0 120 group
+```
+
+[Earlier products](oldfiles.txt) lists 682 available two-minute files from sectors 1–97 for members of the entire sample. The index comes from running older.py with batch.tsv in a separate folder. Many targets lack earlier coverage.

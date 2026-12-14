@@ -1036,3 +1036,41 @@ and 0.20 arcsec other observations per coordinate. The improvement is
 conditional on the identification and these assumptions. A second field
 gave five reports on four nights already within 0.18 arcsec of 2025 MV399
 using its 52 earlier positions alone. Neither object is a new discovery.
+
+## Searching older observations with orbital uncertainty from Rubin triples
+
+Run from the environment above. Fields 0 and 2–32 form the first batch.
+The initial request for field 1 timed out and is omitted here.
+
+```sh
+python fetch.py
+python -c "from fink_archive import run; run(0,1); run(2,33)"
+python fink_search.py
+python fink_orbits.py
+python fink_ranging.py
+python fink_history.py
+```
+
+For each short arc, profile the four direction and transverse motion
+parameters on a coarse grid of 920 distances from 27 to 420 au and 91 radial
+velocities up to local escape speed. Refine the allowed distance region at
+each radial speed, filter on bound energy and RMS below 0.34 arcsec and keep
+up to 2,400 states per arc. A cube and time index projects these orbits
+with two-body dynamics, asking for rows within 24 arcsec more than 140 days
+away. The initial screen approximates the observer by Earth's centre.
+For each arc and possible older observation retain the closest starting
+state. Restore all positions under the corresponding temporary name at the
+same station within 90 days and fit the gravitational orbit. Require RMS
+at most 0.30 arcsec, a maximum error of 1 arcsec, a bound solution beyond
+27 au and approximate H at most 8. Project each survivor again and look for
+an additional season within 12 arcsec.
+
+The first 753 triples generated 1,526,636 states. The search returned 77,129
+matches at long gaps, with 55,261 distinct arc and row pairs. Of 30,548
+pairs with usable stations and compatible or missing brightness, 15,968
+represented distinct visits. The differential corrections succeeded on
+13,301. Twenty-five fits passed, of which 24 include multiple older
+positions. None predicted another isolated record in a third season.
+These tracks can include chance alignments. Several share the same Rubin
+triple or the same archival visit, and a sparse grid and finite prediction
+tolerances limit completeness.

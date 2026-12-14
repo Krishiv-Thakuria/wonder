@@ -670,3 +670,22 @@ Only 2012667 gave an interesting displaced maximum. The best path was +2.55 form
 For 9558, eight measurements under six labels fall within 0.55 arcsec of the H488852 location during 2.54 hours. Their scatter around a common position is 0.148 arcsec RMS. The candidate predicts motion of 2.70 arcsec. Even after fitting a constant displacement, its residual RMS is 0.997 arcsec. Finding those measurements by angular proximity favours a stationary interpretation, but the consistency across labels and brightness warrants rejecting the link. For 23494, 40 distinct DECam comparison frames at H370766 in 2013–20 have positive median scores in g, r, i and z of 2.42, 2.80, 2.80 and 2.31. The extra cutout requests at H488852 and H214665 returned server errors. Astrometric compatibility alone cannot establish that these detections belong to a single moving source.
 
 Of eight additional JPL field queries, H488852 and H214665 returned no matching records. The other six timed out. There is no complete identification check for these links.
+
+## A possible size measurement from a future stellar occultation
+
+After `python prediction.py --download`, run `python appulses.py && python priority_star.py`. This writes appulses.csv and priority_star.csv. It does not require downloading the other 15 DECam mosaics. The program uses the 19-position fit with shared errors, including the 2019 and 2023 archival positions.
+
+We queried [Gaia DR3](https://gea.esac.esa.int/archive/) in boxes around the March through September paths for 2027–29. Require G brighter than 19.5, RUWE below 1.4 and reported proper motions. Move each star from its reference epoch using proper motion and parallax. Sample the geocentric object direction every three hours, refine candidate minima and recheck with direct integrations. The 5,027, 8,153 and 8,090 field entries respectively include possible overlaps. We find 79 approaches within 1.5 arcsec, of which ten enter the nominal angular radius of Earth plus a hypothetical 200 km body radius. These counts depend on the chosen magnitude, quality and date limits.
+
+The brightest of these ten stars is **Gaia DR3 4326202879457028352**, G = 15.87. On **2027 April 21 at approximately 08:49 UTC** the nominal geocentric separation reaches 0.0305 arcsec. The projected Earth radius is 0.1381 arcsec. The relative speed is 19.14 km/s, so a central crossing of a 400 km body would last about 21 seconds for a stationary observer in the projection plane. The Sun is about 139° away.
+
+| Orbit assumption | Geocentric closest approach UTC | Signed cross-track offset | Formal cross-track error |
+|---|---|---:|---:|
+| 19 positions, 0.08″ common error per season | 08:49:12 | −0.0305″ | 0.1090″ |
+| Independent errors | 08:49:27 | +0.0008″ | 0.0700″ |
+| 0.15″ common error per season | 08:49:23 | −0.0428″ | 0.1622″ |
+| Exclude DECam | 08:48:45 | −0.0411″ | 0.1269″ |
+| Original 17 positions | 08:44:54 | −0.1216″ | 0.2062″ |
+| Exclude 2026 | 08:53:39 | +0.0348″ | 0.1526″ |
+
+The dense direct one-minute grid and a local line fit recover the nominal time within one second of the spline search. All nine tested fits, including each single-season omission, place the nominal line inside the projected Earth. Those fits share observations. The formal uncertainty is about **5,030 km** across the path and **9.5 minutes** along it. The star errors are approximated without their correlations. We neglect perspective acceleration and use the currently available leap-second table. ERFA flags 2029 dates as extrapolated. There is no guaranteed event or reliable ground track. Obtain new astrometry relative to Gaia, update the orbit, and calculate site-specific circumstances before planning a campaign. Multiple observed chords could constrain diameter without choosing an albedo.

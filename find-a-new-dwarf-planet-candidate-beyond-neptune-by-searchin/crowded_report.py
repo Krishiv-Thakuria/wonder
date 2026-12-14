@@ -8,10 +8,14 @@ def ident(r):
     return hashlib.sha256(r.key.encode()).hexdigest()[:14]
 
 
-def summary(band,live):
+def summary(band,live,blocks=None,keys=None):
     if live:
         a=pd.read_csv(out/'audited.csv')
         a=a[a.band==band].copy()
+        # A later block can rediscover the same set and win the
+        # global ranking by a tiny difference in the held-night error.
+        if keys is not None:a=a[a.key.isin(keys)].copy()
+        elif blocks is not None:a=a[a.block.isin(blocks)].copy()
         a['path']=[ident(r) for r in a.itertuples()]
         rows=[]
         for r in a.itertuples():

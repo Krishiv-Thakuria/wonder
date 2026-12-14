@@ -1,0 +1,12 @@
+14 KSPSAP_FLUX [[  28.  -596.6]] scale 769.3
+14 SAP_FLUX [[  28.  -368.7]] scale 830.5
+26 KSPSAP_FLUX [[  31.  1585.3]] scale 892.1
+26 SAP_FLUX [[  31. 1527.]] scale 982.9
+54 KSPSAP_FLUX [[  38. -206.]] scale 968.8
+54 SAP_FLUX [[ 38.  -77.7]] scale 925.6
+81 DET_FLUX [[ 45.  350.8]] scale 804.8
+81 SAP_FLUX [[ 45.  367.6]] scale 802.8
+test True 4 2 [293.2 438.4]
+test False 4 2 [235.1 424.3]
+b True 24 18 [498.7 183.9]
+b False 24 18 [449.9 182.4]

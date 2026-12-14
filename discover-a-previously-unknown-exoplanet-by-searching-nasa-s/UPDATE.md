@@ -71,3 +71,5 @@ After seeing the initial results, I tested a timing refinement using two rounds 
 Run `python products.py lead.txt && python omit_sector.py && python fine_sectors.py && python omit_plot.py`.
 
 [Can the shorter sequence explain the long sequence’s timing changes?](TIMING.md)
+
+[How often does the period search recover simulated transits?](RECOVERY.md)

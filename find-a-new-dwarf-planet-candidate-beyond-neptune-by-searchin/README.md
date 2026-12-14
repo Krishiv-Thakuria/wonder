@@ -436,3 +436,48 @@ python verify_visits.py sparse
 * all_fourth.cpp divides the time interval into 1,125 slabs, each 12 days long. It projects observations onto a cube, using overlapping bins across all six faces. Each orbit needs a single cell lookup per slab. We compute a two-body position near the slab center and then recompute each nearby match at the actual observation time. This uses the same approximate light time and geocentre as fourth.py. Slabs with a central barycentric distance below 20 au are excluded. The coarse cone is 0.0085 rad, the final screen is 5 arcsec and the minimum gap to every seed visit is over 140 days.
 * quick.cpp propagates the state vector and its 6×6 state transition matrix using fourth-order Runge–Kutta with steps up to 16 days. It uses the same DE440s planetary interpolation as orbit.py. The observer, emission time and derivative of the light time enter the topocentric residuals. quick.py iteratively solves for corrections using the actual individual positions on the three input nights, predicts the others, then makes a joint fit for cases within the broad gates. verify_visits.py rechecks favorable solutions with the adaptive integrator and looks for inconsistent same-station measurements with the same label within 12 hours and 90 days.
 * For the earlier 94,631 trials with one short visit, the new index returns exactly the same 1,524 remote matches for 994 distinct orbits. The maximum separation difference is below 0.000001 arcsec. The new search took 42 seconds once the inputs were prepared. For the 993 with ground-station coordinates the maximum differences in training, unfit and joint RMS versus the adaptive solver are respectively below 0.000000002, 0.000006 and 0.000001 arcsec. The same five low-RMS orbits and the same rejected apparent winner emerge. This is an engineering comparison on one sample. It does not test missing detections or common physical assumptions.
+
+## Wider search around two-body predictions
+
+After fetch.py and tracks.py, regenerate the expanded and one-short-visit sets if needed. This diagnostic uses the expanded and sparse batch files and adds an annulus between 5 and 30 arcsec to the earlier remote search.
+
+```sh
+python triples.py --tag expanded --snr 0.5 --maglim 8.25
+python sparse.py
+python radius.py
+```
+
+Split potential support by station, name and a half-day gap. Test visits reaching outside the old radius and test each visit separately when the seed has more than one matching visit. This avoids rejecting a potentially real association because an unrelated fourth-night point entered the same fit.
+
+| Sample | Candidate remote visits | Wholly beyond 5 arcsec | Visits selected | Fits screened | Both RMS gates passed |
+|---|---:|---:|---:|---:|---:|
+| Expanded long visits | 2,275 | 2,156 | 2,263 | 2,257 | 0 |
+| One short visit | 26,175 | 25,173 | 25,855 | 25,833 | 0 |
+
+The only candidate meeting the joint RMS, positive semimajor axis and radius gates combines H472259, H370589 and H499450 with a singleton. Its joint RMS of 0.253 arcsec hides a prediction error of 19.01 arcsec on that singleton. We reject it. Some visits cannot be fit with the available station coordinates or numerical model.
+
+## Two or three short visits
+
+Run from fetch.py and tracks.py. Both scans require a C++17 compiler. Each worker uses one CPU. Allow several GB of memory and disk. For a new selection use a fresh data directory. The second command for each sample produces a shared spatial index of the optical positions if it does not already exist.
+
+```sh
+python pivot.py --seeds-only
+python all_fourth.py pivot
+python quick.py pivot
+python verify_visits.py pivot
+python pivot.py --brief
+python all_fourth.py brief
+python quick.py brief
+python verify_visits.py brief
+```
+
+The optional `python pivot.py && python pivot.py --verify` after the first scan also checks the original four-dimensional tree on the 165,000 lowest angular rate losses among seeds with q above 25 au, inclination below 80° and radius at least 35 au. It cross-matches the remote hits and separately tests nearer observations between 0.55 and 140 days from a seed night.
+
+The analytic prefilter in pivot.cpp starts from a three-direction linear approximation in the tangent plane at the middle visit. Its preliminary magnitude limit is 0.75 mag more permissive than the subsequent iterative filter. triples.py recalculates the retained pairs with light time, two-body gravity and angular rates. Use an H proxy limit of 5.45 at the iterative stage. It is a brightness ranking based on reported magnitudes. Filters and distance uncertainty mean this is unsuitable as a size estimate. A short visit here spans over 0.06 and at most 0.12 hours. The first scan requires exactly two short visits and a longer one. The second uses three short visits. Survey footprints are highly nonuniform, with station 705 supplying 33,477 of the 35,366 short visits.
+
+| Search | Combinations after pair cuts | Orbit seeds | Extra positions | Seeds with remote support | Within 1 arcsec | Ground-based fits |
+|---|---:|---:|---:|---:|---:|---:|
+| Two short | 68,900,551,502 | 2,312,643 | 16,486 | 12,926 | 628 | 12,908 |
+| Three short | 8,637,064,268 | 403,646 | 3,290 | 2,485 | 137 | 2,483 |
+
+These are overlapping hypotheses. A common name, a formally bound orbit or a single additional match can arise by chance. Individual visits can refer to different objects.

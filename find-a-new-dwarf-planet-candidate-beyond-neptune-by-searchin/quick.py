@@ -7,8 +7,8 @@ from tracks import load
 from bridge import keys
 
 class Rapid:
-    def __init__(self,dt=16.):
-        target=(DATA/'quick.so').resolve()
+    def __init__(self,dt=16.,tag='quick'):
+        target=(DATA/('quick-'+tag+'.so')).resolve()
         subprocess.run(['c++','-std=c++17','-O3','-fPIC','-shared','quick.cpp','-o',target],check=True)
         p=np.ctypeslib.ndpointer(dtype='f8',flags='C_CONTIGUOUS')
         self.fn=ct.CDLL(str(target)).evaluate
@@ -56,7 +56,7 @@ def subset(tag):
     return e,a,s
 
 def measure(tag,dt):
-    fast=Rapid(dt)
+    fast=Rapid(dt,tag)
     e,a,s=subset(tag)
     folder=DATA/tag
     original=rows()
@@ -120,7 +120,7 @@ def measure(tag,dt):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('tag',choices=['sparse','pivot','wide'])
+    p.add_argument('tag',choices=['sparse','pivot','wide','brief'])
     p.add_argument('--dt',type=float,default=16.)
     args=p.parse_args()
     if args.dt<1:raise ValueError('step too small')

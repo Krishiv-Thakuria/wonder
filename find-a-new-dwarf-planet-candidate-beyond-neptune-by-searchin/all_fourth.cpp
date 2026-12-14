@@ -87,7 +87,7 @@ struct Grid {
         idx.resize(offsets.back());
         for(uint32_t i=0;i<count;++i)cells(obs[i],[this,i](int k){idx[--offsets[k]]=i;});
     }
-    void test(const Seed &s,size_t seed,FILE *out)const{
+    void test(const Seed &s,size_t seed,FILE *out,double limit)const{
         Ellipse f(s);
         for(int t=0;t<bins;++t){
             const double center=lo+(t+.5)*step;
@@ -113,13 +113,15 @@ struct Grid {
                 V dir=mix(f.at(q.t+.0008),q.o,1,-1);
                 V diff=mix(dir,q.u,1/std::sqrt(dot(dir,dir)),-1);
                 double sep=std::sqrt(dot(diff,diff))*AS;
-                if(sep<5)std::fprintf(out,"%zu,%u,%.8f,%.9f\n",seed,idx[i],gap,sep);
+                if(sep<limit)std::fprintf(out,"%zu,%u,%.8f,%.9f\n",seed,idx[i],gap,sep);
             }
         }
     }
 };
 int main(int argc,char **argv){
-    if(argc!=4)return 1;
+    if(argc!=4&&argc!=5)return 1;
+    double limit=argc==5?std::atof(argv[4]):5.;
+    if(!(limit>0&&limit<=60))return 4;
     Grid g(argv[1]);
     auto fp=std::fopen(argv[2],"rb");
     auto out=std::fopen(argv[3],"w");
@@ -128,7 +130,7 @@ int main(int argc,char **argv){
     Seed s;
     size_t n=0;
     while(std::fread(&s,sizeof(s),1,fp)==1){
-        g.test(s,n++,out);
+        g.test(s,n++,out,limit);
         if(n%20000==0){std::fprintf(stderr,"processed %zu\n",n);std::fflush(out);}
     }
     if(std::ferror(fp)||std::ferror(out))return 3;

@@ -33,16 +33,16 @@ def build(tag):
             np.column_stack([state,t]).astype('f8').tofile(fp)
     return b
 
-def run(tag):
+def run(tag,limit=5.):
     f=DATA/tag
-    binary=(DATA/'all_fourth').resolve()
+    binary=(DATA/('all_fourth_'+tag)).resolve()
     subprocess.run(['c++','-std=c++17','-O3','all_fourth.cpp','-o',binary],check=True)
     inp=catalog()
     seeds=build(tag)
     out=f/'cube.csv'
     start=time.monotonic()
     print('checking',seeds.stat().st_size//80,flush=True)
-    subprocess.run([binary,inp,seeds,out.with_suffix('.temp')],check=True)
+    subprocess.run([binary,inp,seeds,out.with_suffix('.temp'),str(limit)],check=True)
     out.with_suffix('.temp').replace(out)
     d=pd.read_csv(out)
     print('seconds',time.monotonic()-start,'rows',len(d),'seeds',d.seed.nunique(),'within 1',d[d.sep<1].seed.nunique(),flush=True)
@@ -55,5 +55,5 @@ def run(tag):
         if (join._merge!='both').any():print(join[join._merge!='both'].head())
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('tag',choices=['pivot','sparse','wide'])
+    p.add_argument('tag',choices=['pivot','sparse','wide','brief'])
     run(p.parse_args().tag)

@@ -15,11 +15,12 @@ def residual(f,data):
     rd,_,_=f.predict(data['mjd'],data['code'])
     return norm(vec(*rd.T)-vec(data['ra'],data['dec']))*AS
 
-def run(tag):
+def run(tag,strict=False):
     folder=DATA/tag
     e,a,s=subset(tag)
     d=pd.read_csv(folder/'rapid.csv')
     good=d.query('joint<.30 and a>0 and r>28').sort_values('held')
+    if strict:good=good[good.held<.5]
     print('shortlist',len(good),'below .5 held',sum(good.held<.5),flush=True)
     if not len(good):return
     tracks,idx=load()
@@ -83,5 +84,5 @@ def run(tag):
     print(final[final.max90<2].nsmallest(15,'held').round(4).to_string(index=False))
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('tag',choices=['pivot','sparse','wide'])
+    p.add_argument('tag',choices=['pivot','sparse','wide','brief'])
     run(p.parse_args().tag)

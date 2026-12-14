@@ -95,9 +95,11 @@ class Link:
         else:
             yield from self.combine(j,past,future)
 
-    def combine(self,j,past,future):
+    def combine(self,j,past,future,paired=False):
         if not len(past) or not len(future):return
-        self.counts[0]+=len(past)*len(future)
+        if paired and len(past)!=len(future):raise ValueError('misaligned pairs')
+        total=len(past) if paired else len(past)*len(future)
+        self.counts[0]+=total
         B=self.b[j]
         lj=self.o[j]@B.T
         # Pairwise local coordinates are computed only once per middle night.
@@ -107,10 +109,10 @@ class Link:
         uu=self.u[idx]@B.T
         h=uu[:,:2]/uu[:,2:]
         A=obs[:,:2]-h*obs[:,2:]
-        for begin in range(0,len(past)*len(future),60000):
-            zix=np.arange(begin,min(begin+60000,len(past)*len(future)))
-            ii=zix//len(future)
-            kk=len(past)+zix%len(future)
+        for begin in range(0,total,60000):
+            zix=np.arange(begin,min(begin+60000,total))
+            ii=zix if paired else zix//len(future)
+            kk=len(past)+(zix if paired else zix%len(future))
             mag=self.m[idx[ii]]-self.m[idx[kk]]
             # At very large distances even faint detections are worth testing.
             use=abs(mag)<1.65

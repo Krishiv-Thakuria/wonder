@@ -5,7 +5,7 @@ from sky import AS,DATA,tdb,observer,earth,norm,unit,vec,basis,rows,C,stations
 from orbit import Fit
 from fink_search import ROOT
 
-def precover(name,base):
+def precover(name,base,controls=False):
     s=np.load(base/(name.replace(' ','_')+'-joint.npz'))
     f=Fit([60860.],'500',[0.],[0.],.2,epoch=float(s['epoch']),limits=(47880,61615))
     f.state,f.cov=s['state'],s['cov']
@@ -34,6 +34,7 @@ def precover(name,base):
     rd,cov,rho=f.predict(r['mjd'],r['code'])
     u=vec(*rd.T)
     xy=AS*np.einsum('nij,nj->ni',basis(u)[:,:2],vec(r['ra'],r['dec'])-u)
+    if controls:return xy,cov,r
     # Add 0.5 arcsec per axis to accommodate astrometric scatter.
     chi=np.sqrt(np.einsum('ni,nij,nj->n',xy,np.linalg.inv(cov+np.eye(2)*.25),xy))
     v=pd.DataFrame(dict(row=ids,mjd=r['mjd'],site=np.char.decode(r['code']),

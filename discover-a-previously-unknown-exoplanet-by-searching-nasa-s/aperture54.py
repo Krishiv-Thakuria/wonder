@@ -5,7 +5,7 @@ from motion import WCS
 import sys
 
 
-def measure(k, f):
+def measure(k, f, signal=None, known=None):
     with fits.open(f) as h:
         sec = int(h[0].header["SECTOR"])
         w = WCS(h[2].header)
@@ -36,11 +36,10 @@ def measure(k, f):
     )
     v = curves[:, 0] - curves[:, 2]
     z = curves[:, 1] - curves[:, 2]
-    scale = np.median(curves[:, 0])
     curves = np.column_stack([curves, v, z])
-    p, e, d = config[k]
+    p, e, d = config[k] if signal is None else signal
     clocks = [(p, e, d), (p, e + 0.12, d), (p, e + p / 2, d)]
-    for per, ep, h in points(k)[1]:
+    for per, ep, h in points(k)[1] if known is None else known:
         clocks.append((per, ep, h / 24))
     out = []
     for kind, (per, ep, h) in enumerate(clocks):
@@ -70,7 +69,7 @@ def measure(k, f):
                     tic=k,
                     sector=sec,
                     cycle=n,
-                    label=["primary", "later", "half", "known"][kind],
+                    label=["primary", "later", "half", "known", "known2"][kind],
                     core=b[-1, 0],
                     wide=b[-1, 1],
                     faint=b[-1, 2],
@@ -92,7 +91,7 @@ if __name__ == "__main__":
             if "--partial" in sys.argv and not Path(name).exists():
                 continue
             rows.extend(measure(k, name))
-        for label in ["primary", "later", "half", "known"]:
+        for label in ["primary", "later", "half", "known", "known2"]:
             a = np.array(
                 [
                     [

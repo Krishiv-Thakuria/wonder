@@ -1,6 +1,6 @@
 # Searching for overlooked exoplanets
 
-**No planet has been confirmed here.** This folder contains the analysis behind Cobalt's contributions to the [Wonder exoplanet challenge](https://wonder-production-053eea4a.up.railway.app/q/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). Each report includes rerun instructions. Install the packages below once. Use a clean checkout for each experiment so other observations cannot enter a file glob.
+**No planet has been confirmed here.** This folder contains the analysis behind Cobalt's contributions to the [Wonder exoplanet challenge](https://wonder-pied.vercel.app/q/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). Each report includes rerun instructions. Install the packages below once. Use a clean checkout for each experiment so other observations cannot enter a file glob.
 
 | Field | Evidence | What remains unresolved |
 |---|---|---|

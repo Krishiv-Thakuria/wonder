@@ -73,3 +73,23 @@ Run `python products.py lead.txt && python omit_sector.py && python fine_sectors
 [Can the shorter sequence explain the long sequence’s timing changes?](TIMING.md)
 
 [How often does the period search recover simulated transits?](RECOVERY.md)
+
+## Could this be an eclipsing pair?
+
+I removed points within 0.20 days of the short sequence and 0.37 days of the long sequence, then searched for a second eclipse at 500 orbital phases and widths 0.10, 0.16, 0.23 and 0.30 days. Each score compares the mean in a box to two symmetric side regions, uses at least eight eligible events, and is scaled by the scatter across phases. I shifted each sector's phase profile independently, moving all durations and coverage counts together. Each control is searched over the full grid.
+
+The [largest dimming score](secondary4298.csv) occurs at phase 0.150 and width 0.23 days, 89 ppm over eight windows. In 2,576 of 10,000 controls the maximum is at least this large. Half a cycle from the main dip, the 0.23-day box gives 38 ppm with a phase scatter scale of 23 ppm. I find no convincing second eclipse. This leaves binaries with weak or absent secondary eclipses possible.
+
+## Which independent velocities would help?
+
+I searched [ESO archive observation metadata](https://archive.eso.org/tap_obs/) near the star. The [records](eso146282666.csv) identify HD 14989 on four HARPS nights and three NIRPS nights. The spectra have release dates in October and December 2027. Only metadata were used. No velocity from these exposures is claimed.
+
+I calculated [orbital phases](rv_phase.csv) at exposure midpoints, including approximate barycentric light-time correction for La Silla. The columns for short and long velocity give the predicted radial velocity in units of each orbit's unknown semi-amplitude under a circular model. Between the first and last December nights the short sequence goes from −0.97 to −0.07, while the longer stays close to −0.98. This contrast could help separate the signals if the velocities become public and the precision is sufficient. Stellar variability, eccentricity and independent instrument offsets are additional uncertainties. The DACE velocity query by HD identifier returned no series. The CHEOPS queries were unavailable, so their coverage is unknown.
+
+```sh
+python products.py lead.txt
+python secondary4298.py
+python phase4298.py
+```
+
+The phase script uses the archived metadata snapshot. Run `python spectra.py` to refresh the available records, which may change. The optional `python dace4298.py` checks the public DACE services.

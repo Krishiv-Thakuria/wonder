@@ -38,3 +38,11 @@ python history.py
 ```
 
 The pixel test needs roughly 300 MB. The optional history script queries selected MAST TCE tables for older data. The six new-segment and historical light curves are listed individually in lead.txt. The earlier [13-event result](LEAD.md) remains available for comparison. No additional planet has been confirmed.
+
+## How surprising is the older alignment?
+
+The first discovery timing failed when projected back several years. To measure the effect of retuning the period, I fixed the original recent epoch and 3.77-hour width and repeated the whole 9.94–10.04 day scan on the two historical sectors alone. The statistic sums local depths divided by the square root of event count, requiring at least two usable windows in each sector. I shifted the assumed epoch independently by up to five days in each historical sector, leaving all flux, gaps, long-transit masks and real dips in place. Each of 10,000 trials takes its own best period.
+
+The corrected series peaks at 9.99515 days, with historical sector averages 236 and 293 ppm. Only 97 shifted trials reach its score. Raw aperture averages at this period are 245 and 234 ppm, but an alternative at 10.01905 days marginally beats it and 3,579 trials reach the raw maximum. The corrected series supports the alignment more strongly. The trial fractions describe a retrospective phase comparison with true signals potentially present. They cannot measure the false alarm probability of the complete multi-star search.
+
+Run `python oldnull.py` after retrieving lead.txt products. See also the [excluded overlap](OVERLAP.md) and [neighbor tests](BLEND.md).

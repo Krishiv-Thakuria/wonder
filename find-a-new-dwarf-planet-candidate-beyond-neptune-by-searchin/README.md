@@ -9,6 +9,13 @@ Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
 
+## Testing the method on a large object
+
+The independent survey [recovered Gonggong](#blind-recovery-of-gonggong)
+on ten nights over three seasons. The fit to 551 public observations
+predicted all ten positions to 0.090″ RMS. The ten exposure times are
+absent from those 551 records.
+
 ## A five-season recovery of GCT0280
 
 A [blind search in the DEEP B1 field](#a-three-season-orbit-in-b1)
@@ -2598,4 +2605,57 @@ python b1_archive.py
 python b1_chips.py --count 2 --minutes 240
 python b1_confirm.py
 python b1_motion.py --pixels
+```
+
+## Blind recovery of Gonggong
+
+The search for pairs of observations in separate years was applied
+to 107 fields, including field 103. That field
+recovered **(225088) Gonggong**. Its identity was looked up after
+the five-position fits. This is a direct check of the search in the
+size and distance regime of interest.
+
+* 42 passing fits, including seven spanning three seasons, describe
+  30 different sets of five detections. Their union contains **ten
+  positions on ten nights**, one object. The brightest solution
+  should never be counted as a separate body.
+* The 739-day independent fit gives r = 87.817 au, a = 67.242 au,
+  e = 0.5055 and i = 30.801° at the fitted epoch. Radial RMS is 0.067″.
+  Excluding 2017, 2018 and 2019 in turn gives held-season RMS errors
+  of 1.202″, 0.726″ and 0.361″. The 2017 exclusion leaves a weak
+  extrapolation with a formal major-axis uncertainty of about 12″.
+* The public record returned 559 entries. The optical parser retained
+  551. **None of the ten exposure times coincides** with a retained
+  position within five seconds. The closest is over nine hours away.
+  Fitting the 551 positions alone predicts all ten measurements to
+  0.090″ RMS, with the largest error 0.211″. This supports the identity
+  even though a single season can be difficult to predict from the
+  short discovery arc. It does not establish priority for the images
+  or their measurements.
+
+Inspect the [inputs](measurements/gonggong.csv) and
+[residuals against the independent orbit](measurements/gonggong-results.csv).
+The six state coordinates and epoch in the input only initialize the
+nonlinear fit. The first two commands rerun the independent ten-point
+solution. The next two build the optical parser and compare to the
+live public archive.
+
+```sh
+python survey_api.py
+python season_gonggong.py --frozen
+python fetch.py
+python season_gonggong.py --frozen --reference
+```
+
+To rediscover the object in an empty data directory after the full
+fetch, run
+
+```sh
+python survey_fields.py
+python survey_download.py --start 103 --stop 104
+python survey_match.py
+python survey_seasons.py
+python season_fifth.py
+python season_identify.py
+python season_gonggong.py --reference
 ```

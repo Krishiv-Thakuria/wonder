@@ -2753,3 +2753,79 @@ record parser, and uses the saved NSC input rows. A later archive may
 already contain some of these dates. To redo the spatial comparisons
 after the 107-field survey, run `python survey_control.py`, then
 `python survey_extend.py` and `python survey_extension_checks.py --itf`.
+
+## High-density regions and a two-season false lead
+
+Handle the two fields that were too dense for the regular pipeline
+separately. Split field 4 into a gri sample of 110,440 positions and
+a z sample of 114,988. Among the 2,676 and 8,065 passing quartets,
+respectively, 559 and 1,407 survived the brightness, time span and
+elliptic profile tests. Look for additional nights using all bands.
+This yielded 26 leads.
+
+Field 28 has 275,412 selected gri positions. For a bounded comparison
+we took only quartets whose earliest visit precedes the visit containing
+the 100,001st position in time order. Other points can be later. This
+reproducible prefix has 10,404 quartets. Restrict to initial RMS below
+0.16″, span over 15 days and rough H below 6.1. Of 224 trials, 206
+pass the elliptic profile and 14 have possible additional nights.
+The full second field was not completed in this run.
+
+* Restore each possible extra night and fit all positions with the
+  gravitational model. Across the [40 trials](measurements/dense-extra.csv),
+  31 are bound and 13 of those give RMS below 0.35″. None of the 13
+  predicts every omitted night within 1″. The best worst error is 1.057″.
+  Searching additional years of anonymous observations for these 13
+  yields no compatible full groups.
+* A separate test uses 95 short arcs from field 4, 50 from the field
+  28 prefix and 38 from the wider search. It samples distance and
+  radial velocity, searches for additional positions at least 150
+  days away, and restores complete same-night groups. All three
+  passing regular-field combinations involve the same rejected
+  [2015 DR370 link](#six-additional-observations-inside-the-arc-of-2015-dr370).
+* Field 4 produced one different match. Two visits from 2006 and
+  four detections from 2016 can be fit at 46.10 au with 0.330″ RMS
+  and rough H near 5.0. A whole-group omission misses by up to 2.20″.
+  In 107 [additional exposures](measurements/dense-coverage.csv)
+  over 32 dates, the nearest time-matched single-visit catalog source
+  is 5.39″ away. Missing catalog detections alone are inconclusive.
+* DECam exposure 704787 gives a signal of −0.53 times noise at the
+  prediction with an estimated five-sigma limit of r = 23.67.
+  We obtained usable [Pan-STARRS measurements](measurements/dense-ps1.csv)
+  on 25 images. The fixed stack scores 0.11, with 199/428 controls
+  at least as strong. Scanning the main direction of uncertainty
+  gives 1.75, with 271/428 controls at least as strong after their
+  own scans. There is no independent support for this orbit.
+
+Quick replay of the [eight measurements](measurements/dense-case.csv)
+and optional image and catalog tests
+
+```sh
+python survey_api.py
+python dense_case.py --frozen
+python dense_case.py --frozen --images
+python dense_test.py
+python dense_follow.py nsc
+python dense_follow.py ps1
+```
+
+For the original high-density search use a fresh data directory with
+the ephemeris and anonymous observations. The large region queries
+can take over an hour. A full field 28 gri run is sufficient to
+recreate the prefix. Larger live catalogs can alter source ordering.
+
+```sh
+python fetch.py
+python survey_fields.py
+python survey_dense.py
+python survey_long.py
+python dense_case.py
+python survey_dense.py --tile 28 --bands gri
+python survey_prefix.py
+python dense_extra.py
+python dense_long.py
+```
+
+The wider search uses the regular fields described below. After they
+are processed, run `python survey_long.py --stop 110` and
+`python survey_dr370.py` to reconstruct the proposed Subaru link.

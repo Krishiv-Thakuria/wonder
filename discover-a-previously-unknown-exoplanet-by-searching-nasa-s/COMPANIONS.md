@@ -53,3 +53,20 @@ python common_host.py
 python early_hosts.py 441739020 219776325
 python refine_host.py 441739020 219776325
 ```
+
+### Three more predictions tested in earlier years
+
+Using the first dimming period per star from companions32.csv, I held period, epoch and duration fixed. Each depth is the mean of usable event depths, with sign positive for dimming. Scores use event scatter. The [full output](earlier_three.txt) also includes an alternative local fit and exploratory timing shifts.
+
+|TIC|Period (days)|Earlier sectors|Positive / usable|Mean (ppm)|Score|
+|---|---:|---:|---:|---:|---:|
+|229455001|27.258407|26|8/13|28|1.65|
+|219857012|9.877297|26|33/54|16|2.17|
+|236817690|25.747695|14|4/10|−41|−1.67|
+
+The first signal weakens relative to the recent 117 ppm estimate. The second is modest after multiple targets and competing brightenings. The third reverses sign. None earns a discovery claim. Recompute from the frozen predictions with
+
+```sh
+python early_hosts.py 229455001 219857012 236817690
+python earlier_test.py 229455001 219857012 236817690
+```

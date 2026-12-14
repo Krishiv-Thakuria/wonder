@@ -6,6 +6,7 @@
 |---|---|---|
 | [TOI-1438](TOI1438.md) | 2.462-day signal in three observing eras, about 107 ppm | Origin, detection significance and independent confirmation |
 | [TOI-6257](TOI6257.md) | 11.668-day signal with similar timing fits on separate dates | Failed original test, nearby companion and timing sensitivity |
+| [TOI-1630](TOI1630.md) | Previously flagged 4.574-day dip, 44 of 51 positive corrected depths | Pipeline already reported the period. Host and nature unresolved |
 | [TOI-4298](UPDATE.md) | Twelve separate dips spaced 9.995 days apart across six TESS sectors | [Neighboring binary](BLEND.md), [overlap](OVERLAP.md), previous reports of the period and sensitivity to timing retuning |
 | [TIC 160191930](TIC160.md) | 9.09-day dips on ten additional dates in aperture photometry | Short duration, source position and competing periods |
 | [Kepler-484](K484.md) | Seven usable dips with quadratic baselines after excluding overlaps | Baseline sensitivity, selection effects and independent confirmation |

@@ -550,3 +550,18 @@ python nearby_null.py
 | Distinct near pairs with different labels | 10 | 5.68 | 0.06 |
 
 Rank fraction is one plus the number of equally high or higher control counts, divided by 100. Nine controls produced at least as many remote matches. The conspicuous excess at short gaps mostly reflects repeated observations under the same name. All 106 have a matching seed observatory. Several seeds share one pair of names, including the H430117 and H495294 pair. The pair count includes every different-label match even if the same seed also has a same-label match. These are exploratory, correlated diagnostics. The perturbations preserve local crowding only approximately. They do not measure a global discovery significance.
+
+## Real-data controls using the two motivating discoveries
+
+After fetch.py, run `python real_test.py`. This retrieves the [MPC observations](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/get-obs/) for [2017 HT119](https://skydex.org/2017-ht119) and [2022 TW58](https://skydex.org/2022-tw58). The files change as observations arrive. We obtained 22 public optical measurements for each. The program prints the hashes of the input records.
+
+These tests use each object in isolation. A common placeholder replaces its designation and the normal grouping by site and time reconstructs the visits. The triplet search uses measured directions, dates, angular rates, errors and brightness. No orbital elements are supplied. For each accepted triplet we predict **every** reported measurement more than 140 days from the three visits. The first comparison uses the same 5 arcsec two-body window as the archive search. The second fits the training positions with full gravity and checks the remaining dates. All positions passing the window then enter a joint fit.
+
+| Object | Visits at rate significance > 2.8 | Visits at > 0.5 | Seeds at > 0.5 | Remote positions per seed | Prediction RMS | Joint RMS |
+|---|---:|---:|---:|---:|---:|---:|
+| 2017 HT119 | 1 | 4 | 2 | 6 | 0.233–0.276″ | 0.114–0.115″ |
+| 2022 TW58 | 3 | 7 | 8 | 2 | 0.046–0.154″ | 0.031–0.080″ |
+
+The stricter cut produces zero seeds for both discoveries. In the second case two of the three remaining visits are only two days apart. With the looser motion cut and H proxy ceiling of 6.5, all ten combinations predict all of their remote positions within the initial window and pass both RMS thresholds. Several combinations share the same measurements. These tests use positions from after the discoveries, including targeted recoveries. They cannot establish completeness on a mixed archive or show that the necessary observations were in the isolated tracklet file before discovery.
+
+The OBS80 SHA-256 values were `a5dd8a4de068636304b87529700652fc49190009544542e13e52ad1e9195fd7c` and `59d84aaac7fe5e071a7877616c24a1296d40d689eadf68b60eeddc3d6c8bf829` respectively.

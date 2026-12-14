@@ -1267,3 +1267,36 @@ Treating the new centroid as tentative with 0.20 arcsec per axis gives
 of DECam, Lowell, 2025 Rubin and 2026 Rubin in turn gives RMS 0.104,
 0.159, 0.158 and 0.420 arcsec respectively. DECam and Lowell both observed
 in 2023, so the number of distinct seasons stays at three.
+
+### Following the remaining short-visit associations in PS1
+
+After the short-visit season tests run
+
+```sh
+python lone_check.py near_lone_short --stage references
+python lone_images.py
+```
+
+The 76 solutions reduce to 70 distinct observation sets. At 58 distinct
+non-705 sky positions, a reference-light score over four flagged at least
+one location in 31 solutions. Of 43 distinct remaining sets, eight have
+nominal perihelia above 24 au, seven of them retrograde. None of 20 extra
+station 705 positions exceeded four for those eight. We requested 48
+Pan-STARRS warps per path. Of 384 exposure requests, 292 frames were usable
+in the scan and 243 contributed at the fixed positions. Image access varied
+on repeat attempts. The table reports the final pass.
+
+| Seed | Valid at prediction | Fixed score | Controls ≥ fixed | Controls ≥ scanned maximum |
+|---|---:|---:|---:|---:|
+|359134|31|0.393|149|279|
+|1879070|27|−0.803|333|48|
+|1293910|27|1.558|27|284|
+|49264|30|−0.630|306|178|
+|230482|30|0.496|133|23|
+|1290364|28|0.103|194|33|
+|291597|36|−1.224|381|403|
+|1921835|34|1.562|22|33|
+
+The denominator is 428 translated paths in each comparison. At least
+22 controls were as high as even the strongest fixed prediction, and at
+least 23 beat or tied each optimized peak. No corroborating detection.

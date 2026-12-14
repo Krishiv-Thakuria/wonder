@@ -28,3 +28,28 @@ I applied the frozen 22.95616-day timing to 65 measurements in Table A2 of [Tran
 The errors are conditional linear-fit estimates. In the simplest fit, omitting any single observation leaves an amplitude between 5.83 and 8.83 m/s. The Tull series supplies 86% of the signed projection and 59% of the weight after removing nuisance terms. Only 616 of 50,000 independent sign flips of the fitted residuals reach the observed projection, but those tests assume independent symmetric noise and ignore the search over photometric signals. Different velocity models reuse the same measurements. This weak agreement cannot validate the transit or provide a reliable mass.
 
 Run `python tran.py && python tran_controls.py`. The first command reads the published table from the arXiv source archive. The measurements stay local.
+
+## A failed timing test across four years
+
+The [first 32 fields](companions32.csv) now give 114 usable dimming predictions and 100 usable brightening predictions in the reserved final sector. The two original follow-up periods were frozen after the first ten. Neither held up on older data.
+
+For each of the two predictions I measured events in sectors 14–26, then used those observations together with sectors 70–96 to search ±0.012 days around the trial period with epoch and width unchanged. I recorded both sets of times on Wonder before checking the [intervening sectors](host_timing.txt). Data in sectors 27–60 with suitable coverage were the test. Scores are approximate, derived from local noise.
+
+| Field | Trial period | Early depth | Intervening depth | Intervening score |
+|---|---:|---:|---:|---:|
+| TOI-1670 | 22.956162 d | −27 ppm | 10 ppm | 0.36 |
+| TOI-1670 | 22.957062 d | 58 ppm | −3 ppm | −0.04 |
+| TOI-1610 | 14.964338 d | −108 ppm | 58 ppm | 1.48 |
+| TOI-1610 | 14.971298 d | 160 ppm | −48 ppm | −1.29 |
+
+TOI-1670 had 12 intervening windows with each prediction. The earlier velocity agreement cannot compensate for this failed photometric check. TOI-1610 has stronger brightenings halfway through the cycle and variable photometry. I would not advance either signal.
+
+I separately compared [simultaneous windows](aligned.csv) in other stars at the same spacecraft times in recent data. I used the recorded transit masks and local linear fits to unbinned corrected flux. The procedure differs from the original ranking and can include a different number of events. For TIC 229455001, the average apparent dip was 117 ppm. The mean of same-camera reference medians was 57 ppm over eleven windows. Common signals may explain some of this lead.
+
+```sh
+python companions.py additional.tsv 32
+python companion_report.py 32
+python common_host.py
+python early_hosts.py 441739020 219776325
+python refine_host.py 441739020 219776325
+```

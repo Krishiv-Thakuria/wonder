@@ -24,3 +24,9 @@ Time is BTJD, period in days, duration in hours. Use quality-zero cadences. For 
 15 of 25 have a half-phase deficit larger than the selected dip and five times its own standard error. For example TIC 215336337 shows ~3,168 ppm at the seed and ~30,177 ppm halfway around. This strongly suggests selecting the shallower eclipse of a binary. These are caution flags, not classifications. A quiet half-phase alone cannot validate any survivor. The weak event in TIC 301956357 merits a separate check of stellar variability and contamination.
 
 Data from NASA TESS, MAST, ExoFOP and NASA Exoplanet Archive. No new planet is claimed.
+
+## Additional-planet scan
+
+Run catalogs.py and download.py as above, then hosts.py and residual.py. Use a separate cache directory for each run if preserving results. Scripts expect their inputs in the current directory. The 44 targets in hosts.txt have at least four light curves in the sector range and a TOI marked CP, PC or KP under four Earth radii. The TOI ephemerides are masked before a box least squares search. Some masks miss known signals due to period drift or catalog inaccuracies. Five peaks per star are reported in residuals.csv, with a check against each final sector excluded from period fitting. SNR is a white-noise heuristic, not a false alarm probability.
+
+Exploratory lead TIC 146282666, period 9.989752281917676 d and BTJD 4187.952096232565, selected after inspecting sector 107 scores. Test this fixed prediction in sectors 3, 30 and 97. The host has TOI 4298.01 with a nominal 722.26 d separation. Check aliases, noise and whether these signals are related before interpreting.

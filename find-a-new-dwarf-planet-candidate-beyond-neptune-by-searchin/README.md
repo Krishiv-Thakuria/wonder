@@ -2829,3 +2829,90 @@ python dense_long.py
 The wider search uses the regular fields described below. After they
 are processed, run `python survey_long.py --stop 110` and
 `python survey_dr370.py` to reconstruct the proposed Subaru link.
+
+## Accounting for the full 107-field search
+
+A cadence-selected sample of 107 sky patches contains 6,654,109 rows
+of isolated detections, counting overlaps. Three searches of the same
+patches give different tradeoffs. Totals across methods would double
+count much of the sky.
+
+| Selection | Retained positions | Four-point paths passing the geometric screen | Bound profiles | Distinct known bodies matched |
+|---|---:|---:|---:|---:|
+| Standard | 1,405,605 | 120 | 120 | 12 |
+| Paired | 1,405,605 | 194 | 157 | 9 |
+| Wider selection | 3,229,107 | 820 | 809 | 28 |
+
+For the multi-year search, 1,294,666 of the standard positions met
+the brightness cut. Two pairs of nights generated 54,684 possible
+paths. We tested 23,673 of them at 4,361,071 additional epochs in
+total. There were 451 potential extra detections, **87** bound
+five-point fits with RMS below 0.25″, and **75** different sets of
+positions. The [path table](measurements/multiyear107.csv) gives
+the individual decisions and matching evidence.
+
+| Disposition | Fits | Distinct sets |
+|---|---:|---:|
+| Known Gonggong | 42 | 30 |
+| At least one detection matches a fast known object | 39 | 39 |
+| A fast trail is directly measurable in the same night | 2 | 2 |
+| Missing at predicted brightness in unused images | 2 | 2 |
+| Weak prediction and no additional support | 2 | 2 |
+
+The 39 catalog vetoes involve 31 distinct detections within 0.962″ of
+their matched objects. All move at least 11.30″ per hour. We included
+the small-perihelion group in this follow-up. Absence of a service
+reply never counts as a clean field.
+
+The second directly measured trail crosses position 107253_20193 in
+the putative 54.64 au orbit. Twelve measurements over 2.04 hours
+predict the omitted position within 0.026″ at a speed of 29.39″ per
+hour. This is different from the [other fast trail](#fast-motion-spoils-the-remaining-71-au-candidate)
+on the same date. Two unresolved fits have inferred perihelia of 0.66
+and 1.00 au, no additional catalog detections and worst single-point
+omission errors of 3.72″ and 4.20″. Their identifications remain
+open. Neither supplies credible evidence for a new distant body.
+
+Short checks using the saved tables
+
+```sh
+python season_recap.py --frozen
+python season_more_motion.py --frozen
+```
+
+For a complete rerun of the regular fields, use a fresh data directory.
+Field 56 was skipped. The two crowded fields 4 and 28 have separate
+procedures above. Each range excludes its upper endpoint. The
+downloads are sequential, resumable and can take hours. Some services
+occasionally return fewer frames or temporarily reject a query.
+Rerun incomplete ranges before comparing totals. Keep the same catalog
+snapshots wherever possible.
+
+```sh
+python survey_api.py
+python survey_fields.py
+python survey_download.py --start 0 --stop 4 --minutes 300
+python survey_download.py --start 5 --stop 28 --minutes 300
+python survey_download.py --start 29 --stop 56 --minutes 300
+python survey_download.py --start 57 --stop 110 --minutes 300
+python survey_match.py
+python survey_match.py --paired
+python survey_match.py --wide
+python survey_fit.py
+python survey_fit.py --sub paired
+python survey_fit.py --sub wide
+python survey_bound.py --sub pairs paired wide
+python survey_report.py --sub pairs paired wide --stop 110
+python survey_seasons.py
+python season_fifth.py
+python season_support.py
+python season_identify.py --skybot --cap 130
+python season_lowq.py
+python season_identify.py
+python season_recap.py
+python season_more_motion.py
+```
+
+The optional `python season_lowq.py --images` tests available images
+of the small-perihelion paths that lack a cached fast-object match.
+Its output depends on which responses have already been cached.

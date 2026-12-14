@@ -3065,3 +3065,50 @@ Legacy Surveys cutouts, and checks the predicted position before
 the injection test. Missing or changed images will affect the live
 replay. This completes the review of the two paths labeled
 `weak prediction` in the published 107-field table.
+
+## Recovering interrupted searches and accelerating orbit profiles
+
+To run the [small regression sample](measurements/quad-sample.csv) use
+a C++17 compiler and the Python environment above.
+
+```sh
+python survey_api.py
+python verify_quartets.py
+```
+
+The sample contains four DECam measurements for each of 120 randomly
+selected candidate paths from each filter group of field 4, using seed
+19 in each group. Rows can occur in more than one path. To rebuild it
+after running the field 4 search use `python verify_quartets.py --freeze`.
+
+* The test feeds the 932 distinct detections through the original full
+  time span and through separate blocks with step sizes 1, 13 and 49.
+  Each block owns every visit whose first row falls inside it. Other
+  visits can still contribute the second, third or last point. All
+  three sizes reproduce the identical ordered file of 242 trial
+  paths and all five counters, including when a cut splits a visit.
+* For the same 240 four-position inputs, the C++ and Python grids
+  agree on which 237 have an elliptic solution. Among those, the
+  largest RMS difference is below 0.000000001 arcsec. The C++ code
+  took about 1.1 seconds for the grid comparisons here, against
+  21.6 seconds in Python. This measures the grid computation only.
+  The implementation assumes four observations with the same
+  astrometric weight, at observatory W84. The full gravitational fit
+  and independent checks still follow the screen.
+* The search records results and counts after each block, keyed on
+  the input coordinates, source identifiers and matching code. Restart
+  with the same block size to reuse completed blocks. Use a fresh
+  directory when changing profile cuts or the independent search pool.
+
+The full field search takes much longer. For the second dense field
+use the commands below. To profile completed blocks while searching,
+start the last command in another shell with `--minutes 180`. The
+two processes should share the data directory. Use one writer of
+each kind per field.
+
+```sh
+python survey_api.py
+python survey_fields.py
+python survey_chunks.py --tile 28 --jobs 3
+python quartet_profile.py --tile 28
+```

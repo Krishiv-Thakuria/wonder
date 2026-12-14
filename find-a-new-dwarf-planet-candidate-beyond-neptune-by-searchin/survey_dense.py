@@ -35,9 +35,13 @@ def load():
     return pd.read_csv(name)
 
 
-def search(q,band):
+def select(q,band):
     a=q[(q['flags']==0)&(q.bsemi>.6*q.asemi)&(q.fwhm/q.seeing).between(.65,1.45)&(q.err<.16)]
-    d=a[a['filter'].isin(list(band))]
+    return a[a['filter'].isin(list(band))]
+
+
+def search(q,band):
+    d=select(q,band)
     key=dest/band
     if not key.with_suffix('.json').exists():
         start=time.time()

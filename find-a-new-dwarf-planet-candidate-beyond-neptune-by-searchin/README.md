@@ -1130,3 +1130,64 @@ radial RMS are in arcsec. See the assumptions in the MZ351 section.
 |2025 LU2|170591523311190188, 170591530290512162, 170644255278104735, 170648660848672891, 170648667827994827|
 |2025 MM348|170591523305947294, 170591530285269206, 170644255269191762, 170648667862597647|
 |2025 MV399|170591520819773959, 170631096139514115, 170644228571398750, 170644235550720585, 170666260527841867|
+
+## Three archival associations extending designated arcs by years
+
+For each of the nine recoveries, use **only the published and new Rubin
+seasons** to predict positions in the earlier isolated file. This test is
+separate from the search that required a single older visit to seed a fit.
+From the environment above run
+
+```sh
+python fetch.py
+python fink_recover.py --download
+python fink_search.py
+python fink_orbits.py
+python fink_recover.py
+python fink_precovery.py
+python fink_three.py
+```
+
+The program projects a geocentric daily spline to 7,869,951 optical rows
+in MJD 47900–60676 (upper limit excluded). For rows within 1.5 degrees with
+known station coordinates it calculates topocentric positions, iterative
+light time and the tangent-plane covariance from the variational equations.
+Add 0.5 arcsec noise per coordinate in quadrature for the old measurement
+and retain distances below five in the resulting uncertainty ellipse.
+Twelve rows passed. Each group accounts for every observation at its
+station with that tracklet label. The older nights were selected on
+positional agreement. No independent submission or new designation is
+implied.
+
+| Proposed link | First night UTC | Station | Earlier positions | All | Years | Joint radial RMS | Max error |
+|---|---|---|---:|---:|---:|---:|---:|
+|2025 MA352 + H007109|2017-07-24|568 Maunakea|7|40|8.972|0.102″|0.249″|
+|2025 MG352 + S044414|2015-09-05|W84 Cerro Tololo DECam|3|44|10.856|0.145″|0.386″|
+|2025 MZ351 + LA7725|2023-05-17|G37 Lowell Discovery Telescope|2|26|3.072|0.098″|0.206″|
+
+Independent fits to two seasons initialize from the published catalog
+elements. They fit all six parameters using only the training positions.
+The following entries are radial RMS on the omitted season and the median
+formal **major-axis** sigma, both in arcsec. The latter is not a radial
+standard deviation. These are diagnostic, post-selection checks. Some
+two-season fits still have large absolute prediction errors.
+
+| Object | Earliest omitted | 2025 omitted | 2026 omitted |
+|---|---:|---:|---:|
+|2025 MA352|1.564 / 70.155|3.455 / 13.539|0.297 / 1.393|
+|2025 MG352|67.782 / 186.135|8.033 / 52.342|0.292 / 2.423|
+|2025 MZ351|1.948 / 7.412|0.418 / 6.698|2.787 / 4.212|
+
+For example the three S044414 observations share a large offset from the
+short-arc prediction, yet the offset changes by only 0.065 arcsec over
+3.63 hours. The orbit fitted without 2026 recovers those later Rubin
+positions to within 0.368 arcsec. We calculated the following barycentric
+osculating elements at MJD 61200 TDB and **formal** uncertainties from the
+full fits. Errors assume independent positions and omit shared calibration
+biases. The code exports the Cartesian states, covariances and ephemerides.
+
+| Object | Semimajor axis, au | Eccentricity | Perihelion, au | Inclination, degrees | June 1 2027 major sigma |
+|---|---:|---:|---:|---:|---:|
+|2025 MA352|52.5435 ± 0.0062|0.215716 ± 0.000079|41.2090 ± 0.0008|28.7418 ± 0.0001|0.153″|
+|2025 MG352|55.3101 ± 0.0080|0.340498 ± 0.000093|36.4771 ± 0.0023|14.5695 ± 0.0002|0.146″|
+|2025 MZ351|40.3740 ± 0.0061|0.058603 ± 0.000070|38.0080 ± 0.0061|19.5150 ± 0.0005|0.301″|

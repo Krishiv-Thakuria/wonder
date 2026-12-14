@@ -3,7 +3,7 @@
 from fetch import fetch
 import concurrent.futures as cf
 from pathlib import Path
-import hashlib
+import hashlib, sys
 
 
 def retrieve(line):
@@ -17,4 +17,11 @@ def retrieve(line):
 
 if __name__ == "__main__":
     with cf.ThreadPoolExecutor(3) as pool:
-        list(pool.map(retrieve, Path("products.txt").read_text().splitlines()))
+        list(
+            pool.map(
+                retrieve,
+                Path(sys.argv[1] if len(sys.argv) > 1 else "products.txt")
+                .read_text()
+                .splitlines(),
+            )
+        )

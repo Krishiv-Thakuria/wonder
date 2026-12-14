@@ -3179,3 +3179,47 @@ python galactic_fields.py --stop 4
 python middle_pair.py --stop 4
 python bridge_inject.py --freeze
 ```
+
+## Two known objects account for the extra nights in field 56
+
+At (150.5°, +2°), the 361,138 catalog rows yielded 151,197 detections
+on 130 nights using the wider cuts. Combining all passbands, the
+four-night test considered 2,036,213,958 endpoint pairs and produced
+468 candidate paths. We profiled all 468, including very short arcs.
+Of the 453 with elliptic solutions, 213 had RMS below 0.28 arcsec.
+Another night within 1.6 arcsec and 1.3 estimated V magnitudes
+supported 118 paths. Grouping by shared source identifiers reduced
+them to two sets of [measurements](measurements/field56.csv).
+
+| Known body | Paths | Positions | Nights | Span in days | Independent prediction RMS | Maximum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2015 DX249 | 111 | 12 | 5 | 3.99 | 0.264″ | 0.422″ |
+| 2015 DV249 | 7 | 6 | 5 | 48.98 | 0.168″ | 0.245″ |
+
+For each comparison we excluded all published optical records within
+half a day of any tested measurement, then fit a gravitational orbit to
+the remaining 47 of 50 and 262 of 262 records respectively.
+The [individual predictions](measurements/field56-predictions.csv)
+include the time to the nearest available public observation in seconds.
+One DX249 exposure coincides within five seconds. The other 17 proposed
+measurements fall inside the existing time spans. Neither object is new.
+The short DX249 arc alone permits radii from roughly 35 to 52 au under
+the profile model. Its unusually small residuals cannot fix its size.
+
+Replay the two clusters and the independent archive test. Compile the
+optical parser directly to avoid downloading the full anonymous file.
+
+```sh
+python survey_api.py
+python field56_check.py --frozen
+c++ -std=c++17 -O3 parse.cpp -o data/parse
+python field56_reference.py
+```
+
+To repeat the full single-season search, after `python survey_api.py` use
+
+```sh
+python survey_fields.py
+python field56.py --short
+python field56_check.py
+```

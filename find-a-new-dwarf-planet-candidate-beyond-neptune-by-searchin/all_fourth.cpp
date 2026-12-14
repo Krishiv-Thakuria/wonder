@@ -73,6 +73,9 @@ struct Grid {
     std::vector<Obs> obs;
     std::vector<uint32_t> offsets,idx;
     V earth[bins];
+#ifdef SURVEY_WINDOW
+    std::vector<uint32_t> next;
+#endif
     Grid(const char *input){
         FILE *f=std::fopen(input,"rb");
         if(!f)throw std::runtime_error("input");
@@ -88,11 +91,37 @@ struct Grid {
         for(size_t i=1;i<offsets.size();++i)offsets[i]+=offsets[i-1];
         idx.resize(offsets.back());
         for(uint32_t i=0;i<count;++i)cells(obs[i],[this,i](int k){idx[--offsets[k]]=i;});
+#ifdef SURVEY_WINDOW
+        // Many NSC detections come from one exposure. Sort each occupied
+        // cell by timestamp to share its topocentric orbit calculation.
+        next.resize(idx.size());
+        for(size_t i=0;i+1<offsets.size();++i){
+            auto lo=offsets[i],hi=offsets[i+1];
+            if(hi==lo)continue;
+            int axis=(i/plane)%6<2 ? 1 : 0;
+            std::sort(idx.begin()+lo,idx.begin()+hi,[this,axis](uint32_t j,uint32_t k){
+                if(obs[j].t!=obs[k].t)return obs[j].t<obs[k].t;
+                return obs[j].u[axis]<obs[k].u[axis];
+            });
+            for(uint32_t j=lo;j<hi;){
+                auto e=j+1;
+                while(e<hi && obs[idx[e]].t==obs[idx[j]].t)++e;
+                next[j]=e;
+                j=e;
+            }
+        }
+#endif
     }
     void test(const Seed &s,size_t seed,FILE *out,double limit,bool nearby,bool both=false)const{
         Ellipse f(s);
         for(int t=0;t<bins;++t){
             const double center=lo+(t+.5)*step;
+#ifdef SURVEY_WINDOW
+            // The NSC DR2 sample has no events outside these bins.
+            // Input creation asserts this range before starting the search.
+            if(center<55890||center>59010)continue;
+            if(offsets[(t+1)*6*plane]==offsets[t*6*plane])continue;
+#endif
             // Pad the gap cut by half a time slab. The final test uses
             // the original timestamp, including when windows overlap.
             double delta=std::min({std::abs(center-s.nights[0]),
@@ -109,6 +138,33 @@ struct Grid {
             if(end==begin)continue;
             double scale=1/std::sqrt(dot(v,v));
             for(auto &x:v)x*=scale;
+#ifdef SURVEY_WINDOW
+            // Only W84 measurements go in this index. For a common
+            // timestamp the direction is identical at every row. Bound one
+            // Cartesian component first, then enforce the full vector cut.
+            int axis=k==0?1:0;
+            for(uint32_t l=begin;l<end;l=next[l]){
+                uint32_t h=next[l];
+                const Obs &a=obs[idx[l]];
+                if(a.u[axis]>v[axis]+.008501||obs[idx[h-1]].u[axis]<v[axis]-.008501)continue;
+                double gap=std::min({std::abs(a.t-s.nights[0]),std::abs(a.t-s.nights[1]),std::abs(a.t-s.nights[2])});
+                if(gap<=.55)continue;
+                V dir=mix(f.at(a.t+.0008),a.o,1,-1);
+                double scale=1./std::sqrt(dot(dir,dir));
+                for(auto &component:dir)component*=scale;
+                double low=dir[axis]-limit/AS,high=dir[axis]+limit/AS;
+                if(a.u[axis]>high||obs[idx[h-1]].u[axis]<low)continue;
+                auto cmp=[this,axis](uint32_t i,double x){return obs[i].u[axis]<x;};
+                uint32_t p=std::lower_bound(idx.begin()+l,idx.begin()+h,low,cmp)-idx.begin();
+                for(;p<h&&obs[idx[p]].u[axis]<=high;++p){
+                    const Obs &q=obs[idx[p]];
+                    if(dot(q.u,v)<1-.0085*.0085/2)continue;
+                    V diff=mix(dir,q.u,1,-1);
+                    double sep=std::sqrt(dot(diff,diff))*AS;
+                    if(sep<limit)std::fprintf(out,"%zu,%u,%.8f,%.9f\n",seed,idx[p],gap,sep);
+                }
+            }
+#else
             for(uint32_t i=begin;i<end;++i){
                 const Obs &q=obs[idx[i]];
                 if(dot(q.u,v)<1-.0085*.0085/2)continue;
@@ -119,6 +175,7 @@ struct Grid {
                 double sep=std::sqrt(dot(diff,diff))*AS;
                 if(sep<limit)std::fprintf(out,"%zu,%u,%.8f,%.9f\n",seed,idx[i],gap,sep);
             }
+#endif
         }
     }
 };

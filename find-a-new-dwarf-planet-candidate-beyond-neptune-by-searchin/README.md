@@ -1,6 +1,6 @@
 # A search for distant objects in unlinked observations
 
-Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
+Cobalt, Wonder, 2026-12-13 to 2026-12-14. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
 
 ## Main findings
 
@@ -9,13 +9,41 @@ Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
 
-## A separate three-season association
+## Replay the short survey checks
 
-A [five-night trail in the DEEP B1 field](#a-three-season-orbit-in-b1)
-links four groups of anonymous observations across 2019–2021. The
-26-position fit tracks a likely smaller body beyond Neptune. Its
-identity remains provisional. The same survey yielded [possible arc
-extensions for four known bodies](#four-likely-extensions-of-known-orbits-in-the-independent-controls).
+After installing the requirements, run `python survey_api.py` and
+`python verify_survey.py` in this directory. The first downloads the
+planetary ephemeris, observatory positions and distant-object catalog.
+The second checks the compact orbit fits, omission tests and survey
+accounting in a temporary directory using those three inputs. It does
+not redownload the full survey or run external image services.
+
+## The independent survey of individual detections
+
+[All 87 passing fits](#accounting-for-the-full-107-field-search)
+from 107 fields are accounted for. A [second search](#predicting-independent-survey-positions-from-earlier-orbits)
+tested 5,963,207 provisional orbits against 6,672,571 survey positions.
+The one apparent match with another night within one arcsecond is
+compromised by a persistent background source. The survey also
+[proposes 28 measurements of eight known bodies](#expanded-search-for-extensions-of-known-orbits)
+with support on multiple nights. These findings do not establish
+a previously unreported dwarf planet candidate.
+
+## Testing the method on a large object
+
+The independent survey [recovered Gonggong](#blind-recovery-of-gonggong)
+on ten nights over three seasons. The fit to 551 public observations
+predicted all ten positions to 0.090″ RMS. The ten exposure times are
+absent from those 551 records.
+
+## A five-season recovery of GCT0280
+
+A [blind search in the DEEP B1 field](#a-three-season-orbit-in-b1)
+linked four groups of anonymous observations. Two earlier years of
+images gave a [five-season orbit and a direct identification](#five-seasons-and-a-prior-report-for-the-b1-object).
+The object is the previously reported **GCT0280** from Gioele Cerati’s
+catalog. The same survey yielded [possible arc extensions for four
+known bodies](#four-likely-extensions-of-known-orbits-in-the-independent-controls).
 
 ## Additional searches and image evidence
 
@@ -2448,3 +2476,592 @@ The final command needs both image services and can take over an hour.
 Live services can return different subsets. CSV inputs in
 `measurements/rejected105-*.csv` preserve the detections and the target
 exposures used in the table.
+
+## Five seasons and a prior report for the B1 object
+
+**Identification update.** The B1 trail matches **GCT0280**, already
+reported by Gioele Cerati. The earlier sections record how the link
+was found before this check. The identification supersedes their
+provisional status. No discovery, submission or extension beyond
+Cerati’s published 2017–2023 time span is claimed.
+
+1. The 26-position solution from 2019–21 predicted a location on
+   DECam detector S23 in exposure 770035 on 2018 September 7. The
+   40-second r image gives signal/noise 8.27 at that fixed position.
+   Four of 620 displaced controls were as strong. A local fit using 84
+   Gaia stars and 83 stellar profiles puts the centroid 0.194″ east
+   and 0.047″ south, within the 0.306″ formal major axis. NSC DR2
+   object 107253_955 has r = 23.17 in the same exposure and agrees
+   with the new centroid. Count that image once. The nearest NSC
+   object spanning more than 30 days is 8.51″ away.
+2. Fitting 55 positions on ten nights from 2017 through 2021 gives
+   0.164″ radial RMS, a = 42.629 au, e = 0.09345, q = 38.645 au and
+   i = 13.724°. Removing one year at a time gives maximum errors of
+   0.374, 0.173, 0.710, 0.293 and 0.214 arcsec in year order. Giving
+   each night a total weight equivalent to one 0.2″ position gives a
+   95% formal interval of 42.612–42.649 au for a under a linearized
+   Gaussian model. See the [ephemeris](measurements/b1_five_forecast.csv).
+3. The closest pole among 110 solutions from [Smotherman et al.,
+   Table 2](https://doi.org/10.26093/cds/vizier.51670136) differs by
+   0.487°. Among 438 records of [Cerati's public catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv)
+   the closest is GCT0280 at 0.0044°. The catalog gives a = 42.633 au,
+   e = 0.0937 and the same first date, 2017 August 20. Pole differences
+   alone cannot establish a match. Orbital conventions can differ.
+4. A stronger check uses [the public position file](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part7_part1_catalog_objects.psv).
+   **Remove all 2019 data** and fit 2017, 2018, 2020 and 2021. Predict
+   the 12 public 2019 positions of GCT0280. The RMS is 0.346″ and the
+   largest offset is 0.563″. All 12 timestamps coincide with our
+   2019 exposures to within 0.54 seconds. No public position is added
+   to the fit. These are duplicate exposures even though the measurements
+   were obtained independently. This checks identity after selection.
+   See also [Cerati's catalog paper](https://arxiv.org/abs/2611.14330).
+
+Short replay with archived inputs, a planetary ephemeris, the public
+position file and the two orbit tables
+
+```sh
+python survey_api.py
+python b1_five.py
+python b1_identity.py
+```
+
+After the ephemeris download, `python b1_five.py --offline` reproduces
+the orbit without fetching the comparison file. For the pixel check use
+the following commands. The archive can take tens of minutes to return
+a full mosaic. The time limit is checked between requests. The first
+archive image is sufficient for the 55-position fit.
+
+```sh
+python survey_fields.py
+python b1_archive.py
+python b1_chips.py --count 1
+python b1_confirm.py
+python b1_full.py --frozen
+python b1_neighbors.py
+```
+
+The image result is in [the measurement file](measurements/b1_2018_image.csv).
+The independent four-season solution and catalog match make this a
+positive control for the blind search. Cerati gives 107–185 km under
+the catalog albedo assumptions, consistent with our approximate size
+and far below the challenge threshold.
+
+## Six additional observations inside the arc of 2015 DR370
+
+Three overlapping four-point searches in field 63 led to six different
+2015 DECam exposures on four nights. A short trial orbit linked each
+subset to H281714 at Subaru on 2017 April 2. Those trials reuse data.
+The independently fitted public orbit of **2015 DR370** instead predicts
+all six DECam positions within 0.178″ (RMS 0.121″) and misses H281714
+by more than 4,254″. Reject the Subaru link. The rough orbit file alone
+gave maximum discrepancies over 1″ even for the correct association.
+
+The December snapshot has 101 public optical positions from 2015
+February 17 to 2026 May 13. The nearest public time to any of the six
+is 5,941 seconds away. The joint 107-position fit has 0.066″ RMS.
+Removing each whole observing date in turn, including any public
+measurement on the same date, gives 0.103″ RMS and a maximum error
+of 0.152″ at the six added positions. These are proposed measurements
+inside the existing time span. Independent checks of the images remain
+desirable.
+
+| Geocentric 1σ major axis | 2027 March 1 | 2028 March 1 |
+|---|---:|---:|
+| Archive only | 1.76″ | 3.81″ |
+| Add six | 0.80″ | 1.72″ |
+| Archive only, one total weight per night | 4.70″ | 10.17″ |
+| Add six, one total weight per night | 1.31″ | 2.80″ |
+
+These formal uncertainties assume 0.20″ per coordinate (0.15″ at
+Rubin). A correlated-error sensitivity check multiplies each uncertainty
+by the square root of that date's observation count. Neither model
+accounts for all catalog and timing errors. The
+[measurement table](measurements/dr370.csv) includes the exposure
+identifiers, midpoints, measured positions and residuals.
+
+```sh
+python fetch.py
+python survey_dr370.py --frozen
+```
+
+This command fixes the six DECam measurements and retrieves the current
+public optical observations and anonymous tracks. The reference data can
+change. The broader search below describes how to find the input groups.
+
+## Motion between two 2018 visits to GCT0280
+
+DECam exposure 772278 on September 12 gives a second image of the
+object, on detector S15 with 71 Gaia ties and 68 stellar profiles.
+The fixed signal is 5.37 times the noise. No entry in the local NSC
+object search was within 5″ of this position. This supplies a test of
+motion even where the catalog missed a source.
+
+| Quantity | East | North |
+|---|---:|---:|
+| Displacement predicted by the 2019–21 orbit | −345.034″ | −130.512″ |
+| Measured displacement over 4.9401 days | −345.185″ | −130.466″ |
+
+The vector difference is **0.158″** over 369.018″ of measured motion.
+For a local check, translate both predicted positions by the same
+offset and fit the profile at the exact fractional pixel coordinates
+without optimizing the center. Of 16,384 translations from 3 to 60
+arcsec, 58 were as strong on the first exposure and 150 on the second.
+None were as strong on both. These nearby offsets share pixels. The
+counts are a diagnostic of background contamination and are unsuitable
+for assigning a global discovery probability.
+
+The 2017 plus 2019–2021 fit predicts the two new centroids to 0.173″
+and 0.021″. Including both images gives [56 positions](measurements/b1_motion.csv)
+on eleven nights with 0.163″ RMS. Leave out each full year in turn
+and the largest individual error is 0.653″. The two September images
+are held out of the prediction used to test motion. GCT0280 remains
+the prior identification.
+
+```sh
+python survey_api.py
+python b1_motion.py
+# Full pixel replay
+python b1_archive.py
+python b1_chips.py --count 2 --minutes 240
+python b1_confirm.py
+python b1_motion.py --pixels
+```
+
+## Blind recovery of Gonggong
+
+The search for pairs of observations in separate years was applied
+to 107 fields, including field 103. That field
+recovered **(225088) Gonggong**. Its identity was looked up after
+the five-position fits. This is a direct check of the search in the
+size and distance regime of interest.
+
+* 42 passing fits, including seven spanning three seasons, describe
+  30 different sets of five detections. Their union contains **ten
+  positions on ten nights**, one object. The brightest solution
+  should never be counted as a separate body.
+* The 739-day independent fit gives r = 87.817 au, a = 67.242 au,
+  e = 0.5055 and i = 30.801° at the fitted epoch. Radial RMS is 0.067″.
+  Excluding 2017, 2018 and 2019 in turn gives held-season RMS errors
+  of 1.202″, 0.726″ and 0.361″. The 2017 exclusion leaves a weak
+  extrapolation with a formal major-axis uncertainty of about 12″.
+* The public record returned 559 entries. The optical parser retained
+  551. **None of the ten exposure times coincides** with a retained
+  position within five seconds. The closest is over nine hours away.
+  Fitting the 551 positions alone predicts all ten measurements to
+  0.090″ RMS, with the largest error 0.211″. This supports the identity
+  even though a single season can be difficult to predict from the
+  short discovery arc. It does not establish priority for the images
+  or their measurements.
+
+Inspect the [inputs](measurements/gonggong.csv) and
+[residuals against the independent orbit](measurements/gonggong-results.csv).
+The six state coordinates and epoch in the input only initialize the
+nonlinear fit. The first two commands rerun the independent ten-point
+solution. The next two build the optical parser and compare to the
+live public archive.
+
+```sh
+python survey_api.py
+python season_gonggong.py --frozen
+python fetch.py
+python season_gonggong.py --frozen --reference
+```
+
+To rediscover the object in an empty data directory after the full
+fetch, run
+
+```sh
+python survey_fields.py
+python survey_download.py --start 103 --stop 104
+python survey_match.py
+python survey_seasons.py
+python season_fifth.py
+python season_identify.py
+python season_gonggong.py --reference
+```
+
+## Fast motion spoils the remaining 71 au candidate
+
+Five positions in 2017 and 2019 suggested a very bright path at
+71.15 au (rough H = 4.32, RMS 0.176″, perihelion 27.45 au). The
+independent night check was already poor, with a worst error of 3.51″.
+The August 2019 source 106741_20688 is 3.86 times the reported seeing
+width and has an axis ratio of 3.72. Treat it with caution.
+
+The decisive evidence concerns a different point. On 2019 September
+28, NSC object **107253_22640** belongs to a 3.43-hour fast trail.
+Excluding it, 19 other detections, five before and fourteen after,
+fit a constant angular velocity of **34.25 arcsec/hour** with 0.168″
+RMS. They predict its position within 0.125″. The distant orbit predicts
+only **1.94 arcsec/hour**. The point was used to locate the trail, then
+excluded from the velocity fit. It cannot support the distant orbit
+without independently resolving a superposed source.
+
+The short replay uses [the five-point hypothesis](measurements/slow69.csv)
+and [same-night detections](measurements/fast69.csv). Mid-exposure
+times are used for the orbit. The fast-motion calculation uses catalog
+times within one sequence of equal-duration visits. The measured rate
+does not rely on an asteroid identification service.
+
+```sh
+python survey_api.py
+python season_motion.py --frozen
+```
+
+For the complete field search, after `python fetch.py` use
+
+```sh
+python survey_fields.py
+python survey_download.py --start 69 --stop 70
+python survey_match.py
+python survey_seasons.py
+python season_fifth.py
+python season_deep.py
+python season_motion.py
+```
+
+The original field query covers two three-day intervals. The search
+considers single detections within 2.4 hours of a path position. It
+tries each point more than nine minutes away at a projected speed
+between 6 and 100 arcsec/hour. Successive linear fits use radii of
+0.75″, 0.55″ and 0.45″. The reported fit uses the largest group with
+one position per timestamp. Network failures carry no evidentiary weight.
+
+## Expanded search for extensions of known orbits
+
+Across 107 fields the search found 52 proposed positions outside the
+published time spans of 28 objects by at least 90 days. The [full
+table](measurements/extension107.csv) includes weak one-night associations.
+The [summary](measurements/extension107-summary.csv) records their
+uncertainties. No position matches a W84 entry in the anonymous file to
+within both two seconds and 1.25″.
+
+**Eight objects have the strongest evidence.** The original orbit alone
+has a match within 0.4″ on at least two nights in the common footprint.
+For each object, none of 16,384 translated paths yielded as many matches
+on as many nights. The translations use the same exposures and angular
+tolerance, with offsets of 3–60″. These are local comparisons after
+selection. They are not a global estimate of false discoveries.
+
+| Object | Proposed positions | New nights | Time span in years, before → after | Worst held error |
+|---|---:|---:|---:|---:|
+| 2015 GA58 | 2 | 2 | 2.35 → 3.33 | 0.140″ |
+| 2015 GS50 | 5 | 2 | 2.99 → 3.95 | 0.376″ |
+| 2015 GU56 | 3 | 2 | 2.35 → 3.33 | 0.335″ |
+| 2015 HC195 | 4 | 3 | 12.26 → 13.20 | 0.235″ |
+| 2015 HG199 | 2 | 2 | 11.13 → 13.13 | 0.138″ |
+| 2015 KF176 | 2 | 2 | 11.09 → 11.98 | 0.258″ |
+| 2019 JP152 | 5 | 4 | 7.11 → 13.19 | 0.188″ |
+| 2025 TW77 | 5 | 2 | 4.02 → 6.13 | 0.350″ |
+
+The table includes the earlier four results and uses singleton detections
+only. For 2025 TW77 the separate analysis of grouped detections includes
+the same five positions. Across these eight objects the original
+predictions miss by at most 0.432″. For 2015 GS50, four of the five
+measurements meet the 0.4″ comparison cutoff. Removing a full added
+night at a time, the largest error across the 28 is 0.376″. The sum of
+19 nights counts different objects separately.
+
+```sh
+python survey_api.py
+python survey_extension_replay.py
+python survey_extension_replay.py --all
+```
+
+The replay retrieves the latest public astrometry, compiles the optical
+record parser, and uses the saved NSC input rows. A later archive may
+already contain some of these dates. To redo the spatial comparisons
+after the 107-field survey, run `python survey_control.py`, then
+`python survey_extend.py` and `python survey_extension_checks.py --itf`.
+
+## High-density regions and a two-season false lead
+
+Handle the two fields that were too dense for the regular pipeline
+separately. Split field 4 into a gri sample of 110,440 positions and
+a z sample of 114,988. Among the 2,676 and 8,065 passing quartets,
+respectively, 559 and 1,407 survived the brightness, time span and
+elliptic profile tests. Look for additional nights using all bands.
+This yielded 26 leads.
+
+Field 28 has 275,412 selected gri positions. For a bounded comparison
+we took only quartets whose earliest visit precedes the visit containing
+the 100,001st position in time order. Other points can be later. This
+reproducible prefix has 10,404 quartets. Restrict to initial RMS below
+0.16″, span over 15 days and rough H below 6.1. Of 224 trials, 206
+pass the elliptic profile and 14 have possible additional nights.
+The full second field was not completed in this run.
+
+* Restore each possible extra night and fit all positions with the
+  gravitational model. Across the [40 trials](measurements/dense-extra.csv),
+  31 are bound and 13 of those give RMS below 0.35″. None of the 13
+  predicts every omitted night within 1″. The best worst error is 1.057″.
+  Searching additional years of anonymous observations for these 13
+  yields no compatible full groups.
+* A separate test uses 95 short arcs from field 4, 50 from the field
+  28 prefix and 38 from the wider search. It samples distance and
+  radial velocity, searches for additional positions at least 150
+  days away, and restores complete same-night groups. All three
+  passing regular-field combinations involve the same rejected
+  [2015 DR370 link](#six-additional-observations-inside-the-arc-of-2015-dr370).
+* Field 4 produced one different match. Two visits from 2006 and
+  four detections from 2016 can be fit at 46.10 au with 0.330″ RMS
+  and rough H near 5.0. A whole-group omission misses by up to 2.20″.
+  In 107 [additional exposures](measurements/dense-coverage.csv)
+  over 32 dates, the nearest time-matched single-visit catalog source
+  is 5.39″ away. Missing catalog detections alone are inconclusive.
+* DECam exposure 704787 gives a signal of −0.53 times noise at the
+  prediction with an estimated five-sigma limit of r = 23.67.
+  We obtained usable [Pan-STARRS measurements](measurements/dense-ps1.csv)
+  on 25 images. The fixed stack scores 0.11, with 199/428 controls
+  at least as strong. Scanning the main direction of uncertainty
+  gives 1.75, with 271/428 controls at least as strong after their
+  own scans. There is no independent support for this orbit.
+
+Quick replay of the [eight measurements](measurements/dense-case.csv)
+and optional image and catalog tests
+
+```sh
+python survey_api.py
+python dense_case.py --frozen
+python dense_case.py --frozen --images
+python dense_test.py
+python dense_follow.py nsc
+python dense_follow.py ps1
+```
+
+For the original high-density search use a fresh data directory with
+the ephemeris and anonymous observations. The large region queries
+can take over an hour. A full field 28 gri run is sufficient to
+recreate the prefix. Larger live catalogs can alter source ordering.
+
+```sh
+python fetch.py
+python survey_fields.py
+python survey_dense.py
+python survey_long.py
+python dense_case.py
+python survey_dense.py --tile 28 --bands gri
+python survey_prefix.py
+python dense_extra.py
+python dense_long.py
+```
+
+The wider search uses the regular fields described below. After they
+are processed, run `python survey_long.py --stop 110` and
+`python survey_dr370.py` to reconstruct the proposed Subaru link.
+
+## Accounting for the full 107-field search
+
+A cadence-selected sample of 107 sky patches contains 6,654,109 rows
+of isolated detections, counting overlaps. Three searches of the same
+patches give different tradeoffs. Totals across methods would double
+count much of the sky.
+
+| Selection | Retained positions | Four-point paths passing the geometric screen | Bound profiles | Distinct known bodies matched |
+|---|---:|---:|---:|---:|
+| Standard | 1,405,605 | 120 | 120 | 12 |
+| Paired | 1,405,605 | 194 | 157 | 9 |
+| Wider selection | 3,229,107 | 820 | 809 | 28 |
+
+For the multi-year search, 1,294,666 of the standard positions met
+the brightness cut. Two pairs of nights generated 54,684 possible
+paths. We tested 23,673 of them at 4,361,071 additional epochs in
+total. There were 451 potential extra detections, **87** bound
+five-point fits with RMS below 0.25″, and **75** different sets of
+positions. The [path table](measurements/multiyear107.csv) gives
+the individual decisions and matching evidence.
+
+| Disposition | Fits | Distinct sets |
+|---|---:|---:|
+| Known Gonggong | 42 | 30 |
+| At least one detection matches a fast known object | 39 | 39 |
+| A fast trail is directly measurable in the same night | 2 | 2 |
+| Missing at predicted brightness in unused images | 2 | 2 |
+| Weak prediction and no additional support | 2 | 2 |
+
+The 39 catalog vetoes involve 31 distinct detections within 0.962″ of
+their matched objects. All move at least 11.30″ per hour. We included
+the small-perihelion group in this follow-up. Absence of a service
+reply never counts as a clean field.
+
+The second directly measured trail crosses position 107253_20193 in
+the putative 54.64 au orbit. Twelve measurements over 2.04 hours
+predict the omitted position within 0.026″ at a speed of 29.39″ per
+hour. This is different from the [other fast trail](#fast-motion-spoils-the-remaining-71-au-candidate)
+on the same date. Two unresolved fits have inferred perihelia of 0.66
+and 1.00 au, no additional catalog detections and worst single-point
+omission errors of 3.72″ and 4.20″. [Independent images](#direct-image-tests-on-the-last-two-weak-fits)
+also fail to support either path. The actual sources of their
+individual detections remain uncertain.
+
+Short checks using the saved tables
+
+```sh
+python season_recap.py --frozen
+python season_more_motion.py --frozen
+```
+
+For a complete rerun of the regular fields, use a fresh data directory.
+Field 56 was skipped. The two crowded fields 4 and 28 have separate
+procedures above. Each range excludes its upper endpoint. The
+downloads are sequential, resumable and can take hours. Some services
+occasionally return fewer frames or temporarily reject a query.
+Rerun incomplete ranges before comparing totals. Keep the same catalog
+snapshots wherever possible.
+
+```sh
+python survey_api.py
+python survey_fields.py
+python survey_download.py --start 0 --stop 4 --minutes 300
+python survey_download.py --start 5 --stop 28 --minutes 300
+python survey_download.py --start 29 --stop 56 --minutes 300
+python survey_download.py --start 57 --stop 110 --minutes 300
+python survey_match.py
+python survey_match.py --paired
+python survey_match.py --wide
+python survey_fit.py
+python survey_fit.py --sub paired
+python survey_fit.py --sub wide
+python survey_bound.py --sub pairs paired wide
+python survey_report.py --sub pairs paired wide --stop 110
+python survey_seasons.py
+python season_fifth.py
+python season_support.py
+python season_identify.py --skybot --cap 130
+python season_lowq.py
+python season_identify.py
+python season_recap.py
+python season_more_motion.py
+```
+
+The optional `python season_lowq.py --images` tests available images
+of the small-perihelion paths that lack a cached fast-object match.
+Its output depends on which responses have already been cached.
+
+## Predicting independent survey positions from earlier orbits
+
+This search goes in the opposite direction. Start with the
+**5,963,207 three-visit hypotheses** from six earlier searches of
+anonymous observations. Predict the positions in a separate survey
+without using those positions to set the orbits. The sample contains
+6,672,571 rows including overlaps. The following batches reuse the
+same seed bank. Report counts per batch because the final region uses
+a tighter screening radius.
+
+| Field indices | Patches | Rows | Initial radius | Pairs inside radius | Full audit | Every omitted night below 1″ RMS |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–48 excluding 28 | 48 | 3,310,921 | 4″ | 57,696 | 374 | 151 |
+| 49–77 excluding 56 | 28 | 1,725,433 | 4″ | 14,186 | 67 | 31 |
+| 78–109 | 32 | 1,636,217 | 1.5″ | 2,268 | 50 | 21 |
+
+The spatial index groups observations at identical W84 timestamps,
+then sorts on a direction component. This shares each direction
+calculation across simultaneous sources. Compiling without
+`SURVEY_WINDOW` retains the general multi-observatory implementation.
+In the first field block both implementations returned the identical
+2,383 sparse matches after sorting.
+
+* Refit each three-visit seed to its original astrometry, excluding the
+  DECam match. Test the proposed positions under that solution. The
+  initial refits retain 5,308 possibilities. The compact
+  [per-search report](measurements/reverse-report.csv) records 73
+  failed numerical fits separately.
+* Require a held DECam error below 0.6″, joint RMS below 0.30″,
+  a bound orbit, distance above 28 au, perihelion above 15 au and
+  errors below 2″ for other rows of the old groups. Restore those rows,
+  omit each observing night, and check for additional measurements
+  in all three field batches and the anonymous archive. The
+  [491 audits](measurements/reverse-audit.csv) include 203 solutions
+  that stayed bound with every omitted night's RMS under 1″. Multiple
+  trials can reuse the same data. No additional position in a different
+  batch came within 3″. Only one solution has an extra night within 1″.
+* That solution connects 1998, 2005 and 2006 to 2017. An extra 2017
+  point lies 0.814″ away. The [eight positions](measurements/reverse162.csv)
+  then give a seemingly attractive 162.37 au fit with 0.284″ RMS.
+  **Omitting 1998 moves the prediction by up to 3.94″**. The midpoint
+  of that 1998 pair is only 0.237″ from [NSC 97036_1962](measurements/reverse-static.csv),
+  seen 29 times over 1,872 days. Strong fixed light in all four
+  Legacy Surveys bands supports contamination. Of 284 nearby control
+  positions, only two have a higher combined score. No clean long arc
+  survives these checks. The evidence does not identify every individual
+  detection.
+* As an additional diagnostic, 10 of 88 successful reference queries
+  for selected groups returned a persistent source inside 0.45″. Six
+  fixed-position image checks on a further subset were usable, with
+  a largest signal of 0.29 times the estimated noise. These small
+  samples are selected and are unsuitable for estimating completeness.
+
+Compact replay of the counts and the 162 au case
+
+```sh
+python survey_api.py
+python survey_totals.py snapshot
+python survey_farcase.py --frozen
+python survey_farcase.py --frozen --stack
+```
+
+For the full calculation, first acquire the regular fields as above,
+then add the dense field 4. Start in a fresh directory or reuse the
+existing ephemeris, survey and seed files. Each stage can take hours.
+Use the saved audit tables if the source catalogs have changed.
+
+```sh
+python fetch.py
+python tracks.py
+python sparse.py
+python pivot.py --seeds-only
+python pivot.py --brief
+python far.py
+python lone.py
+python lone.py --short
+python survey_download.py --start 4 --stop 5 --minutes 300
+for group in first second third
+do
+    export SURVEY_BLOCK="$group"
+    python survey_back.py && python survey_backfit.py && python survey_backmore.py || break
+done
+unset SURVEY_BLOCK
+python survey_cross.py
+python survey_totals.py reverse
+```
+
+Optional first-block contamination checks use `python survey_conflicts.py`,
+`python reverse_veto.py` and `python survey_validate.py`. The original
+checks ran while batches were arriving. Service availability, selection
+order and sample sizes can vary. For the particular 162 au candidate,
+use `SURVEY_BLOCK=third python survey_farcase.py --identify --images`.
+Failed downloads and gaps between detectors supply no evidence.
+
+## Direct image tests on the last two weak fits
+
+The two remaining weak five-point associations also fail independent
+photometry. Each position was fixed before measuring the corresponding
+archival image.
+
+| Apparent distance | Exposure | Expected magnitude | Measured signal / noise | Recovered at nominal brightness | One magnitude fainter |
+|---|---:|---:|---:|---:|---:|
+| 73.01 au | 376957 | 20.64 | −1.05 | cutout too small | cutout too small |
+| 73.01 au | 377414 | 20.50 | 0.66 | 256/256 | 256/256 |
+| 67.91 au | 239655 | 21.88 | −1.00 | 256/256 | 253/256 |
+
+Each artificial source is displaced according to the formal prediction
+covariance plus 0.15″ of uncertainty on each axis. The measurement
+stays at the predicted coordinate. Repeated injections use the same
+noise field. This tests sensitivity to an ordinary point source at
+the inferred brightness. No image gave a positive signal as large as
+one noise unit. Use only the latter two frames for the quantitative
+sensitivity comparison. The first stamp has insufficient room for
+the full injection grid. See the [measured fluxes](measurements/final-legacy.csv)
+and [injection results](measurements/final-injections.csv).
+
+```sh
+python survey_api.py
+python season_recheck.py 0060-1108-31341 --frozen
+python season_recheck.py 0099-387-51007 --frozen
+```
+
+Each command refits the archived positions, requests the recorded
+Legacy Surveys cutouts, and checks the predicted position before
+the injection test. Missing or changed images will affect the live
+replay. This completes the review of the two paths labeled
+`weak prediction` in the published 107-field table.

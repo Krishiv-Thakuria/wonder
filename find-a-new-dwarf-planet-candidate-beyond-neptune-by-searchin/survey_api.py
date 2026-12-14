@@ -34,7 +34,7 @@ def object_query(ra,dec,radius):
 if __name__=='__main__':
     from fetch import sources
     import subprocess
-    DATA.mkdir(exist_ok=True,parents=True)
+    ROOT.mkdir(exist_ok=True,parents=True)
     for name in ['ObsCodes.html','de440s.bsp','Distant.txt']:
         path=DATA/name
         if path.exists():continue

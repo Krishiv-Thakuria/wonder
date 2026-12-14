@@ -60,7 +60,7 @@ def audit(d,f,itf=False):
     d[cols].to_csv(folder/'track.csv',index=False,float_format='%.9f')
 
 
-def visits(f):
+def visits(f,filename='predictions.csv'):
     e=exposures().copy()
     e['mid']=e.mjd+e.exptime/172800.
     e=e[(e.dec.between(-9,0))&e.ra.between(344,359.9)].copy()
@@ -70,7 +70,7 @@ def visits(f):
     e['off']=norm(vec(*xy.T)-vec(e.ra,e.dec))*AS/3600.
     e=e[e.off<1.12].sort_values('mid')
     e=e.rename(columns={'fwhm':'seeing','depth95':'depth'})
-    e.to_csv(folder/'predictions.csv',index=False)
+    e.to_csv(folder/filename,index=False)
     print(e.groupby(e.mid.astype(int))['sigma'].agg(['size','median']).round(2).tail(15),flush=True)
     return e
 

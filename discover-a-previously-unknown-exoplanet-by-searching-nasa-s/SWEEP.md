@@ -40,3 +40,19 @@ python recurrence.py batch.tsv 0 120 group
 ```
 
 [Earlier products](oldfiles.txt) lists 682 available two-minute files from sectors 1–97 for members of the entire sample. The index comes from running older.py with batch.tsv in a separate folder. Many targets lack earlier coverage.
+
+## First historical check and second group
+
+Of the peaks with rank at least three in the first group, 324 dim and 334 bright predictions have two or more historical windows. At the exact recent periods and epochs, two dim and two bright predictions have historical local scores at least three. None of the six predictions with recent rank at least six achieved a historical score of two. Lower-ranked signals toward TIC 42748763 and TIC 144651951 merit further checks. The former's nominal stellar radius is implausible for this short orbit. The trial counts include correlated harmonics. [Historical results](prior120.csv) use zero placeholders when there is insufficient coverage.
+
+In the [second 120 stars](cohort240.csv) I find seven dim and three bright peaks at rank six or higher. One of each exceeds seven. The strongest dim peak toward TIC 381614400 is at 0.738615 days and needs separate vetting for variability and blends.
+
+From a clean checkout with README dependencies, recreate the first group with the commands above, then run
+
+```sh
+mkdir -p prior
+(cd prior && python ../retrieve_old.py 0 120 && python ../recurrence.py ../batch.tsv 0 120 ../group ../oldfiles.txt)
+python sweep.py batch.tsv 240
+python cohort.py batch.tsv 120 240
+python recurrence.py batch.tsv 120 240 group
+```

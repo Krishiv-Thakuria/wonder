@@ -94,6 +94,8 @@ def evidence(a, p, e, d):
     j = np.rint((t - e) / p)
     dt = (t - e - j * p) / d
     use = abs(dt) < 1.85
+    if not np.any(use):
+        return [0, 0, 0, 0, 0]
     b = j[use].astype(int)
     b -= b.min()
     mid = abs(dt[use]) < 0.5

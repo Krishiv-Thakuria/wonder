@@ -9,6 +9,10 @@ def clean(f, g, col):
     good = mask(t, 0)
     t = t[good]
     y = y[good, col]
+    return spline(t, y, dt)
+
+
+def spline(t, y, dt):
     rows = []
     for index in np.split(np.arange(len(t)), np.where(np.diff(t) > 0.55)[0] + 1):
         if len(index) < 45 or np.ptp(t[index]) < 1.5:
@@ -37,7 +41,7 @@ def clean(f, g, col):
         def avg(a):
             return np.bincount(centers, weights=a)[valid] / n[valid]
 
-        rows.append(np.column_stack([avg(x), avg(v), np.full(sum(valid), sec)]))
+        rows.append(np.column_stack([avg(x), avg(v), np.ones(sum(valid))]))
     a = np.vstack(rows)
     s = mad(a[:, 1])
     assert s > 0 and np.isfinite(s)

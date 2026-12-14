@@ -585,3 +585,21 @@ Here are the exact probabilities that at least one of the original verified link
 | 50% | 18.16% | 26.37% | 15.23% | 8.79% |
 
 Losing either CFHT visit on 2013 April 8 or 2017 April 21 eliminates all HT119 seeds. Removing the 2026 January 1 Rubin visit does the same to TW58. Losing all of 2025 also defeats verification of both objects. HT119 loses its final training season and TW58 loses both independent test visits. Weather, field selection and targeted follow-up make actual losses highly correlated. This is a conditional sensitivity test of these links and excludes alternative search strategies.
+
+## RL00js0 across the complete DECam selection
+
+After footprints.py, run `python decam.py && python decam_measure.py && python background.py && python decam_tests.py`. Allow hours for the 16 public InstCal mosaics, one at a time. The server may take several minutes to send the first byte. Once a file passes its archive MD5 check, only the detector at the prediction is retained. If an exposure fails twice, repeat decam.py. Six positions were off silicon and 2021 July 27 was at pixel x ≈ 2044 on S2, inside the 25-pixel edge cut. The remaining nine exposures on eight nights cover 2017–21. All use the initial 17-position orbit frozen before any of the archival DECam or 2023 CFHT searches.
+
+Each exposure gets an empirical PSF and local linear background subtraction. Compare the signed flux to 720 fixed tangent-plane offsets on a 2.5 arcsec grid, excluding radii below 5 arcsec. Scale by local median absolute deviation with the Gaussian conversion. Cap each exposure at ±4, sum, and standardize again over the comparison paths. These scores are descriptive. The same sky contributes to multiple exposures.
+
+| Sample | Exposures | Score | Offsets as high |
+|---|---:|---:|---:|
+| All usable | 9 | 6.058 | 0 / 720 |
+| Omit one night | 7 or 8 | 4.657–6.220 | 0 / 720 for each |
+| Omit May 14 and June 8, 2019 | 6 | 4.033 | 0 / 720 |
+| Quiet PS1 references | 7 | 5.370 | 0 / 720 |
+| Quiet references and omit both nights | 4 | 3.123 | 0 / 720 |
+
+For the quiet subset require absolute PS1 stack scores below 2.5 in g, r and i at the fixed prediction. This drops 2019 August 22 and 2021 September 18. It is a sensitivity check with the same offsets, without applying a quiet-sky selection to each control. An additional 100,000 draws of random offsets independently by night, preserving the within-night pairing, never reached the original sum. These reused local grids cannot give a survey-wide probability.
+
+On 2019 June 8 the two centroids differ by (−0.123, +0.302) arcsec in east and north, with approximate random errors (0.231, 0.220). Expected motion is (−0.348, +0.008). The stationary and moving χ² values are 2.17 and 2.74. This pair alone cannot establish motion. The aggregate supports the association, with some exposures already measured above using Legacy Surveys products. Count each underlying exposure once. No new points from this test were added to the 19-position orbit.

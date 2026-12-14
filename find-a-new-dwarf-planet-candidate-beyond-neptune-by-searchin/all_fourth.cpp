@@ -89,7 +89,7 @@ struct Grid {
         idx.resize(offsets.back());
         for(uint32_t i=0;i<count;++i)cells(obs[i],[this,i](int k){idx[--offsets[k]]=i;});
     }
-    void test(const Seed &s,size_t seed,FILE *out,double limit,bool nearby)const{
+    void test(const Seed &s,size_t seed,FILE *out,double limit,bool nearby,bool both=false)const{
         Ellipse f(s);
         for(int t=0;t<bins;++t){
             const double center=lo+(t+.5)*step;
@@ -97,7 +97,7 @@ struct Grid {
             // the original timestamp, including when windows overlap.
             double delta=std::min({std::abs(center-s.nights[0]),
                 std::abs(center-s.nights[1]),std::abs(center-s.nights[2])});
-            if(nearby ? delta>146 : delta<134)continue;
+            if(!both&&(nearby ? delta>146 : delta<134))continue;
             V body=f.at(center+.0008);
             if(!(dot(body,body)>400))continue;
             V v=mix(body,earth[t],1,-1);
@@ -113,7 +113,7 @@ struct Grid {
                 const Obs &q=obs[idx[i]];
                 if(dot(q.u,v)<1-.0085*.0085/2)continue;
                 double gap=std::min({std::abs(q.t-s.nights[0]),std::abs(q.t-s.nights[1]),std::abs(q.t-s.nights[2])});
-                if(nearby ? (gap<=.55||gap>140) : gap<=140)continue;
+                if(both ? gap<=.55 : (nearby ? (gap<=.55||gap>140) : gap<=140))continue;
                 V dir=mix(f.at(q.t+.0008),q.o,1,-1);
                 V diff=mix(dir,q.u,1/std::sqrt(dot(dir,dir)),-1);
                 double sep=std::sqrt(dot(diff,diff))*AS;
@@ -125,7 +125,8 @@ struct Grid {
 int main(int argc,char **argv){
     if(argc<4||argc>8)return 1;
     bool nearby=argc>=6;
-    if(nearby&&std::string(argv[5])!="near")return 1;
+    bool both=nearby&&std::string(argv[5])=="both";
+    if(nearby&&!both&&std::string(argv[5])!="near")return 1;
     double limit=argc>=5?std::atof(argv[4]):5.;
     if(!(limit>0&&limit<=60))return 4;
     Grid g(argv[1]);
@@ -154,7 +155,7 @@ int main(int argc,char **argv){
             FILE *out=std::fopen(path.c_str(),"w");
             if(!out){errors[j]=2;return;}
             for(size_t k=begin;k<end;++k){
-                g.test(seeds[k],k,out,limit,true);
+                g.test(seeds[k],k,out,limit,true,both);
                 if((k-begin+1)%50000==0){
                     std::fflush(out);
                     std::fprintf(stderr,"worker %zu at %zu / %zu\n",j,k+1-begin,end-begin);
@@ -173,7 +174,7 @@ int main(int argc,char **argv){
     Seed s;
     size_t n=0;
     while(std::fread(&s,sizeof(s),1,fp)==1){
-        g.test(s,n++,out,limit,nearby);
+        g.test(s,n++,out,limit,nearby,both);
         if(n%20000==0){std::fprintf(stderr,"processed %zu\n",n);std::fflush(out);}
     }
     if(std::ferror(fp)||std::ferror(out))return 3;

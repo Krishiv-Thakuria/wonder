@@ -932,3 +932,28 @@ For each night, compare the score at each endpoint with the opposite endpoint on
 | east14 reversed | 19,054 | 138 | 15 | 0 | 0 |
 
 Across the three original fields, the stricter criteria recover 478, 274 and 303 distinct simulated sources respectively out of 1,200 in each field. In west14 and east14 there were no recoveries of the simulated sources at G proxy 25 or 25.5. The stricter test applies only within the common map. It cannot recover the known east14 object across the full six days because its first three positions lie outside the map.
+
+## Linking single Rubin alerts to isolated archival visits
+
+This test uses the [Fink Rubin cone service](https://doc.lsst.fink-broker.org/services/api/conesearch/). For a reproducible pilot, use the following commands in the activated environment. The live service and the daily MPC file can change.
+
+```sh
+python fetch.py
+python tracks.py
+python fink_archive.py --stop 1
+python fink_search.py
+python fink_orbits.py
+python fink_pairs.py
+python fink_follow.py
+python fink_audit.py
+```
+
+The files use one directory per cone under data/fink. Field zero is a **positive control** at 248.9°, −14.63° selected because the earlier work identified two alerts there. The search receives no source identifiers. The code retains positive alerts with no assigned Solar System identifier, matching object and detection IDs, only the discovery epoch returned, S/N greater than 4.9 and 17–25.7 mag. We convert TAI to UTC, use the [Fink flux convention](https://doc.lsst.fink-broker.org/) and apply approximate band offsets to prioritize trials. This is a sparse subset of alerts. An empty response does not establish absence of objects or exposures.
+
+One route projects each direction onto a common plane, constrains possible distance by escape speed, and looks for a third alert on the allowed intermediate locus with padding for radial motion. Fit the resulting triples without requiring a known identity. In the control, 8,062 returned entries yielded 3,294 selected reports on eleven UTC dates. The endpoint filter reduced 3,503,196 combinations to 32,224. Among 28 candidate triples just two passed the range, residual and brightness tests. Both had H proxies above seven. Neither predicted an additional report within 2.5 arcsec. The two RL00js0 alerts pass the selection but cannot form a triple by themselves.
+
+The second route accepts pairs separated by 0.55–70 days. Require similar magnitudes, a displacement above 1.5 arcsec and a sufficient range to permit an H proxy below 7.25. Use the two alerts together with a visit at least 140 days earlier from the 54,198-visit isolated-file sample of lone.py. Use the first alert as the central sightline for the three-direction orbit solver. For the full-file search prioritize H below 6.15 or an older visit with three or more observations away from station 705. Also require rate loss below nine and endpoint residual below two arcsec. The fourth-epoch code now has a `both` mode that scans all gaps above 0.55 days in one pass.
+
+The control yields 18,167 alert pairs, 22,316,067 combinations after pair gates, 124,295 tentative orbits and 44,244 selected for prediction. Of these 324 have an additional isolated-file position within five arcsec. Refit the input measurements and require an added row within 0.60 arcsec. Refit only the close additional measurements, require a bound solution and joint RMS below 0.30 arcsec, then restore all other records sharing station and label within 90 days. The restoration is essential because selecting a single detection from a fast moving track can create a convincing false match.
+
+Twelve cases pass the initial joint fit, nine conflict with restored positions by over two arcsec. The other three all recover the **same** previously suggested RL00js0 association. The three seeds predict held measurements to 0.274–0.373 arcsec RMS. An adaptive gravitational refit on the restored thirteen positions gives 0.156 arcsec RMS and q = 59.24 au. The result identifies the two alerts 170507921720868918 and 170525486288470420 among thousands of reports. The three solutions share data and the control field was selected in advance. This tests the algorithm, with no claim of independent discovery.

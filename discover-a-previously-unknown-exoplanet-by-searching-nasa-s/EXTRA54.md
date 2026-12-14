@@ -30,3 +30,18 @@ All passing dips are on TIC 293954617. Their periods are multiples of 1.4068 day
 TIC 317597583 reached 2.80 on eight held windows at 4.57377 days, below the predetermined threshold of 3. Its separate FFI measurements are interesting but do not modify the rule. The pipeline had already flagged this period, and the existing TOI has another period. No new candidate qualifies from this screen.
 
     python held54.py
+
+## Search with all dates available
+
+This exploratory search reuses the earlier observations. It cannot verify the predictions independently. Use a fresh working directory for this group of stars, especially for the per-target folders broadgrid and retest.
+
+    python extended.py
+    c++ -O3 -std=c++17 resonant.cpp -o resonant
+    python full54.py
+
+The [full grid](grid54.csv) retains twelve distinct peaks per sign per target. At a score of six, 75 of 648 dips and 68 of 648 rises passed. Recheck the first four and all peaks scoring six or higher using the two-minute cadences. Drop the strongest individual event in each flux series, divide each new mean by its original standard error and take the weaker result. The [resulting ranking](retest54.csv) has two of 247 dips and five of 240 rises above six. These are ranking statistics after selecting the periods, with no correction for the number of trials.
+
+* TIC 293954617 has a dip at 1.40685 days scoring 8.50, with a rise scoring 11.94 at the same period about 2.8 hours later.
+* TIC 317597583 shows a 9.14764-day peak scoring 6.96 with 24 of 25 corrected depths positive and mean depth 203 ppm. This picks out alternate dates of the 4.5738-day pipeline signal in the earlier analysis. The shorter period ranks higher in the original grid, 8.65 versus 6.60.
+
+Neither supplies an independent new candidate.

@@ -39,10 +39,10 @@ def grid_for(ref, span, masks):
     return np.unique(np.vstack(sets), axis=0)
 
 
-def run(row):
+def run(row, blocks=None):
     k, masks, _, _ = inputs(row)
     f = Path("broadgrid", k + ".csv")
-    a, b, c = files(row)
+    a, b, c = files(row) if blocks is None else blocks
     if f.exists() or min(len(a), len(c)) < 2:
         return
     names = sorted(a + b + c)
@@ -107,14 +107,14 @@ def run(row):
     print(k, len(grid), out[0]["score"], out[12]["score"], flush=True)
 
 
-def combine():
+def combine(output="broadgrid.csv"):
     a = [
         r
         for p in sorted(Path("broadgrid").glob("*.csv"))
         for r in csv.DictReader(p.open())
     ]
     a.sort(key=lambda v: -float(v["score"]))
-    write("broadgrid.csv", a)
+    write(output, a)
     for v in a[:12]:
         print(
             v["tic"],

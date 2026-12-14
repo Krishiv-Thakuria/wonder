@@ -5,7 +5,7 @@ from motion import measure, loadfile
 import time
 
 
-def one(line):
+def one(line, names=None):
     k, masks, _, _ = inputs(line)
     path = Path("broadgrid", k + ".csv")
     dest = Path("retest", k + ".csv")
@@ -17,7 +17,7 @@ def one(line):
         if int(r["rank"]) <= 4 or float(r["score"]) >= 6
     ]
     data = []
-    for f in sorted(sum(files(line), [])):
+    for f in sorted(sum(files(line), []) if names is None else names):
         s, a = loadfile(f)
         for p, e, h in masks:
             a = a[abs((a[:, 0] - e + p / 2) % p - p / 2) > max(0.10, h / 24)]
@@ -62,14 +62,14 @@ def one(line):
         print(k, len(out), max(q["z_min"] for q in out), flush=True)
 
 
-def combine():
+def combine(output="unbinned32.csv"):
     rows = [
         r
         for p in sorted(Path("retest").glob("*.csv"))
         for r in csv.DictReader(p.open())
     ]
     rows.sort(key=lambda v: -float(v["z_min"]))
-    write("unbinned32.csv", rows)
+    write(output, rows)
     for r in rows[:10]:
         print(
             r["tic"],

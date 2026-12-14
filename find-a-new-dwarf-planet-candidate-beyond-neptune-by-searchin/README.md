@@ -1191,3 +1191,37 @@ biases. The code exports the Cartesian states, covariances and ephemerides.
 |2025 MA352|52.5435 ± 0.0062|0.215716 ± 0.000079|41.2090 ± 0.0008|28.7418 ± 0.0001|0.153″|
 |2025 MG352|55.3101 ± 0.0080|0.340498 ± 0.000093|36.4771 ± 0.0023|14.5695 ± 0.0002|0.146″|
 |2025 MZ351|40.3740 ± 0.0061|0.058603 ± 0.000070|38.0080 ± 0.0061|19.5150 ± 0.0005|0.301″|
+
+### Estimating background coincidences and correlated errors
+
+After fink_three.py run
+
+```sh
+python fink_displaced.py
+python fink_robust.py
+```
+
+We repeat the search at 4,096 fixed east and north displacements sampled
+uniformly in area between 300 and 2,400 arcsec. Each trial shifts all nine
+paths by the same tangent-plane vector. Use MJD 55000–60676 and keep only
+rows where the five-unit ellipse has radius below 2,900 arcsec, so the
+preselection covers all directions. A group needs two positions with the
+same station and label spanning over 0.01 days. All three original groups
+and twelve rows remain within even **one** covariance unit. Across the
+4,096 shifted trials we found 995 groups at five units and 12 at one unit.
+Eleven trials had three groups at five units. None had more than one group
+at the tighter cut. These are local controls. The objects, thresholds and
+tests were chosen after inspecting the results. The counts do not establish
+a survey-wide false alarm rate.
+
+Next add a common 0.08 arcsec error per coordinate for all measurements in
+a UTC year and repeat the nonlinear fits with Cholesky whitening. Score
+the withheld measurements using the full covariance, including correlation
+between orbit predictions at different times. All joint radial RMS values
+change by less than 0.001 arcsec, and the 2026 withheld RMS values become
+0.297, 0.292 and 2.787 arcsec in table order. The 2027 June 1 geocentric
+major sigmas increase to 0.250, 0.242 and 0.425 arcsec. Small residuals
+relative to the assumed errors may reflect conservative weighting and
+selection. Each cone folder contains a generated -robust.json with the
+orbit and ephemeris covariance and a -positions.csv with each raw position
+and signed joint and withheld residuals.

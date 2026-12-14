@@ -2518,3 +2518,45 @@ The independent four-season solution and catalog match make this a
 positive control for the blind search. Cerati gives 107–185 km under
 the catalog albedo assumptions, consistent with our approximate size
 and far below the challenge threshold.
+
+## Six additional observations inside the arc of 2015 DR370
+
+Three overlapping four-point searches in field 63 led to six different
+2015 DECam exposures on four nights. A short trial orbit linked each
+subset to H281714 at Subaru on 2017 April 2. Those trials reuse data.
+The independently fitted public orbit of **2015 DR370** instead predicts
+all six DECam positions within 0.178″ (RMS 0.121″) and misses H281714
+by more than 4,254″. Reject the Subaru link. The rough orbit file alone
+gave maximum discrepancies over 1″ even for the correct association.
+
+The December snapshot has 101 public optical positions from 2015
+February 17 to 2026 May 13. The nearest public time to any of the six
+is 5,941 seconds away. The joint 107-position fit has 0.066″ RMS.
+Removing each whole observing date in turn, including any public
+measurement on the same date, gives 0.103″ RMS and a maximum error
+of 0.152″ at the six added positions. These are proposed measurements
+inside the existing time span. Independent checks of the images remain
+desirable.
+
+| Geocentric 1σ major axis | 2027 March 1 | 2028 March 1 |
+|---|---:|---:|
+| Archive only | 1.76″ | 3.81″ |
+| Add six | 0.80″ | 1.72″ |
+| Archive only, one total weight per night | 4.70″ | 10.17″ |
+| Add six, one total weight per night | 1.31″ | 2.80″ |
+
+These formal uncertainties assume 0.20″ per coordinate (0.15″ at
+Rubin). A correlated-error sensitivity check multiplies each uncertainty
+by the square root of that date's observation count. Neither model
+accounts for all catalog and timing errors. The
+[measurement table](measurements/dr370.csv) includes the exposure
+identifiers, midpoints, measured positions and residuals.
+
+```sh
+python fetch.py
+python survey_dr370.py --frozen
+```
+
+This command fixes the six DECam measurements and retrieves the current
+public optical observations and anonymous tracks. The reference data can
+change. The broader search below describes how to find the input groups.

@@ -3414,3 +3414,81 @@ tables with `python crowded_report.py --live` and
 with and without an index of sky-coordinate bins on six complete
 z visits. Running with `--jobs 2` before the gri stage ends can
 also prepare separate z blocks for the main job.
+
+## A three-season search in the Galactic plane
+
+I tested 13 of the 64 ranked fields. These were the completed
+downloads among fields 0–15. Three timed out or disconnected even
+on retry. The two selections use the same 914,871 catalog rows.
+The search starts from two observations in the middle season and
+one on each side. The fifth position can come from the wider sample.
+
+| Selection | Starting rows | Three-season combinations | Refined paths | Other visits tested | Nearby matches | Bound fits below 0.25 arcsec RMS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 34,900 | 194 | 42 | 16,179 | 1 | 0 |
+| Relaxed | 159,672 | 18,216 | 4,259 | 999,810 | 22 | 1 |
+
+The second pass admits unflagged sources with minor to major axis
+ratio above 0.56, width between 0.56 and 1.64 times the seeing,
+magnitude error below 0.17 and estimated V brighter than 23.1.
+[Field counts](measurements/plane-summary.csv) include repeated
+tests of the same visit for different paths.
+
+[Five positions](measurements/plane70.csv) in field 2 fit a path
+at 70.76 au with 0.107 arcsec RMS over 1,185.84 days. The inferred
+perihelion is 17.66 au. The estimated absolute magnitude of 2.66
+depends on treating the measurements as one body. The added fifth
+detection has quality flags. Omitting the first point produces a
+2.351 arcsec error. That lies within the 3.659 arcsec formal major
+axis under the assumed 0.20 arcsec errors, but exceeds the 1 arcsec
+test used here. The covariance describes a fit conditional on the
+association being real. It cannot tell us whether it is real.
+
+I shifted each fifth-position prediction to 24 nearby locations
+on a 22 arcsec grid. For each match I moved the measured offset back
+to the original prediction and repeated the fit with the same cuts.
+The [control table](measurements/plane-null.csv) records all 900
+matches, including the 22 at zero offset. The shifted searches
+averaged 1.875 passing fits apiece. Nineteen of 24 had at least one
+passing fit and three gave an even smaller RMS than the unshifted
+fit. The trials share data and positions in this crowded field.
+These counts show how easily a match arises by chance.
+
+There was no corroborating night. The [nearest matches](measurements/plane70-checks.csv)
+among 42,093 time-matched catalog entries were all more than 3 arcsec
+away. A [separate query](measurements/plane70-others.csv) allowing
+multiple detections within half a day tested 118 predictions on 34
+dates. None matched within 1.5 arcsec. The [persistent-source check](measurements/plane70-nearby.csv)
+found no catalog object with at least three detections over more
+than a year within 1.89 arcsec. The nominal orbit also missed all
+8,809,284 anonymous observations in the 15 arcsec search. Some
+SkyBoT requests returned no data. Coverage gaps and source blending
+limit these checks. I do not classify the path as a discovery.
+
+Replay the saved measurements and offset comparison.
+
+```sh
+python survey_api.py
+python galactic_report.py
+python galactic_case.py --frozen
+python galactic_null.py --frozen
+```
+
+To repeat the catalog search with a C++ compiler and live services,
+run the following after preparing the survey metadata. The last two
+commands need the full anonymous archive. A changed catalog may give
+different source indices.
+
+```sh
+python survey_fields.py
+python galactic_report.py --fetch
+python middle_pair.py --stop 16
+python galactic_wider.py
+python galactic_report.py --live
+python galactic_null.py
+python galactic_case.py --search
+python galactic_follow.py
+python galactic_ref.py
+python fetch.py
+python galactic_case.py --frozen --itf
+```

@@ -988,3 +988,51 @@ The long-gap survivors use seven positions in four seasons apiece. Both have a s
 | 1045875 | 67.23 | 159.97° | 3.61 | 160.29″ | 38 | −0.571 | 305/428 | 1.387 | 273/428 |
 
 The optimized statistic uses the largest covariance mode from −3 to +3 standard deviations including the same optimization on the controls. Of 60 requested frames per seed, 52 and 51 respectively contributed somewhere in the search. Neither path is supported. A missed signal alone cannot exclude a faint object or a biased prediction.
+
+## Blind four-night tracks and a second season for 2025 MZ351
+
+Start with the environment above. This subset uses the two fields containing
+four-night tracks. No trajectory or object names are supplied to the triple
+search. The last command selects the resulting associations by stable
+Rubin source identifiers. The [Fink cone service](https://doc.lsst.fink-broker.org/services/api/conesearch/)
+and [MPC observations](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/get-obs/)
+are live. Later object associations can remove detections from the sample.
+The fitter restricts the comparison observations to dates more than 120
+days before the new alerts. The tool writes alert residuals, orbit state,
+covariance and geocentric predictions to the corresponding cone directories.
+
+```sh
+python fetch.py
+python -c "from fink_archive import fetch,cones; import time; fetch(*cones()[9]); time.sleep(30); fetch(*cones()[28])"
+python fink_search.py
+python fink_orbits.py
+python fink_evidence.py
+python fink_known.py
+```
+
+Each triple projects to the other epochs in its field. Require a fourth
+detection within 2.5 arcsec, consistent brightness within 1.35 mag and gaps
+of at least 0.43 days. One quartet in field 9 and two overlapping quartets
+in field 28 met these cuts. Each quartet could be constructed four ways.
+In field 9, the four directions lie about 52–54 arcsec from a fit to just
+the 20 observations of 2025 MZ351 (2025 June 21 to July 20). The nominal
+one-sigma major axes were 151–160 arcsec. We fit the old observations plus
+the first alert and predicted the remaining three to 0.159, 0.264 and 0.315
+arcsec. These are post-selection tests. All the alerts were used to select
+the association. The full 356.06 day arc has radial RMS 0.098 arcsec. The
+new measurements have the following leave-night-out errors.
+
+| Rubin diaSourceId | MJD UTC | RA, degrees | Dec, degrees | Band | Error, arcsec |
+|---|---:|---:|---:|---|---:|
+|170450754789704092|61186.19585265|250.77956488|−15.01417962|z|0.133|
+|170503521730298219|61198.23928773|250.50623460|−14.99473679|z|0.078|
+|170507921761239504|61199.16098351|250.48534106|−14.99355479|i|0.067|
+|170525486278508796|61203.24574479|250.39320187|−14.98898595|i|0.063|
+
+At 2027 June 1 00 UTC the geocentric position from the two Rubin seasons is
+252.159937°, −15.704558°. The formal major-axis sigma falls from 423 to
+2.90 arcsec. This linear calculation assumes independent 0.15 arcsec X05
+and 0.20 arcsec other observations per coordinate. The improvement is
+conditional on the identification and these assumptions. A second field
+gave five reports on four nights already within 0.18 arcsec of 2025 MV399
+using its 52 earlier positions alone. Neither object is a new discovery.

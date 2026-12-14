@@ -571,3 +571,17 @@ The OBS80 SHA-256 values were `a5dd8a4de068636304b87529700652fc49190009544542e13
 Run `python fetch.py && python mixed_control.py`. This makes a separate archive in `data/mixed-control` with the same public measurements injected into 8,809,470 optical records. A seeded generator assigns unrelated names to 14 and 13 visits, grouping rows within half a day at the same observatory. No original position at the same station fell within 2 seconds and 1 arcsec of an injection. After rebuilding tracklets we search at motion significance > 0.5 and H proxy < 6.5. The fitter has no access to the answer key. The last step decodes source line numbers for the three input visits and every matched remote position.
 
 Of 4,282 trial orbits, 4,271 came from the unmodified sky, one mixed sources and ten came entirely from the controls. Forty-five had remote matches. Ten passed the bound, radial distance, prediction, joint residual and extra visit checks. All ten were pure controls, two for 2017 HT119 and eight for 2022 TW58. These are two recoveries. They demonstrate association in a crowded list given adequate astrometry, with no estimate of how often that astrometry exists. The detailed table is `data/mixed-control/mixed/decoded.csv`.
+
+### Missed visits
+
+Run `python attrition.py` after mixed_control.py. For the ten verified pure links, keep each entire visit or drop it. Refit all nonempty subsets of the remote observations by visit. Require a bound orbit with radius above 28 au, joint RMS below 0.30 arcsec and held-out RMS below 0.50 arcsec. Each visit has a separate label and the matched remote visits contain all their positions. The program checks these assumptions and reproduces the full reference residuals before enumerating the masks. There are 16,384 possible subsets of visits for 2017 HT119 and 8,192 for 2022 TW58. All 62 and 24 distinct seed and remote-subset fits passed. Worst held-out RMS values were 0.455 and 0.156 arcsec.
+
+Here are the exact probabilities that at least one of the original verified links remains usable if every visit is independently lost with the specified probability. The last two columns require at least two remote visits.
+
+| Chance of losing each visit | HT119 | TW58 | HT119 with two | TW58 with two |
+|---:|---:|---:|---:|---:|
+| 10% | 80.19% | 88.20% | 80.15% | 72.16% |
+| 25% | 52.68% | 65.66% | 51.91% | 39.40% |
+| 50% | 18.16% | 26.37% | 15.23% | 8.79% |
+
+Losing either CFHT visit on 2013 April 8 or 2017 April 21 eliminates all HT119 seeds. Removing the 2026 January 1 Rubin visit does the same to TW58. Losing all of 2025 also defeats verification of both objects. HT119 loses its final training season and TW58 loses both independent test visits. Weather, field selection and targeted follow-up make actual losses highly correlated. This is a conditional sensitivity test of these links and excludes alternative search strategies.

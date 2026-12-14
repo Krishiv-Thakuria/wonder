@@ -36,6 +36,11 @@ def lookup(r,site):
        '-rs':30,'-mime':'text','-output':'basic','-observer':'W84','-filter':0}
     t=requests.get('https://ssp.imcce.fr/webservices/skybot/api/conesearch.php',params=q,timeout=(20,80))
     t.raise_for_status()
+    if t.status_code==204:
+        # No table returned for this cone. Do not treat this as a veto
+        # or as evidence of novelty.
+        path.write_text('# HTTP 204, no table returned\n')
+        return path.read_text()
     if not t.text.lstrip().startswith('# Flag'):raise ValueError('missing response')
     path.write_bytes(t.content)
     return t.text

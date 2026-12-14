@@ -1,4 +1,8 @@
-# TIC 381614400 • repeating dip appears displaced
+# TIC 381614400 • cataloged eclipsing binary explains the dip
+
+**Rejected as a planet lead.** [Gaia DR3 eclipsing binary 5864390161763043200](https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I/358/veb&Source=5864390161763043200) lies 5.07 arcseconds west and 13.86 north of the target, close to the displacement inferred below. Its catalog period is 1.4771488654 days. Half is 0.738574433 days, within 0.13 seconds of the revised trial. The two catalog eclipse centers fall about 25 and 30 minutes from the nearest predicted centers at the reference epoch. This is within the observed dip width.
+
+The catalog's two-Gaussian model uses a fixed period, epoch and shape. Fitting only its contribution to the aperture and a constant level gives positive amplitudes in all seven sectors. In the four recent sectors the fitted contribution is 320–389 ppm of total flux, consistent in scale with a faint contaminant. No matching binary appears in the same 150-arcsecond catalog search around HIP 82633 or TOI-4298. Gaia catalog incompleteness leaves other blends possible.
 
 ![Archival and recent profiles](rapid.png)
 
@@ -10,4 +14,5 @@ The position changes too. A simultaneous linear baseline, pointing and tapered d
 python archiveqlp.py fastsky.txt
 python rapid.py --download
 python motion.py
+python gaia_eb.py
 ```

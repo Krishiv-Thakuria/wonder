@@ -2659,3 +2659,50 @@ python season_fifth.py
 python season_identify.py
 python season_gonggong.py --reference
 ```
+
+## Fast motion spoils the remaining 71 au candidate
+
+Five positions in 2017 and 2019 suggested a very bright path at
+71.15 au (rough H = 4.32, RMS 0.176″, perihelion 27.45 au). The
+independent night check was already poor, with a worst error of 3.51″.
+The August 2019 source 106741_20688 is 3.86 times the reported seeing
+width and has an axis ratio of 3.72. Treat it with caution.
+
+The decisive evidence concerns a different point. On 2019 September
+28, NSC object **107253_22640** belongs to a 3.43-hour fast trail.
+Excluding it, 19 other detections, five before and fourteen after,
+fit a constant angular velocity of **34.25 arcsec/hour** with 0.168″
+RMS. They predict its position within 0.125″. The distant orbit predicts
+only **1.94 arcsec/hour**. The point was used to locate the trail, then
+excluded from the velocity fit. It cannot support the distant orbit
+without independently resolving a superposed source.
+
+The short replay uses [the five-point hypothesis](measurements/slow69.csv)
+and [same-night detections](measurements/fast69.csv). Mid-exposure
+times are used for the orbit. The fast-motion calculation uses catalog
+times within one sequence of equal-duration visits. The measured rate
+does not rely on an asteroid identification service.
+
+```sh
+python survey_api.py
+python season_motion.py --frozen
+```
+
+For the complete field search, after `python fetch.py` use
+
+```sh
+python survey_fields.py
+python survey_download.py --start 69 --stop 70
+python survey_match.py
+python survey_seasons.py
+python season_fifth.py
+python season_deep.py
+python season_motion.py
+```
+
+The original field query covers two three-day intervals. The search
+considers single detections within 2.4 hours of a path position. It
+tries each point more than nine minutes away at a projected speed
+between 6 and 100 arcsec/hour. Successive linear fits use radii of
+0.75″, 0.55″ and 0.45″. The reported fit uses the largest group with
+one position per timestamp. Network failures carry no evidentiary weight.

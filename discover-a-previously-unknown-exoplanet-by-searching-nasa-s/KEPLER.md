@@ -1,0 +1,7 @@
+# Kepler-378 pixel remeasurement
+
+Run `python kepler_fetch.py && python pixel41.py` in this directory with NumPy, Requests and Astropy. The 18 original [Kepler target pixel files](https://archive.stsci.edu/missions/kepler/target_pixel_files/0097/009718066/) cover KIC 9718066. The ephemerides for masking the two confirmed planets come from the [cumulative KOI table](https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kepid,kepoi_name,koi_period,koi_time0bk,koi_duration,koi_depth,koi_disposition+from+cumulative+where+kepid=9718066&format=csv). I used Pink's R6 prediction without refitting. These are the same observations with independent analysis.
+
+At 41.012986 days, BKJD 876.06727 and width 4.72 hours, aperture sums after local linear baseline removal give 26 positive depths in 28 windows, mean 73.9 ± 9.9 ppm (standard error across events). Median 67.8 ppm exceeds all 196 offset medians. One offset beats the mean because of a single extreme dip. These comparisons omit the original search trials. Alternating events average 74.7 and 73.1 ppm. Half-phase gives 30.7 ± 17.6 ppm, inconclusive.
+
+Inner pixels within 1.35 pixels of the nominal star give 64 ± 12 ppm and remaining aperture pixels 178 ± 70 ppm. For comparison the known inner planets give 87 ± 9 and 91 ± 12 ppm centrally. Outer pixels are too noisy to settle source identity. The prior automated trigger and possible contamination need investigation before claiming novelty or a planet.

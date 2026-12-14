@@ -56,3 +56,14 @@ The flexible annual fit extrapolates poorly and removes much of even an idealize
 python dace_velocity.py
 python yearcheck.py
 ```
+
+## Other stars, external velocity tests
+
+I froze 15 [trial periods and last dates](frozen.csv) from the initial screen, then looked for additional measurements at DACE. GJ9255 returned no match under this identifier. I refitted only phase, amplitude, trend and instrument offsets on standard HARPS velocities through each cutoff. For each other instrument or later HARPS block I compared the predicted wave with observations after taking a line out of each. The test requires seven usable nightly medians and less than 100 m/s range. In particular, commissioning ESPRESSO measurements of GJ3648 have large mode-dependent offsets and are unsuitable for this simple comparison.
+
+None of the [13 usable comparisons](external.csv) has a correlation above 0.37. The highest is GJ361 with HIRES-POST04 at 0.365, versus 0.097 with SOPHIE. HIRES reductions may overlap. Only five stars contribute usable comparisons, and accumulated timing error could weaken real signals. These checks provide no compelling independent replication.
+
+```sh
+python future.py
+python external_test.py
+```

@@ -1225,3 +1225,180 @@ relative to the assumed errors may reflect conservative weighting and
 selection. Each cone folder contains a generated -robust.json with the
 orbit and ephemeris covariance and a -positions.csv with each raw position
 and signed joint and withheld residuals.
+
+## An independent DECam exposure for 2025 MZ351
+
+After the three-season search, run the following. Downloading a DECam
+detector can require the whole compressed mosaic. The three downloads here
+total about one GB. Only the target detector is kept after MD5 verification.
+The script includes the NOIRLab file identifiers and exposure midpoints.
+Use the optional --search flag on mz_images.py to repeat the archive
+footprint queries as well.
+
+```sh
+python mz_images.py
+python mz_stack.py
+python mz_confirm.py
+```
+
+In two January 2025 r exposures the three-season prediction gave weak
+signals of 0.13 and 0.08. In the 90-second i exposure
+**c4d_230414_081846_ooi_i_v1.fits.fz**, CCD N12, at MJD 60048.34689080 UTC
+the Lowell and Rubin fit predicted 247.13804880°, −12.99424078° with a
+formal major sigma of 0.195 arcsec. Using 519 Gaia ties and an empirical
+stellar profile, the measured position was 247.13803274°, −12.99421637°,
+a 0.104 arcsec separation. The east and north centroid errors from the fit
+were 0.108 and 0.093 arcsec. At this fixed position the model signal was
+6.65 times its nominal error. **14 of 620** nearby positions equaled or
+exceeded it. Correlated background and field stars make the empirical check
+important. The combined deep reference score was only 0.33. The request for
+individual comparison visits at this coordinate failed.
+
+Scanning instead from the two Rubin seasons alone, the 2023 frame peaked at
+−0.28 along the major uncertainty direction. After applying the same scan
+and clipping to comparison paths, 168 of 432 equaled or exceeded the peak.
+This scan alone would be inconclusive. The Lowell positions supply the
+independent constraint. The download and subsequent measurement took place
+during the orbit search. No DECam position was used to choose the Lowell
+association.
+
+Treating the new centroid as tentative with 0.20 arcsec per axis gives
+27 observations, RMS 0.097 arcsec and maximum 0.209 arcsec. Omitting each
+of DECam, Lowell, 2025 Rubin and 2026 Rubin in turn gives RMS 0.104,
+0.159, 0.158 and 0.420 arcsec respectively. DECam and Lowell both observed
+in 2023, so the number of distinct seasons stays at three.
+
+### Following the remaining short-visit associations in PS1
+
+After the short-visit season tests run
+
+```sh
+python lone_check.py near_lone_short --stage references
+python lone_images.py
+```
+
+The 76 solutions reduce to 70 distinct observation sets. At 58 distinct
+non-705 sky positions, a reference-light score over four flagged at least
+one location in 31 solutions. Of 43 distinct remaining sets, eight have
+nominal perihelia above 24 au, seven of them retrograde. None of 20 extra
+station 705 positions exceeded four for those eight. We requested 48
+Pan-STARRS warps per path. Of 384 exposure requests, 292 frames were usable
+in the scan and 243 contributed at the fixed positions. Image access varied
+on repeat attempts. The table reports the final pass.
+
+| Seed | Valid at prediction | Fixed score | Controls ≥ fixed | Controls ≥ scanned maximum |
+|---|---:|---:|---:|---:|
+|359134|31|0.393|149|279|
+|1879070|27|−0.803|333|48|
+|1293910|27|1.558|27|284|
+|49264|30|−0.630|306|178|
+|230482|30|0.496|133|23|
+|1290364|28|0.103|194|33|
+|291597|36|−1.224|381|403|
+|1921835|34|1.562|22|33|
+
+The denominator is 428 translated paths in each comparison. At least
+22 controls were as high as even the strongest fixed prediction, and at
+least 23 beat or tied each optimized peak. No corroborating detection.
+
+## Full Rubin field sample and three-season tests
+
+From the activated environment use the following to request the sample and
+run all stages. The pipeline needs several GB of memory and disk, a C++17
+compiler, and time for public archive requests. An interrupted download can
+be resumed by repeating the first two field commands. Fink queries are
+spaced out. Field 1 returned a gateway error at 4,320 arcsec. Use only
+1,800 arcsec there. Two other queries required a second attempt.
+
+```sh
+python fetch.py
+python tracks.py
+python -c "from fink_archive import run; run(0,1); run(2,86)"
+python fink_gaps.py
+python fink_search.py
+python fink_orbits.py
+python fink_pairs.py
+python fink_follow.py
+python fink_audit.py
+python fink_summary.py
+python fink_tests.py
+python fink_holdout.py
+```
+
+Across 86 responses, 46 were empty. Empty responses say nothing about
+moving objects in those fields. From 411,018 records the screen retained
+162,952 alerts. The search tested 312,874,222 endpoint pairs and generated
+128,167 candidate triples. Field 1 alone contributed 115,707 triples. It
+exceeded both ordinary limits of 20,000 triples and two million candidate
+pairs. The summary flags this field as missing from those downstream steps.
+See the separate four-night search below.
+
+The other fields produced 1,386 profiled triples and 1,540,764 pairs of
+alerts. Combining the pairs with isolated older visits tested 2,781,129,270
+combinations and generated 8,185,758 trial orbits. Of 3,424,601 selected
+orbits, 22,298 intersected an additional isolated row and 509 passed the
+initial fits. Restoring all same-station, same-label positions within 90 days
+eliminated 402 with direct conflicts. Another 12 failed numerical accuracy
+or orbital cuts. Of 95 surviving fits, 89 had extra data near a training
+visit. Only six had a third separated season.
+
+| Field and seed | Earlier labels | RMS when 2026 omitted, arcsec | PS1 fixed score | Of 428 controls at least as high |
+|---|---|---:|---:|---:|
+|2 / 86070|H368864, H488844|1664.62|−0.377|281|
+|16 / 9323|0bf151, 0efc04|1256.18|0.827|80|
+|50 / 9629|0e208f, 0bff5b|946.24|−0.684|317|
+|67 / 5096|0b87e3, 0f263f|298.85|0.162|185|
+|67 / 9614|12fc2f, 0bd24d|283.22|−0.108|233|
+|85 / 16439|0bf597, 0efe7a|1074.76|1.222|45|
+
+The enormous extrapolation errors reflect poor constraints from the old
+visits. They do not by themselves falsify an association. We also checked
+stationary templates and genuinely separate PS1 pixels. The first case
+is unbound without 2026, and H368864 lies near a persistent source. The
+second Rubin report in field 16 sits on a bright template source.
+Scanning the uncertainty direction for that path gave a peak at −2.825,
+with 11 of 428 translated scans at least as high. Freezing that displacement
+and re-centering on it in 52 different exposures from already sampled
+nights gave 28 useful positions, a score of 0.31 and 170 of 428 controls
+as high. No independently supported new association emerged.
+
+### Dense field and a ninth proposed second season
+
+A shorter replay for fields 1 and 65 uses the following commands from the
+standard environment. The ordinary triple profiler will explicitly skip
+the dense field. Its separate search uses the full list of kinematic
+triples. Use a fresh data directory for this subset if you want to keep
+the previous nine-object summary unchanged.
+
+```sh
+python fetch.py
+python -c "from fink_archive import fetch,cones,time; fetch(*cones()[1],1800); time.sleep(30); fetch(*cones()[65])"
+python fink_search.py
+python fink_dense.py
+python fink_dense_test.py
+python fink_orbits.py
+python fink_recover.py --all-fields
+python fink_precovery.py
+```
+
+The 0.5 degree radius field centered on 150.1°, +2.1° had 16,889 selected
+detections over 27 nights. Require that all four subsets of three appear
+among 115,707 kinematic triples. Of 593 such quartets only three had a bound
+grid fit with RMS below 0.21 arcsec and H proxy at most eight. One lies
+within 0.16 arcsec of 2025 YC23 over four nights. At least one of those
+observations already appears in the catalog record. In the other two cases,
+free fits including extra supporting alerts go hyperbolic. Joining them
+to the nearest short-arc designations, 2014 WZ625 and 2026 DK64, gives
+unacceptable residuals. A four-point fit alone cannot exclude bound
+solutions, but neither reaches three seasons or has a plausible size here.
+
+In field 65, four additional alerts spanning three nights plausibly extend
+2025 MF350 from 67.85 to 385.97 days. Rubin identifiers in time order are
+170604724945944982, 170653051772731471, 170653059557359773 and
+170657489843388452. The 19 earlier observations predict the first new point
+with a 16.61 arcsec offset. Adding it predicts the other three to at most
+0.143 arcsec. The joint RMS is 0.101 arcsec. The June 1 2027 geocentric
+prediction is 329.341718°, −6.893580° with a formal major sigma of 4.46
+arcsec, down from 17.75. No pre-2025 isolated position passed the same
+five-unit test. This brings the proposed single-season extensions to nine,
+with 41 alerts and an additional five-alert multi-season control.

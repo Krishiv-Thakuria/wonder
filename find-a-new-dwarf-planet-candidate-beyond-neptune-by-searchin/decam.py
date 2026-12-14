@@ -5,10 +5,10 @@ from astropy.wcs import WCS,FITSFixedWarning
 from sky import DATA
 import requests,numpy as np,pandas as pd,time,os,warnings
 
-def retrieve(row,timeout=980):
-    dest=DATA/(row.id+'.target.fits')
+def retrieve(row,timeout=980,folder=DATA):
+    dest=folder/(row.id+'.target.fits')
     if dest.exists() or dest.with_suffix('.miss').exists(): return
-    tmp=DATA/(row.id+'.partial')
+    tmp=folder/(row.id+'.partial')
     # The archive endpoint can return a full mosaic even with Range requests.
     url='https://astroarchive.noirlab.edu/api/retrieve/'+row.md5sum
     start=tmp.stat().st_size if tmp.exists() else 0

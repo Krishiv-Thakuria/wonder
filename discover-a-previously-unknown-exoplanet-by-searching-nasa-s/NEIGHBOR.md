@@ -22,3 +22,7 @@ python resolved.py
 ```
 
 The first two steps retrieve the eight recent and nine earlier light curves. To regenerate the full cohort ranking, use `python sweep.py batch.tsv 360 && python cohort.py batch.tsv 240 360 && python recurrence.py batch.tsv 240 360 group` in a separate checkout.
+
+## Pixel sensitivity
+
+I also fitted shifted copies of the median target image to local in-event minus out-of-event deficits, including pointing terms and a free sky level. Four [individual sector estimates](difference.txt) scatter considerably. The mean is 7.3 ± 7.5″ east, 12.7 ± 8.3″ north, with errors from the sector scatter. This check by itself cannot choose between the two sources. It reinforces the need for the separately resolved Gaia measurements above. Run `python difference.py` for four additional TESS pixel downloads.

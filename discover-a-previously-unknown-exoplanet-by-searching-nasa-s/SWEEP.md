@@ -84,3 +84,20 @@ python archiveqlp.py nextsky.txt
 python otherqlp.py --second
 python checksecond.py
 ```
+
+## Stars 241–360
+
+There are 506 dimming peaks and 483 brightening peaks at rank three or higher. Of these, [150 dimmings and 175 brightenings](prior360.csv) have three or more usable historical windows. The highest minimum of historical local and event-scatter scores is 2.60 for dips versus 2.48 for brightenings. [A separate period adjustment](NEIGHBOR.md) identifies one contaminating binary outside this fixed-timing comparison.
+
+I checked [four tentative matches](thirdmotion.txt) at two-minute cadence. TIC 1312638 has 11 recent windows at 9.03518645 days averaging 164 ± 36 ppm, but substantial variability outside those windows changes from sector to sector. The three sector 5 windows average 150 ± 51 ppm in corrected flux and 17 ± 56 in raw flux. [Two newly checked windows](earlier360.txt) from QLP sector 32 have a mean of 90 ± 31 ppm in detrended flux and 57 ± 51 in raw flux. Errors from two events are highly uncertain. Sector 31 has no standard QLP file and its cutout is on the detector margin, with first physical column 18 and no usable star. For TIC 407576047 the independent sector 39 and 93 means are 42 ± 92 and −25 ± 81 ppm. I would keep neither as a strong candidate.
+
+```sh
+python sweep.py batch.tsv 360
+python cohort.py batch.tsv 240 360
+mkdir -p prior
+(cd prior && python ../retrieve_old.py 240 360 && python ../recurrence.py ../batch.tsv 240 360 ../group ../oldfiles.txt)
+python thirdmotion.py
+python archiveqlp.py next360.txt
+python otherqlp.py --third
+python sector31.py
+```

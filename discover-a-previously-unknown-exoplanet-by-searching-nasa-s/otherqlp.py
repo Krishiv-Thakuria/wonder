@@ -16,6 +16,10 @@ if "--second" in sys.argv:
     cases = [("220347064", [13]), ("123320241", [97])]
     table = "prior240.csv"
     threshold = 2.55
+if "--third" in sys.argv:
+    cases = [("1312638", [5]), ("407576047", [12, 66])]
+    table = "prior360.csv"
+    threshold = 2.09
 for k, shared in cases:
     row = next(
         r

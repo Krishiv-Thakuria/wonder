@@ -1,0 +1,8 @@
+a/R 11.544369202941
+events 13 u 0.45 fit [0.014631 0.964611 4.82844  0.009963] radius Earth 3.01 duration h 1.899 delta chi2 31.14
+test delta chi2 at train parameters 3.6310836161317184
+events 10 u 0.45 fit [ 1.2064000e-02  9.5783400e-01 -1.5499119e+01  1.3904400e-01] radius Earth 2.48 duration h 1.972 delta chi2 12.15
+events 23 u 0.2 fit [0.012267 0.964183 3.72411  0.013799] radius Earth 2.53 duration h 1.86 delta chi2 36.79
+events 23 u 0.65 fit [0.014553 0.963305 3.105464 0.01277 ] radius Earth 3.0 duration h 1.921 delta chi2 36.34
+events 23 u 0.45 fit [0.013302 0.963946 3.458596 0.013298] radius Earth 2.74 duration h 1.885 delta chi2 36.61
+period, BTJD 9.086827477280984 1362.5184091917938

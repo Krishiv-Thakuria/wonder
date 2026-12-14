@@ -26,3 +26,11 @@ python recover_report.py 0 120
 ```
 
 The searches can take tens of minutes and resume by star. Use the same directory for the recent observations and the parent of prior.
+
+## Second group
+
+I kept the 5.91 score difference fixed for [the next 64 fields](recovery240.csv) with historical coverage among rows 121–240. Four have dimming peaks and five have brightening peaks at least 13.218643. The largest dimming advantage is 3.31, while one brightening exceeds the threshold for the difference. Over both groups, zero of 159 exceed the reference difference toward dimming and three exceed it toward brightening. The asymmetry statistic alone cannot establish a planetary origin.
+
+At 266 ppm, 53 of 64 recover the injected period and timing. At 100 ppm, eight do. The TIC 160191930 field recovers only the deeper injection. Without injections its strongest peak here is 8.8315 days with score 6.82. The shorter 9.0868-day transit template from the separate joint search did not win this scan.
+
+Repeat the commands above with sweep limit 240 and replace each range 0 120 with 120 240.

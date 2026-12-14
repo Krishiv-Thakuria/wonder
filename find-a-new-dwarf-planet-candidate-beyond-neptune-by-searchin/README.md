@@ -9,13 +9,14 @@ Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
 
-## A separate three-season association
+## A five-season recovery of GCT0280
 
-A [five-night trail in the DEEP B1 field](#a-three-season-orbit-in-b1)
-links four groups of anonymous observations across 2019–2021. The
-26-position fit tracks a likely smaller body beyond Neptune. Its
-identity remains provisional. The same survey yielded [possible arc
-extensions for four known bodies](#four-likely-extensions-of-known-orbits-in-the-independent-controls).
+A [blind search in the DEEP B1 field](#a-three-season-orbit-in-b1)
+linked four groups of anonymous observations. Two earlier years of
+images gave a [55-position orbit and a direct identification](#five-seasons-and-a-prior-report-for-the-b1-object).
+The object is the previously reported **GCT0280** from Gioele Cerati’s
+catalog. The same survey yielded [possible arc extensions for four
+known bodies](#four-likely-extensions-of-known-orbits-in-the-independent-controls).
 
 ## Additional searches and image evidence
 
@@ -2448,3 +2449,72 @@ The final command needs both image services and can take over an hour.
 Live services can return different subsets. CSV inputs in
 `measurements/rejected105-*.csv` preserve the detections and the target
 exposures used in the table.
+
+## Five seasons and a prior report for the B1 object
+
+**Identification update.** The B1 trail matches **GCT0280**, already
+reported by Gioele Cerati. The earlier sections record how the link
+was found before this check. The identification supersedes their
+provisional status. No discovery, submission or extension beyond
+Cerati’s published 2017–2023 time span is claimed.
+
+1. The 26-position solution from 2019–21 predicted a location on
+   DECam detector S23 in exposure 770035 on 2018 September 7. The
+   40-second r image gives signal/noise 8.27 at that fixed position.
+   Four of 620 displaced controls were as strong. A local fit using 84
+   Gaia stars and 83 stellar profiles puts the centroid 0.194″ east
+   and 0.047″ south, within the 0.306″ formal major axis. NSC DR2
+   object 107253_955 has r = 23.17 in the same exposure and agrees
+   with the new centroid. Count that image once. The nearest NSC
+   object spanning more than 30 days is 8.51″ away.
+2. Fitting 55 positions on ten nights from 2017 through 2021 gives
+   0.164″ radial RMS, a = 42.629 au, e = 0.09345, q = 38.645 au and
+   i = 13.724°. Removing one year at a time gives maximum errors of
+   0.374, 0.173, 0.710, 0.293 and 0.214 arcsec in year order. Giving
+   each night a total weight equivalent to one 0.2″ position gives a
+   95% formal interval of 42.612–42.649 au for a under a linearized
+   Gaussian model. See the [ephemeris](measurements/b1_five_forecast.csv).
+3. The closest pole among 110 solutions from [Smotherman et al.,
+   Table 2](https://doi.org/10.26093/cds/vizier.51670136) differs by
+   0.487°. Among 438 records of [Cerati's public catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv)
+   the closest is GCT0280 at 0.0044°. The catalog gives a = 42.633 au,
+   e = 0.0937 and the same first date, 2017 August 20. Pole differences
+   alone cannot establish a match. Orbital conventions can differ.
+4. A stronger check uses [the public position file](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part7_part1_catalog_objects.psv).
+   **Remove all 2019 data** and fit 2017, 2018, 2020 and 2021. Predict
+   the 12 public 2019 positions of GCT0280. The RMS is 0.346″ and the
+   largest offset is 0.563″. All 12 timestamps coincide with our
+   2019 exposures to within 0.54 seconds. No public position is added
+   to the fit. These are duplicate exposures even though the measurements
+   were obtained independently. This checks identity after selection.
+   See also [Cerati's catalog paper](https://arxiv.org/abs/2611.14330).
+
+Short replay with archived inputs, a planetary ephemeris, the public
+position file and the two orbit tables
+
+```sh
+python survey_api.py
+python b1_five.py
+python b1_identity.py
+```
+
+After the ephemeris download, `python b1_five.py --offline` reproduces
+the orbit without fetching the comparison file. For the pixel check use
+the following commands. The archive can take tens of minutes to return
+a full mosaic. The time limit is checked between requests. The first
+archive image is sufficient for the 55-position fit.
+
+```sh
+python survey_fields.py
+python b1_archive.py
+python b1_chips.py --minutes 0.01
+python b1_confirm.py
+python b1_full.py --frozen
+python b1_neighbors.py
+```
+
+The image result is in [the measurement file](measurements/b1_2018_image.csv).
+The independent four-season solution and catalog match make this a
+positive control for the blind search. Cerati gives 107–185 km under
+the catalog albedo assumptions, consistent with our approximate size
+and far below the challenge threshold.

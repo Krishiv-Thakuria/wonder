@@ -7,8 +7,9 @@ from survey_api import ROOT,write
 from survey_download import fields
 from pixels import project
 
-def build(paired=False):
+def build(paired=False,wide=False):
     exe=ROOT/('survey_paired.so' if paired else 'survey_quad.so')
+    if wide:exe=ROOT/'survey_wide.so'
     flags=['-DWITH_PAIR'] if paired else []
     exe.parent.mkdir(exist_ok=True,parents=True)
     subprocess.run(['c++',*flags,'-std=c++17','-O3','-shared','-fPIC','survey_quad.cpp','-o',str(exe)],check=True)
@@ -17,10 +18,14 @@ def build(paired=False):
     f.restype=ct.c_int
     return f
 
-def prepare(d,exp=None):
+def prepare(d,exp=None,wide=False):
     # Low S/N singletons can be real. Avoid cuts on the stellarity classifier.
-    d=d[(d['flags']==0)&d.mag.between(16.5,24.15)&d.err.between(.003,.17)&
-        d.fwhm.between(.48,2.35)&(d.bsemi>.56*d.asemi)&(d.raerr<.35)&(d.decerr<.35)].copy()
+    if wide:
+        d=d[(d['flags']<=3)&d.mag.between(16,24.3)&d.err.between(.001,.20)&
+            d.fwhm.between(.35,2.8)&(d.bsemi>.46*d.asemi)&(d.raerr<.45)&(d.decerr<.45)].copy()
+    else:
+        d=d[(d['flags']==0)&d.mag.between(16.5,24.15)&d.err.between(.003,.17)&
+            d.fwhm.between(.48,2.35)&(d.bsemi>.56*d.asemi)&(d.raerr<.35)&(d.decerr<.35)].copy()
     d=d.rename(columns={'mjd':'start'})
     if exp is None:
         d['mjd']=d.start+45/86400
@@ -40,7 +45,8 @@ def prepare(d,exp=None):
     d['seeing']=e.fwhm
     d['mjd']=e.mjd+e.exptime/172800.
     d['V']=d.mag+d['filter'].map({'g':-.43,'r':.30,'i':.54,'z':.68,'VR':.1})
-    ok&=(d.fwhm/d.seeing).between(.58,1.62)
+    ratio=d.fwhm/d.seeing
+    ok&=ratio.between(.43,1.95) if wide else ratio.between(.58,1.62)
     return d[ok].copy()
 
 def coordinates(d,center):
@@ -68,7 +74,7 @@ def search(fn,i,field,exp=None,sub='pairs'):
     dest=ROOT/sub
     dest.mkdir(exist_ok=True,parents=True)
     raw=pd.read_csv(src)
-    d=prepare(raw,exp)
+    d=prepare(raw,exp,wide=sub=="wide")
     if not len(d):
         print(i,'no measurements',flush=True)
         return
@@ -90,14 +96,15 @@ def search(fn,i,field,exp=None,sub='pairs'):
     (dest/f'{i:04d}.json').write_text(json.dumps(stats))
     print(i,len(raw),len(d),cnt.tolist(),'sec',round(time.monotonic()-start,2),flush=True)
 
-def watch(minutes=0,rough=False,paired=False):
-    fn=build(paired)
+def watch(minutes=0,rough=False,paired=False,wide=False):
+    if wide and (rough or paired):raise ValueError("wide uses four nights with precise times")
+    fn=build(paired,wide)
     if rough:exp=None
     else:
         from survey_fields import exposures
         exp=exposures().sort_values('mjd').reset_index(drop=True)
     end=time.time()+minutes*60
-    sub='provisional' if rough else ('paired' if paired else 'pairs')
+    sub='wide' if wide else 'provisional' if rough else ('paired' if paired else 'pairs')
     failed=set()
     while True:
         for i,field in fields():
@@ -114,5 +121,6 @@ if __name__=='__main__':
     cli.add_argument('--minutes',type=float,default=0)
     cli.add_argument('--rough',action='store_true')
     cli.add_argument('--paired',action='store_true')
+    cli.add_argument('--wide',action='store_true')
     a=cli.parse_args()
-    watch(a.minutes,a.rough,a.paired)
+    watch(a.minutes,a.rough,a.paired,a.wide)

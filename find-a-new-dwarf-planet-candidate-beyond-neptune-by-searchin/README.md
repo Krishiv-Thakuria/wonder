@@ -2127,3 +2127,55 @@ path, compared with two to five on the actual paths. This is a local
 check after selection. It gives no survey-wide false-alarm probability.
 Single-night coincidences are excluded from the table. Catalogs evolve,
 so later runs may see revised arcs or additional observations.
+
+## Wider search and a five-night trail in the DEEP B1 field
+
+The original image quality cuts removed some real point sources near
+the detection threshold. `survey_match.py --wide` admits flags 0–3,
+magnitude 16–24.3, reported magnitude error 0.001–0.20, width 0.35–2.8″
+and 0.43–1.95 times seeing, axis ratio above 0.46 and coordinate
+errors below 0.45″. It keeps exact exposure matching and the original
+four-night geometry. The flag and shape limits still affect completeness.
+
+In 27 patches (0–3 and 5–27, reserving the much denser field 4 for
+separate analysis), 1,794,303 singleton rows include overlaps. The
+original filter kept 364,551. The wider filter kept 821,166, examined
+2,468,342,831 endpoint pairs and produced 187 quartets. Among 183 with
+a bound profile and completed fit, 109 match an orbit in Distant.txt to
+within one arcsecond at all four positions. Many quartets share the
+same detections. The number of distinct known objects recovered rose
+from four to nine. This is a count of positive controls, with no
+correction for depth, incomplete coverage or the multiple trials.
+
+On a clean checkout, install the requirements and run
+
+```sh
+python survey_api.py
+python survey_fields.py
+python survey_download.py --stop 4
+python survey_download.py --start 5 --stop 28
+python survey_match.py
+python survey_match.py --wide
+python survey_fit.py
+python survey_fit.py --sub wide
+python survey_bound.py --sub pairs wide
+python survey_report.py --stop 28 --sub pairs wide
+```
+
+For the strongest unmatched five-night set alone, run the first two
+commands, download just `--start 19 --stop 20`, run the wide branch
+and then `python survey_b1.py`. Add `--itf` with inputs from
+`python fetch.py`. Optional `--jpl` checks the JPL Small-Body
+Identification service. A missing response carries no weight.
+`--objects` and `--meas` request all short groups or individual
+measurements around these coordinates. Those queries may time out.
+
+The five detections span 31.71 days across August and September 2019
+in the [DEEP B1 footprint](https://iopscience.iop.org/article/10.3847/PSJ/ad1528).
+The individual discovery exposures are 891153, 891449, 891944, 898284
+and 899044. None had a duplicate in the frozen W84 anonymous file within
+two seconds and 1.25″. The five-position fit gives a radial RMS of
+0.102″ and maximum omitted-point error of 0.507″. Admissible solutions
+span roughly 38–48 au on the coarse grid. A short arc leaves substantial
+uncertainty about the orbit. The previously studied survey field and
+a missing identification in our search do not establish novelty.

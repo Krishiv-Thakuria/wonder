@@ -56,12 +56,12 @@ def scan(tile,mode):
     pd.DataFrame(results).to_csv(out/f'{tile:04d}.csv',index=False)
 
 
-def run(minutes):
+def run(minutes,modes=('pairs','paired')):
     end=time.time()+60*minutes
     failed=set()
     while True:
         for tile,_ in fields():
-            for mode in ('pairs','paired'):
+            for mode in modes:
                 if (mode,tile) in failed:continue
                 if not (ROOT/mode/f'{tile:04d}.json').exists():continue
                 if (ROOT/(mode+'-bound')/f'{tile:04d}.csv').exists():continue
@@ -76,4 +76,6 @@ def run(minutes):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--minutes',type=float,default=0.)
-    run(p.parse_args().minutes)
+    p.add_argument('--sub',nargs='+',default=['pairs','paired'])
+    a=p.parse_args()
+    run(a.minutes,a.sub)

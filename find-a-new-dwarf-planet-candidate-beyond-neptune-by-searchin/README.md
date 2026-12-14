@@ -1882,3 +1882,49 @@ within 1″ at the matching epoch. It reports counts before and after
 quality cuts. A predicted field crossing can land in a chip gap or a
 blend, have the wrong predicted magnitude, or have an uncertain orbit.
 The coverage model by itself establishes no detection.
+
+## Three nights with one close pair
+
+Run the following after survey_api.py and survey_fields.py to reproduce
+a real control that the four-night approach cannot recover.
+
+```sh
+python survey_download.py --start 5 --stop 6
+python survey_match.py --paired
+python survey_fit.py --sub paired
+python survey_bound.py
+python survey_report.py
+```
+
+Allow exactly one gap from 18 minutes to 0.4 days and require the other
+two gaps to be at least 0.55 days. Use the same sky and speed tests.
+In tile 5, 21,011 of 88,757 single detections passed the photometric,
+time, location and image quality tests. Of 52,760 trial quartets, four
+passed. They overlap. All four predict one extra sighting and produce
+the same set of five positions over 56.71 days.
+
+| Seed | Bound distance (au) | Approximate supported range (au) | Fitted RMS | Error on extra sighting |
+|---|---:|---:|---:|---:|
+|0|41.04|39.27–45.29|0.075″|0.352″|
+|1|41.06|39.35–45.29|0.075″|0.352″|
+|2|43.03|39.20–45.73|0.130″|0.129″|
+|3|43.10|39.20–45.81|0.118″|0.186″|
+
+The independent integrated catalog orbit for **(612213) 2001 FK185**
+predicts all five positions to within 0.192″. The extra observation for
+each fit is a nearby visit selected for agreement and belongs to another
+seed. These tests do not constitute a withheld independent season.
+Free fits to these short arcs favor hyperbolic states. One would
+incorrectly suggest 86.8 au and a diameter above 500 km. The bound
+screen uses the Arc profile from anchors.py with 1,400 depths between
+28 and 400 au, 35 radial speeds and a local refinement. Reported ranges
+are the approximate coarse support at Δχ² below 9, with the best point
+included. Do not extrapolate these single-season best fits without
+propagating the large distance uncertainty.
+
+For an empirical comparison, `python survey_scramble.py --count 24 --stop 30`
+translates all sources from one local night together by a random vector
+of length 30–180″, uniform in area. Directions and lengths differ by night
+and by trial. The within-night motion, order, brightness and pointing
+density are preserved locally. This estimates accidental matches at fixed
+search settings. No new detections are inferred from shifted trials.

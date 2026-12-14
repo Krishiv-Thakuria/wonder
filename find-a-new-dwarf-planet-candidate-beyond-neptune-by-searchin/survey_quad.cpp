@@ -28,6 +28,12 @@ constexpr double A=206264.80624709636; // arcsec per radian
 constexpr double vesc=.02436; // sqrt(2 GM) in AU^1.5/day
 constexpr double gmin=1./1800, gmax=1./26.;
 constexpr double tol=1.0;
+#ifdef WITH_PAIR
+// Exactly one short gap of 18 minutes to 0.4 day, two long gaps.
+constexpr double gap=.0125;
+#else
+constexpr double gap=.55;
+#endif
 inline bool range(XY dh,XY db,double dt,double& low,double& high){
     // |dh + g db| <= escape(g) * g * dt. Tighten outer
     // bound using successively smaller upper bounds on inverse depth.
@@ -87,7 +93,7 @@ extern "C" int quad(const Obs *p,int n,const char *filename,count_t *cnt,double 
                         auto q=visits[jv];
                         const auto& r=p[q.lo];
                         double dt=r.t-a.t, f=dt/T;
-                        if(dt<.55||T-dt<.55)continue;
+                        if(dt<gap||T-dt<gap)continue;
                         XY ref=x+d*f, bm=u+e*f;
                         // Bound the full allowed interval in inverse depth and
                         // radial velocity before searching the sorted visit.
@@ -106,7 +112,16 @@ extern "C" int quad(const Obs *p,int n,const char *filename,count_t *cnt,double 
                             cnt[2]++;
                             for(const auto& prev:inside){
                                 int k=prev.j;
-                                if(r.t-p[k].t<.55||abs(p[j].m-p[k].m)>1.36)continue;
+                                if(r.t-p[k].t<gap||abs(p[j].m-p[k].m)>1.36)continue;
+#ifdef WITH_PAIR
+                                double gaps[]={p[k].t-a.t,r.t-p[k].t,b.t-r.t};
+                                int shortcount=0, longcount=0;
+                                for(double delta:gaps){
+                                    shortcount+=delta<=.4;
+                                    longcount+=delta>=.55;
+                                }
+                                if(shortcount!=1||longcount!=2)continue;
+#endif
                                 cnt[3]++;
                                 // Ridge prior on the radial component to keep
                                 // near-collinear short arcs numerically stable.

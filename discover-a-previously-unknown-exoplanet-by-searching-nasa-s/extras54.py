@@ -1,10 +1,29 @@
 """QLP at separate dates for three early-ranked survey fields."""
 
 from extended import eligible, split, inputs, Path
-from gj_near import get
+from gj_near import get as mast_get
+import time
 from hipqlp import check, fits, np
 from measure import write
 import csv, requests
+
+
+def get(k, s):
+    id = f"{k:016d}"
+    name = f"hlsp_qlp_tess_ffi_s{s:04d}-{id}_tess_v01_llc.fits"
+    file = Path(name)
+    if not file.exists():
+        dirs = "/".join(id[j : j + 4] for j in range(0, 16, 4))
+        time.sleep(2)
+        r = requests.get(
+            f"https://archive.stsci.edu/hlsps/qlp/s{s:04d}/{dirs}/{name}", timeout=50
+        )
+        r.raise_for_status()
+        if r.content.startswith(b"SIMPLE"):
+            file.write_bytes(r.content)
+        else:
+            return mast_get(k, s)
+    return name
 
 
 def go():
@@ -26,6 +45,9 @@ def go():
                 f = get(int(k), s)
             except requests.HTTPError as ex:
                 print(k, s, ex.response.status_code, flush=True)
+                continue
+            except requests.RequestException as ex:
+                print(k, s, str(ex)[:90], flush=True)
                 continue
             a = fits.getdata(f, 1)
             t = a["TIME"]

@@ -1,0 +1,137 @@
+// Search for a fourth epoch across all two-short-visit seeds.
+// One coarse lookup per 12-day time slab and seed. Each measurement is
+// entered into every cube-face cell it could reach within the search cone.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <vector>
+#include <cstdio>
+#include <cstdlib>
+#include <cstdint>
+#include <limits>
+#include <stdexcept>
+
+using V=std::array<double,3>;
+static inline double dot(V a,V b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+static inline V mix(V a,V b,double f,double g){
+    return {f*a[0]+g*b[0],f*a[1]+g*b[1],f*a[2]+g*b[2]};
+}
+constexpr double lo=48000,hi=61500,step=12,AS=206264.80624709636;
+constexpr double mu=.0002959122082855911*1.00134184;
+constexpr double c=299792.458*86400/149597870.7;
+constexpr int bins=1125,N=64,plane=N*N;
+struct Obs {V u,o; double t;};
+struct Seed {V r,v; double epoch; V nights;};
+static_assert(sizeof(Obs)==7*sizeof(double) && sizeof(Seed)==10*sizeof(double));
+struct Ellipse {
+    V r,v;
+    double a,n,es,ec,scale,start;
+    Ellipse(const Seed &s):r(s.r),v(s.v){
+        double d=std::sqrt(dot(r,r));
+        a=1./(2./d-dot(v,v)/mu);
+        n=std::sqrt(mu/(a*a*a));
+        es=dot(r,v)/std::sqrt(mu*a);
+        ec=1-d/a;
+        scale=a/d;
+        start=s.epoch+d/c;
+    }
+    inline V at(double t) const{
+        double h=t-start,M=n*h,E=M*scale;
+        for(int k=0;k<5;++k){
+            double si=std::sin(E),co=std::cos(E);
+            E-=(E-es*(co-1)-ec*si-M)/(1+es*si-ec*co);
+        }
+        return mix(r,v,1-scale*(1-std::cos(E)),h-(E-std::sin(E))/n);
+    }
+};
+inline int pixel(double u){
+    return std::clamp(int((u+1.)*(N/2)),0,N-1);
+}
+inline int cell(int t,int face,int i,int j){
+    return ((t*6+face)*N+i)*N+j;
+}
+// An angular displacement below 0.0085 rad changes any face coordinate
+// by at most 0.022. Also index across face boundaries.
+template<class Fun> inline void cells(const Obs &obs,Fun emit){
+    if(!(obs.t>=lo&&obs.t<hi))return;
+    int t=int((obs.t-lo)/step);
+    const V &u=obs.u;
+    for(int k=0;k<3;++k){
+        double d=std::abs(u[k]);
+        if(d<.56)continue;
+        int face=2*k+(u[k]<0);
+        double p=u[(k+1)%3]/d,q=u[(k+2)%3]/d;
+        if(std::max(std::abs(p),std::abs(q))>1.022)continue;
+        for(int i=pixel(p-.022);i<=pixel(p+.022);++i)
+            for(int j=pixel(q-.022);j<=pixel(q+.022);++j)
+                emit(cell(t,face,i,j));
+    }
+}
+struct Grid {
+    std::vector<Obs> obs;
+    std::vector<uint32_t> offsets,idx;
+    V earth[bins];
+    Grid(const char *input){
+        FILE *f=std::fopen(input,"rb");
+        if(!f)throw std::runtime_error("input");
+        uint64_t count=0;
+        if(std::fread(&count,sizeof(count),1,f)!=1||!count||count>50000000)
+            throw std::runtime_error("count");
+        if(std::fread(earth,sizeof(V),bins,f)!=bins)throw std::runtime_error("earth");
+        obs.resize(count);
+        if(std::fread(obs.data(),sizeof(Obs),count,f)!=count)throw std::runtime_error("observations");
+        std::fclose(f);
+        offsets.assign(bins*6*plane+1,0);
+        for(auto &x:obs)cells(x,[this](int k){++offsets[k];});
+        for(size_t i=1;i<offsets.size();++i)offsets[i]+=offsets[i-1];
+        idx.resize(offsets.back());
+        for(uint32_t i=0;i<count;++i)cells(obs[i],[this,i](int k){idx[--offsets[k]]=i;});
+    }
+    void test(const Seed &s,size_t seed,FILE *out)const{
+        Ellipse f(s);
+        for(int t=0;t<bins;++t){
+            const double center=lo+(t+.5)*step;
+            // Skip only when wholly contained in a vetoed interval.
+            if(std::abs(center-s.nights[0])<134||std::abs(center-s.nights[1])<134||
+               std::abs(center-s.nights[2])<134)continue;
+            V body=f.at(center+.0008);
+            if(!(dot(body,body)>400))continue;
+            V v=mix(body,earth[t],1,-1);
+            int k=std::abs(v[0])>std::abs(v[1])?0:1;
+            if(std::abs(v[2])>std::abs(v[k]))k=2;
+            double d=std::abs(v[k]);
+            int id=cell(t,2*k+(v[k]<0),pixel(v[(k+1)%3]/d),pixel(v[(k+2)%3]/d));
+            uint32_t end=offsets[id+1],begin=offsets[id];
+            if(end==begin)continue;
+            double scale=1/std::sqrt(dot(v,v));
+            for(auto &x:v)x*=scale;
+            for(uint32_t i=begin;i<end;++i){
+                const Obs &q=obs[idx[i]];
+                if(dot(q.u,v)<1-.0085*.0085/2)continue;
+                double gap=std::min({std::abs(q.t-s.nights[0]),std::abs(q.t-s.nights[1]),std::abs(q.t-s.nights[2])});
+                if(gap<=140)continue;
+                V dir=mix(f.at(q.t+.0008),q.o,1,-1);
+                V diff=mix(dir,q.u,1/std::sqrt(dot(dir,dir)),-1);
+                double sep=std::sqrt(dot(diff,diff))*AS;
+                if(sep<5)std::fprintf(out,"%zu,%u,%.8f,%.9f\n",seed,idx[i],gap,sep);
+            }
+        }
+    }
+};
+int main(int argc,char **argv){
+    if(argc!=4)return 1;
+    Grid g(argv[1]);
+    auto fp=std::fopen(argv[2],"rb");
+    auto out=std::fopen(argv[3],"w");
+    if(!fp||!out)return 2;
+    std::fprintf(out,"seed,row,gap,sep\n");
+    Seed s;
+    size_t n=0;
+    while(std::fread(&s,sizeof(s),1,fp)==1){
+        g.test(s,n++,out);
+        if(n%20000==0){std::fprintf(stderr,"processed %zu\n",n);std::fflush(out);}
+    }
+    if(std::ferror(fp)||std::ferror(out))return 3;
+    std::fprintf(stderr,"done %zu\n",n);
+    std::fclose(out); std::fclose(fp);
+}

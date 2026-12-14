@@ -422,3 +422,17 @@ The catalog is described as barycentric. A comparison suggests that its **two an
 | Argument of perihelion | 0.27810° | 0.00670° | 25 of 28 |
 
 For GCT0247 at MJD 58541 TDB the differences in node and argument of perihelion are −0.15803° and +0.97148° using the barycentre. Using the Sun gives **−0.00090° and +0.00219°**. The barycentric differences in a, e and i are −0.00104 au, +0.000018 and +0.00050°. The observation dates, physical orbit and this pattern in unrelated entries make a common identity highly likely. The calculation tests numerical agreement and does not establish how the catalog was assembled. Direct comparison with the original GCT0247 positions would be preferable.
+
+## Testing every seed against other years
+
+The original mixed-cadence run was limited by propagation and searching for a fourth observation in millions of rows. The new code is a second implementation of the numerical screening steps. Test against the original one-short-visit outputs after sparse.py and sparse_validate.py.
+
+```sh
+python all_fourth.py sparse
+python quick.py sparse
+python verify_visits.py sparse
+```
+
+* all_fourth.cpp divides the time interval into 1,125 slabs, each 12 days long. It projects observations onto a cube, using overlapping bins across all six faces. Each orbit needs a single cell lookup per slab. We compute a two-body position near the slab center and then recompute each nearby match at the actual observation time. This uses the same approximate light time and geocentre as fourth.py. Slabs with a central barycentric distance below 20 au are excluded. The coarse cone is 0.0085 rad, the final screen is 5 arcsec and the minimum gap to every seed visit is over 140 days.
+* quick.cpp propagates the state vector and its 6×6 state transition matrix using fourth-order Runge–Kutta with steps up to 16 days. It uses the same DE440s planetary interpolation as orbit.py. The observer, emission time and derivative of the light time enter the topocentric residuals. quick.py iteratively solves for corrections using the actual individual positions on the three input nights, predicts the others, then makes a joint fit for cases within the broad gates. verify_visits.py rechecks favorable solutions with the adaptive integrator and looks for inconsistent same-station measurements with the same label within 12 hours and 90 days.
+* For the earlier 94,631 trials with one short visit, the new index returns exactly the same 1,524 remote matches for 994 distinct orbits. The maximum separation difference is below 0.000001 arcsec. The new search took 42 seconds once the inputs were prepared. For the 993 with ground-station coordinates the maximum differences in training, unfit and joint RMS versus the adaptive solver are respectively below 0.000000002, 0.000006 and 0.000001 arcsec. The same five low-RMS orbits and the same rejected apparent winner emerge. This is an engineering comparison on one sample. It does not test missing detections or common physical assumptions.

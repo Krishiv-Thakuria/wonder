@@ -1445,3 +1445,50 @@ respectively. Of 428 comparison paths, 234, 44 and 284 scored as high.
 Even after optimizing the orbit displacement, the corresponding counts were
 375, 309 and 82. The very large absolute scores at some scanned locations
 can arise when few frames contribute. Use the empirical comparison counts.
+
+## Results at 140–2,000 au in real isolated observations
+
+The following sequence includes the long run. As in the other broad
+searches, row and trial numbers refer to the 2026-12-13 input snapshot.
+
+```sh
+python fetch.py
+python tracks.py
+python far.py
+python lone_check.py far near_far --stage season
+python lone_check.py far near_far --stage references
+python far_check.py
+python far_check.py --mode stack
+python far_check.py --mode holdout
+python far_check.py --tag near_far --seed 428496
+python far_check.py --tag near_far --seed 428496 --mode stack
+```
+
+We used 244,241 visits, considering 7,242,378,998 combinations after the
+pair cuts. The filter retained 891,631 trial orbits. A new measurement
+had to be within five arcsec in the two-body screen. The final checks
+used the numerical gravitational model and individual observations.
+
+| Distance in time from a training visit | Extra rows | Trials with extra rows | Initial shortlist | Conflict within 90 days | Surviving fits |
+|---|---:|---:|---:|---:|---:|
+|More than 140 days from all|8,611|6,571|24|22|2|
+|0.55 to 140 days from nearest|69,285|37,967|197|178|19|
+
+The first two survivors are the same nine measurements and four seasons.
+The joint fit has radial RMS 0.297 arcsec, perihelion 129 au and inclination
+96°. Omitting 2000 and 2019 gives RMS 3.46 and 21.68 arcsec, respectively.
+At the s14e08 and H317015 positions the deep reference light scores are
+91.6 and 8.0. The PS1 prediction scored 1.49 with 21 of 428 controls as
+high. Scanning gave 3.03 at +2.475 along the main uncertainty direction
+with only four controls as high. The peak failed a separate test in the
+remaining 38 exposures, taken on the same nights. Only 16 gave valid
+pixels at the displaced prediction. Its score was −0.32 with 264 controls
+at least as high.
+
+The other 19 fits represent 17 distinct observation sets. Every fit misses
+at least one held season by 188 arcsec RMS or more. Eighteen have a deep
+reference score above four at a non-705 position. The remaining seed,
+428496, places 08d6b1 on a bright stationary source at station 705 and
+misses the 2024 season by about 1,310 arcsec. In 41 useful PS1 images at
+the fixed position its combined score was 1.15 with 60 of 428 controls as
+high. None of these extremely distant links is convincing.

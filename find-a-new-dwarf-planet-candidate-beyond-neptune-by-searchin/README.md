@@ -3288,3 +3288,55 @@ For field 56, the annual bins start half a year after the January
 boundary. The `hold` field uses a fresh gravitational fit that omits
 all measurements in each night in turn, initialized at the full solution.
 This is an internal test. It does not supply new observations.
+
+## Independent recovery of 2013 TV158 in the dense field
+
+Twelve five- or six-position solutions in the gri block beginning
+at row 30,000 trace the same object. Those paths share
+[eight measurements](measurements/tv158.csv) on six nights. The
+eight-position gravitational fit has a 41.69-day span, 37.05 au
+radius and RMS 0.082 arcsec. The entire set agrees with the catalog
+orbit of (437360) 2013 TV158 to within 0.21 arcsec.
+
+When predicting unused nights from each separate fit, 20 matches
+were found. They are just three distinct positions. Two were used
+in other fits. The third, 106292_130495, is a z observation with
+catalog flag 2 which failed our original zero-flag requirement.
+A direct search within 1 arcsec of the known orbit through 5,333,360
+time-matched catalog rows confirms that one additional night.
+
+The [nine observations](measurements/tv158-all.csv) occupy seven
+nights. Removing public optical observations within half a day of
+any of the nine left 397 of 428 records. Fitting just those 397
+predicts the nine to 0.201 arcsec RMS, worst 0.274 arcsec. Five
+coincide with a public observation within five seconds. Four on
+three nights appear to be additional measurements, including the
+flagged point. They have not been submitted.
+
+Replay the blind fit and the independent catalog comparison
+
+```sh
+python survey_api.py
+python crowded_known.py --frozen
+c++ -std=c++17 -O3 parse.cpp -o data/parse
+python tv_follow.py --frozen
+```
+
+To rederive the associations use the field 28 search above. After
+`survey_chunks.py` and `quartet_profile.py` the commands below test
+each additional position by itself and all the extra positions
+together. The first pass uses two-body refits with RMS below 0.28
+arcsec and individual omission errors below 1.15 arcsec. The second
+requires negative energy, perihelion at least 10 au, RMS at most
+0.25 arcsec, and worst gravitational prediction error under one
+arcsecond when dropping each night in turn. The later checks require
+the original raw query and exposure table. Exact path indices can
+change as public data change.
+
+```sh
+python dense_validation.py
+python crowded_motion.py
+python crowded_confirmation.py
+python crowded_known.py
+python tv_follow.py
+```

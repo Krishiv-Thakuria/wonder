@@ -45,3 +45,22 @@ The [full grid](grid54.csv) retains twelve distinct peaks per sign per target. A
 * TIC 317597583 shows a 9.14764-day peak scoring 6.96 with 24 of 25 corrected depths positive and mean depth 203 ppm. This picks out alternate dates of the 4.5738-day pipeline signal in the earlier analysis. The shorter period ranks higher in the original grid, 8.65 versus 6.60.
 
 Neither supplies an independent new candidate.
+
+## Which signals follow the background?
+
+![Effect of local background subtraction on two apparent signals](outer54.png)
+
+In all 23 target pixel files, take the mean flux per pixel within three pixels of the target. For a comparison take the median of the fainter half of the pixels outside that circle at each time. The selection of faint pixels uses the time median of each pixel. Fit local baselines and pointing terms to the original aperture and then to the aperture minus this comparison. The TESS pipeline has already applied a background estimate. This is a test for residuals.
+
+* **TIC 293954617 (TOI-1430).** At the apparent 2.81366-day dips the inner region loses 0.27 ± 0.04 electrons per second per pixel. The faint pixels lose 0.28 ± 0.03. The proposed dip drops from 113 ± 15 to −4 ± 12 ppm in 92 windows. The dip halfway between drops from 68 ± 11 to 3 ± 12 ppm, covering the 1.4068-day repetition. A much larger brightening about 2.9 hours later shrinks from 372 ± 34 to 28 ± 20 ppm. Meanwhile the known 7.434-day transit remains at 651 ± 25 ppm. Reject the extra signal as a target transit. The precise cause of the common variation remains unknown.
+* **TIC 317597583 (TOI-1630).** The 4.57377-day dip remains at 133 ± 25 ppm over 51 windows after subtraction. The known transit also remains. In the separate [light-curve fit](extras_source.csv) the alternating corrected depths are 129 ± 36 and 191 ± 25 ppm. The test displaced by 2.9 hours overlaps a flank of the main window and can show opposite-sign leakage. These results justify examining the pipeline detection but do not establish a new planet or a host.
+
+The quoted uncertainties are event-scatter standard errors. See [summary](outer54.csv), [individual fits](aperture54.csv), [TOI-1430 aperture sizes](pixels293954617.csv), [TOI-1630 aperture sizes](pixels317597583.csv) and [S3 checksums](stamps54.txt).
+
+    python extras_source.py
+    python retry54.py
+    python pixels54.py
+    python aperture54.py
+    python plot54.py
+
+The downloader checks the hash of each file against its S3 object tag. Rerun after an interrupted connection. Python 3.11 or newer is required for the file digest helper.

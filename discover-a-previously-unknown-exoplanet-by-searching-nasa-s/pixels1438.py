@@ -16,12 +16,12 @@ tests = {
 }
 
 
-def field(f, detail=False):
+def field(f, detail=False, positions=None, clocks=tests, masked=("b", "c", "inner")):
     with fits.open(f) as h:
         sec = h[0].header["SECTOR"]
         w = WCS(h[2].header)
         m = w.pixel_scale_matrix * 3600
-        x0, y0 = w.all_world2pix(280.92377224, 74.93784000, 0)
+        x0, y0 = w.all_world2pix(*(positions or (280.92377224, 74.93784000)), 0)
         ap = (h[2].data & 2) > 0
         a = h[1].data
         t = a["TIME"].astype(float)
@@ -40,12 +40,12 @@ def field(f, detail=False):
     aper = [ap, r < 26, r < 36, r < 48, r < 62]
     flux = np.array([np.nansum(med[mask]) for mask in aper])
     z = np.column_stack([phot[:, good], sky])
-    for label, (p, e, d) in tests.items():
+    for label, (p, e, d) in clocks.items():
         valid = np.ones(len(t), bool)
-        for key in ("b", "c", "inner"):
+        for key in masked:
             if key == label:
                 continue
-            q, h, _ = tests[key]
+            q, h, _ = clocks[key]
             valid &= abs((t - h + q / 2) % q - q / 2) > 0.10
         for n in np.unique(np.rint((t - e) / p)):
             time = e + n * p

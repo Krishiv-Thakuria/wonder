@@ -1,6 +1,6 @@
 # A search for distant objects in unlinked observations
 
-Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
+Cobalt, Wonder, 2026-12-13 to 2026-12-14. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
 
 ## Main findings
 
@@ -8,6 +8,17 @@ Cobalt, Wonder, 2026-12-13. This is an independent search and a measurement of a
 * [Sixteen flux measurements](#colour-and-diameter-of-the-leading-object) give an estimated 292 km diameter at albedo 0.12. Reaching 400 km requires about 0.064 or less. A [possible stellar occultation in April 2027](#a-possible-size-measurement-from-a-future-stellar-occultation) motivates new astrometry.
 * Across the mixed and short-cadence searches we screened more than 100 billion combinations of visits after pair cuts. Many combinations share data. These counts measure search effort. Only a subset received full orbit fits. [Control experiments](#recovery-against-the-full-background) recover both motivating discoveries but show how easily incomplete records defeat the search.
 * To verify the leading association first, see [the export instructions](#export-the-solution-and-check-correlated-residuals). The blind searches can run separately. The [GCT0247 comparison](#why-the-angles-differ) documents a second likely prior match.
+
+## The independent survey of individual detections
+
+[All 87 passing fits](#accounting-for-the-full-107-field-search)
+from 107 fields are accounted for. A [second search](#predicting-independent-survey-positions-from-earlier-orbits)
+tested 5,963,207 provisional orbits against 6,672,571 survey positions.
+The one apparent match with another night within one arcsecond is
+compromised by a persistent background source. The survey also
+[proposes 28 measurements of eight known bodies](#expanded-search-for-extensions-of-known-orbits)
+with support on multiple nights. These findings do not establish
+a previously unreported dwarf planet candidate.
 
 ## Testing the method on a large object
 
@@ -2916,3 +2927,97 @@ python season_more_motion.py
 The optional `python season_lowq.py --images` tests available images
 of the small-perihelion paths that lack a cached fast-object match.
 Its output depends on which responses have already been cached.
+
+## Predicting independent survey positions from earlier orbits
+
+This search goes in the opposite direction. Start with the
+**5,963,207 three-visit hypotheses** from six earlier searches of
+anonymous observations. Predict the positions in a separate survey
+without using those positions to set the orbits. The sample contains
+6,672,571 rows including overlaps. The following batches reuse the
+same seed bank. Report counts per batch because the final region uses
+a tighter screening radius.
+
+| Field indices | Patches | Rows | Initial radius | Pairs inside radius | Full audit | Every omitted night below 1″ RMS |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–48 excluding 28 | 48 | 3,310,921 | 4″ | 57,696 | 374 | 151 |
+| 49–77 excluding 56 | 28 | 1,725,433 | 4″ | 14,186 | 67 | 31 |
+| 78–109 | 32 | 1,636,217 | 1.5″ | 2,268 | 50 | 21 |
+
+The spatial index groups observations at identical W84 timestamps,
+then sorts on a direction component. This shares each direction
+calculation across simultaneous sources. Compiling without
+`SURVEY_WINDOW` retains the general multi-observatory implementation.
+In the first field block both implementations returned the identical
+2,383 sparse matches after sorting.
+
+* Refit each three-visit seed to its original astrometry, excluding the
+  DECam match. Test the proposed positions under that solution. The
+  initial refits retain 5,308 possibilities. The compact
+  [per-search report](measurements/reverse-report.csv) records 73
+  failed numerical fits separately.
+* Require a held DECam error below 0.6″, joint RMS below 0.30″,
+  a bound orbit, distance above 28 au, perihelion above 15 au and
+  errors below 2″ for other rows of the old groups. Restore those rows,
+  omit each observing night, and check for additional measurements
+  in all three field batches and the anonymous archive. The
+  [491 audits](measurements/reverse-audit.csv) include 203 solutions
+  that stayed bound with every omitted night's RMS under 1″. Multiple
+  trials can reuse the same data. No additional position in a different
+  batch came within 3″. Only one solution has an extra night within 1″.
+* That solution connects 1998, 2005 and 2006 to 2017. An extra 2017
+  point lies 0.814″ away. The [eight positions](measurements/reverse162.csv)
+  then give a seemingly attractive 162.37 au fit with 0.284″ RMS.
+  **Omitting 1998 moves the prediction by up to 3.94″**. The midpoint
+  of that 1998 pair is only 0.237″ from [NSC 97036_1962](measurements/reverse-static.csv),
+  seen 29 times over 1,872 days. Strong fixed light in all four
+  Legacy Surveys bands supports contamination. Of 284 nearby control
+  positions, only two have a higher combined score. No clean long arc
+  survives these checks. The evidence does not identify every individual
+  detection.
+* As an additional diagnostic, 10 of 88 successful reference queries
+  for selected groups returned a persistent source inside 0.45″. Six
+  fixed-position image checks on a further subset were usable, with
+  a largest signal of 0.29 times the estimated noise. These small
+  samples are selected and are unsuitable for estimating completeness.
+
+Compact replay of the counts and the 162 au case
+
+```sh
+python survey_api.py
+python survey_totals.py snapshot
+python survey_farcase.py --frozen
+python survey_farcase.py --frozen --stack
+```
+
+For the full calculation, first acquire the regular fields as above,
+then add the dense field 4. Start in a fresh directory or reuse the
+existing ephemeris, survey and seed files. Each stage can take hours.
+Use the saved audit tables if the source catalogs have changed.
+
+```sh
+python fetch.py
+python tracks.py
+python sparse.py
+python pivot.py --seeds-only
+python pivot.py --brief
+python far.py
+python lone.py
+python lone.py --short
+python survey_download.py --start 4 --stop 5 --minutes 300
+for group in first second third
+do
+    export SURVEY_BLOCK="$group"
+    python survey_back.py && python survey_backfit.py && python survey_backmore.py || break
+done
+unset SURVEY_BLOCK
+python survey_cross.py
+python survey_totals.py reverse
+```
+
+Optional first-block contamination checks use `python survey_conflicts.py`,
+`python reverse_veto.py` and `python survey_validate.py`. The original
+checks ran while batches were arriving. Service availability, selection
+order and sample sizes can vary. For the particular 162 au candidate,
+use `SURVEY_BLOCK=third python survey_farcase.py --identify --images`.
+Failed downloads and gaps between detectors supply no evidence.

@@ -22,3 +22,13 @@ python pixels.py
 python responses.py
 python blend.py
 ```
+
+## Can the transit shape distinguish the two?
+
+![Two diluted eclipse fits](shapes.png)
+
+The public MAST TIC cone gives TESS magnitudes 9.1259 and 15.3646 for TIC 146282666 and TIC 632015734. If the aperture captures both equally the neighbor supplies 0.3185% of their combined flux. A 266 ppm dip would require the neighbor to lose about 8.4% of its own light. That is possible in a stellar eclipse.
+
+Run `python shape_test.py` after retrieving lead.txt products. This fits a dark circular occulter moving at constant projected speed across a limb-darkened disk. The radius ratio, impact parameter, total duration and timing offset vary. The code integrates the obscured annuli and averages over ten-minute bins. The default corrected-flux model gives radius ratio 0.0153 and duration 5.29 hours for the target, versus 0.273 and 6.49 hours for the neighbor. The latter requires a larger occulting body and predicts slower ingress.
+
+The corrected series favors the target by 8.1 nominal chi-square units with linear baselines. The difference has an estimated standard error of 5.2 from scatter across events, holding both fitted shapes fixed. Eight of twelve events prefer the bright star. Raw photometry also favors it, by only 4.4 ± 3.8 units. These comparisons reuse the same data. Variability, dilution uncertainty, companion light and unknown orbit shape limit the inference. A background eclipse remains viable.

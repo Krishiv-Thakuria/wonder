@@ -16,7 +16,7 @@ tests = {
 }
 
 
-def field(f):
+def field(f, detail=False):
     with fits.open(f) as h:
         sec = h[0].header["SECTOR"]
         w = WCS(h[2].header)
@@ -95,7 +95,12 @@ def field(f):
                     row[coord + str(radius)] = (
                         np.sum(loss[mask] * q[mask]) * 1e6 / np.sum(med[mask])
                     )
-            yield row
+            if detail:
+                covariance = np.linalg.pinv(X[keep].T @ X[keep])
+                err = sig[:-1] * np.sqrt(covariance[-1, -1])
+                yield row, med[good], loss[good], err, (x - x0)[good], (y - y0)[good], m
+            else:
+                yield row
 
 
 def summarize(rows):

@@ -1492,3 +1492,35 @@ reference score above four at a non-705 position. The remaining seed,
 misses the 2024 season by about 1,310 arcsec. In 41 useful PS1 images at
 the fixed position its combined score was 1.15 with 60 of 428 controls as
 high. None of these extremely distant links is convincing.
+
+## A possible fourth season for 2025 MG352
+
+After fink_three.py, run `python fink_four.py --pair`. This replays the first
+two successful target cutouts from the Legacy Surveys single-exposure search.
+Use `python fink_decams.py --images` for the archive queries and
+`python fink_cutouts.py --download` for a replay using public exposure
+identifiers and times from those queries. Availability varies by visit.
+The fits and optical measurements here use only already designated objects.
+
+* At MJD 58757.11620822, DECam i exposure **899744**, CCD S11, gave a forced
+  score of 4.71 at the predicted position from 2015, 2025 and 2026. Sixteen
+  of 1,186 nearby sites scored as high. The strongest of five other visits
+  at the identical sky position scored 1.71. A local fit of the supplied
+  stellar profile and a planar background gives a centroid at
+  325.85915306°, −20.64774104°, offset −0.129″ east, −0.067″ north, or
+  0.145″ in total. The model errors are about 0.16″ per coordinate.
+* DECam g exposure **867377** on 2019 June 27 has a weaker score of 2.98
+  with 10 of 1,188 sites as high. Its fit lies 0.48″ from the prediction.
+  We exclude it from the astrometric fit. The 48 other visits at that
+  position reached at most 2.60. Combining these two target exposures at
+  the original predictions, none of 804 common pixel translations equaled
+  the central score. This local comparison is exploratory. The pair was
+  identified during a wider image search.
+
+Adding only the tentative 899744 position with 0.20″ error per coordinate
+yields 45 positions spanning 2015–2026, RMS 0.144″. The barycentric
+semimajor axis at MJD 61200 TDB is 55.3112 ± 0.0077 au formally.
+The radial RMS when successively withholding 2015, 2019, 2025 and 2026
+is 0.353″, 0.145″, 0.181″ and 0.124″. Neither that fit nor the many
+nearby positions used as controls establishes the faint centroid on its
+own. The fourth-season interpretation depends on this image identification.

@@ -53,13 +53,13 @@ def fit(b,d,z,log=True):
     if log:print('test',result['key'],result['name'],len(b),len(d),result['extra'],round(f.rms,3),round(result['worst'],3),
             round(result['oldmax'],3),round(result['hold'],3),round(result['span'],1),flush=True)
     return result,u
-def prepare():
+def prepare(prefix='2025 '):
     cat=Catalog()
     w=out/'prior'
     w.mkdir(exist_ok=True)
     fail=0
     for key,r,d,label in screen():
-        if d.prior.all() or not label.startswith('2025 '):continue
+        if d.prior.all() or not label.startswith(prefix):continue
         if (ROOT/'halt').exists() or (out/'stop').exists():return
         if (w/f'{key}-summary.csv').exists():continue
         j=np.flatnonzero(cat.name==label).item()

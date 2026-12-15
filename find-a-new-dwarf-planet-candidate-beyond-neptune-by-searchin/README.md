@@ -6657,3 +6657,39 @@ replay including the ephemerides and measured stack statistics.
 Following the PS1 calendar run and individual detection checks,
 `python pan_calendar_images.py 1021 463` and
 `python ztf_add.py 1021 463 --pixels` regenerate the image tests.
+
+### Eight 2026 Rubin detections consistent with 2025 NM547
+
+In the first 46 larger bright-alert cones, 14 returned usable positive
+alerts after basic exclusions. There were 72,496 entries before the
+second filter and 17,055 after. I required flux above 2,450 nJy,
+a short catalog association and no assigned Solar System ID. The
+10 distinct fitted tracks contained 55 measurements. Nine tracks
+shared 43 alert IDs with [Cerati 2026](https://arxiv.org/abs/2611.38833).
+The remaining track in cone 30 contained eight positions from three
+nights, with none of those IDs in that table.
+
+The nearest catalog object was 2025 NM547. The gravitational fit
+to its 13 published positions spans only 19 days and misses the new
+positions by up to 485.5 arcsec. Adding just the first 2026 position
+brings all seven others within 0.611 arcsec. Adding the first night
+instead predicts five measurements 10 to 12 days later with errors
+of 0.342–0.517 arcsec. Removing each 2026 night separately gives a
+maximum error of 0.119 arcsec. All 21 positions together span
+372.92 days and give 0.099 arcsec RMS. The alert search used all
+three nights. The withheld tests measure predictions from subset fits made
+after finding the track.
+
+I also checked one additional alert each for 2015 KY162, 2025 MW394,
+2025 MF400 and 2025 MM396. With the earlier alert associations the
+prediction errors were below 0.085 arcsec on all four same-night
+additions.
+These comparisons use the downloaded MPC records and the specific
+alert table. They establish no discovery priority. NM547 is a known
+object, and its returning arc has just two observing seasons.
+
+Run `python survey_api.py && python rubin_nm.py` for the saved
+associations and fit tests. To search fresh alerts use
+`python rubin_brighter.py --stop 46` and `python rubin_brighter.py --link 0`.
+The optional archive refresh uses the compiled OBS80 parser from
+`fetch.py`, `python rubin_brightcheck.py` and `python rubin_nm.py --freeze`.

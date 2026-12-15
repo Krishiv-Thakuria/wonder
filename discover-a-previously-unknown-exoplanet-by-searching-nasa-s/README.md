@@ -115,3 +115,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Locked binary predictions](CBLOCK.md) compare two approaches using each predicted start and end time.
 
 [HD 156668 transit follow-up](LEGPHOTO.md) checks the velocity predictions against five TESS sectors.
+
+[16 Cygni A](CYG.md) has 26 Kepler long-cadence products at the primary’s coordinates, including custom apertures.

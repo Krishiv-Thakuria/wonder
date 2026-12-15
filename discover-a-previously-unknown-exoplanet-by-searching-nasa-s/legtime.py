@@ -5,10 +5,8 @@ from scipy.optimize import minimize_scalar
 
 from legorbit import groups, project, sample, write
 
-star = "156668"
 
-
-def fit():
+def fit(star="156668", prefix="leg", width=0.04):
     old = groups("legprior.csv")[star]
     data = [
         sample(groups("leg" + inst + ".csv")[star], old, inst) for inst in ["j", "apf"]
@@ -47,7 +45,7 @@ def fit():
 
     g = minimize_scalar(
         lambda p: -solve(p)[2],
-        bounds=(p0 - 0.04, p0 + 0.04),
+        bounds=(p0 - width, p0 + width),
         method="bounded",
         options={"xatol": 1.0e-11},
     )
@@ -95,11 +93,11 @@ def fit():
                 central_hours=duration,
             )
         )
-    write("legtime.csv", field)
+    write(prefix + "time.csv", field)
     # Preserve the covariance between period and phase for a timing bank. Each row has equal weight.
     wave = estimate[:, None] + delta
     write(
-        "legbank.csv",
+        prefix + "bank.csv",
         [
             dict(period=px, epoch=ex - 2457000)
             for px, ex in zip(wave[0, ::4], wave[2, ::4])

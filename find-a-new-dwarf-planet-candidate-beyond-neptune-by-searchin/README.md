@@ -5463,3 +5463,18 @@ python ztf_pixels.py 6 0 5 --pixels --freeze
 python ztf_add.py 6 0 5 --pixels
 python ztf_verify.py
 ```
+
+### R139 · Finding slow motion in ESO VST-ATLAS source lists
+
+I selected four fields using the approximate sky position of Gonggong. Once the files were chosen, the search used every eligible source in those files without passing a target position or orbit into the linker. The [ESO archive](https://archive.eso.org/) contains 31,231 VST-ATLAS source lists in this inventory. I used the 25,399 short griz lists for planning. Positions come from the source table in radians. I used the exposure midpoint, Paranal station X11, aperture 3 and the [VST-ATLAS release notes](https://www.eso.org/rm/api/v1/public/releaseDescriptions/240). Older tables without PHOTZP use the nightly APASS estimate where available. The approximate color corrections are only for filtering.
+
+The 75,351 measurements yielded 2,443 isolated, higher quality detections. Across 1,377,032 endpoint trials there were 343 triples and one distinct four-date solution. The gravitational fit spans 93.69 days with 0.023 arcsec RMS and distance 86.74 au. Independent catalog predictions for Gonggong land 0.137 to 0.210 arcsec from the four positions. A separate Orcus prediction misses by 0.059 arcsec. The three-date fits initialized at the joint solution can miss by up to 5.18 arcsec when extrapolating. These targeted controls test recovery, with no estimate of sky completeness or evidence of a new object.
+
+Replay the saved detections, recompute catalog positions and repeat the fits with `python survey_api.py && python vst_report.py`. To repeat the full search from the archive, use the commands below. Source lists are identified by ESO product ID and SHA256 in the measurement tables. Verify these names if the live inventory changes.
+
+```sh
+python survey_api.py
+python vst_measure.py --live --freeze
+python vst_blind.py 0 --force
+python vst_report.py --freeze
+```

@@ -169,3 +169,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Simulated planets around compact stars](EMBERTIME.md) test the timing accuracy of the twenty-second search.
 
 [Similar dips halfway between predicted transits](HALVES.md) reveal two repeating brightness waves.
+
+[Hidden-window test on G29-38](G29.md) predicts much of the apparent dimming from surrounding pulsations.

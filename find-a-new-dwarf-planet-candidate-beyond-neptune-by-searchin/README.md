@@ -4771,3 +4771,55 @@ python dad_result.py --freeze
 The last command rebuilds the local evidence files. Archive updates
 can change the selection and row indices. The optional dad_foreground.py
 checks a separate list ranked by apparent motion and brightness.
+
+### A six-night 2014 recovery connects FUJ51Xp, GCT0063 and C674
+
+After the GCT0072 search I followed a four-position DAD group with
+DECam astrometry on April 30 and May 1, 2014. A grid of bound orbits put the
+object in four 15 arcsec search circles on April 23–26. The NSC DR2
+measurement table yielded 12 positions compatible with the track.
+This [six-night sample](measurements/dad-0063-search.csv) spans 7.86
+days. A fit of only a few days cannot give a reliable diameter.
+
+I compared the group with two public reports.
+
+* Gioele Cerati's [GCT0063 observations](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part11_part1_catalog_objects.psv)
+  include 20 positions from 2015, 2016 and 2023. Fitting only these later
+  data gives 0.110 arcsec RMS, a = 45.385 AU, q = 36.364 AU and
+  i = 23.10 degrees. Predicting backward gives a median error of
+  0.096 arcsec and maximum of 0.215 arcsec on the 16 withheld positions.
+* Zesen Huang and the OpenRSI Astronomy team's [DECam candidate
+  C674](https://huggingface.co/datasets/huangzs/decam-tno-candidates/tree/8a4843a7ce89b6bf69aca327899eda2b490d9e92/bodies/C674)
+  ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) has ten
+  positions. The same orbit predicts them within 0.458 arcsec. Some
+  2015 exposures overlap the training set, so this is an identity check.
+
+Four of the 16 recovered positions coincide with the GCT table and
+two with C674, including one shared by both. Eleven are absent from
+both linked tables under a ten second and two arcsec coincidence rule.
+The object has an earlier public claim. The two reported size ranges
+are 186–322 km and 160–226 km. Neither supports 400 km.
+
+To replay with the later-season orbit and the pinned prior data, run
+
+```sh
+python survey_api.py
+python dad_0063.py
+```
+
+For the underlying search and an approximate prior check against the
+broader OpenRSI sample, run these after survey_api.py
+
+```sh
+python dad_tracks.py
+python dad_patch.py --start 1 --stop 2 --limit 4
+python dad_0063.py --live
+python dad_cards.py
+```
+
+The last script uses the published rounded heliocentric elements for
+coarse selection and then checks actual W84 measurements separately.
+It finds 53 group–card pairs inside 150 arcsec, with 12 direct
+coincidences in six groups within 15 seconds and 1.5 arcsec. Different
+exposure lists often prevent direct comparisons. FUJ51Xp itself has
+no direct DAD measurement in C674, even though its other nights match.

@@ -5735,3 +5735,41 @@ with 0.128 arcsec RMS and a 0.482 arcsec maximum. These comparisons
 are against specific snapshots. They do not establish priority. The
 366 unique measurements give a 114.83-day arc with 0.147 arcsec RMS.
 The body was at about 28 au and is far too faint to meet the size goal.
+
+### R150. A multi-year search of seven VST-ATLAS fields
+
+Run `python survey_api.py && python vst_multiyear.py --all` to refit
+all 225 retained four-position paths from their individual observations,
+count displaced matches and test the four nearest fifth visits. Omitting
+`--all` limits the orbit refits to the four closest cases. The frozen
+files include the 73 ESO source-list identifiers and hashes. The trials
+table preserves the nearest magnitude-compatible visit for each fit and
+shift, plus every such hit within 2 arcsec. The single-season VST
+Gonggong control in R139 is separate from this search.
+
+The seven fields have 1,202,030 measurements. Starting from 29,122
+selected rows, the search tests 5,557,648,226 combinations, retains
+4,960,794 provisional triples and proposes 13,332 fourth-visit sets.
+Of 225 accepted fits, 153 span at least three observing seasons.
+Nineteen have one or more positions that recur near the same sky point
+elsewhere in the source lists. The search includes them in the counts.
+For the full extraction see `vst_tiles.py`, `vst_source.collect` and
+`vst_blind.py`. Run `vst_years.py` on 6381, 6382, 6383, 15454, 532,
+533 and 534. Use `vst_later.py` separately on the first three, the
+isolated field 15454 and the last three so the neighboring pointings
+are searched at the same time.
+
+Four fits have an additional visit within 0.8 arcsec and 1.25 mag.
+Eight predictions shifted by 11 arcsec along either or both axes
+yield 3, 1, 0, 6, 2, 3, 0 and 2 fits passing the same test. At 2
+arcsec there are 14 at the predicted positions and a shifted average
+of 12.5. The fifth-visit search is a selection step. It cannot serve
+as an independent confirmation once those measurements enter the fit.
+
+The distances after refitting five positions are approximately 91,
+140, 139 and 141 au. The last three paths share their first two
+measurements and two share four of the five. Two positions of the
+141 au path also show bright coincident peaks in Legacy Surveys DR10.
+Omitting the 2017 visit from the 140 and 139 au paths gives misses
+of 398 and 480 arcsec with large uncertainties. The evidence leaves
+these as unconfirmed alignments. Independent image tests are needed.

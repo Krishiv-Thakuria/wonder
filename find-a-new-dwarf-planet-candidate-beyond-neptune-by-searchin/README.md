@@ -5958,3 +5958,45 @@ the nine input samples and rerun the entire selection in a separate
 copy use `python rubin_six.py && python rubin_between.py && python rubin_nodefit.py && python rubin_nearby.py && python rubin_nodecheck.py --freeze`
 after setup. Use `python rubin_nodefit.py --full` for a slower comparison
 without the linear prefilter.
+
+### R156. One season of Eris can support an unrelated five-night track
+
+Run `python survey_api.py && python ptf_mixed.py --search` with a C++17
+compiler. Omitting `--search` checks the saved orbits, positions and
+season predictions without compiling. To refresh the inputs separately
+use `python ptf_sky.py --stop 1 && python ptf_link.py --stop 1 && python ptf_repeat.py --stop 1 && python ptf_mixed.py --freeze`.
+The [IRSA PTF light curve table](https://www.ptf.caltech.edu/page/lcgui)
+includes transient singletons. I selected transient entries with at most
+six observations, using the measured source coordinates at each visit.
+I approximated exposure midpoints by adding 30 seconds to the start
+times. These measurements require individual image checks for precision
+astrometry.
+
+Near RA 25.35°, Dec −3.63° the 1.24° cone returned 28,200 rows. After
+filtering, 11,251 detections cover 24 nights in three seasons.
+Searching for two nearby nights at one end of the arc and two more
+seasons gave 2,759 refined four-position paths. Of 1,815 bound paths
+with a magnitude spread below 1.35, 1,545 predicted an additional night
+within 1.08 arcsec and 1.08 mag. None did at the eight displaced controls.
+The 28,704 successful predictions all correspond to just 26 measurements
+of Eris. After removing overlapping solutions, four fits remained.
+
+| Fit | Positions | Nights | Distance in au | RMS in arcsec | Largest 2009 error | Largest 2010 error |
+|---|---:|---:|---:|---:|---:|---:|
+| Eris | 26 | 17 | 96.70 | 0.108 | 0.22″ | 0.18″ |
+| 1 | 8 | 6 | 109.33 | 0.372 | 80.22″ | 31.35″ |
+| 2 | 8 | 6 | 109.13 | 0.379 | 72.42″ | 28.69″ |
+| 3 | 5 | 5 | 108.42 | 0.383 | 289.45″ | 101.87″ |
+
+Each prediction excludes the indicated season. The full Eris fit
+covers 1,224.81 days. It predicts the omitted 2012 season to 0.537
+arcsec or better. Each weaker fit uses one unrelated point from each
+earlier season and three to six detections of Eris in 2012. Omitting
+2012 leaves only two positions for those fits. The linkage fails as
+a discovery even though all eight translated tests returned zero.
+This is a reason to check every observation against prior orbits and
+seek confirmation in seasons independent of strong known tracks.
+
+For R155 I also completed the comparison without the initial linear
+prefilter across all nine fields. The two searches selected identical
+lists of measurement IDs in every field, including repetitions.

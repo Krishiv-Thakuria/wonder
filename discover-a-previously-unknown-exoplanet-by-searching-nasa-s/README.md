@@ -107,3 +107,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Independent infrared observations](INFRARED.md) show the sensitivity limits on TOI-1438 and TOI-6257.
 
 [Which star dims?](KEST.md) Four Kepler fields tested with original pixels, simulated eclipses and high-resolution follow-up imaging.
+
+[Keck velocity predictions](LEGACY.md) reserve separate nights from the Automated Planet Finder for 77 stars.

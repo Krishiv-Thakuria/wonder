@@ -93,3 +93,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Unrestricted comparison with shared shifts across 84 fields](SURVEY84.md) · [K2 and TESS experiment](TWO.md)
 
 [Locked K2 predictions before opening the TESS files](K2LOCK.md)
+
+[Planets around two stars](MOVING.md) compares two known transit signals to a search that follows the motion of the star.

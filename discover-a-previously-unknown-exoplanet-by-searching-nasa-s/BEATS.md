@@ -67,3 +67,5 @@ On the reserved observations, also count how often the maximum of all six predic
 The two training examples can be checked after compiling beatgrid and fetching training quarters.
 
     python beatreplay.py
+
+[Forecasts frozen before the reserved quarters](BEATLOCK.md) include all controls and brightness-slope checks.

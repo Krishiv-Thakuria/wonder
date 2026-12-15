@@ -11,6 +11,7 @@ def query(sql):
     sql=' '.join(sql.split())
     path=folder/(hashlib.sha256(sql.encode()).hexdigest()[:20]+'.csv.gz')
     if not path.exists():
+        if (folder/'stop').exists():raise RuntimeError('SkyServer queries paused')
         r=requests.get(service,params={'cmd':sql,'format':'csv'},timeout=(25,135))
         if r.status_code!=200:print(r.text[:300],flush=True)
         r.raise_for_status()

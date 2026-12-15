@@ -62,3 +62,19 @@ For Haumea run `python fetch.py 13873 18002 && python haumea.py 28`. The search 
 ## Hubble GO 18010
 
 Run `python survey.py && python snapshot.py && python close.py && python pairtests.py split`. The original inventory is not needed for this section. The program query yielded 38 targets with four F350LP images apiece. Rerun survey.py to retry failed files. The 2014 UM33 headers flag guide star failures, and registration failed the automatic quality cut. The snapshot screen uses the other targets to build a reference, suppresses the central three pixels and reports residual peaks. Require all four single-frame scores above 3 at the same peak for a convincing repeat. The four strongest such wide detections are catalogued. For the compact screen fit a single empirical template and a pair of copies at 36 starting points in a 19×19 region. The robust loss reduction is a ranking statistic only. Columns are target, catalog status, loss reduction, flux ratio, detector dx, dy, separation, single cost and pair cost. Initial fits may have ratios above one. The split test excludes the target from the template and normalizes to the brighter fitted component. Subset labels are zero-based chronological indices. See the [reported companion compilation](https://www.johnstonsarchive.net/astro/asteroidmoonsall.html) for the seven comparison binaries. The template excludes these known binaries, so this is not a fully blinded performance estimate. Single-visit data cannot establish a bound orbit.
+
+## Haumea inner track and follow-up
+
+```sh
+python fetch.py 12243 13873 18002
+python deep.py
+python drift.py 21 4096
+python verify.py
+python follow.py 26
+```
+
+The first operation in deep.py retains 264 of 270 program 12243 frames by primary position, width and brightness. In ten bins separated by HST orbit gaps, take a pixel median of aperture-normalized, interpolated frames. Subtract the median of the ten bins before scoring. This suppresses stationary sources and can also attenuate slowly moving moons. We use a distance of 50.8514 au, nominal GM 267.1 km³/s², circular radii 9500–21000 km and 2^21 Sobol samples. Require a projected radius between 7.5 and 15 pixels throughout and motion over two pixels. Rank tracks by clipped (±4) sum dropping the strongest contribution, divided by three. Compare the maximum against random permutations, then cyclic shifts and reversals. The latter preserve temporal correlations better. The split test reuses the originally selected track, so its angles and odd/even scores are diagnostics only.
+
+The later-visit test samples a local box around the best normalized Sobol coordinates, allowing ±1% variation in GM. Keep tracks within 0.65 pixel RMS of the 2010 prediction. Propagate circular orbits in three dimensions with updated line of sight and light time, then search the six 2014–2026 visits. Require radii over five pixels and distance above 3.5 pixels from each adopted inner peak. Masking causes some variation in the number tested by time assignment. Long-term precession and perturbations are omitted. The weak result cannot establish a satellite.
+
+For a sensitivity experiment run `python drift_inject.py 2048 > drift_trials.txt`. Randomly rotate tracks from a reduced bank (2^17 initial samples) in detector coordinates and shift scaled primary cores into the binned medians. Recompute the temporal reference for each simulated track. Output fields after the trial index are contrast, original radius (km), mean apparent radius (pixels), nearest bank RMS, winning RMS and winning score. This approximates a circular orbit given the small detector-axis skew and ignores additional photon noise.

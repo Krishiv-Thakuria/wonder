@@ -7968,3 +7968,94 @@ python reflex_other.py
 python reflex_inner.py
 python reflex_verify.py --freeze
 ```
+
+### Alternative explanations for the last 34 bright mixed-site fits
+
+R195 had 44 three-season orbits with nominal H below 5.5 and a formal
+fit probability above 0.01. Ten already conflict with visits recorded
+under the same labels. None of the other 34 succeeded on the independent
+dates searched there. Here are two additional tests.
+
+I examined common positions first and stopped checking a path once a
+[Legacy Surveys DR10](https://www.legacysurvey.org/dr10/) coadd showed a
+central score of at least six local robust scales with at least two bands
+at three or above. The filter and annulus match the Subaru image test.
+Seventeen of 25 retrieved cutouts pass, flagging 29 paths. In 4,096
+repetitions I displaced each center independently by 4 to 14 arcsec,
+uniformly in area, using one displacement per shared group. The mean was
+1.50 flagged paths and the maximum was 14. This describes how often a
+source falls on these particular positions. The cutout choice was
+adaptive, the fits overlap, and the coadds can include survey exposures.
+These are confusion warnings, with no formal false-alarm probability.
+
+* Trials 118 and 119 share 92E118 and UY919C7. The Pan-STARRS DR2 stack
+  has primary sources 0.653 and 0.953 arcsec from the respective group
+  centers. UY919C7 also has a strong DR10 signal in only one band. Both
+  links remain unresolved. A nearby source alone cannot exclude motion.
+* Trials 503, 508 and 517 each use one of H500027, H500003 and H500013.
+  All 13 positions together form the seven-day Subaru arc from trial 466
+  in the earlier Subaru search. With the same short-arc radial speed
+  prior it fits at 49.79 au and 0.211 arcsec RMS, with nominal H 8.65.
+  The three long fits at 94.6 to 107.5 au miss the omitted 2015 positions
+  by 21.1 to 82.9 arcsec. Refitting all 20 positions from each initial
+  state gives 21.24 arcsec RMS. The short arc is a compelling alternative
+  association. Its range remains dependent on the prior.
+
+Run `python survey_api.py && python parallax_follow.py` to repeat the
+photometry, shifts, catalog separations and gravitational checks with
+the archived FITS bytes and positions. After the full R195 build,
+`python parallax_common.py` requests coadds and
+`python parallax_follow.py --north --freeze` requests the four
+[Pan-STARRS stack](https://catalogs.mast.stsci.edu/panstarrs/) cones and
+regenerates the image archive. Live service coverage may change.
+
+### Older trails and a missed prediction in four more fields
+
+Two additional slow Rubin groups, 9 and 11 in the R197 ranking, did not
+yield a secure inner orbit in the R198 check. I tested their four
+preselected NSC fields (11 through 14). The 91,483 input records include
+overlap between cones. A total of 233,722 preliminary orbits gave 320
+matches on another DECam night, compared with 300 to 392 at eight offset
+positions. Of these, 182 bound fits passed the initial checks. Searching
+the original and neighboring fields at another 78,414 predicted visit
+times found no further match within 1.5 arcsec and 1.1 mag. Missing
+coverage and depth mean that many predictions never received a sensitive
+test.
+
+I also checked whether the *older* detections themselves move too fast.
+A pair defines a constant-velocity track and the search collects other
+sources within 0.55 arcsec of the track on that night. The line fitted
+to the resulting group must have maximum residual at most 0.29 arcsec,
+a distinct exposure at every point and speed over 8 arcsec per hour.
+There are 25 distinct tracks of five or more detections crossing the
+inputs of 38 fits. Across these cases the largest disagreement with the
+distant orbit ranges from 4.83 to 147.19 arcsec. The same 17-position
+trail at 21.09 arcsec per hour affects two nominally bright solutions
+in field 14. The extra detections were selected for agreement with the
+line. No formal significance or identification is inferred from them.
+
+The best RMS in field 13 was 0.047 arcsec, across 2017, 2018, 2019
+and 2026. The 66.29 au orbit (trial 37851, nominal H 4.65) predicted
+RA 332.820870 and Dec −12.059870 degrees in r exposure 771853 with
+formal major-axis uncertainty 0.138 arcsec. The measured score was 0.43,
+peaking at 1.02 within three pixels. The expected score was 8.52.
+The R197 injection test passed 80/80 at the predicted brightness, 47/80
+half a magnitude fainter and 0/80 blanks. This is strong evidence against
+that constant-brightness interpretation. None of the 182 fits has
+independent support here.
+
+Run `python survey_api.py && python reflex_screen.py --all` to restore
+all 182 gravitational fits, check the archived competing tracks and
+repeat the image test. Omit `--all` for the 39 fits behind the trail
+and image checks. Aggregate search counts are archived. For a fresh
+search extend the R197 NSC acquisition to `python reflex_anu.py --limit 15`
+and rerun the search and plan, then use the following with the earlier
+adjacent NSC fields available.
+
+```sh
+python reflex_further.py
+python reflex_trails.py 11 12 13 14
+python reflex_pixels.py --start 11 --skip-near
+python reflex_inject.py 13 37851 771853
+python reflex_screen.py --freeze --all
+```

@@ -196,9 +196,9 @@ def training(stars):
     return forecast
 
 
-def earlier(stars, forecast):
-    events = group("latehistoryevents.csv.gz")
-    rows = list(load("latehistory.csv"))
+def earlier(stars, forecast, stem="latehistory", suffix="events", methods=1):
+    events = group(stem + suffix + ".csv.gz")
+    rows = list(load(stem + ".csv"))
     assert list(map(key, rows)) == list(map(key, forecast))
     assert set(events) <= set(map(key, rows))
     allowed = {
@@ -239,7 +239,7 @@ def earlier(stars, forecast):
         else:
             near(r["stat"], -1.0e6)
         assert 0 <= int(r["individual"]) <= int(r["ge"]) <= 32768
-        adj = min(1, (int(r["ge"]) + 1) * len(stars) / 32769)
+        adj = min(1, (int(r["ge"]) + 1) * len(stars) * methods / 32769)
         near(adj, r["adjusted"])
         ok = (
             adj <= 0.05

@@ -177,3 +177,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Recovering a missed artificial planet](LATECLEAN.md) compares filters on four strongly varying stars.
 
 [Sixteen apparent clocks from one white dwarf field](EMBERHARMONIC.md) compare oscillation predictions with a known planet.
+
+[Second small-star forecasts](SMALLSECOND.md) compare simulated transit recovery across 48 stars before and after filtering.

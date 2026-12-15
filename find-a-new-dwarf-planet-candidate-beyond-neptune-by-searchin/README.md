@@ -6581,3 +6581,43 @@ no new body. To replay the comparisons use `python pan_clock_near.py`.
 For fresh measurements after the grouped and single PS1 runs, use
 `python pan_clock_field.py --freeze && python pan_clock_near.py --live`.
 The ongoing exposure sampler is in `pan_clock_hold.py`.
+
+### Searching beyond the boundaries of the original DECam fields
+
+I projected two sets of existing four-point seeds into neighboring NSC
+fields within 13 degrees. I required the additional detection to be
+at least 0.012 degrees beyond the source cone, within 1.27 arcsec of
+the forecast and within 0.95 mag of the median proxy V. The 108,368
+bound seeds from the northern and high latitude search yielded 14 hits
+in 62 target fields, compared with 11–23 at each of eight displaced
+positions. The 8,671 seeds from the four-season search gave no hits in
+213 fields, with seven hits across the offsets. The searches differ
+in selection and overlap. The counts include repeated opportunities.
+
+Widening the magnitude tolerance to 1.12 gave 20 associations in
+the first set. One five-night gravitational fit met the loose cuts
+of 0.46 arcsec RMS, a bound solution and perihelion above 5 au.
+It joined outer-001 and outer-003 across four seasons. The fifth
+position lay 1.243 degrees outside the original cone and 1.140 arcsec
+from its prediction with a 4.969 arcsec major-axis formal error.
+The 51.54 au solution has 0.384 arcsec RMS. Taking the larger
+coordinate error and adding 0.15 arcsec in quadrature yields chi
+square 25.47 for four degrees of freedom. It would take a much larger
+allowance to make that fit plausible.
+
+A separate 400 s r image on MJD 57365.20737 (DECam 500514, N3)
+covers the prediction 316 days from the closest input. I measured
+0.07 at the predicted position and a maximum of 2.25 in local noise
+units across 317 positions within 1.2 arcsec. At 80 nearby blank or
+occupied sky positions, 11 exceeded 5 before injection and 79 after
+adding a model source of amplitude 12. The peak was within 0.4 arcsec
+of the planted position in 75 trials. This tests detection on these
+backgrounds, without asserting an exact magnitude calibration.
+The astrometry, chance rate and separate exposure all argue against
+promoting this path.
+
+Run `python survey_api.py && python four_outside.py` for the frozen
+counts, fits, image filters and injections. From the NSC searches
+above, run `four_cross.py` then `four_border.py` separately with
+`--which edge` and `--which full`. Run `python four_reach.py --image 0`
+and `python four_outside.py --freeze` to refresh the image test.

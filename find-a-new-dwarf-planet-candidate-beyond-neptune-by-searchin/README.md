@@ -7718,3 +7718,69 @@ python ztf_nightly.py --stop 125
 python ztf_outer.py --end 125
 python ztf_outer_report.py --freeze 125
 ```
+
+### Three seasons with six measured velocity components
+
+I used 30,609 groups of observations, including 24,209 from
+Subaru, in a search that permits different observatories.
+Each group gives a position and an approximate two-dimensional
+angular velocity. The first and last dates constrain distance
+and speed. The middle date constrains depth and radial motion.
+I tested 1,820,786,629 middle dates in overlapping fields.
+The solver kept 93,930 approximate orbits before looking at
+the six components of measured motion. Of these, 621 passed
+the velocity test and 554 passed the next position refinement.
+
+I fit the individual observations of all 554 with gravity and
+light time. I used assumed per-coordinate errors of 0.165
+arcsec at the best measured sites, 0.205 for Sloan and 0.28
+elsewhere. The chi-square probabilities help rank these
+selected fits. They depend on the error model and cannot
+establish a discovery. Of the 197 fits with p above 0.01,
+44 had an approximate absolute magnitude brighter than 5.5.
+This estimate uses available band-adjusted measurements
+and the distance at the fit epoch. It does not measure size.
+
+I searched the original MPC isolated observations and the
+December 15 additions for positions more than 0.45 day
+from every fitted date. For the original file, a daily
+geocentric path and a 150 arcsec window precede the precise
+topocentric prediction. I also tested further observations
+carrying the same labels, including those without brightness
+information. Labels can be reused. Dates outside MJD 49300–61420
+and very uncertain extrapolations can be missed. The test ran
+on the 366 bound fits with p above 0.0001. I retained predictions
+within 4 arcsec or five standard deviations in the orbital
+covariance ellipse after adding 0.30 arcsec per coordinate.
+
+The retained positions involved 15 fits. None was among the
+44 bright fits. Ten of those 44 conflict with later or earlier
+measurements under the same labels by more than eight standard
+deviations. For example, trial 2 connected H468700, RAS27 and
+RL00jtc from Subaru, DECam and Rubin over 2,911 days. The nine
+input observations fit to 0.274 arcsec RMS at 81.85 au with
+approximate H of 4.91. The four DECam observations the next
+night miss by 54–55 arcsec. The six other Rubin positions miss
+by 14–725 arcsec. These independent tests rule out the proposed
+link. The remaining unsupported paths are hypotheses only.
+
+The archived inputs and retained tests are in
+`measurements/parallax-mixed-*.csv`. Replay all fits and held
+observations below. Omitting `--all` selects 19 examples including
+all 15 with retained predictions.
+
+```sh
+python survey_api.py
+python parallax_replay.py --all
+```
+
+To rerun the search with the two ITF snapshots used in R186,
+the original `tracks.py` outputs, and the extended `hsc_all.py`
+inputs, use
+
+```sh
+python parallax_sites.py
+python parallax_sitefit.py
+python parallax_archive.py
+python parallax_replay.py --freeze --all
+```

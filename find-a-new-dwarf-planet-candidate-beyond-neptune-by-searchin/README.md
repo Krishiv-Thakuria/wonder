@@ -8754,3 +8754,53 @@ ZTF data, run `python decam_pal.py --last 221` followed by
 `decam_names.py --count 42` and the first seven calls of
 `decam_palnames.py` before `decam_palprior.py --freeze`. Live
 catalogs, availability and query order can change.
+
+### ZTF at 34–55 au across four observing seasons
+
+I repeated the four-season search in the nearer distance range using
+221 fields. The field cap of 7,500 included the three densest regions,
+with 7,289, 6,593 and 7,028 groups after filtering. I kept one group
+per season for already identified bright controls during seeding and
+restored the others in follow-up. I excluded Pluto within 1.5 arcsec.
+The geometry screen uses a common placeholder magnitude for all groups.
+The individual alert test uses the measured brightnesses.
+
+After filtering, 162,517 field entries led to 58,867,152 endpoint pairs
+and 41,865,115,955 intermediate-position tests. The search retained
+6,039 four-season fits. These are heavily correlated combinations of
+the same groups. Of these, 5,969 consist entirely of group IDs found
+in the 18 longer recoveries. Those recoveries correspond to 13 known
+bodies with 522 distinct groups. The largest discrepancy between a
+group position and the propagated catalog orbit was 0.922 arcsec.
+For example, 2004 XA192 has 22 nights in field 173 and a maximum
+catalog discrepancy of 0.371 arcsec.
+
+I returned to the individual detections behind the other 70 four-season
+fits. These use 250 groups with 746 alert memberships and 739 distinct
+alert IDs. In 14 groups the alert count differs from the object-table
+count. A direct query by ID returned the same memberships. I kept
+detections inside the reported time interval with 0.001 day tolerance
+and marked affected fits. Fourteen fits have a count discrepancy,
+seven use at least one single remaining position, and none counts
+the same alert twice.
+
+Trial 5964 in field 210 fits eight positions across 2,587 days with
+0.329 arcsec RMS. The g and r detections are consistent in brightness
+between seasons. All eight positions match the previously known
+2004 TY364 orbit within 0.975 arcsec, even though a measured short
+displacement points against the predicted direction. This is a reason
+to avoid rejecting candidates solely on the sign of a noisy motion.
+The other 69 fits have individual RMS of at least 0.536 arcsec.
+Each has a group whose measured displacement differs by at least
+1.419 arcsec from that predicted by the fit to the group positions.
+These discrepancies and incomplete inputs leave no secure discovery.
+
+Run `python survey_api.py && python ztf_innercheck.py --refit && python ztf_innerprior.py`
+to propagate the archived catalog states, refit the longer paths,
+repeat the individual alert tests and verify the extra identification.
+`measurements/ztf-inner` contains all preliminary fits, participating
+groups, individual follow-up alerts and per-field counts. The live
+discovery pass requires the ZTF nightly groups and prior identifications
+from the earlier search. Use `python ztf_years_inner.py --end 221 --cap 7500`,
+then run both verification scripts with `--freeze`. The public broker
+data and catalog states can change.

@@ -6791,3 +6791,45 @@ NSC downloads, run `four_mosaic.py`, `four_mixed.py`, then
 `python four_common.py --exp 601765`, `python four_collect.py --freeze`
 and `python four_photometry.py --freeze`. The Galactic plane fits in
 group 16 need separate checks.
+
+### Ten persistent sources behind two four-season fits
+
+Increasing the mixed-field cap to 15,850 gave two five-night
+solutions in group 5. Trial 2296 has r = 67.67 au and RMS 0.115
+arcsec. Trial 1556 has r = 60.07 au and RMS 0.198 arcsec. Both
+span 1,818 days with worst omitted-night errors of 0.356 and
+0.458 arcsec. Both would merit follow-up from the orbit alone.
+
+I checked for persistent sources in the
+[DECaPS DR2 object catalog](https://datalab.noirlab.edu/data/decaps).
+I required at least three detections spanning over 90 days and
+angular separation below 0.20 arcsec. **All ten positions** match.
+The stars have 6–33 detections spanning 730–983 days. All offsets
+are below 0.13 arcsec. These catalogs can include reductions of the
+same exposures. The repeated detections at fixed positions over
+multiple years are the important evidence.
+
+I translated each complete track by 1,024 random offsets uniform
+in area between 1 and 6 arcsec. Individual matches numbered 151
+and 163 out of 5,120 shifted positions for each track. No common
+offset matched more than three of five. This is a local comparison
+of crowding. The positions were selected from a source catalog so
+a random sky location is not an equivalent draw.
+
+The separate Pan-STARRS warp tests used 14 and 12 usable dates,
+respectively. Trial 2296 had a fixed score of 0.87, and 18 of
+160 valid offsets matched or exceeded its best perturbed orbit.
+Trial 1556 scored −2.42, with 130 of 135 valid offsets matching
+or exceeding its best perturbed orbit. I planted stars at each
+track's faintest V proxy using assumed band colors. Recovery above
+five was 19/24 and 0/16, respectively. The second image test
+has little sensitivity. The repeated stellar matches are sufficient
+to set both paths aside.
+
+Run `python survey_api.py && python four_crowding.py`. For a new
+search use `python four_mosaic.py --cap 15850 --stop 6` followed by
+`python four_mixed.py --cap 15850`. The two keys are
+`15850-005-2296` and `15850-005-1556`. Run `four_warps.py` for each
+key with limits 26 and 20, respectively, repeating with `--measure`.
+Run `four_crowding.py --freeze` with both keys to collect
+the corresponding DECaPS fields and repeat the analysis.

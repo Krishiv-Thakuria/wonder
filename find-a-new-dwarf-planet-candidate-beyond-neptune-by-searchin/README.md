@@ -6621,3 +6621,39 @@ counts, fits, image filters and injections. From the NSC searches
 above, run `four_cross.py` then `four_border.py` separately with
 `--which edge` and `--which full`. Run `python four_reach.py --image 0`
 and `python four_outside.py --freeze` to refresh the image test.
+
+### Independent images for two Pan-STARRS calendar fits
+
+The calendar screen combining single measurements with dated mean
+objects yielded apparent five-night orbits in fields 102 and 46 at
+132 and 272 au respectively. Both covered four seasons. The initial
+fits had 0.175 and 0.200 arcsec RMS. I retrieved every expected
+detection. Using the established 0.20 day date cut retained eight of
+eight and nine of ten, with 0.314 and 0.281 arcsec RMS when refitted.
+The fits predicted omitted seasons with worst errors of 1.98 and
+1.65 arcsec. Only one of two and two of four intranight motions
+were predicted better than by a stationary source.
+
+I propagated the individual fits to 2018 ZTF images on 19 different
+nights per path. I ranked nights on coverage, seeing, filter,
+depth and uncertainty before measuring any flux. Scores are in
+robust scatter units relative to 372 translated controls. Each
+control performs its own search over orbit perturbations.
+
+| PS1 field | Fixed | Best of nearby trajectories | Alternating dates | Controls beating alternating |
+| --- | ---: | ---: | ---: | ---: |
+| 102 | 1.63 | 0.12 | 0.67 | 98 |
+| 46 | 0.92 | 0.68 | 1.49 | 48 |
+
+The median V proxies were 20.15 and 20.35. Adding individual
+Moffat sources along translated trajectories at r = 20.5 yielded
+36 of 36 stacks above five in each field. None cleared five before
+injection. At r = 21.5 the counts were 26 and 28. These estimates
+assume g minus r = 0.78, Gaussian seeing filters and a fixed path
+for the injected object. Neither orbit receives independent support.
+
+Use `python survey_api.py && python pan_calendar_test.py` for a
+replay including the ephemerides and measured stack statistics.
+Following the PS1 calendar run and individual detection checks,
+`python pan_calendar_images.py 1021 463` and
+`python ztf_add.py 1021 463 --pixels` regenerate the image tests.

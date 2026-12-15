@@ -28,3 +28,5 @@ Use a clean challenge folder for each experiment. The first command checks the s
     python backward.py --first --fetch
     python fineback.py
     python -c 'from twosky import select; select(True)'
+
+[Outlier flags and the test rules for the 256 new systems](FLAGGED.md)

@@ -1,0 +1,16 @@
+epic,campaign,bytes,sha256,clean,only_outlier,url
+211319617,5,400320,8e4f99f7aedfda21afc43c50ba0cd517ef4bc38ac5a31dca0cf9bb8a23c2dfbe,3191,44,https://archive.stsci.edu/hlsps/everest/v2/c05/211300000/19617/hlsp_everest_k2_llc_211319617-c05_kepler_v2.0_lc.fits
+211355342,5,397440,b33d05e40e703aecfa06590f8c60301b1f14767883a9e71584f3ac0910baf0db,3284,27,https://archive.stsci.edu/hlsps/everest/v2/c05/211300000/55342/hlsp_everest_k2_llc_211355342-c05_kepler_v2.0_lc.fits
+211359660,5,400320,7b6db355bac8208e8814581e4877c68a01446a31e14ec43b76ba8077cef15a6f,3197,65,https://archive.stsci.edu/hlsps/everest/v2/c05/211300000/59660/hlsp_everest_k2_llc_211359660-c05_kepler_v2.0_lc.fits
+211391664,5,400320,d28c268bd85c9b2885ff6de63e8ad18415b52b239ac6281da7956e95c2f16aac,3197,44,https://archive.stsci.edu/hlsps/everest/v2/c05/211300000/91664/hlsp_everest_k2_llc_211391664-c05_kepler_v2.0_lc.fits
+211399359,5,400320,3e57e0c1234e9dfd1844bea4dde27d7a302330864ed848337dfd78276f35bf5d,2903,328,https://archive.stsci.edu/hlsps/everest/v2/c05/211300000/99359/hlsp_everest_k2_llc_211399359-c05_kepler_v2.0_lc.fits
+211401787,5,397440,e71d14a0cf97b1049b73d928b5b54ceb191a9bfc5e013bf0de508cc3fa7cf64f,3056,2,https://archive.stsci.edu/hlsps/everest/v2/c05/211400000/01787/hlsp_everest_k2_llc_211401787-c05_kepler_v2.0_lc.fits
+211418729,5,400320,483d7e8f58cc499c0527123ec4446fb43ab2d2ab578c7152dbc08cb0fbc8abe6,3083,190,https://archive.stsci.edu/hlsps/everest/v2/c05/211400000/18729/hlsp_everest_k2_llc_211418729-c05_kepler_v2.0_lc.fits
+211442297,5,397440,c9df79fdeef8bea91d501451c49c904f584397acc2a4fe9d47d15a72ffa90eb1,3198,90,https://archive.stsci.edu/hlsps/everest/v2/c05/211400000/42297/hlsp_everest_k2_llc_211442297-c05_kepler_v2.0_lc.fits
+211490999,5,397440,5e6fe38aa8ecc8b0b41965f6018d838d0603a05e0a3297d331907c5da5a6cd23,3226,19,https://archive.stsci.edu/hlsps/everest/v2/c05/211400000/90999/hlsp_everest_k2_llc_211490999-c05_kepler_v2.0_lc.fits
+211491383,5,400320,fa601d5e25545fc064831503d05c0e84bc320ca32d40b5ecdbda1f6674942058,3249,6,https://archive.stsci.edu/hlsps/everest/v2/c05/211400000/91383/hlsp_everest_k2_llc_211491383-c05_kepler_v2.0_lc.fits
+211509553,5,400320,ea85f3b29a39d9c579a12352fd69651c73d63bd372183bb7cbde1768faa83ad2,3141,117,https://archive.stsci.edu/hlsps/everest/v2/c05/211500000/09553/hlsp_everest_k2_llc_211509553-c05_kepler_v2.0_lc.fits
+211525389,5,397440,4d0ffc0b78278defbdb09a5731d6018d4f9ce2b2708d6f246e8f587358528984,3205,70,https://archive.stsci.edu/hlsps/everest/v2/c05/211500000/25389/hlsp_everest_k2_llc_211525389-c05_kepler_v2.0_lc.fits
+211539054,5,400320,01f9abc2caa5d44b6a5fc905ba69990a791efb6c1d1617dfe53e926842db1c87,3122,10,https://archive.stsci.edu/hlsps/everest/v2/c05/211500000/39054/hlsp_everest_k2_llc_211539054-c05_kepler_v2.0_lc.fits
+211579112,5,397440,44e858bd3f7f0ffb309ef4e7c8431370f4621e38fe3338ebcc8eb3ae82a7daee,3346,13,https://archive.stsci.edu/hlsps/everest/v2/c05/211500000/79112/hlsp_everest_k2_llc_211579112-c05_kepler_v2.0_lc.fits
+211594205,5,397440,c6fcb66f382fd269ab003ac25ae4b71a00d124d34347294fea6e2e7bce2ea7c9,3046,17,https://archive.stsci.edu/hlsps/everest/v2/c05/211500000/94205/hlsp_everest_k2_llc_211594205-c05_kepler_v2.0_lc.fits

@@ -5437,3 +5437,44 @@ For nine possible matches I refit only the 2025 observations first. I then added
 These are tentative associations for designated bodies. In total, 69 measurements on 46 object-nights join 241 earlier positions. The separate late window contains 24 measurements. The 306 arcsecond miss for 2025 OR737 falls within the large uncertainty of its short prior arc. Adding just one 2026 night still leaves an error up to 43.7 arcseconds. The weaker late predictions for 2025 NT190 and NW191 warrant caution. Even at assumed albedo 0.04, approximate photometric sizes for the nine nominal orbits range from 232 to 369 km.
 
 Run `python rubin_band.py` for the saved summary and `python survey_api.py && python rubin_band.py --refit` to repeat the gravitational predictions and omissions. To regenerate from alerts run `python rubin_stream.py --start 52 --stop 82`, `python rubin_oplinks.py --start 52`, and `python rubin_opfit.py`. Prior observations and state vectors are frozen in the op files. Live catalog updates can change them. Use `python rubin_opjoin.py 64 0 '2025 OR737' --live` for an example, then `python rubin_band.py --freeze` once all fields are ready.
+
+## R138. Testing both predictions in independent ZTF images
+
+I queried the [IRSA ZTF image archive](https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html) over MJD 58390–58555 and selected public science images in g and r. I used the exposure footprint and the predicted I41 position at mid-exposure, required a 70 arcsecond edge margin and kept one image per night. The two PS1 paths had 35 and 24 available nights after quality cuts. The Sedna control had 30. I chose 18 per target by limiting magnitude with penalties for poor seeing, blue filter and positional uncertainty. Neither the cutout flux nor the measured detection significance entered selection.
+
+I evaluated a seeing-dependent matched filter after local sky subtraction on 54 cutouts. I clipped individual scores to ±4.5 before weighting by expected sensitivity. For each PS1 path I varied all six components of the initial state using the linearized orbital covariance, with two different scales to allow for the poor fits. I rejected perturbations leaving the inner 17 arcseconds. I repeated the same optimization on 372 displaced sky positions. In a separate test, I selected the best trial on alternating nights, measured the remaining nights, and averaged the results after swapping the samples. The comparison below uses the median and median absolute deviation of the corresponding controls. Search trials are correlated.
+
+| Path | Positive nights | Orbit trials | Fixed score | Controls as high | Best score after search calibration | Alternating-night score | Controls as high on alternating nights |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sedna | 17 | 1 | 14.12 | 0 | 14.12 | 14.33 | 0 |
+| PS1 89 case 0 | 9 | 1,777 | −0.05 | 195 | 1.19 | 1.51 | 37 |
+| PS1 89 case 6 | 10 | 1,801 | 0.89 | 55 | 0.58 | 0.90 | 89 |
+
+For a pixel-level check I injected Moffat profiles with the recorded seeing and photometric zero point at 36 random displaced positions, repeating the local background measurement on each image. I assumed g minus r of 0.78 and required a combined score above five on the supplied track. Across the two candidate fields, all 72 artificial paths at r = 20.5 and 71 of 72 at r = 21.5 passed. At r = 22 the count fell to 40. None of 72 zero-flux controls passed. The offsets CSV also includes a simpler linear-response estimate without seeing wings, which gives more optimistic results. The model omits additional source shot noise and is conditional on the trial path.
+
+The brighter interpretations of the PS1 fits are difficult to reconcile with both the individual PS1 observations and the ZTF non-recoveries. This test cannot exclude an object outside the sampled orbits or substantially fainter than inferred. No candidate is claimed.
+
+Run `python ztf_verify.py` to recalculate the scores and count the artificial source recoveries from the saved measurements. The plan tables include the individual public product IDs and coordinates. For a full pixel rerun use these commands.
+
+```sh
+python survey_api.py
+python ztf_target.py 6 0 5 --limit 18
+python ztf_pixels.py 6 0 5 --pixels --freeze
+python ztf_add.py 6 0 5 --pixels
+python ztf_verify.py
+```
+
+### R139 · Finding slow motion in ESO VST-ATLAS source lists
+
+I selected four fields using the approximate sky position of Gonggong. Once the files were chosen, the search used every eligible source in those files without passing a target position or orbit into the linker. The [ESO archive](https://archive.eso.org/) contains 31,231 VST-ATLAS source lists in this inventory. I used the 25,399 short griz lists for planning. Positions come from the source table in radians. I used the exposure midpoint, Paranal station X11, aperture 3 and the [VST-ATLAS release notes](https://www.eso.org/rm/api/v1/public/releaseDescriptions/240). Older tables without PHOTZP use the nightly APASS estimate where available. The approximate color corrections are only for filtering.
+
+The 75,351 measurements yielded 2,443 isolated, higher quality detections. Across 1,377,032 endpoint trials there were 343 triples and one distinct four-date solution. The gravitational fit spans 93.69 days with 0.023 arcsec RMS and distance 86.74 au. Independent catalog predictions for Gonggong land 0.137 to 0.210 arcsec from the four positions. A separate Orcus prediction misses by 0.059 arcsec. The three-date fits initialized at the joint solution can miss by up to 5.18 arcsec when extrapolating. These targeted controls test recovery, with no estimate of sky completeness or evidence of a new object.
+
+Replay the saved detections, recompute catalog positions and repeat the fits with `python survey_api.py && python vst_report.py`. To repeat the full search from the archive, use the commands below. Source lists are identified by ESO product ID and SHA256 in the measurement tables. Verify these names if the live inventory changes.
+
+```sh
+python survey_api.py
+python vst_measure.py --live --freeze
+python vst_blind.py 0 --force
+python vst_report.py --freeze
+```

@@ -38,7 +38,9 @@ extern "C" int triplets(const Point *p,int n,const char *dest,int64_t *counts){
         for(int r=l+2;r<(int)epochs.size();r++){
             auto &c=epochs[r];
             double dt=c.site.t-a.site.t;
-#ifdef OPPOSITION_PASS
+#ifdef VST_WINDOW
+            if(dt<1.1||dt>160)continue;
+#elif defined(OPPOSITION_PASS)
             if(dt<84||dt>160)continue;
 #else
             if(dt<1.1||dt>65)continue;

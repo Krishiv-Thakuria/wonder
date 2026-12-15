@@ -8804,3 +8804,59 @@ discovery pass requires the ZTF nightly groups and prior identifications
 from the earlier search. Use `python ztf_years_inner.py --end 221 --cap 7500`,
 then run both verification scripts with `--freeze`. The public broker
 data and catalog states can change.
+
+### Search for moving sources merged into a single multicolor entry
+
+I ranked DECam fields by the number and distribution of nights with
+closely spaced exposures in different filters. A distant object can
+move little enough that the [NSC DR2 grouping procedure](https://doi.org/10.3847/1538-3881/abd6e1)
+puts the measurements into one catalog object. For the first two
+regions I queried these groups directly through
+[SkyMapper TAP](https://skymapper.anu.edu.au/how-to-access/).
+The groups have two to nine detections over 44 seconds to 1.85 hours,
+with usable magnitudes in at least two bands. Reconstruct exposure
+identities by requiring a unique set compatible with the recorded
+mean start, time span, pointing and filters. Use the mean of exposure
+midpoints for the group position.
+
+| Region near RA and Dec in degrees | Returned | Timed | Broad selection | Stricter selection | Three-season fits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 35.87, −5.13 | 3,035 | 2,918 | 1,661 | 605 | 4,811 |
+| 149.68, +1.57 | 1,807 | 1,405 | 1,182 | 738 | 7,321 |
+
+The three-season search uses the stricter shape and color cuts, no
+velocity penalty and a screening limit of H 5.15 using approximate
+band offsets. I narrowed this search after the broader pilot exceeded
+the profile limit. The 12,132 retained orbits yield 10,233,959 in-field
+projections. None matches an additional group on another night within
+1.65 arcsec and 1.1 mag. Eight shifted comparisons give 0, 2, 6, 0, 2,
+1, 0 and 2 matches. The fourth-visit test covers all timed groups in
+these fields, including ones that failed the seed cuts.
+
+I separately searched the broader selection for one group in each of
+four observing seasons. All 15 preliminary fits came from the first
+field. None predicts another timed group within 1.65 arcsec. I used
+the [NOIRLab Astro Data Lab](https://datalab.noirlab.edu/data/nsc)
+to retrieve all 117 distinct underlying measurements. I refit each
+path with a gravitational integrator, then predicted each night's
+individual positions after omitting that whole night. All 15 have
+nominal chi-square probabilities under 0.00062 and at least one
+omission error above 1.65 arcsec. The estimated errors are approximate.
+
+| Trial | Distance in au | Screening H | Group RMS | Individual RMS | Worst error with a night omitted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 9 | 71.32 | 4.17 | 0.160″ | 1.283″ | 11.986″ |
+| 14 | 78.46 | 4.20 | 0.295″ | 0.823″ | 11.922″ |
+
+Both apparent bright solutions disagree with their constituent
+measurements. The distances and magnitudes in the table describe rejected
+hypotheses. There is no supported new detection here.
+
+Run `python survey_api.py && python decam_colorreplay.py` to reconstruct
+the exposure sets, repeat both searches, propagate the trial orbits
+and check the measurements. Use `--fits-only` for the shorter replay.
+The inputs are in `measurements/chromatic`. To repeat the live queries
+with the full DECam exposure inventory, use `python decam_async.py 0 12`,
+then `python decam_chromatic.py && python decam_colorfour.py` and
+`python decam_colorid.py 0 --measure && python decam_colortest.py 0`.
+The exposure inventory and service responses can change.

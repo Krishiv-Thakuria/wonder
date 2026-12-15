@@ -7273,3 +7273,93 @@ python decaps_search.py 7 --cap 14700 --groups
 python decaps_search.py 11 --cap 16800 --groups
 python decaps_report.py --freeze
 ```
+
+### Recheck against the December 15 MPC files
+
+The 18:32 UTC ITF has 8,797,174 usable positions. Relative to
+the initial file, 4,984 entered and 17,280 left. The 13:01 UTC
+Distant file contains eight additional names relative to the
+previous snapshot. The original file's 24 RL00URK detections
+coincide in time and position with X05 entries for 2026 DB87.
+Counting anonymous and designated observations separately here
+would double count them.
+
+I queried public ALeRCE Rubin alerts in five cones of radius
+0.152 degrees. The 16 Subaru observations of 2026 DA87 predict
+ten positive detections in two nights to within 0.456 arcsec.
+The joint 26 positions span 59.92 days at 0.187 arcsec RMS.
+For 2026 DB87, 301 matches include the 24 repeats. The other
+277 over five nights bring the fit to 313 positions at 0.127
+arcsec RMS. The distance is only about 17.5 au. None of the 311
+alert IDs occur in the Cerati table used above. The three empty
+queries provide no exclusion. All additions here are proposals
+relative to the MPC observations retrieved at the time.
+
+Two false leads illustrate why the daily list needs checking.
+At the four A11L2ve times, JPL Horizons for Oberon (704) from
+R17 agrees to 0.143 arcsec or better. RL025KY appears slow for
+parts of its week. Fitting all 36 observations from three starting
+distances instead yields r = 3.31 au with 0.152 arcsec RMS.
+
+Replay the matches, overlap checks, fits and night omissions with
+the included measurements and the Cerati source tables above.
+
+```sh
+python survey_api.py
+python daily_report.py
+python daily_moon.py
+```
+
+To repeat the live comparison, retain the original parsed file
+and previous Distant snapshot from daily_change. The public inputs
+are rolling files. SHA256 prefixes for the original and third ITF
+are c1f6125647b4 and f773f0eaa9ad. The second and third Distant
+files start with ade5996bb778 and b32599fd93d5. The comparison
+needs the same releases to reproduce these designations.
+
+```sh
+python daily_next.py
+python daily_resolve.py
+python daily_designations.py --fetch
+python daily_alerts.py
+python daily_report.py --freeze
+python daily_moon.py --freeze
+```
+
+### Five independent nights in the eleven-field test
+
+For each shifted sample I translated the fifth position back to
+the test orbit before fitting. I discarded reused frames and days
+and merged repeated sets of positions. A shifted tuple preserves
+the identity of the displaced point. I kept bound solutions with
+q above 5 au and RMS below 0.4 arcsec, then refit five times,
+leaving out each night in turn.
+
+The unshifted sample produces 100 such fits from 232 distinct
+sets, of which six predict every night within an arcsecond.
+The eight displaced samples give 6, 6, 6, 10, 5, 5, 9 and 5.
+Two on-target sets also have RMS below 0.18 arcsec, compared with
+0 to 3 per control. The best displaced RMS of 0.053 arcsec beats
+the best real-position RMS of 0.069. These tests use a common
+seed pool. They estimate contamination and do not assign
+independent probabilities to individual orbits.
+
+I also checked all 36 positions in the original seven solutions
+against Pan-STARRS DR2. One position in trial 25677 coincides
+with a source repeated on at least three nights over 300 days.
+Both g measurements are within 0.34 arcsec and 0.20 mag.
+Only 114 of 4,096 translated trials for this orbit had any such
+persistent source. This flags possible contamination. Lack of a
+repeat for the others does not demonstrate motion.
+
+```sh
+python survey_api.py
+python decaps_control.py
+python decaps_foreground.py
+```
+
+The first replay checks membership and recomputes all subarcsecond
+fits and omissions. Use --all for other fits. To rebuild after
+the 11-field search, run decaps_null.py --build, then
+decaps_control.py --freeze. The independent catalog check uses
+decaps_visits.py and decaps_foreground.py --freeze.

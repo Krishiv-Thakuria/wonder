@@ -5815,3 +5815,28 @@ These are empirical sensitivity checks conditional on assumed color,
 profile and position. The trials share sky structure. The counts do not
 give a formal false alarm probability. None of the four proposed orbits
 has support from these images at the expected brightness.
+
+### R152. Three more observing nights in 2018 for 2025 NR189
+
+Run `python survey_api.py && python rubin_prior.py --name '2025 NR189' && python rubin_seasons.py`.
+The measurement files include 234 candidate rows returned in 13 local
+NOIRLab Source Catalog searches, the four matches, a six-component
+state and its formal covariance for the 53-position fit.
+
+I began with 49 Rubin positions from the two-season search. Four earlier
+DECam detections span 124 days in 2018 and lie 5.09–6.12 arcsec from
+the Rubin predictions, each within the formal error ellipse. One of
+the four also appears in [Cerati's archive table](https://arxiv.org/abs/2611.38833).
+Combining that publication's four earlier positions with just the 37
+MPC discovery positions predicts the three other DECam detections at
+0.087, 0.091 and 0.230 arcsec. The first is 109.68 days earlier than
+the earliest record in those inputs.
+
+Using the published position for the shared exposure and counting each
+of the remaining exposures once gives 56 positions over 3,101.68 days
+in six calendar years. The gravitational fit has 0.103 arcsec RMS.
+Omitting each calendar year in turn and refitting gives a largest
+prediction error of 0.310 arcsec. The largest error for the omitted
+2018 group is 0.219 arcsec. This supports identification with an
+existing object. The comparison concerns specific frozen records and
+does not establish priority for the observations.

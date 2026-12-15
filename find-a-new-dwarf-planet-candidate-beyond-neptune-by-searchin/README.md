@@ -5695,3 +5695,43 @@ give 0.129 arcsec RMS. Each omitted year is predicted within 0.466
 arcsec. The supplementary data include all 128 rows, the two proposed
 matches and the updated Cartesian solution with covariance. One of
 19 planned NSC queries failed and contributes no evidence.
+
+### R149. Three-night search using resolved motion and a fourth-night test
+
+Run `python survey_api.py && python rubin_conflicts.py && python rubin_dh64.py`.
+The replay refits the four overlapping bright alternatives and the
+control orbit from frozen positions. It also reads the earlier
+[Cerati 2026 Rubin alert table](https://arxiv.org/abs/2611.38833).
+The counts and input motions are in `measurements/cosmos-trail-*.csv`.
+
+Starting from 26 measured overnight trails in COSMOS, I combined each
+with pairs of other nights. In a tangent frame the projected displacement
+has a term proportional to depth and another proportional to radial
+speed. Solving for those terms screens 302,716,962 combinations before
+integration. There are 2,806 overlapping accepted sets after gravitational
+fitting and recovery of other detections near each path, most with only
+three nights. For search details see `rubin_kernel.py` and the R146
+extraction. Add cone 1 from 61089 to 61141 to the earlier sample,
+giving 475,727 rows, of which 261,981 survived screening. Use the trail
+numbers in the counts file with `python rubin_kernel.py --tag optimized1`.
+The next stage in `rubin_forecast.py` searches a wider set including
+December, 567,056 rows from 1,950 visits. The archive queries and case
+numbers can change. The published replay uses the exact measurements.
+
+Two of the extra nights appear convincing only with a subset of visits.
+For the 57.8 au fit, two measurements belong to a sequence of nine at
+41.44 arcsec/h against 2.66 predicted. Two approximately 92 au solutions
+share a twelve-visit sequence at 27.46 against 1.52 predicted. One
+solution becomes unbound on refitting. The 61 au path uses a position
+that repeats within 0.4 arcsec in all 25 observations over 33 days.
+None provides evidence for a distant body at the fitted brightness.
+
+The 123-visit control covers 17 nights and matches **2026 DH64**.
+Its fit predicts all 283 MPC positions within 0.435 arcsec, including
+40 observations shared with our sample. Of the 83 other detections,
+14 match the earlier Cerati list in both ID and time. An orbit using
+the MPC positions and those 14 predicts the other 69 on twelve nights
+with 0.128 arcsec RMS and a 0.482 arcsec maximum. These comparisons
+are against specific snapshots. They do not establish priority. The
+366 unique measurements give a 114.83-day arc with 0.147 arcsec RMS.
+The body was at about 28 au and is far too faint to meet the size goal.

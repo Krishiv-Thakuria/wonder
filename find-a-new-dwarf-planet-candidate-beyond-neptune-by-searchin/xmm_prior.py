@@ -50,7 +50,11 @@ def trial(key):
     return repeat(z,g,d)
 
 def repeat(z,g,d):
-    best=z[(z.mag>20.)|(z.mag<=0)|z.mag.isna()]
+    # Keep the whole named group or none of it. A row with a missing
+    # magnitude must not rescue an otherwise bright tracklet. This still
+    # operates on the ellipse subset. See rubin_intact for full retrieval.
+    bright=(z.mag>0.)&(z.mag<=20.)
+    best=z[~bright.groupby(z.name).transform('any').fillna(True)]
     n=0
     kept=0
     for label,b in best.groupby('name'):

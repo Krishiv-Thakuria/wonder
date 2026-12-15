@@ -63,3 +63,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Historical tests of faint neighbors in Pan-STARRS data](PS1.md) · [Prior detections in the TESS pipeline](TRIGGERS.md)
 
 [Unrestricted comparison with shared shifts across 84 fields](SURVEY84.md) · [K2 and TESS experiment](TWO.md)
+
+[Locked K2 predictions before opening the TESS files](K2LOCK.md)

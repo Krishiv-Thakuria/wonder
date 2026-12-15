@@ -5562,3 +5562,25 @@ python ztf_later.py --live
 python ztf_add.py 46 70 22 892 701 --pixels
 python ztf_more_report.py
 ```
+
+### R144 · COSMOS motion across five nights for 2026 EW138 and a separate faint trail
+
+I searched 90,631 unique positive unassigned Rubin detections from seven nights around COSMOS via the public ALeRCE TAP service. After masking repeated sky positions, 17,482 remained. Motion hypotheses from pairs at least six minutes apart yielded 35 trails. Of 25 with plausible projected speeds and significant motion, four had little flux in the template compared with the alert. I searched small cones again below the original 1,250 nJy cut.
+
+Two trails appear to belong to 2026 EW138. The published 13-point arc misses the first selected December 6 UTC detection by 17.13 arcsec. Adding that one observation predicts 69 detections on four other nights within 0.342 arcsec, including November 13 and December 14 UTC. A total of 86 alerts plus the 13 earlier measurements span 283.20 days at 0.136 arcsec RMS. Omitting each recovered night gives a worst error of 0.414 arcsec. A matching alert is selected within 1 arcsec of this prediction. This is a proposed recovery of a known object.
+
+A separate motion connects 31 distinct visits on December 6, 8 and 9 UTC. The original two nights permit a very wide range. The third night's two points approach the allowed family within 0.17 arcsec. The three-night distance profile is roughly 32–40 au for a change of nine in chi-square using 0.12 arcsec per coordinate. A bound example with zero line-of-sight velocity at 35.64 au gives 0.124 arcsec RMS under full gravitational propagation. At this distance estimated H is 8.45. Even at 40 au and 4 percent albedo the diameter estimate is only about 172 km. The profile depends on assumed astrometric errors and near-simultaneous visits can share biases. The three-night arc is inadequate for a discovery claim. A fourth trail has no secure additional night.
+
+Use `python survey_api.py && python rubin_dec_report.py && python rubin_ew.py && python rubin_december.py` to replay the measurements. The acquisition below selects only the nine November and December cones. The live ITF comparison uses a finite orbit grid over a restricted time and sky region. It cannot establish an object's novelty.
+
+```sh
+python fetch.py
+python rubin_return.py --recent
+python rubin_overnight.py
+python rubin_focus.py
+python rubin_followdec.py 5
+python rubin_followdec.py 3
+python rubin_ew.py --freeze
+python rubin_december.py --freeze --itf
+python rubin_dec_report.py --freeze
+```

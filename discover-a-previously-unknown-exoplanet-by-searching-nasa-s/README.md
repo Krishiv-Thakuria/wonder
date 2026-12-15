@@ -189,3 +189,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Short Kepler orbits](SUNRISE.md) combines high harmonics to recover eleven known planets without using their orbital periods.
 
 [Short-period forecasts](SUNLOCK.md) compare masks in 123 Kepler fields, including large timing changes on Kepler-88.
+
+[Kepler comparison results](SUNRESULT.md) show why two apparent repeats weaken when known transit timings are allowed to change.

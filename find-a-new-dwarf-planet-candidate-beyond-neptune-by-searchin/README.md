@@ -7048,3 +7048,41 @@ and 15850-031-8056 and `--limit 18`, repeating with `--measure`.
 Run `four_mixed.py --cap 15850 --key 018-2302 --image 2` and
 `four_common.py --cap 15850 --group 31 --exp 379331`. Repeat the
 two replays with `--freeze`.
+
+### Two 2018 nights consistent with 2025 ON343
+
+Seven NSC queries yield 244 measurements around predictions
+based on 21 catalog positions and 11 Rubin detections in 2026.
+Six of the latter also appear in Cerati's alert table. I found
+no archival positions for ON343 in that comparison.
+
+The 32-point fit predicts g exposure 768302 to 0.791 arcsec
+and r exposure 769165 to 0.972 arcsec. They are 2.15 days apart.
+Adding the former predicts the latter to 0.340 arcsec. Reversing
+the test gives 0.085 arcsec. The 34-position fit has a 2,993-day
+arc and RMS 0.173 arcsec, with a barycentric distance of 40.76 au.
+
+Of 113 measurements with acceptable flags and estimated colors,
+only this pair inside 39 arcsec of the predictions has offsets
+agreeing within 0.4 arcsec across different dates. Translating
+the search along a grid of 440 offsets yields two controls with
+two nights inside 2 arcsec. Neither pair agrees within 0.4 arcsec.
+The test reuses nearby sources and follows selection of the
+object. It cannot measure the false discovery rate of the full survey.
+
+Adding the 2018 positions to the catalog and six shared alerts
+improves the worst prediction of the other five Rubin detections
+from 0.977 to 0.279 arcsec. These are retrospective tests. When
+all of 2026 is omitted the maximum error is 7.00 arcsec, with a
+formal major-axis uncertainty of 4.39 arcsec. This is a tentative
+association with a known body and merits another archival season.
+
+```sh
+python survey_api.py
+python rubin_five_years.py --name '2025 ON343'
+python rubin_on343.py
+```
+
+Use the same earlier-season workflow as for NL192 to refresh the
+observations. Individual measurement IDs, year-by-year tests and
+the orbit covariance are included in the ON343 tables.

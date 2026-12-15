@@ -7363,3 +7363,41 @@ fits and omissions. Use --all for other fits. To rebuild after
 the 11-field search, run decaps_null.py --build, then
 decaps_control.py --freeze. The independent catalog check uses
 decaps_visits.py and decaps_foreground.py --freeze.
+
+### Two one-season Subaru links in the new COSMOS records
+
+I searched the difference between the first and third isolated
+observation files in a box within 1.3 degrees of RA 150 and
+declination 2 on each axis. The 201 Subaru positions form 30
+anonymous groups. The search uses times, positions and approximate
+colors, with no ordering information from the names. Three-night
+solutions give seeds for a wider search. I refit all observations
+in a proposed set without the radial-velocity prior and repeat the
+fit with each date absent.
+
+| First label alphabetically | Nights | Positions | Days | Distance in au | RMS in arcsec | Worst withheld night error in arcsec |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| H501077 | 5 | 48 | 36.08 | 43.69 | 0.209 | 0.683 |
+| H501198 | 12 | 92 | 94.76 | 50.54 | 0.191 | 0.649 |
+
+Starting from 45 au and fitting only the first 35 and 68 positions
+predicts the last 13 and 24 within 0.529 and 0.503 arcsec,
+respectively. These retrospective checks use selected associations.
+Both objects appear small. Approximate V absolute magnitudes of
+9.96 and 8.82 imply diameters of 68 and 114 km at albedo 0.04.
+The estimates use the earlier color offsets without a phase correction.
+
+The prior screen found no earlier ITF positions within the 15 arcsec
+coarse search along the nominal paths. The nearest approximate
+Distant ephemerides at the sample middle observations were 526 and
+1,217 arcsec away. These screens do not rule out prior discoveries
+or establish novelty. The fits cover only one season apiece.
+
+```sh
+python survey_api.py
+python daily_hsc_find.py
+```
+
+With both snapshots as described above, use
+`python daily_hsc_find.py --freeze` to reselect the field and
+`python daily_hsc_prior.py` to repeat the catalog and ITF checks.

@@ -113,3 +113,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [APF results and alias checks](LEGRESULT.md) include the timing predictions for HD 156668.
 
 [Locked binary predictions](CBLOCK.md) compare two approaches using each predicted start and end time.
+
+[HD 156668 transit follow-up](LEGPHOTO.md) checks the velocity predictions against five TESS sectors.

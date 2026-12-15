@@ -7,6 +7,9 @@ import hashlib, re, sys, time, requests
 import numpy as np
 
 stamps = """2009131105131 2009166043257 2009259160929 2009350155506 2010078095331 2010174085026 2010265121752 2010355172524 2011073133259 2011177032512 2011271113734 2012004120508 2012088054726 2012179063303 2012277125453 2013011073258 2013098041711 2013131215648""".split()
+# Some targets have a shorter Q4 product. It is reserved in either case.
+quarter = {s: i for i, s in enumerate(stamps)}
+quarter["2010009091648"] = 4
 folder = Path("quarters")
 
 
@@ -50,13 +53,15 @@ def get(sess, url):
                 raise
 
 
-def run(mode):
+def run(mode, controls=False):
     assert mode in ("train", "test")
     folder.mkdir(exist_ok=True)
     rows = []
     failures = []
     with requests.Session() as sess:
         for host in read("beatstars.csv"):
+            if controls and not host["hidden"]:
+                continue
             kic = host["kic"]
             base = archive(kic)
             listing = folder / f"{kic}.txt"
@@ -67,10 +72,11 @@ def run(mode):
                         re.findall(r"kplr" + kic.zfill(9) + r"-(\d{13})_llc.fits", html)
                     )
                 )
-                assert found and set(found) <= set(stamps), (kic, found)
+                assert found and set(found) <= set(quarter), (kic, found)
+                assert len({quarter[s] for s in found}) == len(found)
                 listing.write_text("\n".join(found) + "\n")
             for stamp in listing.read_text().split():
-                q = stamps.index(stamp)
+                q = quarter[stamp]
                 if leg(q) != mode:
                     continue
                 file = path(kic, q)
@@ -100,8 +106,8 @@ def run(mode):
                     failures.append((kic, q))
     if failures:
         raise RuntimeError(failures)
-    write("beatfiles_" + mode + ".csv", rows)
+    write(("beatctrl_" if controls else "beatfiles_") + mode + ".csv", rows)
 
 
 if __name__ == "__main__":
-    run(sys.argv[1])
+    run(sys.argv[1], "--controls" in sys.argv)

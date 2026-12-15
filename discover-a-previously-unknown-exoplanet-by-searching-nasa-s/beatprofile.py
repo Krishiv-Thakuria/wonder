@@ -41,7 +41,7 @@ def contrast(t, y, u, d):
     return ok, l[:, 1:] + w[:, None] * (r[:, 1:] - l[:, 1:]) - m[:, 1:]
 
 
-def profiles(kic, part):
+def profiles(kic, part, noise_ppm=0.0, realization=0):
     cycle, phase, masks = known(kic)
     out = np.zeros((len(durations), len(centers), 3), dtype="f4")
     for q in range(18):
@@ -60,6 +60,9 @@ def profiles(kic, part):
         if len(t) < 120:
             continue
         y = (y / np.median(y, axis=0) - 1) * 1e6
+        if noise_ppm:
+            rng = np.random.default_rng([31903, int(kic), q, realization])
+            y += rng.normal(0, noise_ppm, (len(t), 1))
         idx = np.arange(*centers.searchsorted([t[0], t[-1]]))
         for a, d in enumerate(durations):
             ok, val = contrast(t, y, centers[idx], d)

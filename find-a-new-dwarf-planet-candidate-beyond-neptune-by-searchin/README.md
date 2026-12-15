@@ -8123,3 +8123,67 @@ python decam_names.py --count 0
 python -c "from decam_prior import jpl,time; jpl(82562,'2002 CH146'); time.sleep(43); jpl(82474,'2002 CH146')"
 python decam_replay.py --freeze --bodies 41920 41929 46288 81444 82474 82562 --all
 ```
+
+## A two-night track near the Galactic center (R202)
+
+Extending R201 pairs within each night produced 345 sequences of three
+or more detections over 76 nights. Of these, 150 pass a permissive
+apparent-velocity test for a bound body at 28 au or farther. An
+approximate MPC Distant.txt propagation puts 39 within 20 arcsec of a
+catalog entry. Among the others, 48 admit a rough absolute magnitude
+brighter than 6.1 somewhere within their speed range. These counts
+include chance alignments and repeat detections of the same object.
+
+The best measured sequence (16) has 19 separate DECam r exposures
+over 8.99 hours on June 12, 2013 UTC. The previous night has four
+positions (146). At the mean time of the longer sequence the direction
+was RA 268.80246°, Dec −27.00373°. The two nights independently predict
+each other. Across the sampled bound states the median prediction RMS
+is 0.385 arcsec for June 11 and 0.156 arcsec for June 12. The joint
+short-arc RMS is 0.086 arcsec. The nominal nearest catalog direction
+in the screening run was 2,360 arcsec away (2025 LM6). This screen
+cannot establish novelty, especially for poorly determined orbits.
+
+The 30.27-hour arc supports distances spanning at least 37.3–55.9 au
+on the grid. Median r is about 22.52. An assumed V minus r of 0.30
+gives a rough H range of 5.4–7.2 before phase correction. Distance,
+color and albedo are too uncertain for a diameter claim.
+
+I projected a grid through 234 potential DECam visits on 36 nights.
+A broader search in the surrounding NSC DR2 fields examined 461,909
+filtered positions, retaining 8,050 within 44 arcsec of a grid prediction.
+I refined a two-body orbit with each retained point and tested bound
+fits below 0.17 arcsec RMS against other nights. Requiring the new
+point to be within 1.15 mag of V = 22.8 gave four matches inside one
+arcsecond versus 2–7 at eight displaced locations. There were zero
+inside 0.5 arcsec versus 0–2 in controls.
+
+With the wider photometric window and a 4 arcsec radius, 20 ordered
+links (18 distinct pairs) have the two later visits separated by over
+130 days. I fit all 25 positions with planetary perturbations, light
+time and topocentric parallax, then omitted each later visit in turn.
+All misses exceed 2 arcsec. Some formal prediction ellipses are much
+larger than this. The data provide little discrimination among the
+links. Trial 4615, for example, fits to 0.087 arcsec RMS but predicts
+the omitted points 7.35 and 2.68 arcsec away. Both are about 1.57 mag
+too bright. No secure third season emerged.
+
+Run `python survey_api.py && python decam_bridge.py` to regenerate the
+short-arc grid, predict the withheld nights, count controls and repeat
+all 20 gravitational tests using the frozen measurements in
+`measurements/galactic2013`. The live MPC screen changes with the
+catalog epoch. Starting with the full R201 local survey cache, the
+discovery sequence was
+
+```sh
+python decam_trails.py
+python decam_speed.py
+python decam_bulge.py
+python decam_corridor.py
+python decam_recover.py
+python decam_bridge.py --freeze
+```
+
+The frozen tables include the 345 tracks, the tested offsets within
+4 arcsec, and all inputs for the gravitational fits. Repeating the
+wide search requires the original survey cones and exposure lists.

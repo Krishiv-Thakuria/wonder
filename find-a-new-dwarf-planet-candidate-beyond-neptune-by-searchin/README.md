@@ -6833,3 +6833,31 @@ search use `python four_mosaic.py --cap 15850 --stop 6` followed by
 key with limits 26 and 20, respectively, repeating with `--measure`.
 Run `four_crowding.py --freeze` with both keys to collect
 the corresponding DECaPS fields and repeat the analysis.
+
+### Persistent sources in the two remaining five-night paths
+
+Of the initial seven mixed-field orbits passing the fit cut,
+five were tested on DECam exposure 601765. I checked the other
+two against individual Pan-STARRS visits within 0.35 arcsec
+of each input with positive PSF flux and psfQfPerfect above 0.83.
+
+* For 016-152 (61.58 au), exposure 777457 at r ≈ 20.71 coincides
+  with object 77382726162050108. Ten images on nine nights over
+  1,173 days include r = 20.72 and 21.05. The orbit was at least
+  12,157 arcsec away on those dates.
+* For 016-74 (50.40 au), exposure 328677 at r ≈ 21.52 coincides
+  with object 79022762441569749. Four visits over 663 days
+  include r = 22.00, 21.48 and 21.56. The predicted track stays
+  at least 1,947 arcsec away.
+
+Each case has a plausible stellar explanation for one input.
+Chance alignments are possible. The worst omitted-night errors
+are 4.42 and 164 arcsec. Independent warp stacks have 11 and 14
+usable dates but recover zero of 24 and 23 planted sources at
+the respective faint-end assumptions. Those images give no useful
+exclusion. Neither path has reliable independent support.
+
+Run `python survey_api.py && python four_repeat_report.py`.
+To rebuild from the 8950 search, run `python four_repeat_stars.py`
+after `four_mixed.py`. Run `four_warps.py 8950-016-152 8950-016-74`
+and repeat with `--measure` then run `four_repeat_report.py --freeze`.

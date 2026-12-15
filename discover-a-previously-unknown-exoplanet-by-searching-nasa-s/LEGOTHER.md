@@ -22,7 +22,7 @@ In a fresh working folder with SRC set to the absolute source directory run
 
     python "$SRC/legdace.py"
     python "$SRC/legvisit.py"
-    python "$SRC/leginject.py"
+    python "$SRC/legvisitinject.py"
 
 The last two programs use only observing times, metadata and errors. The synthetic test adds the fixed Keck signal and its negative in turn to arbitrary channel offsets and catalog trends. Recovery here checks the algebra in noiseless conditions. No measured velocity enters it. After freezing the forecasts and rules, run
 

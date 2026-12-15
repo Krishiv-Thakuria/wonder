@@ -167,3 +167,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Three rapidly varying red stars](LATEROTATION.md) tests whether other cycles predict apparently regular dips.
 
 [Simulated planets around compact stars](EMBERTIME.md) test the timing accuracy of the twenty-second search.
+
+[Similar dips halfway between predicted transits](HALVES.md) reveal two repeating brightness waves.

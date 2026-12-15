@@ -7211,3 +7211,65 @@ To repeat from the full mixed-field search, run
 `python four_common.py --cap 15850 --group 31 --exp 497730` and
 `python four_mixed_later.py --freeze`. The replay uses the two
 measured stamps, filters and neighboring patches.
+
+### A Galactic plane search using DECaPS2 singletons and rapid groups
+
+I searched in a strip near RA 258°, declination −29°. The
+[DECaPS2 object table](https://datalab.noirlab.edu/data/decaps)
+combines detections from different images. For a single detection,
+I matched the epoch and filter to an exposure start within 0.2
+seconds and used its midpoint. For a group of 2–6 detections
+spanning 0.0004 to 0.24 days, I required a unique set of exposures
+matching its mean time, time range and filter counts. I used the
+average of their midpoints. This approximates the time of the
+catalog centroid. The time assignment and the astrometry can be
+biased by crowding. A group is one position regardless of its
+number of contributing images.
+
+Four positions spanning three seasons seed a fit. I projected
+each surviving orbit to additional dates in DECaPS2 and 592,786
+NSC positions. A match needs an extra date over 0.6 day away,
+agreement within 1.05 arcsec and a brightness proxy within 0.91
+mag. For the grouped search at least one of the first four
+positions must come from a rapid group. I repeated the test at
+eight offsets with east and north components of 0 or ±11 arcsec.
+
+| Sample | Timed entries | Predictions | Matches | Shifted range | Fitted sets | All withheld nights within 1 arcsec |
+|---|---:|---:|---:|---:|---:|---:|
+| Seven fields, single detections | 30,224 | 21,403,939 | 97 | 103–141 | 28 | 1 |
+| Seven fields with groups | 72,089 | 17,985,512 | 191 | 171–251 | 46 | 1 |
+| Eleven fields with groups | 129,053 | 19,522,045 | 247 | 227–316 | 97 | 7 |
+
+The samples overlap. Across them there are 145 distinct sets of
+IDs. Each fit covers five nights. The 11-field sample has no
+excess above the shifted range. In that sample trial 21990 has
+the smallest RMS, 0.060 arcsec, but misses a withheld night by
+26.5 arcsec. Trial 25677 has 0.069 arcsec RMS and a worst omitted
+error of 0.653 arcsec. Its perihelion is just 10.15 au and the
+brightness proxy gives around 331 km at albedo 0.12. Trial 26485
+contains six positions but two groups reuse exposures 647142 and
+647143. Its extra point cannot be treated as independent evidence.
+These short lists require additional nights and checks for false
+associations. No discovery is inferred from a good fit.
+
+```sh
+python survey_api.py
+python decaps_report.py
+```
+
+The replay recomputes the gravitational fits and omissions for
+the lowest RMS and all subarcsecond holdouts in each sample.
+Use `--all` to check the other fits too. To repeat selection after
+assembling the mixed-field NSC data and exposure tables as above,
+run the following. The external NSC sample depends on the pointings
+in the local search archive. The searches use anonymous Data Lab
+queries. Their availability and returned rows can change.
+
+```sh
+python decaps_strip.py --stop 11
+python decaps_group.py --stop 11
+python decaps_search.py 7 --cap 13900
+python decaps_search.py 7 --cap 14700 --groups
+python decaps_search.py 11 --cap 16800 --groups
+python decaps_report.py --freeze
+```

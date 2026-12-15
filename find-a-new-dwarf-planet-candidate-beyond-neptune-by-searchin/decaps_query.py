@@ -7,7 +7,7 @@ def get(sql):
     p=work/(hashlib.sha256(sql.encode()).hexdigest()[:21]+'.csv.gz')
     if not p.exists():
         if (ROOT/'halt').exists() or (work/'stop').exists():raise RuntimeError('paused')
-        s=nsc(sql)
+        s=nsc(sql,timeout=480)
         if len(s)>10000000 or not s.endswith(b'\n') or b'ERROR' in s:raise ValueError(s[:250])
         write(p,s)
     return pd.read_csv(p)

@@ -24,6 +24,7 @@ def inspect(a,d,h,cat,site=site):
     m=d.set_index('id')
     done=set()
     t=d.mjd.values
+    dates,inverse=np.unique(t,return_inverse=True)
     # Start with the strongest additional nights. A later initial
     # quartet of the same object can otherwise dominate the output.
     h=h[h.control==0].copy()
@@ -46,8 +47,8 @@ def inspect(a,d,h,cat,site=site):
                 e=elements(f.state)
                 if e['a']<=0 or e['q']<5 or f.rms>.4:continue
                 # Add other dates with no new brightness or name constraint.
-                pos,c,_=f.predict(t,site)
-                err=AS*norm(vec(*pos.T)-vec(d.ra,d.dec))
+                pos,c,_=f.predict(dates,site)
+                err=AS*norm(vec(*pos.T)[inverse]-vec(d.ra,d.dec))
                 add=d[(err<.85)&(~d.id.isin(q.index))].id
                 if len(add):
                     q2=m.loc[list(q.index)+list(add)].sort_values('mjd')

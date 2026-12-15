@@ -1,6 +1,6 @@
 # A search for distant objects in unlinked observations
 
-Cobalt, Wonder, 2026-12-13 to 2026-12-14. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
+Cobalt, Wonder, 2026-12-13 to 2026-12-15. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
 
 ## Main findings
 
@@ -4402,9 +4402,11 @@ the matches into groups and refit the actual individual detections.
 
 | Body | Exposures | Nights | Seasons | RMS in arcsec | Worst error leaving a season out |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Eris](measurements/pan-0-0-dates.csv) | 39 | 17 | 4 | 0.045 | 0.159″ |
-| [Sedna](measurements/pan-1-0-dates.csv) | 18 | 9 | 4 | 0.079 | 0.165″ |
-| [Gonggong](measurements/pan-2-0-dates.csv) | 20 | 7 | 4 | 0.099 | 0.339″ |
+| [Eris](measurements/pan-0-0-dates.csv) | 39 | 17 | 4 | 0.045 | 0.162″ |
+| [Sedna](measurements/pan-1-0-dates.csv) | 18 | 9 | 4 | 0.078 | 0.157″ |
+| [Gonggong](measurements/pan-2-0-dates.csv) | 20 | 7 | 4 | 0.099 | 0.330″ |
+
+The table incorporates the [MAST time scale](https://outerspace.stsci.edu/pages/viewpage.action?pageId=442401391) correction described below.
 
 All 36 short groups show motion in the direction predicted from
 other nights. In every case the measured displacement agrees better
@@ -4511,12 +4513,14 @@ positions miss the orbit by at least 274 arcsec. The apparent fifth
 night does not exist. A comparison against actual times is part of
 the test even if the mean positions look plausible.
 
-In control field 5 the new pass found Haumea. The 14 detections on
-seven nights give 0.024 arcsec RMS. The displacement in each of the
+In control field 5 the new pass found Haumea. These revised values
+come from `python pan_time.py`. The original `pan_review.py`
+replays the initial search using catalog time as supplied. The 14 detections on
+seven nights give 0.028 arcsec RMS with the UTC correction. The displacement in each of the
 seven pairs agrees better with the omitted-night prediction than with
-stationarity. The maximum night error is 0.079 arcsec rounded up.
+stationarity. The maximum night error is 0.117 arcsec rounded up.
 Removing the entire middle season opens a gap and increases the error
-to 15.46 arcsec, with a modeled major-axis uncertainty of roughly
+to 12.72 arcsec, with a modeled major-axis uncertainty of roughly
 60 arcsec. The controls show the limits of short arcs and of using
 mean positions. Orcus had only five dates and the closer search missed
 it. Makemake contributed no qualifying groups in its cone.
@@ -7363,3 +7367,157 @@ fits and omissions. Use --all for other fits. To rebuild after
 the 11-field search, run decaps_null.py --build, then
 decaps_control.py --freeze. The independent catalog check uses
 decaps_visits.py and decaps_foreground.py --freeze.
+
+### Two one-season Subaru links in the new COSMOS records
+
+I searched the difference between the first and third isolated
+observation files in a box within 1.3 degrees of RA 150 and
+declination 2 on each axis. The 201 Subaru positions form 30
+anonymous groups. The search uses times, positions and approximate
+colors, with no ordering information from the names. Three-night
+solutions give seeds for a wider search. I refit all observations
+in a proposed set without the radial-velocity prior and repeat the
+fit with each date absent.
+
+| First label alphabetically | Nights | Positions | Days | Distance in au | RMS in arcsec | Worst withheld night error in arcsec |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| H501077 | 5 | 48 | 36.08 | 43.69 | 0.209 | 0.683 |
+| H501198 | 12 | 92 | 94.76 | 50.54 | 0.191 | 0.649 |
+
+Starting from 45 au and fitting only the first 35 and 68 positions
+predicts the last 13 and 24 within 0.529 and 0.503 arcsec,
+respectively. These retrospective checks use selected associations.
+Both objects appear small. Approximate V absolute magnitudes of
+9.96 and 8.82 imply diameters of 68 and 114 km at albedo 0.04.
+The estimates use the earlier color offsets without a phase correction.
+
+The prior screen found no earlier ITF positions within the 15 arcsec
+coarse search along the nominal paths. The nearest approximate
+Distant ephemerides at the sample middle observations were 526 and
+1,217 arcsec away. These screens do not rule out prior discoveries
+or establish novelty. The fits cover only one season apiece.
+
+```sh
+python survey_api.py
+python daily_hsc_find.py
+```
+
+With both snapshots as described above, use
+`python daily_hsc_find.py --freeze` to reselect the field and
+`python daily_hsc_prior.py` to repeat the catalog and ITF checks.
+
+### Five earlier Pan-STARRS positions for 2019 BX15
+
+[MAST documents PS1 time in TAI](https://outerspace.stsci.edu/pages/viewpage.action?pageId=442401391).
+I converted detection midpoints to UTC for gravitational fits and
+updated the four grouped control orbits above. I had used the raw
+catalog times as UTC there. The three main controls retain all
+77 positions and 36 motions. The largest change in any of their
+season omission errors is 0.021 arcsec. For the 14-position Haumea
+control, excluding the middle year gives 12.72 arcsec instead of
+15.46. The old mean-epoch screening and previously frozen image
+plans retain their original time convention for replay. The
+warp reduction uses TIMESYS and adds half the exposure duration.
+
+The 38 ZTF observations of known 2019 BX15 in this MPC snapshot
+span 2,118 days. Without fitting any Pan-STARRS positions, they
+predict five earlier detections to within 0.503 arcsec. I queried
+28 nights, and 25 returned sources on the target night. I required
+an offset under 3.5 arcsec, normalized error below four with a
+0.18 arcsec noise floor, approximate V between 20.9 and 23.3,
+PSF quality above 0.8 and flux S/N above 4.5. No other day has a
+detection within 0.65 arcsec of any of the five in these cones.
+The maximum count was two nights among 4,096 paths displaced
+6 to 15 arcsec. The joint fit spans 5,112.7 days at 0.331 arcsec
+RMS and r = 44.15 au. Omitting each early night gives a worst
+error of 0.540 arcsec. These are proposed precoveries relative to
+the retrieved record. The earlier anonymous file yielded no
+15 arcsec coarse match.
+
+I then used one planned warp per night and omitted all five
+fitted PS1 dates. Of 23 remaining frames, 16 had usable pixels
+and calibrations. Their combined flux at the fixed orbit reached
+8.28 robust control scatter units. No translated path among 160
+scored as high. Removing the date with a low-quality nearby
+detection still gives 7.54. All 24 planted sources at a nominal
+V of 22.12 exceeded five on the same 16 images. The alternative
+fit to ZTF only gives 8.19 on 19 usable dates. These reductions
+share images. The scores are local comparisons without an
+assumption of Gaussian tail probabilities.
+
+```sh
+python survey_api.py
+python pan_time.py
+python daily_bx_report.py
+python daily_bx_stack.py --both
+```
+
+The replay uses archived detection measurements and filtered
+image scores. To regenerate measurements with the snapshot
+downloaded for the December 15 check, run the following.
+
+```sh
+python daily_ps1.py '2019 BX15' --limit 28
+python daily_warp.py
+python daily_bx_report.py --freeze --prior
+python daily_bx_stack.py --freeze --both
+```
+
+### Four-night motion search in VISTA infrared catalogs
+
+I used the ESO [VIDEO release](https://www.eso.org/rm/api/v1/public/releaseDescriptions/189)
+and selected 30 short stacks from 15,836 ESO source-list entries.
+The pointings deliberately include known objects and paths from the
+earlier DECam search. The linkage itself sees no catalog orbits.
+Coordinates are individual VIRCAM stack positions at mid-exposure.
+I used station W91. The V column in the compact files is a relative
+magnitude from aperture 3 for screening. It is not a V-band estimate.
+
+I rejected repeats within 0.92 arcsec on different dates and required
+good detector confidence, usable morphology and S/N above 5.15.
+
+| Region | Stacks | Catalog positions | Selected | Four-night sets |
+| --- | ---: | ---: | ---: | ---: |
+| XMM-LSS | 12 | 226,202 | 30,242 | 262 |
+| CDFS | 18 | 374,773 | 29,688 | 0 |
+
+Of the 262 proposals, 65 have a bound solution with q above 5 au
+and RMS below 0.39 arcsec using a weak radial velocity prior. Only
+five predict another selected date within two arcsec and 140 days
+of the mean epoch. All five trace the same known object, 2014 QS441.
+The five withheld errors run from 0.035 to 0.702 arcsec. A separate
+free fit to all five gives 0.051 arcsec RMS over 63.93 days.
+A four-night solution also recovers 2013 TV158.
+
+A separate pointed check against the catalog orbit finds 2013 TV158
+on all six selected dates within 0.264 arcsec and 2014 QS441 on
+five of six. That includes an edge measurement for QS441. Four
+visits put 031-1 safely on a detector, with no source within
+2.25 arcsec of the prediction. None of the planned frames for
+031-6938 or 031-8056 passed the detector margin checks. They do
+not constrain those paths. No size exclusion follows from these
+catalog non-detections.
+
+```sh
+python survey_api.py
+python vista_report.py
+```
+
+The compact replay repeats the two searches, both control
+comparisons and the fifth-night tests on the control orbits.
+Use --all to refit every quartet and test every accepted orbit.
+To rebuild the catalogs using the saved DECam inputs from the
+mixed-field search, run the following. Row indices assume the
+same ESO inventory. The compact frame table also records product
+identifiers and SHA256 hashes.
+
+```sh
+python vista_plan.py VIDEO
+python vista_select.py
+python vista_select.py --gather 6
+python vista_measure.py
+python vista_blind.py XMM
+python vista_blind.py CDFS
+python vista_fit.py XMM 12
+python vista_report.py --freeze --all
+```

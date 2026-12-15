@@ -165,3 +165,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Selecting 3,816 likely white dwarfs](EMBER.md) pairs widely separated observations and defines the repeat test.
 
 [Three rapidly varying red stars](LATEROTATION.md) tests whether other cycles predict apparently regular dips.
+
+[Simulated planets around compact stars](EMBERTIME.md) test the timing accuracy of the twenty-second search.

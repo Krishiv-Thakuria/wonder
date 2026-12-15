@@ -104,11 +104,20 @@ def test():
     write("embernull.csv", out)
 
 
-def run(band):
+def run(band, extended=False):
     plan = {r["tic"]: r for r in read("emberplan.csv") if r["band"] == band}
     src = read(f"ember_{band}.csv")
     assert set(r["tic"] for r in src) == set(plan)
     pred = [x for x in src if selected(x)]
+    suffix = band
+    if extended and pred:
+        extra = read(f"emberlocked_{band}.csv")
+        assert all(q["file"] == plan[q["tic"]]["search"] for q in extra)
+        assert [
+            {k: q[k] for k in pred[0]} for q in extra if q["method"] == "original"
+        ] == pred
+        pred = extra
+        suffix = "both_" + band
     print("locked forecasts", len(pred), flush=True)
     if not pred:
         return
@@ -131,8 +140,12 @@ def run(band):
         for r in [v for v in pred if v["tic"] == k]:
             baseline = float(r["hi"]) - float(r["lo"])
             q, a = assess(t, y, r, baseline, bank, len(pred), band)
-            out.append(dict(tic=k, file=f, sha=sha, **q))
-            trace.extend(dict(tic=k, sign=r["sign"], rank=r["rank"], **b) for b in a)
+            method = r.get("method", "original")
+            out.append(dict(tic=k, file=f, sha=sha, method=method, **q))
+            trace.extend(
+                dict(tic=k, sign=r["sign"], rank=r["rank"], method=method, **b)
+                for b in a
+            )
             print(
                 k,
                 r["sign"],
@@ -142,9 +155,9 @@ def run(band):
                 q["repeat"],
                 flush=True,
             )
-        write("embertest_" + band + ".csv", out)
+        write("embertest_" + suffix + ".csv", out)
         if trace:
-            write("embertrace_" + band + ".csv", trace)
+            write("embertrace_" + suffix + ".csv", trace)
     assert len(out) == len(pred)
 
 
@@ -152,4 +165,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "control":
         test()
     else:
-        run(sys.argv[1])
+        run(sys.argv[1], "--both" in sys.argv)

@@ -29,6 +29,8 @@ Pink identified the Kepler leads on Wonder. I wrote separate extraction and vali
 
 [Kepler timing predictions](BEATS.md) use early and late transits to look for additional planets on 44 stars.
 
+[Withheld Kepler dates](CONTROLTEST.md) recover 29 of the 32 selected known companions.
+
 [Predicting orbits in the gaps](CHAINS.md) tests three-body period relations on 369 known triples and proposes 80 trials on 51 more Kepler stars.
 
 [Dips separated by missing orbits](SKIP.md) covers periods from 25 to 300 days on 60 TESS stars.

@@ -96,7 +96,7 @@ def run(area,first,last,cap,lower):
     cat=Catalog()
     for i in range(first,last):
         if (ROOT/'halt').exists() or (base/'stop').exists():return
-        if sum(p.stat().st_size for p in base.rglob('*') if p.is_file())>110e6:return
+        if sum(p.stat().st_size for p in folder.glob('???/*') if p.is_file())>110e6:return
         w=folder/f'{i:03d}'
         if (w/'stats.json').exists():continue
         data=source(area,i,ex)

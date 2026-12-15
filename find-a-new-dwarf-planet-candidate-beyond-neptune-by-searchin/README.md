@@ -6311,3 +6311,53 @@ Run `python survey_api.py && python quad_check.py` for the stored
 input replay. Use `python quad_object.py && python quad_fit.py` for
 live group searches. `quad_2013.py` also provides a slower optional
 direct measurement query that may time out on large cones.
+
+### Four-season search in 154 more DECam pointings
+
+I ran the four-season search at 83–1,200 au on 107 earlier fields
+(cap 2,150) and 47 outer fields (cap 2,400). These are counts with
+overlap. Of 341,722 seed positions across 4,672,374 searchable rows,
+26,600,078,186 interpolation checks produced 877 preliminary solutions.
+613 survived refinement. There were 29 extra matches within 1.3 arcsec
+from 469,495 tests, versus 38–51 at each of eight shifted locations.
+
+Nine five-night fits survived the initial cuts. They use 44 distinct
+source IDs. Each misses one or more nights when held out by at least
+0.65 arcsec. No track passes a nominal 5% goodness-of-fit test with
+0.15 arcsec added in quadrature to each position uncertainty. Four
+would pass at 0.20 arcsec. These are sensitivity checks after selection,
+with four degrees of freedom and independent Gaussian coordinates.
+Three of those four vary by more than 1.97 mag in a single filter.
+One position of 000-0 coincides with a source visible in all four
+Legacy Surveys DR10 bands. The stacks may include survey exposures.
+
+The consistent-brightness exception, 005-0, has five nights over
+1,340 days, r = 20.47–20.92 mag, a nominal distance of 115.87 au and
+a worst omitted-night error of 3.24 arcsec. An additional DECam
+r exposure, 591490, seven days from the nearest fit input, covered
+its prediction on N20. Its survey 10-sigma depth was 22.62 mag.
+I calibrated 70 Gaia ties, with 0.007 and 0.009 arcsec scatter per
+axis. The signal at the prediction was −0.68 times the estimated
+noise, and the maximum within 1.2 arcsec was 1.28. The nominal
+major-axis prediction uncertainty is 0.093 arcsec. For 80 nearby
+background stamps, three exceeded 5 before injection and all 80
+did after adding a model signal of 12 noise units. In 77 the
+strongest peak was within 0.4 arcsec of the injection. This checks
+the filter on real backgrounds with the same fitted star shape,
+without converting a particular magnitude to a calibrated count rate.
+
+For the nine paths, no further nominal match appeared in the modern
+isolated-observation search (8,809,284 rows scanned, 15 arcsec initial
+geocentric cut). The three extra survey matches within 2 arcsec
+all missed by over 5.5 formal standard deviations with the 0.24 arcsec
+floor. All 44 requests to SkyBoT returned HTTP 204, so I leave
+foreground identifications open. No track has convincing support.
+
+Use `python survey_api.py && python four_assess.py && python four_chip.py`
+for the stored fits, error tests and full local image grid including
+the 80 noise stamps. To retrieve the image, after preparing the earlier
+W84 exposure table run `python four_pixels.py 005-0 --index 0` followed
+by `python four_chip.py --freeze`. For full searches with the earlier
+field caches use `python four_years.py fields --cap 2150 --stop 110`
+and `python four_years.py outer --cap 2400 --stop 60`, then
+`python four_external.py` with the isolated-observation archive.

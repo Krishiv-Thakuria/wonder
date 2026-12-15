@@ -31,3 +31,25 @@ For a lead require at least three positive windows in both raw and corrected lig
     python beatfetch.py train
 
 The first two commands regenerated all five tables identically in a second download. The cumulative query returned SHA-256 3d67fa25f5ba1dfc89803174f9f910a875dcf0fd2f6e5d92d43720773a277c5e. For the original sample use the committed output files directly if the catalogs change. The final command fetches public training quarters from MAST with a delay and can be resumed.
+
+## First control on real light curves
+
+![Recovered transit of Kepler-24 c](beatpilot.png)
+
+The first star in KIC order is Kepler-24. Its known planet b sets the timing cycle. The target c was deliberately left in the flux. The search code does not receive c's period or epoch. The training sample includes 11 available quarters. The best of the twelve intervals recovered a period of 12.333544 days compared with 12.333439 days in the catalog. The difference of about nine seconds describes agreement, not a precision estimate. The strongest alternative near 4.111 days is a third of this period. All 49 usable windows had positive depths in both products. [Both signs and all intervals](beatpilot.csv) and [plot measurements](beatflux.csv) are included.
+
+The plotted flux is PDCSAP with a new local straight-line baseline fit between 3.5 and 9.6 hours on each side. The plot shows individual measurements and 45-minute means with standard errors. It uses the same quarters as the search.
+
+For the actual search, subtract the mean of the central window from a linear interpolation between the two shoulders at 0.7 to 1.7 durations either side. Each of the three windows needs 65% coverage and at least three measurements. Subtract the quarter median of these contrasts and scale by 1.4826 times their median absolute deviation. Clip each at five before summing and dividing by the square root of the event count. Score the weaker product. Search 0.08, 0.14, 0.22, 0.34 and 0.50 days for durations below a quarter of the shortest period in a band. Require five windows in at least three quarters. The timing modulation shifts each nominal center u by
+
+    -mode * duration * sin(2 pi (u - 800) / S + phase)
+
+Centers are rounded to a 0.01-day grid in BKJD. Phase steps are at most a quarter duration and the frequency grid limits cumulative drift between adjacent steps to a quarter duration over 1,500 days. Scores are ranking statistics with correlated noise.
+
+Compile with a C++17 compiler, then run an injection and the first control only.
+
+    c++ -std=c++17 -O3 beatgrid.cpp -o beatgrid
+    python testbeat.py
+    python beatpilot.py --fetch
+
+The injection has a 7.168-day orbit, 0.14-day transit and 0.21-day timing amplitude. It recovered 7.167997 days with the correct modulation and 56 reserved windows. These are simulated observations. To redraw only the real control from the published measurements run python beatpilot.py --plot.

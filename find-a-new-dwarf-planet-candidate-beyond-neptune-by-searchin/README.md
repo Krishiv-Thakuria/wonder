@@ -4264,3 +4264,60 @@ python exchange_background.py 23 74 --remote
 python exchange_images.py 23 74 Rubin
 python exchange_images.py 23 74 PS1
 ```
+
+## Looking for a fifth night in independent ZTF samples
+
+I searched [43 fields](measurements/ztf-few-counts.csv) using positive
+single detections with reported magnitudes of 16 to 21.5, filtering
+on photometric errors and real/bogus scores. I excluded any row with
+an association at 0 to 2 arcsec in the ALeRCE solar-system table.
+I then removed close reference blends and recurrent positions from
+the initial search.
+
+From 598,201 rows, 523,142 positions entered the pairing stage.
+The 3,141 four-night fits surviving the brightness check gave
+2,504,400 additional in-field predictions. Three matched within
+2.5 arcsec. Eight displaced controls gave 5 to 16 each.
+None of the [three five-night trials](measurements/ztf-few-trials.csv)
+passed the orbit, brightness and omitted-night checks together.
+
+The best RMS was 0.134 arcsec over 804 days. Its approximate V
+magnitudes span 1.66 and its worst omitted-night miss was 1.27 arcsec.
+[SkyBoT at Palomar](measurements/ztf-few-foreground.csv) places
+(397117) 2005 VE102 and (52161) 4302 T-1 within 0.309 and 0.220
+arcsec of its first two measurements. Both were moving over 33 arcsec
+per hour. A missing broker association is weak evidence of novelty.
+
+A second sample used 30 wider fields of repeated alerts spanning
+part of a single night. Across [62 overlapping field pairs](measurements/ztf-few-links.csv),
+4,029,321 predictions gave 1,028 coarse matches. I propagated
+positional uncertainty using finite differences. Ten matches warranted
+full gravitational prediction. One passed in a displaced control,
+none at the nominal position.
+
+A separate blind four-night search within the wider fields gave nine
+groups. Four were Nereid, as described above. The other five, in
+field 35, initially caused the gravitational integrator to fail.
+All [67 grouped positions](measurements/ztf-pluto.csv) agree with
+the DE440s Pluto-system barycenter within 0.85 arcsec after accounting
+for light time and observatory location. Their times span 1,605 days.
+I now compare against Pluto before fitting a test particle subject to
+Pluto's gravity. The comparison uses approximate nightly means and
+does not resolve individual components of the system.
+
+Replay the three gravitational refits and Pluto comparison with
+
+```sh
+python survey_api.py
+python ztf_screen.py
+```
+
+For the live queries and uncertainty checks, use
+
+```sh
+python ztf_blind.py --stop 49
+python ztf_nightly.py --start 6 --stop 36
+python ztf_cross.py
+python ztf_veto.py 24 1 --remote
+python ztf_pluto.py --live
+```

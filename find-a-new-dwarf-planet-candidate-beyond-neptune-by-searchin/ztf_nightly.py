@@ -6,6 +6,7 @@ from scipy.spatial import cKDTree
 from ztf_sample import get,path,root
 from ztf_tracks import build,match,groups
 from ztf_review import test,identify
+from ztf_pluto import separation
 from ztf_fit import fit,predict
 from ztf_sweep import controls
 from sky import AS,vec,norm
@@ -67,8 +68,14 @@ def one(i,field,f,cat):
             if j and (len(x)==len(d0) or x.mjd.astype(int).nunique()<4):continue
             rec=dict(tile=i,group=k,core=bool(j),n=len(x),span=np.ptp(x.mjd),ids=' '.join(x.id))
             try:
-                rec.update(identify(cat,x))
-                rec.update(test(x,a))
+                # A massless-particle fit is singular at the position
+                # of one of the bodies already exerting gravity.
+                delta=separation(x)
+                if np.max(delta)<1.:
+                    rec.update(nearest='Pluto system',catalog=np.median(delta),catmax=max(delta),inside=len(x))
+                else:
+                    rec.update(identify(cat,x))
+                    rec.update(test(x,a))
             except (ValueError,OverflowError,np.linalg.LinAlgError) as e:rec.update(error=str(e)[:90])
             print('fit',i,k,j,len(x),rec.get('nearest'),round(rec.get('catalog',9999),3),
                   round(rec.get('rms',9999),3),round(rec.get('r',0.),2),rec.get('additional'),flush=True)

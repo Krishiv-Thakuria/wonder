@@ -5295,3 +5295,89 @@ python rubin_opjoin.py 38 1 '2025 NJ561' --live
 python rubin_twoyear.py --freeze --search
 python rubin_old.py --live
 ```
+
+## R132. Scanning a month of space telescope images for faint moving sources
+
+This search works directly on a TESS time series. The [TESS search by Han et al.](https://arxiv.org/abs/2611.18452) motivates using curved paths, checks over separate time segments and an opposite-motion control. I implemented a small-field search with a local background model and temporal components estimated from bright pixels. The input here is a 78 by 38 pixel cutout in [TESS sector 5](https://heasarc.gsfc.nasa.gov/docs/tess/sector.html), selected to include Sedna. The field center is targeted. The scan chooses its path from the image data without supplying Sedna's velocity or exact positions. This is a recovery test and a separate search for other bodies in the same patch.
+
+* I requested the calibrated full-frame data through [TESSCut](https://mast.stsci.edu/tesscut/docs/getting_started.html). The archive contains 1,196 frames. I used 1,168 with a zero quality flag and retained 1,138 after clipping unusually noisy frames. A separate trial on Eris in sector 3 fell outside the sensitive imaging area, as checked against the physical coordinates in the [TESS instrument handbook](https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/active-missions/tess/_documents/TESS_Instrument_Handbook_v0.1.pdf). It supplies no upper limit.
+* After subtracting the temporal median, fit a smooth quadratic background per frame from 36 spatial regions. Estimate 12 common temporal components from the brighter 35 percent of pixels. Clip extreme samples and apply a Gaussian point-source filter weighted by inverse variance. Accumulate 87 time bins no wider than 0.28 day each.
+* The scan uses geocentric TESS vectors from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) plus DE440s Earth positions. For each trial endpoint displacement, estimate a range in 30–360 au by minimizing the transverse speed required and check against escape speed with a grid allowance. Follow the resulting curved parallax path at every time bin. This approximation is for detection. The grid's range is not an orbital distance measurement.
+* I tried 1,060 displacements at integer pixel centers, keeping paths with at least 80 percent temporal support inside the cutout. Each direction has 1,215,156 evaluations. Scores are standardized by the median and median absolute deviation across positions for each displacement. Trials are correlated and the scores do not give Gaussian false-alarm probabilities.
+
+The strongest forward path scores 31.13 and follows the predicted Sedna path to 0.073 pixel RMS. The largest opposite-motion score is 4.87. Measuring directly on the ephemeris gives 30.18 with none of 1,027 displaced positions as strong. All five time sections are positive, with the weakest scoring 10.31. Traversing the track backwards scores −0.13. Masking a 3.5 pixel radius along Sedna's path and repeating the scan gives maxima of 3.95 forward and 4.57 in reverse. I find no other persuasive source in this small area.
+
+I also added one artificial point source at a time to the original images in 24 displaced locations for each input level. Each realization repeats the full reduction. Requiring a score above seven and positive flux in at least four of five sections gives 0, 0, 0, 3 and 18 successes for input rates of 0, 0.12, 0.20, 0.30 and 0.40 electrons per second. The last rate gives a median score of 7.51. Adding all 24 simultaneously with a common background calibration reduced the count at 0.40 to five. The one-at-a-time test better represents a sparse population. Both tests evaluate supplied tracks and a model profile. They do not establish blind-search completeness.
+
+Replay the recorded measurements with `python tess_report.py Sedna`. To rerun from pixels with the published spacecraft vectors and a C++17 compiler, use the following commands. The final single-source experiment performs 120 reductions. The spacecraft table can be regenerated with `python tess_site.py Sedna`.
+
+```sh
+python survey_api.py
+python tess_footprint.py Sedna
+python tess_stack.py Sedna
+python tess_blind.py Sedna
+python tess_sensitivity.py Sedna
+python tess_one.py Sedna
+python tess_report.py Sedna --freeze
+```
+
+## Adding a fourth visit from the isolated observations file to Sloan triples
+
+I propagated the same 224,232 three-date solutions against 8,809,470 archived observations. A seven arcsecond search with same-date exclusions gave 7,130 proximity matches on 4,075 distinct input solutions. Restoring all positions on each matched visit and removing duplicate combinations left 4,187 sets. Gravitational fits converged on 4,186. Requiring RMS under 0.50 arcsecond, worst error below 1.4 arcseconds, positive semimajor axis, perihelion above 8 au and distance above 29 au left 186. Of these 180 span at least three seasons. The apparent fourth visit is usually only a short pair. The 178 pairs from station 705 have a median interval of 72 seconds. An accurate joint fit alone gives little evidence of real motion.
+
+I compared the 500 distinct Sloan positions in both searches against NOIRLab Source Catalog DR2 objects observed at least three times over more than 90 days. At a radius of 0.6 arcsecond, 433 have a counterpart. Shifting the declination by −12, −6, +6 or +12 arcseconds gives 5, 3, 0 or 3. The central matches have median separation 0.238 arcsecond and a median 37 observations over 1,870 days. Of the 180 fits, 118 have a counterpart at all three Sloan points, 54 at two, and eight at one. Both Subaru fourth visits fall in the first two groups. All 80 fits with approximate absolute magnitude below 5.65 are affected.
+
+For the eight least affected orbits, I measured the other 16 sky positions in Legacy Surveys DR10 images. Seven positions on six orbits give a central signal above five times the local scatter in at least one band. The other measurements are inconclusive. A genuine moving object can cross a star. At 0.5 arcsecond three fits lack any counterpart, so the count depends on radius. I find no clean orbit with independently demonstrated motion here.
+
+Replay with `python movers_report.py && python movers_tail.py`. For live data first run the Sloan triple and local fourth-visit search above, plus `python fetch.py` for the isolated observation file. Then run the following commands. Catalog updates can change row numbers.
+
+```sh
+python movers_four.py --itf
+python movers_confirm.py --itf
+python movers_repeat.py
+python movers_report.py --freeze
+python movers_tail.py --live
+```
+
+## R134. TESS checks on both objects that motivated this challenge
+
+I repeated the scan in sector 7 for [2022 TW58](https://skydex.org/2022-tw58) and sector 12 for [2017 HT119](https://skydex.org/2017-ht119). The field centers were chosen using the published objects. I did not give the scan their path or direction. These are recovery tests of known objects. I make no claim to the first observation at these epochs.
+
+* For 2022 TW58, 1,086 images contribute. The predicted path scores 6.96. None of 2,815 displaced paths does as well, and reversing the traversal scores 0.30. All five sections are positive. Of 5,652,802 forward trials, the fourth distinct peak follows the prediction to 0.568 pixel RMS. The best reversed peak elsewhere scores 9.76. Masking the predicted path leaves peaks of 6.97 forward and 9.68 in reverse.
+* For 2017 HT119, 852 images contribute. At the predicted path, 427 of 1,266 displaced controls equal or exceed the score of 0.42. No retained peak is closer than 11 pixels. Across 1,556,408 trials in each direction, peak scores are 5.75 forward and 5.89 in reverse. The observations give no convincing recovery in this test.
+
+I tested consistency by dividing each sector into five contiguous parts. For every retained peak, shift each endpoint independently by up to one pixel per axis at half-pixel spacing. Interpolate the offset along the original curved path. Use four parts to choose among the 625 variations, then measure the remaining part. Repeat for all five. The initial peak selection used all images, so these scores diagnose dependence on individual intervals. They are not an independent significance measurement. I also refined the position using all five parts to measure RMS against the known trajectory. Peaks with insufficient translated controls were dropped.
+
+The weakest of five section scores ranks the 2022 TW58 peak first among 60 peaks from both directions. Its weakest score is 2.14. The best reverse path on this metric gives 0.38. Refining the trajectory reduces the RMS to 0.223 pixel. Sedna also ranks first among 51 testable peaks of 52, at 0.073 pixel. For 2017 HT119, the best of 56 testable peaks of 58 is 24.8 pixels away. Single-source injections in the two new fields at 0.40 electrons per second give median scores of 4.93 for sector 7 and 1.76 for sector 12. Neither reaches the seven-point threshold in any of 24 placements. The lack of recovery of 2017 HT119 cannot exclude a faint object.
+
+```sh
+python tess_report.py '2022 TW58'
+python tess_report.py '2017 HT119'
+python tess_refine.py '2022 TW58' Sedna '2017 HT119'
+```
+
+For a full reduction, follow the sector 5 commands above, substituting each quoted name for Sedna. Then add `--pixels` to the refinement command. The spacecraft vectors used for these reductions are included.
+
+## R135. Rebuilding short pairs from unidentified Gaia DR4 transits
+
+I used [Gaia DR4 solar system sources](https://gea.esac.esa.int/archive/documentation/GDR4/Catalogue_consolidation/chap_cu9val/sec_cu9val_sso/ssec_cu9val_sso_src.html) with type 5. Unidentified in Gaia processing does not establish novelty. From the [observation table](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_solar_system/ssec_dm_sso_observation.html) I averaged the unit directions of 20,909 CCD measurements into 3,670 transits in 1,957 groups. This avoids treating several strips within one crossing as separate visits. Observation times use epoch_utc plus 55197 to obtain MJD. I used the spacecraft's tabulated barycentric position. The screening test uses conservative tolerances in place of a full fit of correlated scan errors.
+
+Among 1,237 groups with multiple transits the slowest first-to-last displacement is 6.93 arcseconds per hour. I discarded the group boundaries and tested all nearby pairs between 0.01 and 10 days apart. After a broad speed cut, 499 remained. I searched a grid from 28 to 410 au for enough transverse motion to explain the change in direction after accounting for spacecraft displacement. The speed limit includes a 3 percent allowance above escape speed at the near edge. At three arcseconds tolerance, 34 pairs pass, all between different groups. At a 40 au lower limit, 27 pass. As a control, all 1,581 short pairs in 641 transits of 12 known distant bodies pass the 28 au test at 0.6 arcsecond.
+
+Of the 42 distinct transit positions in the 34 pairs, 35 lie within 0.6 arcsecond of a Gaia DR3 source with at least four visibility periods. I propagated the published proper motion when available. Four declination offsets give one to four matches each. Both endpoints overlap stars for 27 pairs and one endpoint for six. The remaining pair has two separate [NOIRLab Source Catalog](https://datalab.noirlab.edu/data/nsc) DR2 counterparts.
+
+| Transit | NSC ID | Separation in arcseconds | Detections | Span in days |
+|---|---|---:|---:|---:|
+| 66064930488512952 | 161413_22191 | 0.145 | 33 | 1821 |
+| 66272423103489463 | 161413_43517 | 0.250 | 36 | 1821 |
+
+These two transits would require 5.15 arcseconds per hour. Even allowing three arcseconds of total displacement error, a straight-line escape-speed check places the largest compatible starting barycentric radius near 28.6 au. The DECaPS2 stack also has a bright peak at the first position in all four bands. The second stack has inadequate coverage. The repeated survey detections are the decisive evidence against this pair. Chance superpositions remain possible, especially in crowded fields.
+
+Replay the included transit summaries and position checks with the following commands. Add `--freeze` to the first three to regenerate the measurements via ESA TAP. For live images and the NSC query, add `--images --nsc` to the fourth. This work uses data from the European Space Agency mission Gaia processed by the Gaia Data Processing and Analysis Consortium (DPAC).
+
+```sh
+python gaia_transit.py
+python gaia_transit.py --control
+python gaia_repeat.py
+python gaia_pair.py
+```

@@ -7521,3 +7521,145 @@ python vista_blind.py CDFS
 python vista_fit.py XMM 12
 python vista_report.py --freeze --all
 ```
+
+### A five-night 87.6 au solution fails an independent image test
+
+Continuing the DELVE and NSC search in fields 16 through 67,
+19 of 52 pointings had the coverage to combine. They contributed
+22,428 newer seed rows including overlapping fields. There were
+11,422 refined seeds and 2,951,331 predictions. The 17 matches
+at the predicted positions compare with 10, 18, 27, 17, 18, 12,
+13 and 15 in the offset samples.
+
+Four paths fit five nights each. Leaving out one night at a time
+gives maximum errors of 10.86, 0.71, 9.90 and 4.98 arcsec in
+fields 17, 28, 30 and 64. Only field 28 looked convincing in
+that check. Its orbit at 87.60 au has 0.181 arcsec RMS over
+2,510 days, with an approximate V absolute magnitude of 2.82.
+
+I tested that path on the independent DECam r exposure 205671.
+On detector N27, the fitted prediction uncertainty along its
+major axis is 0.15 arcsec. The center score is −0.04 and the
+maximum is 1.16 across 317 positions within 1.2 arcsec.
+Adding artificial point sources with nominal S/N 12 to 80
+local control stamps produced 80 scores over five, 77 within
+0.4 arcsec of the planted point. Six of the control stamps also
+exceeded five before injection. The test checks the filter using
+real sky noise. It does not calibrate a limiting magnitude.
+With no supporting signal in this deep exposure, I reject this
+association as a discovery candidate.
+
+```sh
+python survey_api.py
+python delve_extend.py
+```
+
+To repeat the image download and reduction after the earlier
+DELVE search has processed through field 67, run
+`python delve_extra.py 28 288 --exp 205671` followed by
+`python delve_extend.py --freeze`. The scanner persists the
+archive plan separately from the downloaded detector.
+
+### One grouped ZTF visit in each of four seasons
+
+I looked for objects appearing at widely separated oppositions
+in the ZTF same-night data. I used 104 of the first 108 cones,
+retaining those with at most 3,800 groups. There were 110,020
+groups across overlapping cones. For the initial search only, I
+retained one group per year on previously matched tracks with
+all positions within 1.5 arcsec of a known object. I tested the
+predictions against the full selected data. The value 20 in
+temporary orbit files is a placeholder unused for photometry.
+I retrieved actual magnitudes and times for the final check.
+
+The search made 26,142,375,079 tests of intermediate positions.
+There were 371 fitted seeds, 364 of them the same 182 Eris
+combinations in two overlapping cones. The only two extended
+solutions describe the same 177 groups from 165 nights. The
+joint fit to group means spans 3,015.8 days in nine seasons
+with 0.238 arcsec RMS. The largest error leaving out a night
+is 0.733 arcsec. The Eris orbit from Distant predicts every
+group within 0.732 arcsec.
+
+The other seven sets have no fifth-night match. Refitting each
+to its individual exposures gives 0.604 to 1.566 arcsec RMS,
+with within-night motions opposing the fitted track on at least
+one night each. In field 10 the mean positions give 0.113 arcsec
+RMS at 64.1 au, yet the nine individual alerts have a 3.59 mag
+range after approximate color corrections. Two field 23 paths
+share the same physical alert under two object IDs. The code
+keeps both associations and checks that no fit counts it twice.
+
+```sh
+python survey_api.py
+python ztf_yearcheck.py --all
+```
+
+Without --all the replay skips the 165 omissions and individual
+control subarc fits. For the live search, use these commands with
+the same public broker snapshot. Fields without complete data
+are skipped, so inspect coverage before comparing counts.
+
+```sh
+python ztf_nightly.py --stop 108
+python ztf_oppositions.py --stop 108 --cap 3800
+python ztf_yearcheck.py --freeze --all
+```
+
+### Subaru triples from the full archive checked in deep optical coadds
+
+I included all 875,996 Subaru T09 positions from the original
+ITF and the 1,791 new positions in the December 15 difference.
+This union includes older entries that have since left the file.
+Of 227,304 visit groups, 31,456 passed the initial cadence,
+endpoint and linear residual tests. I used 22,078 groups on
+236 dates for the three-night search. They include objects
+whose within-night motion is statistically indistinguishable
+from zero. The initial search allows distances from 27 to
+650 au, spans of 4 to 125 days and overlapping sky fields.
+Only the central cell can contribute the first member of a
+triple, to avoid duplicate trials.
+
+The 488 candidate triples give 70 fitted sets after the
+gravitational fit with a weak radial velocity prior and a
+search for additional dates. Six contain four or more nights.
+They include both faint COSMOS sets from the earlier search.
+Three of the 70 have a screening absolute magnitude below 6.6,
+using approximate V minus ten times the logarithm of the
+fitted distance. I tested all nine of their positions in
+[Legacy Surveys DR10](https://www.legacysurvey.org/dr10/).
+
+| Trial | AU | H proxy | RMS in arcsec | Weakest central score across the three positions |
+| --- | ---: | ---: | ---: | ---: |
+| 59 | 65.67 | 6.11 | 0.160 | 13.55 |
+| 74 | 100.19 | 4.27 | 0.153 | 11.00 |
+| 83 | 77.61 | 4.68 | 0.253 | 9.09 |
+
+All nine positions coincide with strong sources in three
+or more bands. The scores use the local median absolute
+deviation after smoothing and combining the four bands.
+I shifted each triple together to 4,096 offsets between
+2.5 and 14 arcsec and compared the weakest of its three
+scores. No shifted triple matched the unshifted result
+in any of the three cases. This is a local comparison,
+not a global false-alarm probability. The coadds alone
+cannot establish that a source is stationary. With no
+convincing motion within those nights and strong evidence
+of contamination at every position, I reject all three.
+
+```sh
+python survey_api.py
+python hsc_test.py --all
+```
+
+This repeats all 70 fits and the tests on the nine FITS
+cutouts. For the live search after the snapshot comparison
+and with the original observations still available, run
+
+```sh
+python hsc_all.py
+python hsc_triplets.py
+python hsc_triplets.py --fit
+python hsc_static.py
+python hsc_test.py --freeze --all
+```

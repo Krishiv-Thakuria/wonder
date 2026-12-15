@@ -24,3 +24,15 @@ To query the footprint again run planeextra.py. To apply the fixed table first f
 
     python planeextra.py --fetch
     python planexscore.py
+
+## The first check on additional dates
+
+Seven [QLP files](planexfiles.csv) give 11,216 usable measurements after masking. The [102 crossings](planexevents.csv) include 53 that dim in both versions of the photometry. Neither tested signal [passes](planexresult.csv).
+
+| Star | Usable sectors | Measured windows | Both positive | Corrected depth (ppm) | Raw depth (ppm) | Weaker score | Shifts at least as strong |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TOI-1347 | 0 | — | — | — | — | — | — |
+| TOI-4156 | 6 | 97 | 51 | 38 ± 83 | 113 ± 42 | 0.24 | 544 / 4,096 |
+| TOI-4567 | 1 | 5 | 2 | −287 ± 359 | −280 ± 349 | −1.49 | 1,283 / 4,096 |
+
+TOI-4156 has a hint of a dip in raw flux. Corrected flux gives little support, and many shifted predictions fare at least as well. TOI-4567 lacks even the required number of sectors. Missing files provide no evidence either way for TOI-1347. These observations cannot exclude shallow planets. For an offline replay the [masked flux table](planexdata.csv.gz) replaces the download step.

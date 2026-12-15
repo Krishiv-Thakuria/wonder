@@ -32,7 +32,7 @@ def run():
         flag=out/(str(i)+'.json')
         if flag.exists():continue
         if (ROOT/'halt').exists() or (out/'stop').exists() or (base/'stop').exists():return
-        if sum(f.stat().st_size for f in base.rglob('*') if f.is_file())>680e6:return
+        if sum(f.stat().st_size for f in base.glob('*.csv.gz'))>370e6:return
         try:
             print('query',i,r['name'],r.ra,r.dec,flush=True)
             a=gather(r)

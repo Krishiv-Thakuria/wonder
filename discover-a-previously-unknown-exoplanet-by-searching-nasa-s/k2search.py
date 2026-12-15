@@ -35,7 +35,7 @@ def pointing(t, y, xy):
     return y - trend
 
 
-def extract(row, c, ignore_masks=False):
+def extract(row, c, ignore_masks=False, clip=True):
     with fits.open(name(row["epic"], c)) as hd:
         h = hd[0].header
         assert int(row["epic"]) == h["KEPLERID"] and c == h["CAMPAIGN"]
@@ -69,6 +69,8 @@ def extract(row, c, ignore_masks=False):
     assert np.min(np.diff(t)) > 0
     y = (y / np.median(y, axis=0) - 1) * 1.0e6
     y[:, 1] = pointing(t, y[:, 1], xy)
+    if not clip:
+        return (t, y), sep
     diff = y - median_filter(y, size=(31, 1), mode="nearest")
     scale = median_abs_deviation(diff, axis=0, scale="normal")
     good = (abs(diff) < 10 * np.maximum(1, scale)).all(1)
@@ -176,11 +178,11 @@ def events(blocks, p, width, phase, sign):
     return out
 
 
-def predict(row, data, transform=None):
+def predict(row, data, transform=None, make_blocks=blocks_for):
     origin = np.floor(min(v[0][0] for v in data.values())) - 1.0
     span = max(v[0][-1] for v in data.values()) - origin
     g = grid_for(row, span)
-    blocks = blocks_for(data, origin)
+    blocks = make_blocks(data, origin)
     if transform is not None:
         transform(blocks)
     peaks = scan(blocks, g)

@@ -16,13 +16,13 @@ int main() {
     int32_t hdr[3];
     if(fread(hdr,4,3,stdin)!=3) return 1;
     const int m=hdr[0], widths=hdr[1], n=hdr[2], cap=2200;
-    if(m<2||m>5||widths<1||widths>20||n<1||n>2000000) return 2;
+    if(m<2||m>10||widths<1||widths>20||n<1||n>2000000) return 2;
     vector<Campaign> a(m);
     for(auto &b:a){
         int32_t h[2];
         if(fread(h,4,2,stdin)!=2) return 3;
         b.start=h[0]; b.len=h[1];
-        if(b.start<0||b.start>200000||b.len<=0||b.len>16000) return 4;
+        if(b.start<0||b.start>400000||b.len<=0||b.len>16000) return 4;
         b.samples.resize(widths*b.len);
         b.count.resize(cap); b.total.resize(cap);
         if(fread(b.samples.data(),4,b.samples.size(),stdin)!=b.samples.size()) return 5;

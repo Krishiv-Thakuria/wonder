@@ -28,12 +28,14 @@ def previously_used():
     return skip
 
 
-def select():
+def select(reverse=False):
     groups = defaultdict(list)
     for r in archive():
         if r["tic_id"].startswith("TIC ") and r["epic_hostname"].startswith("EPIC "):
             groups[r["tic_id"][4:]].append(r)
     earlier = previously_used()
+    if reverse:
+        earlier.update(r["tic"] for r in read(base / "twohosts.csv"))
     fs = catalog(select=groups)
     tp = defaultdict(set)
     tm = defaultdict(set)
@@ -86,9 +88,19 @@ def select():
             campaigns.update(
                 int(a) for a in v["k2_campaigns"].split(",") if a.strip().isdecimal()
             )
-        campaigns &= {5, 6, 16, 17, 18}
-        if len(campaigns) < 2:
-            continue
+        if reverse:
+            if any(
+                c not in {1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18}
+                for c in campaigns
+            ):
+                continue
+            ss = sorted(int(n.split("-")[1][1:]) for n in fs[k])
+            if len(campaigns) != 1 or len(ss) < 3 or ss[-1] - ss[0] < 24:
+                continue
+        else:
+            campaigns &= {5, 6, 16, 17, 18}
+            if len(campaigns) < 2:
+                continue
 
         def take(col):
             return next((float(r[col]) for r in candidates if r[col]), 0.0)
@@ -104,7 +116,7 @@ def select():
                 r["pl_orbper"],
                 r["pl_tranmid"],
                 r["pl_trandur"],
-                r["default_flag"] == "1",
+                reverse or r["default_flag"] == "1",
             )
         if not tm[k]:
             continue
@@ -135,7 +147,7 @@ def select():
         "TESS",
         sum(len(r["tess"].split()) for r in out),
     )
-    write("twohosts.csv", out)
+    write("backhosts.csv" if reverse else "twohosts.csv", out)
 
 
 if __name__ == "__main__":

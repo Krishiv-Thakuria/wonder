@@ -5840,3 +5840,39 @@ prediction error of 0.310 arcsec. The largest error for the omitted
 2018 group is 0.219 arcsec. This supports identification with an
 existing object. The comparison concerns specific frozen records and
 does not establish priority for the observations.
+
+### R153. An independent 32-night recovery of 2025 YC23
+
+Run `python survey_api.py && python rubin_yc_check.py`. This reruns
+the gravitational fit, time and position joins, comparison to the
+published identifiers, alternate-night tests and combined solution.
+The 913 alert rows include the ALeRCE measurement and visit identifiers.
+The previous orbit, 697 optical positions and selected initial state
+are also stored. The earlier comparison table comes from
+[Cerati 2026](https://arxiv.org/abs/2611.38833) with a content digest
+checked by `rubin_prior.py`.
+
+As a positive control I ran `rubin_kernel.py --tag optimized1 1` using
+the first trail in the R149 input list. I chose the fit with the most
+distinct nights, then the most visits and lowest RMS. Of 17,788 highly
+overlapping fits this selects case 1125. The 913 distinct visits span
+115.83 days. Their gravitational fit has 0.071 arcsec RMS. Alternating
+the 32 nights in time order and fitting only one half predicts the 492
+and 421 held visits with maximum errors of 0.297 and 0.210 arcsec.
+The same short arc misses the 2016 Subaru positions by up to 15.61
+arcsec with a predicted major-axis uncertainty of 45.23 arcsec.
+
+There are 487 Rubin observations matched to the MPC snapshot within
+three seconds, 71 alerts matched to Cerati by identifier, and 23 shared
+between those sets. The other 378 visits span 18 nights. An orbit fit to
+just the 697 prior MPC positions predicts those 378 to 0.067 arcsec RMS,
+maximum 0.249 arcsec. Combining unique exposures gives 1,123 positions
+across 3,723.80 days with 0.089 arcsec RMS. The astrometry does not
+extend this time span. The 378 count refers only to the two snapshots.
+
+`rubin_prediction.py` separately queries near the old orbit without
+excluding alerts that already have a Solar System object ID. In the
+December window MJD 61355–61390 the query returned 158 alerts and
+none within six arcsec. The search has no independent new season for
+this known body. Absence from the alert stream need not imply absence
+from images.

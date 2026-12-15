@@ -8059,3 +8059,67 @@ python reflex_pixels.py --start 11 --skip-near
 python reflex_inject.py 13 37851 771853
 python reflex_screen.py --freeze --all
 ```
+
+### Linking separate DECam detections by their measured motion
+
+I searched 232 fields for pairs of different NSC DR2 objects moving in
+the same night. The 9,517,237 input rows include overlapping fields.
+I required a separation above 0.43 arcsec, a time difference between
+0.09 and 6 hours, approximate V difference below 1.12 and consistency
+with a distance between 27 and 700 au under a generous bound on sky
+motion. There are 12,485 unique pairs on 437 dates. The three-season
+search also used 30,597 isolated groups from the MPC file, 46,380
+Palomar groups and 386 Rubin groups. Each retained triple must contain
+a new DECam pair.
+
+The search generated 79,815 preliminary trajectories. Projecting them
+onto other DECam nights gave 147 distinct trial and detection matches
+within 2 arcsec and 1.25 mag. Eight shifts gave 134 to 202. Tightening
+these thresholds to 0.55 arcsec and 0.85 mag gives eight versus one to
+ten. All 140 trials with a match received gravitational fits for each
+additional detection and, where possible, the combined set. Of 152 such
+fits, eight have a formal fit probability above 0.01. With an entire UTC
+night omitted, each of those eight has at least one miss of 2.94 arcsec
+or larger. These were selected fits with uncertain extrapolations. No
+single cutoff is proof against an association.
+
+The two fits with the smallest maximum withheld error also fail a
+separate test. [SkyBoT](https://ssp.imcce.fr/webservices/skybot/) supplied
+possible identifications. I requested astrometric coordinates for each
+date and observatory from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/).
+For trial 3582, three of its four nights actually follow three different
+asteroids. The last two ZTF groups in 3582 and 3673 share two detections.
+
+| Object | Site | Distinct positions | Worst error in arcsec | Preliminary triples using the group |
+| --- | --- | ---: | ---: | ---: |
+| 2002 SZ40 | DECam | 2 | 0.067 | 1,095 |
+| 1998 SU89 | ZTF | 2 | 0.166 | 5 |
+| 2002 CH146 | ZTF | 5 | 0.522 | 22 |
+| 2003 SF118 | DECam | 2 | 0.053 | 767 |
+| 2001 RP132 | DECam | 2 | 0.020 | 2,493 |
+
+The five identifications affect 4,369 distinct triples and ten fourth-visit
+fits. The DECam positions in trial 2697 match 2003 SF118. The two very
+bright 88.7 au fits both use the 2001 RP132 pair. No new object has
+survived independent checks.
+
+Run `python survey_api.py && python decam_replay.py --all` to refit
+all 152 links, predict the fourth visits, repeat the night omissions
+for the retained subset and compare against the archived JPL positions.
+The default replay checks twelve fits, including all eight above 0.01.
+Full discovery searches need the local NSC, Rubin, ZTF and R195 inputs.
+The original pair list used the first 14 SkyMapper regions except 7,
+which was unavailable. Region 7 was available at the fourth-visit test.
+The ZTF motion set used cones 0 through 37 except 35. Start with an
+empty motion directory and use the following sequence.
+
+```sh
+python decam_motion.py --last 14
+python decam_join.py --ztf 38
+python decam_fourth.py
+python decam_gravity.py
+python decam_prior.py 3673
+python decam_names.py --count 0
+python -c "from decam_prior import jpl,time; jpl(82562,'2002 CH146'); time.sleep(43); jpl(82474,'2002 CH146')"
+python decam_replay.py --freeze --bodies 41920 41929 46288 81444 82474 82562 --all
+```

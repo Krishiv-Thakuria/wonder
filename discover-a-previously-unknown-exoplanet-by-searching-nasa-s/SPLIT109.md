@@ -76,3 +76,5 @@ The first three commands check the saved results without downloading telescope d
     python lock109.py --before-test
 
 [Training comparison of two almost equal periods](PAIR109.md) checks how the baseline and measurements half an orbit away affect TOI-1224 and TOI-1438.
+
+[Results on the reserved sectors](HELDTESS.md) include the decision for every prediction.

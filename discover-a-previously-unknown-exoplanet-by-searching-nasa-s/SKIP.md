@@ -41,3 +41,5 @@ From a clean copy run the first command for the offline clock and control checks
     python skipreplay.py
 
 The independent center enumeration in skipreplay.py recovered the counts and scores of all 600 predictions from [4,127 windows](skiptrain_events.csv). It also recovered all 110 control scores from [997 windows](skipcontrols_events.csv). A single observation may contribute to multiple windows and predictions.
+
+[Results on the reserved sectors](HELDTESS.md) include all controls and both directions.

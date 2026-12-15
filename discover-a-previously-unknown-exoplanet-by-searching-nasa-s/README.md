@@ -29,6 +29,8 @@ Pink identified the Kepler leads on Wonder. I wrote separate extraction and vali
 
 [Dips separated by missing orbits](SKIP.md) covers periods from 25 to 300 days on 60 TESS stars.
 
+[Testing 1,320 predictions](HELDTESS.md) found a single statistical pass from a nearby eclipsing star.
+
 ## Initial TESS search in sectors 98–109
 
 The 12 single-sector [SPOC threshold crossing tables](https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html) yielded 13,948 rows. After an exact TIC veto against ExoFOP TOIs and community TOIs and the NASA Exoplanet Archive composite planet table, 83 stars passed the exploratory cuts in screen.py. This is a selection of previously triggered signals, not a novel planet list. Missing identifiers and unlisted binaries can survive the veto.

@@ -8008,3 +8008,54 @@ the archived FITS bytes and positions. After the full R195 build,
 `python parallax_follow.py --north --freeze` requests the four
 [Pan-STARRS stack](https://catalogs.mast.stsci.edu/panstarrs/) cones and
 regenerates the image archive. Live service coverage may change.
+
+### Older trails and a missed prediction in four more fields
+
+Two additional slow Rubin groups, 9 and 11 in the R197 ranking, did not
+yield a secure inner orbit in the R198 check. I tested their four
+preselected NSC fields (11 through 14). The 91,483 input records include
+overlap between cones. A total of 233,722 preliminary orbits gave 320
+matches on another DECam night, compared with 300 to 392 at eight offset
+positions. Of these, 182 bound fits passed the initial checks. Searching
+the original and neighboring fields at another 78,414 predicted visit
+times found no further match within 1.5 arcsec and 1.1 mag. Missing
+coverage and depth mean that many predictions never received a sensitive
+test.
+
+I also checked whether the *older* detections themselves move too fast.
+A pair defines a constant-velocity track and the search collects other
+sources within 0.55 arcsec of the track on that night. The line fitted
+to the resulting group must have maximum residual at most 0.29 arcsec,
+a distinct exposure at every point and speed over 8 arcsec per hour.
+There are 25 distinct tracks of five or more detections crossing the
+inputs of 38 fits. Across these cases the largest disagreement with the
+distant orbit ranges from 4.83 to 147.19 arcsec. The same 17-position
+trail at 21.09 arcsec per hour affects two nominally bright solutions
+in field 14. The extra detections were selected for agreement with the
+line. No formal significance or identification is inferred from them.
+
+The best RMS in field 13 was 0.047 arcsec, across 2017, 2018, 2019
+and 2026. The 66.29 au orbit (trial 37851, nominal H 4.65) predicted
+RA 332.820870 and Dec −12.059870 degrees in r exposure 771853 with
+formal major-axis uncertainty 0.138 arcsec. The measured score was 0.43,
+peaking at 1.02 within three pixels. The expected score was 8.52.
+The R197 injection test passed 80/80 at the predicted brightness, 47/80
+half a magnitude fainter and 0/80 blanks. This is strong evidence against
+that constant-brightness interpretation. None of the 182 fits has
+independent support here.
+
+Run `python survey_api.py && python reflex_screen.py --all` to restore
+all 182 gravitational fits, check the archived competing tracks and
+repeat the image test. Omit `--all` for the 39 fits behind the trail
+and image checks. Aggregate search counts are archived. For a fresh
+search extend the R197 NSC acquisition to `python reflex_anu.py --limit 15`
+and rerun the search and plan, then use the following with the earlier
+adjacent NSC fields available.
+
+```sh
+python reflex_further.py
+python reflex_trails.py 11 12 13 14
+python reflex_pixels.py --start 11 --skip-near
+python reflex_inject.py 13 37851 771853
+python reflex_screen.py --freeze --all
+```

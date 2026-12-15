@@ -28,13 +28,16 @@ def measure(k,r):
         records.append(dict(tile=k,trial=int(r.trial),frame=r.expnum,target=target,
                  assumed_flux=unit,expected=unit/p['err'],**p))
     return pd.DataFrame(records)
-def run(minutes):
+def run(minutes,start=0,skip_near=False):
+    plan=tables()[0] if skip_near else None
     end=time.monotonic()+60*minutes
     errors=0
     while True:
         queue=[]
         for f in sorted(dest.glob('??/screen.csv')):
             k=int(f.parent.name)
+            if k<start:continue
+            if skip_near and (out/f"{int(plan.loc[k].i)}-nearby.csv").exists():continue
             for j,r in order(k):
                 z=f.parent/(tag(k,r)+'.csv')
                 if not z.exists():queue.append((j,k,r,z))
@@ -64,4 +67,7 @@ def run(minutes):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--minutes',type=int,default=100)
-    run(p.parse_args().minutes)
+    p.add_argument('--start',type=int,default=0)
+    p.add_argument('--skip-near',action='store_true')
+    a=p.parse_args()
+    run(a.minutes,a.start,a.skip_near)

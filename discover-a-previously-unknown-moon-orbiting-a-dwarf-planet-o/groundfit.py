@@ -1,5 +1,5 @@
 from ground import *
-coords={'2009-06-24':(-47,-16),'2009-08-06':(-69,-6),'2011-08-16':(-42,-9)}
+coords={'2009-06-24':(-47,-16),'2009-08-06':(-69,-6),'2011-08-16':(-3,6)}
 def stars(a,p):
     y,x=np.mgrid[-270:271,-270:271]
     stack=np.median([ndi.map_coordinates(im,[y+v,x+u],order=1) for im,(u,v) in zip(a,p)],axis=0)

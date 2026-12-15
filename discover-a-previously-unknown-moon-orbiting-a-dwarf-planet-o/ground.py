@@ -5,7 +5,7 @@ from scipy.optimize import least_squares
 def motion(rs):
     h=fits.getheader(cache/rs[0]['filename'])
     times=np.array([(datetime.fromisoformat(r['ut_datetime'])-datetime.fromisoformat(rs[0]['ut_datetime'])).total_seconds() for r in rs])
-    return times[:,None]*np.array([-15*h['RATRACK']*np.cos(np.deg2rad(h['DEC'])),h['DECTRACK']])[None,:]/.1162
+    return times[:,None]*np.array([np.sign(h['CD1_1'])*15*h['RATRACK']*np.cos(np.deg2rad(h['DEC'])),h['DECTRACK']])[None,:]/.1162
 def peak(img,x,y,k=7):
     i,j=round(x),round(y)
     yy,xx=np.mgrid[-k:k+1,-k:k+1]
@@ -21,7 +21,7 @@ def peak(img,x,y,k=7):
 anchors={'2009-06-24':(19,59),'2009-08-06':(-61,29),'2011-08-16':(118,48)}
 def align(key,rs):
     fn=cache/('field'+key[0]+'.npz')
-    if fn.exists():
+    if fn.exists() and key[0]!='2011-08-16':
         d=np.load(fn)
         return d['a'],d['p'],d['track']
     a,p=load(rs)

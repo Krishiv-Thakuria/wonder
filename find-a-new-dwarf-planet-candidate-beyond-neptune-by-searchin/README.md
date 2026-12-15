@@ -7086,3 +7086,41 @@ python rubin_on343.py
 Use the same earlier-season workflow as for NL192 to refresh the
 observations. Individual measurement IDs, year-by-year tests and
 the orbit covariance are included in the ON343 tables.
+
+### Two independent Rubin pairs
+
+I tested motion within each of two nights without requiring the same
+alert object ID. Within a pair the separation must exceed 0.155 arcsec
+over 0.006 to 0.21 days. The two starts can be 0.62 to 151 days apart.
+I compared both displacements to the parallax and mean motion over
+a grid of 104 distances, then fitted gravitational trajectories.
+
+The three samples cover 90 bright, 123 general and 35 late field
+queries, including empty responses and overlapping fields. Of 1,227
+initial pairs, 2,153 combinations survived the coarse cuts, 12 passed
+the grid and three distinct visit sets survived the fits. The six
+positions of 2025 NB192 and two nested sets of six and ten for
+2025 NS88 reproduce 16 previously linked measurements. Fourteen
+also occur in the Cerati table. One NS88 solution trained on July 6
+and 8 predicts four June 26 positions to 0.205 arcsec or better.
+This is a retrospective test on the same search data. A two-night
+fit can give an unstable range, especially for NB192, where adding
+two more visits changes the inferred distance from 75 to 45 au.
+
+```sh
+python survey_api.py
+python rubin_two_report.py
+```
+
+The replay refits the listed pairs and checks every associated visit.
+To repeat selection after populating the archive caches as above, run
+the following commands. The live alert sample can change.
+
+```sh
+python rubin_brighter.py --stop 90
+python rubin_dec_sky.py --stop 35
+python rubin_two_rates.py bright --stop 90
+python rubin_two_rates.py sky --start 23 --stop 146
+python rubin_two_rates.py late --stop 35
+python rubin_two_report.py --freeze
+```

@@ -25,8 +25,8 @@ def sources(ids):
     return d
 
 
-def retrieve(i,k):
-    w=out/f'{i:03d}'
+def retrieve(i,k,base=out):
+    w=base/f'{i:03d}'
     s=pd.read_csv(w/'orbits.csv').iloc[k]
     p=pd.read_csv(w/'positions.csv').set_index('id').loc[s.ids.split()]
     d=sources(p.objID)

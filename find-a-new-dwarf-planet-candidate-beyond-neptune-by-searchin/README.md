@@ -4489,3 +4489,51 @@ python plane_identity.py
 python plane_visit.py
 python plane_neighbors.py
 ```
+
+### Simultaneous detections expose a false Pan-STARRS path
+
+The first six untargeted fields (6 through 11) contained 72,101 catalog
+groups, of which 69,824 had usable epochs and photometry. The original
+search retained 548 preliminary orbits and tested 3,921,918 predictions.
+A closer-distance pass allowed mixed filters, limited V to 15.5–21.9,
+and required mean RA errors below 0.065 arcsec. With a four-point
+distance estimate between 34 and 53 AU it retained 3,056 orbits and
+tested 12,853,779 predictions. These totals count correlated tests.
+The two passes had two and three on-target matches respectively, versus
+1–5 and 4–10 per displaced control. See pan-initial.json.
+
+The sole five-group survivor was in field 8 in the original pass. It
+had a nominal distance of 61.5 AU and 0.34 arcsec RMS over 1,126 days.
+The last group has **no exposure** within 5.25 days of its average
+date. Two of its measurements are simultaneous with the fourth group,
+274.8 arcsec away, in images 64251445 and 64252945. All three actual
+positions miss the orbit by at least 274 arcsec. The apparent fifth
+night does not exist. A comparison against actual times is part of
+the test even if the mean positions look plausible.
+
+In control field 5 the new pass found Haumea. The 14 detections on
+seven nights give 0.024 arcsec RMS. The displacement in each of the
+seven pairs agrees better with the omitted-night prediction than with
+stationarity. The maximum night error is 0.079 arcsec rounded up.
+Removing the entire middle season opens a gap and increases the error
+to 15.46 arcsec, with a modeled major-axis uncertainty of roughly
+60 arcsec. The controls show the limits of short arcs and of using
+mean positions. Orcus had only five dates and the closer search missed
+it. Makemake contributed no qualifying groups in its cone.
+
+Replay both examples without querying MAST with
+
+```sh
+python survey_api.py
+python pan_review.py
+```
+
+Repeat the live search and check exact exposure times with
+
+```sh
+python pan_fields.py --stop 12
+python pan_search.py
+python pan_closer.py
+python pan_review.py --live
+python -c "from pan_refit import run; from pan_closer import where; run(5,live=True,base=where)"
+```

@@ -4185,3 +4185,82 @@ python crowded_history.py --band z
 python red_complete.py --live
 python red109.py --live
 ```
+
+## An eleven-year fit built from persistent light sources
+
+I paired two public [Rubin alerts from Fink](https://api.lsst.fink-portal.org/)
+0.8 to 125 days apart with two older [NSC DR2](https://datalab.noirlab.edu/data/nsc)
+positions separated by 175 days or more. I searched in both directions
+on the sky, without constraining orbital inclination. The recent pair
+constrains the distance. The older two observations must be consistent
+with that range and a common radial velocity. The first screen uses
+approximate gravitational acceleration and a bound on escape speed.
+A two-body fit then precedes numerical integration with the Sun and planets.
+
+The [23 completed fields outside COSMOS](measurements/exchange-counts.csv)
+include 28,682 recent rows and 565,975 older rows counted with reuse
+across searches. Rubin selection uses approximate V brighter than 23.25,
+or 22.5 for tile 24. DECam starts brighter than 22.5. Among 313,705
+eligible Rubin pairs, the code evaluated 9,386,578,433 combinations with
+two older positions. 2,430 passed the initial profile. 1,333 passed
+the two-body step. An extra visit within 2.5 arcsec and 1.35 mag of
+the seed median gave [nine matches](measurements/exchange-tests.csv).
+The eight comparison directions gave 7 to 20 matches each.
+In an isolated circular-orbit test, 3,067 of 3,072 simulated sets of
+four measurements passed both initial cuts. This is conditional on
+those measurements already existing at the right times and brightness.
+It does not measure survey completeness.
+
+One fit in field 23 passed every night omission. Its 4,041.8-day arc
+has four seasons, a nominal distance of 65.8 au and 0.215 arcsec RMS.
+The first four positions predicted the 2015 position within 0.468 arcsec
+with a gravitational fit. This fifth position was selected in the search
+and needs further verification. The five approximate V magnitudes span 1.89.
+
+* Four of the five positions lie within 0.38 arcsec of
+  [persistent sources](measurements/exchange-persistent.csv) with
+  10 to 38 detections over more than six years. They also coincide
+  with strong light in [Legacy Surveys images](measurements/exchange-references.csv).
+  The centers of the two Rubin difference detections lie 0.88 and
+  0.20 pixels from the corresponding template sources.
+* For the other DECam visits, I checked short-lived catalog objects
+  along 28 predicted positions on ten nights. None matched within
+  1.5 arcsec. Individual Legacy Surveys downloads did not yield the
+  requested DECam frames. SkyBoT gave no table for any of the five
+  directions. This provides no identification evidence.
+* Of 32 earlier [Pan-STARRS image requests](measurements/exchange-requested.csv),
+  24 passed the image checks and 17 had usable pixels on the predicted
+  track. Among 428 displaced controls, [69 scored at least as high](measurements/exchange-stack.csv)
+  as the nominal orbit. Allowing a shift along the main uncertainty
+  axis gave 149 of 428 controls at least as high.
+
+I reject this association. Its apparent orbital precision is compatible
+with picking unrelated detections. It lacks independent image support.
+
+Replay the nine geometric screens, gravitational fits and held predictions
+from the saved measurements. The optional second run retrieves the six
+Rubin stamps and 32 Pan-STARRS images, repeating the image analysis.
+
+```sh
+python survey_api.py
+python exchange_report.py
+python exchange_report.py --pixels
+python exchange_recovery.py
+```
+
+To repeat the full search, prepare the Fink cone tables with
+`fink_archive.py` and `fink_search.py` and the southern and Galactic
+field tables as above. The file lists reflect surveys available at run
+time. Live results may change. The dense script also starts COSMOS,
+which is excluded in this report.
+
+```sh
+python exchange.py
+python exchange_dense.py
+python exchange_follow.py
+python exchange_id.py 23 74 --remote
+python exchange_extra.py 23 74 --remote
+python exchange_background.py 23 74 --remote
+python exchange_images.py 23 74 Rubin
+python exchange_images.py 23 74 PS1
+```

@@ -29,11 +29,11 @@ def summarize(cat,fn):
                 ids=' '.join(sorted(d.id)))
 
 
-def lookup(r,site):
+def lookup(r,site,station="W84"):
     path=site/(r.id+'.txt')
     if path.exists() and path.stat().st_size>0:return path.read_text()
     q={'-ep':round(r.mjd+2400000.5,8),'-ra':r.ra,'-dec':r.dec,
-       '-rs':30,'-mime':'text','-output':'basic','-observer':'W84','-filter':0}
+       '-rs':30,'-mime':'text','-output':'basic','-observer':station,'-filter':0}
     t=requests.get('https://ssp.imcce.fr/webservices/skybot/api/conesearch.php',params=q,timeout=(20,80))
     t.raise_for_status()
     if t.status_code==204:

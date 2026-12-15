@@ -27,6 +27,12 @@ def centers():
         for dy in (-2.4,2.4):
             yield float(ra),float(np.round(ecliptic(ra)+dy,5)),61285.,1.69
 
+    # Higher inclinations, away from the best surveyed latitude band.
+    for offset in (-13.,10.,-18.,-23.,-28.,-33.):
+        for ra in (340.,330.,350.,320.,335.,345.,325.,355.,315.,0.,310.):
+            dec=float(np.round(ecliptic(ra)+offset,5))
+            if dec<6:yield ra,dec,61285.,2.13
+
 
 def raw(i):
     ra,dec,t,r=list(centers())[i]

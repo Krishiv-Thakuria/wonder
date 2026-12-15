@@ -4961,3 +4961,37 @@ prepared by fetch.py. Its grid intersections are leads for testing,
 not detections. The optional stripe_follow.py searches other runs,
 including primary detections. The rate thresholds and coarse grid
 can miss real objects.
+
+### Three COSMOS orbits tested on independent DECam images
+
+I fit the five discovery positions for each of three proposed orbits. I used
+the resulting positions and uncertainties to test images from other dates
+in the [Legacy Surveys DR10 viewer](https://www.legacysurvey.org/viewer/).
+The two DECam-only orbits were among the six remaining cases in field 56.
+The mixed Rubin and DECam orbit is trial 5768. Its first test in exposure
+637212 is included here once. The other six position tests are additional.
+
+| Solution | Barycentric distance in au | Exposure numbers | Signal at prediction in units of local noise |
+|---|---:|---|---|
+| 56-0-328 | 307.91 | 177345, 177732 | −0.54, +0.27 |
+| 56-8400-546 | 97.79 | 177345, 615556 | +0.45, +0.72 |
+| 5768 | 83.45 | 637212, 730388, 637197 | −0.77, −0.34, +0.59 |
+
+In six cutouts I added a stellar profile at 256 random offsets per
+position drawn from the fitted prediction covariance plus a 0.15 arcsecond
+floor per axis. I measured at the original fixed coordinate each time.
+All 1,536 trials exceeded five local noise units at the assumed brightness,
+and all did so again one magnitude fainter. One of the two cutouts for
+177345 was too small for this test. These trials reuse the same backgrounds.
+They test sensitivity at the stated flux and with the assumed orbital
+errors. They cannot measure survey completeness. I reject these three
+bright interpretations. Four other field 56 cases lack usable new images
+in this pass.
+
+Run `python survey_api.py && python cosmos_repeat.py` to refit the orbits,
+check the predicted positions and read the recorded measurements. Add
+`--images` to the last command to fetch the cutouts, remeasure the signals
+and repeat all injections. The wider exposure search in
+`south_extra_images.py` uses the local survey metadata from the earlier
+field 56 search. The compact replay needs only the files in this repository,
+the three public reference inputs and, for the image step, the viewer.

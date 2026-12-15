@@ -6279,3 +6279,35 @@ run `python pan_closer.py` for the shorter-distance trajectories, then
 `python pan_isolated.py && python pan_blend.py && python pan_solo_check.py`.
 The three paths in the Gonggong pointing have no demonstrated link
 to Gonggong. Neither recovered control constitutes a discovery.
+
+### Four nights of short-duration DECam groups
+
+I searched ten overlapping NSC DR2 pointings around the 2013 April 16–19
+W84 visits, including the known 2025 ND497 field. I allowed catalog
+groups lasting up to 0.23 days, with an r measurement from 15.5 to
+23.8 mag. I used the group time plus 30 seconds for these 60 second
+exposures. The first pass looks for three-night parallax and a fourth
+distinct time with consistent brightness. The gravity fit uses a radial
+speed prior. Its distance over three days is weakly determined.
+
+The ten queries returned 12,751 rows for 7,043 distinct catalog IDs.
+The shape cuts retained 5,936 distinct IDs. The only sequence to pass
+appeared twice in the overlapping pointings. Its seven catalog positions
+fit to 0.057 arcsec RMS. I then ran a separate search over the 1,147
+individual measurements from the much smaller 2025 ND497 prediction
+cones. One sequence passed with 13 measurements at 0.094 arcsec RMS.
+Every measurement ID matches the earlier 2025 ND497 recovery, with
+1, 2, 2, 1, 2, 2 and 3 visits per catalog group. Fitting the group
+positions again while leaving out each night predicts all individual
+positions on the omitted night within 0.311 arcsec, median 0.152.
+These are cross-validation errors on a selected track.
+
+This is a positive control for merged groups. A nearest-catalog test
+would have been misleading here, with roughly 480 arcsec separation
+from the nominal orbit in our starting snapshot. No second object passed.
+The measurement cones cover a much smaller area than the group queries.
+
+Run `python survey_api.py && python quad_check.py` for the stored
+input replay. Use `python quad_object.py && python quad_fit.py` for
+live group searches. `quad_2013.py` also provides a slower optional
+direct measurement query that may time out on large cones.

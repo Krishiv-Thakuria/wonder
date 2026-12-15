@@ -12,8 +12,8 @@ def fields():
             if decl>12.:continue
             yield ra,decl,1.48
 
-def getone(i,floor=2100):
-    x,y,r=list(fields())[i]
+def getone(i,floor=2100,points=fields):
+    x,y,r=list(points())[i]
     sql=request(SimpleNamespace(ra=x,dec=y,mjd=61080.),r)
     sql=sql.replace('61000.000000 AND 61160.000000','61340.000000 AND 61390.000000').replace('l.psfflux>620',f'l.psfflux>{floor}')
     d=fetch(sql)
@@ -31,17 +31,17 @@ def prepare(d):
     x=select(d)
     return x[abs(x.templateflux.fillna(0))<1.45*x.psfflux].copy().sort_values('utc').reset_index(drop=True)
 
-def gather(start,stop):
+def gather(start,stop,wide=wide,points=fields,reader=getone):
     wide.mkdir(exist_ok=True,parents=True)
     errors=0
-    for k in range(start,min(stop,len(list(fields())))):
+    for k in range(start,min(stop,len(list(points())))):
         if (ROOT/'halt').exists() or (base/'stop').exists() or (wide/'stop').exists():return
         if sum(p.stat().st_size for p in base.glob('*.gz'))>365e6:return
         f=wide/f'{k:03d}.json'
         if f.exists():continue
         try:
-            print('request',k,list(fields())[k],flush=True)
-            d=getone(k)
+            print('request',k,list(points())[k],flush=True)
+            d=reader(k)
             nights={}
             if len(d):
                 x=prepare(d)

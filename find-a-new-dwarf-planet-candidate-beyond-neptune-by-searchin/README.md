@@ -7663,3 +7663,58 @@ python hsc_triplets.py --fit
 python hsc_static.py
 python hsc_test.py --freeze --all
 ```
+
+### Let two ZTF visits fall in the first or last observing season
+
+I tested the first 125 cones in the short-duration ALeRCE
+survey. The 140,011 groups include overlaps between cones.
+This search allowed the first or last season to supply two
+positions within 90 days. I retained the earliest and latest
+representatives of previously identified sequences in each
+season. To avoid integration at Pluto's center I removed groups
+within 1.5 arcsec of its predicted position before seeding.
+This affected field 35. This variant uses the closer-distance
+profile from `pan_closer.py`. The earlier four-distinct-season
+pass had a 54 au cut inside its approximate orbit solver,
+even when the initial screening distance was set to 40 au.
+
+The new pass refined 3,924 seeds and searched 1,355,869
+additional positions. It produced 16 fits with at least five
+groups. A constant placeholder for magnitude in the initial
+search has been removed from the saved tables. The follow-up
+uses measured brightnesses. One Orcus group has three alerts
+in the detection table and two in the object summary. I kept
+the additional exposure. Five detections occur under multiple
+identifiers. I checked their coordinates and times and counted
+each detection once per orbit.
+
+* Fifteen fits correspond to eleven known bodies. I propagated
+  their December 15 MPC Distant.txt states independently of the
+  ZTF fits. All 606 distinct detections on these paths fall
+  within 0.79 arcsec. The 164 Makemake positions cover eight
+  seasons with a fitted RMS of 0.073 arcsec.
+* Field 23, trial 71 appeared to trace a 68.85 au object across
+  three seasons. Its five group centers fit to 0.330 arcsec
+  RMS. Omitting one night gave an error of 111.58 arcsec.
+  Two of five groups move against the predicted direction
+  and the ten individual alerts fit to 0.635 arcsec RMS.
+  I reject this association. The nearest catalog name in
+  the table is over 2,300 arcsec away.
+
+Replay the fits and catalog predictions from the archived
+measurements and states with
+
+```sh
+python survey_api.py
+python ztf_outer_report.py
+```
+
+To repeat the live queries with the original and updated
+MPC inputs available, use the following commands. The live
+broker and orbital elements can change.
+
+```sh
+python ztf_nightly.py --stop 125
+python ztf_outer.py --end 125
+python ztf_outer_report.py --freeze 125
+```

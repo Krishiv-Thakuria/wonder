@@ -66,12 +66,12 @@ def solve(s,p,d):
     return t,x,b,f
 
 
-def run(i,k=0,live=False):
+def run(i,k=0,live=False,base=out):
     tag='pan-'+str(i)+'-'+str(k)
     if live:
-        s,p,d=retrieve(i,k)
+        s,p,d=retrieve(i,k,base)
         p=p.reset_index()
-        w=out/f'{i:03d}'
+        w=base/f'{i:03d}'
         p.to_csv(w/(tag+'-means.csv'),index=False)
         d.to_csv(w/(tag+'-detections.csv'),index=False)
         pd.DataFrame([s]).to_csv(w/(tag+'-state.csv'),index=False)

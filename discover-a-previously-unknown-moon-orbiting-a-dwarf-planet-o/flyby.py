@@ -17,7 +17,11 @@ def simulate(x,gm,t,mtx,dist,trace=False,offset=(-24.458,-240.506)):
     init=np.r_[primary,r,x[1:]*.001]
     def solar(p):
         return -1.32712440018e11*p/np.linalg.norm(p)**3
+    evaluations=0
     def rhs(t,y):
+        nonlocal evaluations
+        evaluations+=1
+        if evaluations>5000 or np.linalg.norm(y[6:9])<250:raise ValueError("impact or excessive integration steps")
         p=y[:3];d=y[6:9]
         a=solar(p)
         return np.r_[y[3:6],a,y[9:12],solar(p+d)-a-gm*d/np.linalg.norm(d)**3]

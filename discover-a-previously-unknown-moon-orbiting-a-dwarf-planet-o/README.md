@@ -128,3 +128,11 @@ Run `python gaia.py && python astrometry.py`. Gaia DR3 proper motions are applie
 After gemini.py run `python icefit.py && python ice_native.py`. The first script measures at the June J offset, comparing 512 translated blank tracks per omitted field star. The other fits the pair with free position separately on each of the 18-frame narrowband sequences in June and August. In June all three bands favor the south but their best-fit separations differ. The three Y images do not corroborate them. These fits share a telescope, sky and reduction choices. No independent p-values should be multiplied.
 
 After orbits.py run `python profile09.py` for sensitivity to the mean of the three June offsets. The August 150 mas cut is illustrative only. It is not a derived upper limit. The example orbits were chosen for compatibility and are not predictions of a measured period.
+
+### Wavelength dependence
+
+Run `python epochs.py && python spectrum.py && python colorplot.py` with astropy and matplotlib installed. The latter two commands use fixed Gaussian-weighted apertures (σ = 0.65 spaxels, truncated at 2), at the center and at radius 2.6 spaxels along and opposite the fitted direction, plus the two perpendicular locations. Subtract the mirror aperture and divide by the central signal in each wavelength bin. The plot shows the ratio of medians. These measurements include light from the primary and cannot supply component reflectances.
+
+![Directional contrast](contrast.png)
+
+After `python nt_fetch.py && python nt_second.py && python webb.py && python grating_refs.py`, run `python colors.py`. Refit the center, elliptical profile, background and amplitudes in two windows selected after inspecting the spectra, with the offset fixed from the 3.4–4.1 μm fit. Each row lists the two amplitude ratios, difference, two values at right angles, then freely fitted offsets and ratios subject to the separation window. For each control, inject an achromatic copy with amplitude ratio 0.16 at 36 directions, and report min/median/max changes. Direction trials on one cube are correlated. The comparison is a diagnostic of color dependence, with no formal statistical significance or mineral identification inferred.

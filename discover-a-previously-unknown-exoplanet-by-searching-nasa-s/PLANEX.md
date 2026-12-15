@@ -36,3 +36,15 @@ Seven [QLP files](planexfiles.csv) give 11,216 usable measurements after masking
 | TOI-4567 | 1 | 5 | 2 | −287 ± 359 | −280 ± 349 | −1.49 | 1,283 / 4,096 |
 
 TOI-4156 has a hint of a dip in raw flux. Corrected flux gives little support, and many shifted predictions fare at least as well. TOI-4567 lacks even the required number of sectors. Missing files provide no evidence either way for TOI-1347. These observations cannot exclude shallow planets. For an offline replay the [masked flux table](planexdata.csv.gz) replaces the download step.
+
+## Where did the six missing pointings land?
+
+For each footprint I used [tess-point](https://pypi.org/project/tess-point/) to predict the [pixel position](planemap.csv) **before** it discards off-chip targets. Its checks require a column between 44 and 2093 and row between 0 and 2049 in the calibrated image. A negative margin means the predicted center lies outside those limits.
+
+All seven sectors with QLP files put the star at least 131 pixels inside. All six missing ones put it outside. As a check I downloaded the six 13×13 pixel image sequences and used the [TESSCut image headers](planeedges.csv) to compute the position on the detector. Their reference positions fall 2.5 to 39.7 pixels outside the same bounds. The median flux within the central 5×5 pixels is within 0.03 electrons per second of zero in each case. Sector 8 on TOI-4567 does include a few illuminated columns near the edge of the cutout, so some light from the wings of the stellar image may still be present. I do not treat those columns as normal observations of the star.
+
+    pip install tess-point==0.9.5.post1
+    python planemap.py
+    python planeedge.py
+
+The last command downloads the six image sequences. The position check does not depend on that download.

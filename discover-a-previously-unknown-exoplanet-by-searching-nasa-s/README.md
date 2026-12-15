@@ -99,3 +99,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [The Kepler orbital gap study](CHAINDONE.md) tests all 312 predictions against separate observing quarters.
 
 [Skipped binary orbits](SKIPPED.md) explain a strong 45-day false alarm on V583 Lyr.
+
+[Transit durations in 30 more TESS systems](PLANE.md) compares geometric models and tests the search on reported transits.

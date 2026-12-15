@@ -11,7 +11,7 @@ int main(){
  vector<int32_t> head(5);
  if(!recv(head))return 1;
  const int n=head[0],m=head[1],l=head[2],mincount=head[3],pmax=head[4];
- if(n<100||n>500000||m<1||m>20||l<1||l>3000000||mincount<3||pmax<2||pmax>5000)return 2;
+ if(n<100||n>500000||m<1||m>20||l<1||l>3000000||mincount<3||pmax<2||pmax>10000)return 2;
  vector<vector<float>> z(m,vector<float>(n));
  vector<vector<int>> next(m,vector<int>(n+1,n));
  for(int j=0;j<m;j++){

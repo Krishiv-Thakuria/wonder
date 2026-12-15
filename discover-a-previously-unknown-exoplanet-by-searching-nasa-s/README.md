@@ -187,3 +187,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Two stars inside one pixel](FLARE1927.md) compares the source of a flash near WD 1927+111 with the location of a red dwarf.
 
 [Short Kepler orbits](SUNRISE.md) combines high harmonics to recover eleven known planets without using their orbital periods.
+
+[Short-period forecasts](SUNLOCK.md) compare masks in 123 Kepler fields, including large timing changes on Kepler-88.

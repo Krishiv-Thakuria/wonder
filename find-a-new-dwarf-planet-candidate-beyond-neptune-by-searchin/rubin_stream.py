@@ -57,6 +57,12 @@ def run(start,stop):
         print('tile',i,tag,flush=True)
         try:
             a=raw(i)
+            if not len(a):
+                (w/'empty.json').write_text(json.dumps(dict(tile=i,ra=tag[0],dec=tag[1],time=tag[2],radius=tag[3],received=0)))
+                print('no remaining detections',i,flush=True)
+                fails=0
+                time.sleep(36)
+                continue
             d=select(a)
             info=dict(tile=i,ra=tag[0],dec=tag[1],time=tag[2],radius=tag[3],received=len(a),kept=len(d),
                 single=int(sum(d.oid==d.measurement_id)),nights=d.utc.astype(int).nunique(),visits=d.visit.nunique())

@@ -5267,3 +5267,31 @@ python movers_confirm.py
 python movers_stack.py local
 python movers_replay.py --freeze
 ```
+
+## R131. Four more two-apparition Rubin recoveries and two unresolved paths
+
+In the next 16 fields (33–48), I searched 174,514 rows including overlaps. Filtering yielded 83,190 detections. The search tested 98,939,993 endpoint pairs, retained 259,041 trial triples and found 7,551 distinct quadruples. Of the 6,418 accepted initial sets, 6,405 belong to the two heavily sampled solutions in field 33. After merging overlaps there are just six paths. Four appear to be known bodies.
+
+| Designation | Earlier + later positions | Arc in days before and after | Joint RMS in arcsec | Worst omitted 2026 night in arcsec | Largest late-window error in arcsec |
+|---|---:|---:|---:|---:|---:|
+| 2025 NB192 | 25 + 29 | 143 to 499 | 0.161 | 0.262 | 1.406 |
+| 2025 ON343 | 21 + 11 | 135 to 493 | 0.171 | 0.275 | 1.123 |
+| 2025 LP3 | 34 + 6 | 103 to 520 | 0.174 | 0.631 | 0.631 |
+| 2025 NJ561 | 14 + 4 | 23 to 486 | 0.156 | 1.034 | 1.034 |
+
+The last column withholds all later visits after MJD 61300. It initializes the numerical solve with a fit using the prior observations plus the first new night. For NB192 and ON343 the largest errors exceed the formal major-axis uncertainties of 0.61 and 0.66 arcsec. This deserves caution, especially where many exposures from one night share calibration errors. The earlier arc alone misses NJ561 by 49–65 arcsec. All four are proposed identifications. No observations have been submitted.
+
+Two additional four-date paths each have only one season. The field 37 solution has a 1.62 mag range and a high reference flux at one position. In field 38, case zero has just 0.021 arcsec RMS and 0.33 mag range but misses the omitted last measurement by 75.8 arcsec. The one-season absolute magnitude estimates are about 7.6 and 7.8. They do not support large sizes.
+
+I searched 7,869,951 pre-2025 isolated positions for each of the seven R129 and R131 proposed recoveries and both single-season paths. I used a 1.5 degree preliminary radius and a five-standard-deviation ellipse with a 0.5 arcsec noise floor. None passed for the seven two-season solutions. With the larger uncertainties for fields 37 and 38, 335 and 20 positions passed respectively. Restoring the full visits gave 108 distinct groups. Of these, 104 moved faster than eight arcsec/hour. No full visit passed the combined orbit cuts. These results are conditional on the initial radius, linear covariance approximation and local nonlinear fits.
+
+To replay the orbit fits and rejection tests, run `python survey_api.py && python rubin_twoyear.py && python rubin_old.py`. To regenerate the cases, first follow R129, run the same three survey steps with stream start 33 and stop 49 and oplinks start 33, then use the following commands.
+
+```sh
+python rubin_opjoin.py 33 0 '2025 NB192' --live
+python rubin_opjoin.py 33 1 '2025 ON343' --live
+python rubin_opjoin.py 35 0 '2025 LP3' --live
+python rubin_opjoin.py 38 1 '2025 NJ561' --live
+python rubin_twoyear.py --freeze --search
+python rubin_old.py --live
+```

@@ -137,3 +137,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Radio pulse forecasts on the later dates](PULSETEST.md) show a 26-day signal that differs between receivers.
 
 [The TESS test on 265 reserved sectors](PLANEHOLD.md) recovers an independently reported candidate at twice the passing period.
+
+[Australian timing data for J1909−3744](PARKES.md) test the same 26-day signal on a different telescope.

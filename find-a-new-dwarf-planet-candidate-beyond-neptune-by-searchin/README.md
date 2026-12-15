@@ -5500,3 +5500,22 @@ python north_all.py --reference
 python north_all.py --skybot
 python north_report.py --freeze
 ```
+
+### R141 · Proposed five-season extension for 2025 NB192
+
+This is an orbit extension of a known object. I started from the 25 reported 2025 positions and 29 likely 2026 Rubin detections used in R131. A search of NSC DR2 exposure footprints and then 362 DECam measurements in nine nightly queries yielded nine possible seeds after positional, brightness and flag cuts. Adding the 2018 September 5 position to Rubin predicts five other DECam measurements in 2018 and 2019 within 0.313 arcsec. Two consecutive 2019 exposures share one NSC object ID and one has flag 3.
+
+The resulting 60-position fit predicts a source 0.318 arcsec away in a 2014 September 20 VST-ATLAS r exposure. The other two lists tested have no source within 20 arcsec. The match is near a chip edge, x = 28.8 pixels with confidence 49.6 and r = 22.19 ± 0.14. Legacy DR10 g, i and z stacks have no significant central peak. Treat that single early detection as provisional. Starting with only VST and Rubin predicts all six DECam measurements within 0.236 arcsec. This reverse check uses previously selected data.
+
+The joint fit spans 4,436.85 days with 0.160 arcsec RMS. Omitting each calendar year in turn gives worst errors of 0.318, 0.247, 0.152, 0.641 and 0.261 arcsec in 2014, 2018, 2019, 2025 and 2026 respectively. The orbit at MJD 61200 TDB is barycentric and equatorial in au and au/day. The formal covariance assumes independent errors of 0.15 arcsec per coordinate for Rubin and 0.20 for DECam and VST. Catalog biases and within-night correlations can inflate uncertainties. No observation was submitted for designation.
+
+Run `python survey_api.py && python rubin_span.py` to refit, repeat the search among the saved candidates and check the year omissions. For a fresh archive search using the saved Rubin inputs, run the following. The source list IDs and digests are in `measurements/NB192-atlas.csv`.
+
+```sh
+python survey_api.py
+python vst_earlier.py
+python rubin_legacy.py
+python rubin_dig.py "2025 NB192"
+python -c 'from vst_source import collect; collect([19113,18523,18657])'
+python rubin_span.py --freeze
+```

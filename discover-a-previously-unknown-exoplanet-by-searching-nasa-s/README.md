@@ -141,3 +141,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Australian timing data for J1909−3744](PARKES.md) test the same 26-day signal on a different telescope.
 
 [Additional dates for three near misses](PLANEX.md) include an exposure-averaging check for sparse observations.
+
+[Resolved Gaia visits](GAIA4.md) test whether nearby stars fade during the proposed TOI-1438 and TOI-6257 transits.

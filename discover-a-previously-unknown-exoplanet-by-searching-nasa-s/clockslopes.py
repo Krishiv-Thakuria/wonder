@@ -22,7 +22,7 @@ def timing():
     return obs
 
 
-def measure(v, obs):
+def measure(v, obs, part="train"):
     k = v["kic"]
     phase = next(s for s in read("beatphases.csv") if s["kic"] == k)
     p, h = float(phase["mean_p"]), float(phase["half"])
@@ -30,7 +30,7 @@ def measure(v, obs):
     d = max(0.1, h)
     out = []
     for q in range(18):
-        if leg(q) != "train" or not path(k, q).exists():
+        if leg(q) != part or not path(k, q).exists():
             continue
         with np.load(path(k, q)) as f:
             t = f["t"]

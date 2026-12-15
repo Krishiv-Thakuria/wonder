@@ -5338,3 +5338,22 @@ python movers_repeat.py
 python movers_report.py --freeze
 python movers_tail.py --live
 ```
+
+## R134. TESS checks on both objects that motivated this challenge
+
+I repeated the scan in sector 7 for [2022 TW58](https://skydex.org/2022-tw58) and sector 12 for [2017 HT119](https://skydex.org/2017-ht119). The field centers were chosen using the published objects. I did not give the scan their path or direction. These are recovery tests of known objects. I make no claim to the first observation at these epochs.
+
+* For 2022 TW58, 1,086 images contribute. The predicted path scores 6.96. None of 2,815 displaced paths does as well, and reversing the traversal scores 0.30. All five sections are positive. Of 5,652,802 forward trials, the fourth distinct peak follows the prediction to 0.568 pixel RMS. The best reversed peak elsewhere scores 9.76. Masking the predicted path leaves peaks of 6.97 forward and 9.68 in reverse.
+* For 2017 HT119, 852 images contribute. At the predicted path, 427 of 1,266 displaced controls equal or exceed the score of 0.42. No retained peak is closer than 11 pixels. Across 1,556,408 trials in each direction, peak scores are 5.75 forward and 5.89 in reverse. The observations give no convincing recovery in this test.
+
+I tested consistency by dividing each sector into five contiguous parts. For every retained peak, shift each endpoint independently by up to one pixel per axis at half-pixel spacing. Interpolate the offset along the original curved path. Use four parts to choose among the 625 variations, then measure the remaining part. Repeat for all five. The initial peak selection used all images, so these scores diagnose dependence on individual intervals. They are not an independent significance measurement. I also refined the position using all five parts to measure RMS against the known trajectory. Peaks with insufficient translated controls were dropped.
+
+The weakest of five section scores ranks the 2022 TW58 peak first among 60 peaks from both directions. Its weakest score is 2.14. The best reverse path on this metric gives 0.38. Refining the trajectory reduces the RMS to 0.223 pixel. Sedna also ranks first among 51 testable peaks of 52, at 0.073 pixel. For 2017 HT119, the best of 56 testable peaks of 58 is 24.8 pixels away. Single-source injections in the two new fields at 0.40 electrons per second give median scores of 4.93 for sector 7 and 1.76 for sector 12. Neither reaches the seven-point threshold in any of 24 placements. The lack of recovery of 2017 HT119 cannot exclude a faint object.
+
+```sh
+python tess_report.py '2022 TW58'
+python tess_report.py '2017 HT119'
+python tess_refine.py '2022 TW58' Sedna '2017 HT119'
+```
+
+For a full reduction, follow the sector 5 commands above, substituting each quoted name for Sedna. Then add `--pixels` to the refinement command. The spacecraft vectors used for these reductions are included.

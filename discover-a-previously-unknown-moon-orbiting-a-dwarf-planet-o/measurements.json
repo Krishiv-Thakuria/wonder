@@ -1,0 +1,90 @@
+[
+  {
+    "product": "jw02418-o124_t042_nirspec_prism-clear",
+    "mjd": 59919.597846024306,
+    "east_north_mas": [
+      -24.458,
+      -240.506
+    ],
+    "separation_mas": 241.746,
+    "amplitude_ratio": 0.1494,
+    "short_long_ratios": [
+      0.294,
+      0.1361
+    ],
+    "color_shift_mas": [
+      3.333,
+      -14.633
+    ],
+    "exposure_offsets_mas": [
+      [
+        -4.58,
+        -268.56
+      ],
+      [
+        -2.1,
+        -242.49
+      ],
+      [
+        -30.09,
+        -254.15
+      ],
+      [
+        -10.26,
+        -261.58
+      ]
+    ],
+    "background_drift_mas": [
+      -718.36,
+      679.12
+    ],
+    "observed_drift_mas": [
+      -5.68,
+      6.97
+    ]
+  },
+  {
+    "product": "jw04627-o002_t001_nirspec_g395m-f290lp",
+    "mjd": 60621.3148536603,
+    "east_north_mas": [
+      73.718,
+      201.613
+    ],
+    "separation_mas": 214.667,
+    "amplitude_ratio": 0.1784,
+    "short_long_ratios": [
+      0.3234,
+      0.1698
+    ],
+    "color_shift_mas": [
+      6.129,
+      15.199
+    ],
+    "exposure_offsets_mas": [
+      [
+        56.89,
+        216.66
+      ],
+      [
+        77.15,
+        214.85
+      ],
+      [
+        64.47,
+        208.31
+      ],
+      [
+        86.1,
+        203.06
+      ]
+    ],
+    "background_drift_mas": [
+      2458.09,
+      13291.49
+    ],
+    "observed_drift_mas": [
+      29.22,
+      -13.61
+    ]
+  }
+]

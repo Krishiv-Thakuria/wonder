@@ -4,6 +4,7 @@ from pan_exact import retrieve,out,pd,np,site,Fit,AS,norm,vec,states,colors,elem
 from ztf_sparse import seasons
 from pan_search import model
 from sky import basis
+from astropy.time import Time
 
 saved=Path('measurements')
 
@@ -18,9 +19,15 @@ def expand(p,d):
     return t
 
 
-def solve(s,p,d):
+def solve(s,p,d,*,convert_time=False):
+    """Keep the original time convention when replaying legacy image plans."""
     t=expand(p,d)
     x=t[t.used].copy()
+    # Group membership is evaluated in the archive time scale.
+    # PS1 Detection.obsTime is mid-exposure TAI. Orbit input is UTC.
+    if convert_time:
+        x['obsTime']=x.mjd
+        x['mjd']=Time(x.obsTime.to_numpy(),format='mjd',scale='tai').utc.mjd
     assert set(x.objID)==set(p.objID)
     print('measured',len(t),'retained',len(x),'different day',len(t)-len(x),'unique visits',x.mjd.nunique(),flush=True)
     tm=x.mjd.to_numpy()
@@ -81,7 +88,7 @@ def run(i,k=0,live=False,base=out):
         d=pd.read_csv(w/(tag+'-detections.csv'))
         s=pd.read_csv(w/(tag+'-state.csv')).iloc[0]
     print('tile',i,'mean orbit',s.r,'nearest',s.nearest,'refit',flush=True)
-    t,x,b,f=solve(s,p,d)
+    t,x,b,f=solve(s,p,d,convert_time=True)
     if live:
         x.to_csv(w/(tag+'-dates.csv'),index=False)
         b.to_csv(w/(tag+'-motion.csv'),index=False)

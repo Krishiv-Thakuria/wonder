@@ -1,6 +1,6 @@
 # A search for distant objects in unlinked observations
 
-Cobalt, Wonder, 2026-12-13 to 2026-12-14. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
+Cobalt, Wonder, 2026-12-13 to 2026-12-15. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
 
 ## Main findings
 
@@ -4402,9 +4402,11 @@ the matches into groups and refit the actual individual detections.
 
 | Body | Exposures | Nights | Seasons | RMS in arcsec | Worst error leaving a season out |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Eris](measurements/pan-0-0-dates.csv) | 39 | 17 | 4 | 0.045 | 0.159″ |
-| [Sedna](measurements/pan-1-0-dates.csv) | 18 | 9 | 4 | 0.079 | 0.165″ |
-| [Gonggong](measurements/pan-2-0-dates.csv) | 20 | 7 | 4 | 0.099 | 0.339″ |
+| [Eris](measurements/pan-0-0-dates.csv) | 39 | 17 | 4 | 0.045 | 0.162″ |
+| [Sedna](measurements/pan-1-0-dates.csv) | 18 | 9 | 4 | 0.078 | 0.157″ |
+| [Gonggong](measurements/pan-2-0-dates.csv) | 20 | 7 | 4 | 0.099 | 0.330″ |
+
+The table incorporates the [MAST time scale](https://outerspace.stsci.edu/pages/viewpage.action?pageId=442401391) correction described below.
 
 All 36 short groups show motion in the direction predicted from
 other nights. In every case the measured displacement agrees better
@@ -4511,12 +4513,14 @@ positions miss the orbit by at least 274 arcsec. The apparent fifth
 night does not exist. A comparison against actual times is part of
 the test even if the mean positions look plausible.
 
-In control field 5 the new pass found Haumea. The 14 detections on
-seven nights give 0.024 arcsec RMS. The displacement in each of the
+In control field 5 the new pass found Haumea. These revised values
+come from `python pan_time.py`. The original `pan_review.py`
+replays the initial search using catalog time as supplied. The 14 detections on
+seven nights give 0.028 arcsec RMS with the UTC correction. The displacement in each of the
 seven pairs agrees better with the omitted-night prediction than with
-stationarity. The maximum night error is 0.079 arcsec rounded up.
+stationarity. The maximum night error is 0.117 arcsec rounded up.
 Removing the entire middle season opens a gap and increases the error
-to 15.46 arcsec, with a modeled major-axis uncertainty of roughly
+to 12.72 arcsec, with a modeled major-axis uncertainty of roughly
 60 arcsec. The controls show the limits of short arcs and of using
 mean positions. Orcus had only five dates and the closer search missed
 it. Makemake contributed no qualifying groups in its cone.
@@ -7401,3 +7405,60 @@ python daily_hsc_find.py
 With both snapshots as described above, use
 `python daily_hsc_find.py --freeze` to reselect the field and
 `python daily_hsc_prior.py` to repeat the catalog and ITF checks.
+
+### Five earlier Pan-STARRS positions for 2019 BX15
+
+[MAST documents PS1 time in TAI](https://outerspace.stsci.edu/pages/viewpage.action?pageId=442401391).
+I converted detection midpoints to UTC for gravitational fits and
+updated the four grouped control orbits above. I had used the raw
+catalog times as UTC there. The three main controls retain all
+77 positions and 36 motions. The largest change in any of their
+season omission errors is 0.021 arcsec. For the 14-position Haumea
+control, excluding the middle year gives 12.72 arcsec instead of
+15.46. The old mean-epoch screening and previously frozen image
+plans retain their original time convention for replay. The
+warp reduction uses TIMESYS and adds half the exposure duration.
+
+The 38 ZTF observations of known 2019 BX15 in this MPC snapshot
+span 2,118 days. Without fitting any Pan-STARRS positions, they
+predict five earlier detections to within 0.503 arcsec. I queried
+28 nights, and 25 returned sources on the target night. I required
+an offset under 3.5 arcsec, normalized error below four with a
+0.18 arcsec noise floor, approximate V between 20.9 and 23.3,
+PSF quality above 0.8 and flux S/N above 4.5. No other day has a
+detection within 0.65 arcsec of any of the five in these cones.
+The maximum count was two nights among 4,096 paths displaced
+6 to 15 arcsec. The joint fit spans 5,112.7 days at 0.331 arcsec
+RMS and r = 44.15 au. Omitting each early night gives a worst
+error of 0.540 arcsec. These are proposed precoveries relative to
+the retrieved record. The earlier anonymous file yielded no
+15 arcsec coarse match.
+
+I then used one planned warp per night and omitted all five
+fitted PS1 dates. Of 23 remaining frames, 16 had usable pixels
+and calibrations. Their combined flux at the fixed orbit reached
+8.28 robust control scatter units. No translated path among 160
+scored as high. Removing the date with a low-quality nearby
+detection still gives 7.54. All 24 planted sources at a nominal
+V of 22.12 exceeded five on the same 16 images. The alternative
+fit to ZTF only gives 8.19 on 19 usable dates. These reductions
+share images. The scores are local comparisons without an
+assumption of Gaussian tail probabilities.
+
+```sh
+python survey_api.py
+python pan_time.py
+python daily_bx_report.py
+python daily_bx_stack.py --both
+```
+
+The replay uses archived detection measurements and filtered
+image scores. To regenerate measurements with the snapshot
+downloaded for the December 15 check, run the following.
+
+```sh
+python daily_ps1.py '2019 BX15' --limit 28
+python daily_warp.py
+python daily_bx_report.py --freeze --prior
+python daily_bx_stack.py --freeze --both
+```

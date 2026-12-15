@@ -3992,3 +3992,67 @@ do
     python south_audit.py "$i" --remote
 done
 ```
+
+## A third season for the ZTF recovery of Rumina
+
+I examined the first 18 non-control ZTF cones, indices 6 through 23.
+These [fields](measurements/rumina-fields.csv) have 1,392,691
+single-detection entries. Sign and recurrence cuts retained 1,198,198.
+The four-date search found 345 sets in 239 groups and tried 243
+whole or reduced group fits.
+
+Two groups were first identified with (145451) Rumina from the
+distant-object catalog. I tested whether a comparison without names
+could also find this pair. This is a retrospective check on the same
+fields. The saved [92 orbit estimates](measurements/rumina-training.csv)
+and [376 measurements](measurements/rumina-members.csv) used in the
+comparison omit the identifications.
+
+* Of 1,461 unordered pairs with gaps between 135 and 1,590 days, only
+  one passed. Each group predicts the other with its orbit covariance
+  plus 0.35″ per coordinate. I tested both directions. I required a
+  median miss under 1,200″ and a median normalized offset below 8 before
+  joint fitting. The joint orbit must be bound with perihelion above
+  8 au, RMS below 0.35″ and maximum error below 1″.
+* Both directions recovered the 13-position association. Those 11
+  nights spanned 396 days. The orbit predicted another eight alerts on
+  eight different dates, including two more than 180 days before the
+  training data. The gate was 1.5″. Eight tracks shifted by 12″ on
+  either or both axes yielded no additional matches.
+* All [21 detections](measurements/rumina-positions.csv) have positive
+  difference flux. They span 19 nights and 771.88 days in three
+  seasons, with joint RMS 0.261″. Of 507 lines for Rumina returned by
+  the MPC observation service, 501 were usable optical positions. The
+  [eight I41 times](measurements/rumina-dates.csv) ended in 2019. None
+  coincides with the ZTF exposures measured here.
+* I fitted 455 archived optical records before 2023 independently of
+  the ZTF positions. That orbit [predicts all 21](measurements/rumina-prior.csv)
+  at 0.291″ RMS, worst 0.783″. These are possible additional
+  measurements of a known object. Other data releases could already
+  include them. No discovery or submission is claimed.
+
+Replay the pairing, external-date measurements and prior prediction
+using the archived fits. The pair comparison takes longer than the
+other checks.
+
+```sh
+python survey_api.py
+python ztf_compare.py
+python ztf_rumina.py
+python rumina_prior.py
+```
+
+For the full live run first use `python fetch.py` to prepare the
+archive parser and `python survey_api.py` for orbit inputs. Then run
+the following. The live measurement audit uses the recorded
+identification to isolate Rumina for follow-up. The separate pair
+comparison does not read names in its scoring step. The broker and
+MPC data can change.
+
+```sh
+python ztf_sweep.py --start 6 --stop 24
+python ztf_review.py --stop 24
+python ztf_compare.py --live
+python ztf_rumina.py --live
+python rumina_prior.py --live
+```

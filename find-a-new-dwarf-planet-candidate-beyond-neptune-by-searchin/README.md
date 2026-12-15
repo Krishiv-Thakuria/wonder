@@ -6198,3 +6198,39 @@ and `python four_years.py galactic --stop 64`. Repeat the field retrieval
 if the archive times out. Use `python four_rank.py` to review totals.
 The independent time sample for `four_controls.py` comes from
 `python north_rank.py --stop 1`.
+
+### Held-out Pan-STARRS visits and DECam pixels on the VST paths
+
+I used visits 13 through 30 in each of the five R151 plans. Within each
+plan these use different nights from the first test. The 72 new cutouts
+for the four proposed orbits gave 49 usable measurements from 30 distinct
+warp files. Exposure overlap between paths means these are correlated.
+The comparison orbit for Gonggong has ten usable measurements in the
+new sample. The statistic, covariance draws and offsets remain unchanged.
+
+| Orbit | Usable nights | Nominal score | Highest of 65 | Translated peaks at least as high out of 160 |
+|---|---:|---:|---:|---:|
+| Gonggong | 10 | 10.44 | 10.46 | 0 |
+| 666 | 13 | −1.08 | 0.75 | 135 |
+| 613 | 14 | 2.02 | 2.34 | 39 |
+| 619 | 12 | 0.81 | 1.09 | 82 |
+| 635 | 10 | 0.42 | 1.03 | 91 |
+
+With the earlier brightness assumptions, 90 of 96 artificial sources
+exceeded a score of 5. None of the same locations did so before planting.
+These injections assume Gaussian profiles at known positions. They test
+the specified brightnesses and paths only.
+
+The DECam images give a separate check. At the fixed position for 666,
+the 2012 r exposure 138062 gives a score of 3.23, with five of 620
+control locations at least as high. The 2013 r exposure 255039 gives
+only 0.84. For 613, the 2019 i exposure 861463 gives −1.16. The single
+positive fluctuation is insufficient evidence of a real track.
+
+Run `python survey_api.py && python vst_hold.py` to check the predictions,
+DECam measurement summaries and stacks. Add `--images` to repeat the
+PS1 pixel reductions. For fresh DECam retrieval, after the earlier VST
+five-point search, run `python vst_coincidence.py 6383 --image 666 0`,
+`python vst_coincidence.py 6383 --image 666 1` and
+`python vst_coincidence.py 532 --image 613 0`. Each downloads a large
+mosaic and retains only the target detector.

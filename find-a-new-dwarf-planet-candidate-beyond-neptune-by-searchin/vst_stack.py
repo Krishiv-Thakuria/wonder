@@ -44,7 +44,7 @@ def plant(img,p,s,flux):
     if g.sum()<.1:raise ValueError('out of frame')
     return img+g*(flux/g.sum())
 
-def experiment(key,limit,nsim=24,plan=None):
+def experiment(key,limit,nsim=24,plan=None,save=True):
     path,g=orbit(key)
     if plan is None:plan=pd.read_csv(path/'ordered.csv').head(limit)
     # Use one predetermined exposure per night, even if flagged pixels
@@ -99,8 +99,9 @@ def experiment(key,limit,nsim=24,plan=None):
     b=np.asarray(scores)
     c=np.asarray(inj)
     print('valid',key,len(t),'of',len(d),'visits',flush=True)
-    t.to_csv(path/'measured.csv',index=False)
-    np.savez_compressed(path/'scores.npz',z=b.astype('f4'),planted=c.astype('f4'),pick=pick)
+    if save:
+        t.to_csv(path/'measured.csv',index=False)
+        np.savez_compressed(path/'scores.npz',z=b.astype('f4'),planted=c.astype('f4'),pick=pick)
     return t,b,c,pick
 
 def stacks(x,w):

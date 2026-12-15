@@ -125,3 +125,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Tests of 1,058 circumbinary forecasts](CBRESULT.md) show how two stellar rhythms can mimic a longer orbit.
 
 [Independent velocity checks at other observatories](LEGOTHER.md) include eleven preselected signals.
+
+[TOI-6257 and the doubled-period binary test](PAIR6257.md) compare physical eclipse shapes on separate dates.

@@ -1,4 +1,10 @@
-# Hubble satellite search
+# A search for satellites of distant minor planets
+
+**Main result** · [Evidence for a candidate companion to (444030) 2004 NT33](NT33.md). Two Webb programs show a co-moving source on different sides of the primary. The linked report includes the images, a short reproduction procedure, archive checks and the remaining uncertainty about binding and priority.
+
+[Webb commands](#2004-nt33) · [Gemini comparison](#independent-gemini-north-test-for-nt33) · [CFHT comparison](#september-2022-at-the-canadafrancehawaii-telescope)
+
+## Hubble satellite search
 
 Run from this directory with Python 3, curl, NumPy and SciPy. Tested with Python 3.14, NumPy 2.5.5 and SciPy 1.18.1 on Apple silicon.
 
@@ -209,3 +215,24 @@ For a sensitivity check use 72 directions, 12 separations and four assumed ratio
 After the corresponding runs above, use `python september.py refit.txt` for the solar models, `python september.py bound` for the ellipse examples and `python september.py screen` for a comparison using only projected separation in Gemini images. The last comparison uses the saved two-body states selected near the tentative June location. All models within 2.5″ of the primary in June are inside the 3″ search radius around the proposed location. Cuts are illustrative, especially the August 150 mas criterion for choosing example ellipses. The small span of four MegaCam exposures is treated as one date.
 
 This analysis uses observations obtained at CFHT with MegaPrime/MegaCam, a joint project of CFHT and CEA/IRFU, via the Canadian Astronomy Data Centre. It also uses [ESA Gaia DR3](https://www.cosmos.esa.int/web/gaia/dr3), processed by the Gaia Data Processing and Analysis Consortium.
+
+### Does the conclusion require a positional detection in June?
+
+Run `python epochs.py && python shortwave.py && python gemini.py && python gem_rings.py 4096`. The fitted Webb ratios at 0.6–0.9 μm are near 0.09 and the 1.1–1.4 μm ratio is near 0.10. These motivate the optical and J sensitivity trials but cannot fix the actual band-integrated contrast years earlier. In each 2009 J sequence, measure at 72 directions per radius using the same translated blank tracks and local background projection approach as the wide test. Output gives date, omitted star, assumed ratio, radius in arcsec, maximum measured coefficient, largest lower-tail count, number of directions reaching a 5% tail, and number of blank tracks. At 10% ratio, for grid radii 0.4–3.0″, the largest count is 68/4096. At 8% some locations survive. No coverage outside that search region is implied.
+
+For a numerical challenge to the binding interpretation, start from the Lambert screen and solar refits above, then run the following with a C compiler available.
+
+```sh
+cc -O3 -fPIC -shared tides.c -o data/tides.so -lm
+python fast_tides.py refit.txt
+python optimize_pass.py 24 1 500
+python pass_grid.py 48 > mass_grid.txt
+```
+
+The accelerated integrator implements adaptive Dormand–Prince 5(4) in C and is checked against the separate SciPy DOP853 propagation. Use SLSQP to minimize the predicted 18 September 2022 separation subject to nonnegative relative energy at the first Webb visit, the same Webb coordinate windows as before, initial depth within ±3 million km, each velocity component within ±100 m/s, and an upper limit on separation at both 2009 dates. No Gemini position angle enters the optimization. The optional starting adjustment minimizes Webb and ground-based discrepancies with least squares. The starting points come from both directions of the earlier screen and have both 2009 two-body projected radii under 1.5″, so this is a local search. The screen selection, finite number of seeds and unsuccessful starts prevent a global bound.
+
+Each pass_grid row lists mass floor (10¹⁹ kg), Gemini radius limit (mas), successful starts, total starts and maximum cross-check difference (mas), then the winning optimizer row. That row contains seed direction and index, solver status, worst constraint slack, September separation in mas, mass, initial depth (million km), relative velocity in m/s, initial east/north divided by 100 mas, energy in m²/s², then offsets in mas at Webb 2024, June 2009, August 2009 and September 2022. Minima near zero energy are limiting parabolic cases. Mass and brightness are assumed, and there is no absolute lower mass measurement.
+
+### Forward and backward integration of illustrative compact orbits
+
+After `python orbits.py 26`, run `python bound_check.py`. This starts the circular and eccentric examples selected by september.py in Cartesian coordinates and integrates differential solar acceleration and mutual attraction directly over the ground and space baseline. The printed energy uses the instantaneous relative velocity and mutual potential. A negative value characterizes each assumed orbit. It does not measure the energy of the actual system. The check omits other bodies and nonspherical gravity.

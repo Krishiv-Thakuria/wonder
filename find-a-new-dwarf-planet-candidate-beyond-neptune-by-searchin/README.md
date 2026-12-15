@@ -5815,3 +5815,102 @@ These are empirical sensitivity checks conditional on assumed color,
 profile and position. The trials share sky structure. The counts do not
 give a formal false alarm probability. None of the four proposed orbits
 has support from these images at the expected brightness.
+
+### R152. Three more observing nights in 2018 for 2025 NR189
+
+Run `python survey_api.py && python rubin_prior.py --name '2025 NR189' && python rubin_seasons.py`.
+The measurement files include 234 candidate rows returned in 13 local
+NOIRLab Source Catalog searches, the four matches, a six-component
+state and its formal covariance for the 53-position fit.
+
+I began with 49 Rubin positions from the two-season search. Four earlier
+DECam detections span 124 days in 2018 and lie 5.09–6.12 arcsec from
+the Rubin predictions, each within the formal error ellipse. One of
+the four also appears in [Cerati's archive table](https://arxiv.org/abs/2611.38833).
+Combining that publication's four earlier positions with just the 37
+MPC discovery positions predicts the three other DECam detections at
+0.087, 0.091 and 0.230 arcsec. The first is 109.68 days earlier than
+the earliest record in those inputs.
+
+Using the published position for the shared exposure and counting each
+of the remaining exposures once gives 56 positions over 3,101.68 days
+in six calendar years. The gravitational fit has 0.103 arcsec RMS.
+Omitting each calendar year in turn and refitting gives a largest
+prediction error of 0.310 arcsec. The largest error for the omitted
+2018 group is 0.219 arcsec. This supports identification with an
+existing object. The comparison concerns specific frozen records and
+does not establish priority for the observations.
+
+### R153. An independent 32-night recovery of 2025 YC23
+
+Run `python survey_api.py && python rubin_yc_check.py`. This reruns
+the gravitational fit, time and position joins, comparison to the
+published identifiers, alternate-night tests and combined solution.
+The 913 alert rows include the ALeRCE measurement and visit identifiers.
+The previous orbit, 697 optical positions and selected initial state
+are also stored. The earlier comparison table comes from
+[Cerati 2026](https://arxiv.org/abs/2611.38833) with a content digest
+checked by `rubin_prior.py`.
+
+As a positive control I ran `rubin_kernel.py --tag optimized1 1` using
+the first trail in the R149 input list. I chose the fit with the most
+distinct nights, then the most visits and lowest RMS. Of 17,788 highly
+overlapping fits this selects case 1125. The 913 distinct visits span
+115.83 days. Their gravitational fit has 0.071 arcsec RMS. Alternating
+the 32 nights in time order and fitting only one half predicts the 492
+and 421 held visits with maximum errors of 0.297 and 0.210 arcsec.
+The same short arc misses the 2016 Subaru positions by up to 15.61
+arcsec with a predicted major-axis uncertainty of 45.23 arcsec.
+
+There are 487 Rubin observations matched to the MPC snapshot within
+three seconds, 71 alerts matched to Cerati by identifier, and 23 shared
+between those sets. The other 378 visits span 18 nights. An orbit fit to
+just the 697 prior MPC positions predicts those 378 to 0.067 arcsec RMS,
+maximum 0.249 arcsec. Combining unique exposures gives 1,123 positions
+across 3,723.80 days with 0.089 arcsec RMS. The astrometry does not
+extend this time span. The 378 count refers only to the two snapshots.
+
+`rubin_prediction.py` separately queries near the old orbit without
+excluding alerts that already have a Solar System object ID. In the
+December window MJD 61355–61390 the query returned 158 alerts and
+none within six arcsec. The search has no independent new season for
+this known body. Absence from the alert stream need not imply absence
+from images.
+
+### R154. Recovering motion from Palomar Transient Factory point sources
+
+I used [IRSA's Palomar Transient Factory archive](https://irsa.ipac.caltech.edu/Missions/ptf.html)
+to locate exposures overlapping Eris in 2012. The search uses single
+exposure measurements in `ptf_sources`. The first region includes Eris
+as a control. Eight neighboring cones were searched with identical cuts.
+No predicted object positions enter the linkage.
+
+Run `python survey_api.py && python ptf_control.py`. This rebuilds all
+nine searches from the selected measurements and checks membership,
+counts and omitted nights. To retrieve the underlying point sources
+from IRSA, run `python ptf_fields.py && python ptf_arc.py && python ptf_control.py --freeze`
+in a separate copy. The supplementary pointing search is
+`python ptf_select.py Eris --years 3`.
+
+The nine queries returned 110,462 rows before overlap removal. After
+rejecting fixed sources and applying brightness and shape cuts I kept
+2,849 field entries, 2,843 distinct measurement IDs. Six appear twice
+in the overlapping margins. Each cone was linked separately. For each
+pair of nights at least eleven days apart I estimated a range of inverse
+distances consistent with bound motion. A third night must lie close
+to the interpolated barycentric position for some value in this range.
+Of 5,335 possible middle positions, 634 passed the consistency test.
+Searching for a fourth night left four overlapping groups. Only one
+distinct orbit survived. It is Eris, recovered in 18 exposures on ten
+nights across 35.95 days. The largest separation from its propagated
+catalog orbit is 0.453 arcsec.
+
+This short baseline illustrates a problem with eliminating every
+apparently unbound solution. A free six-parameter fit gives eccentricity
+1.41 at 0.096 arcsec RMS. Using a zero-centered line-of-sight velocity
+prior of 0.0009 au/day gives eccentricity 0.45 at 0.109 arcsec RMS.
+Varying the prior width from 0.0003 to 0.002 au/day moves the fitted
+distance from 96.53 to 96.62 au but changes the semimajor axis from
+67 to 80 au. The nominal prior gives 0.130 arcsec RMS and a 0.317
+arcsec maximum when predicting one withheld night at a time. These
+data recover the motion well and leave the orbital energy uncertain.

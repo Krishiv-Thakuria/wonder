@@ -24,14 +24,14 @@ def query_epoch(i,low,high,floor=1250):
     d['V']=d.mag+d.band.map({1:-.45,2:.32,3:.58,4:.72,5:.75,6:-1.1})
     return d
 
-def run(stop,recent=False):
+def run(stop,recent=False,cache_mb=165):
     area.mkdir(exist_ok=True)
     nfail=0
     for low,high in [(61355.,61390.),(61020.,61047.),(61047.,61089.),(61089.,61141.),(61141.,61208.)]:
         if recent and low<61300:break
         for i in range(stop):
             if (ROOT/'halt').exists() or (base/'stop').exists() or (area/'stop').exists():return
-            if sum(p.stat().st_size for p in base.glob('*.gz'))>165e6:return
+            if sum(p.stat().st_size for p in base.glob('*.gz'))>cache_mb*1e6:return
             mark=area/f'{i}-{int(low)}.json'
             if mark.exists():continue
             try:
@@ -60,5 +60,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--stop',type=int,default=9)
     p.add_argument('--recent',action='store_true')
+    p.add_argument("--cache-mb",type=int,default=165)
     a=p.parse_args()
-    run(a.stop,a.recent)
+    run(a.stop,a.recent,a.cache_mb)

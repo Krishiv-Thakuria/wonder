@@ -103,3 +103,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Transit durations in 30 more TESS systems](PLANE.md) compares geometric models and tests the search on reported transits.
 
 [Comparing repeated stellar orbits](BINARYPHASE.md) reports the revised calibration and 61 synthetic planet tests.
+
+[Independent infrared observations](INFRARED.md) show the sensitivity limits on TOI-1438 and TOI-6257.

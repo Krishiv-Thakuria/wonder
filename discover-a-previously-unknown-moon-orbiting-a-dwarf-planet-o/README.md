@@ -96,3 +96,7 @@ python calibrate.py drift_trials.txt
 ```
 
 Compact trials inject shifted, tapered primary cores into each of four registered frames for 30 targets outside the catalogued set. Per radius and flux ratio the output gives recoveries and number tried. A recovery must improve robust cost by more than 65 and localize within 0.75 pixel. The threshold was chosen after inspecting the unmodified fits, so it is descriptive. Drift trials require score above 2.3865 (approximately the 95th percentile of maxima in the larger bank) and RMS track error ≤1.5 pixels. Both tests neglect extra photon noise. At high flux the clipped drift score can tie, degrading localization.
+
+### Quick two-epoch check
+
+From a clean checkout with NumPy, SciPy, Astropy and curl run `python epochs.py`. This only downloads the two association cubes, not the full survey. For offsets at the same wavelengths use 3.4–4.1 µm in both visits. Reported position angle is east of north. The 2022 secondary is south, the 2024 secondary north. The two associations have PA_APER 202.96° and 225.78°. A fixed one-sided detector offset would rotate by 22.83°, unlike the observed change of about 166°. This alone does not exclude symmetric PSF features. Individual cubes can be examined with `python nt_fetch.py && python nt_second.py && python dithers.py`. Unconstrained two-core fits can collapse onto the primary in an undersampled exposure.

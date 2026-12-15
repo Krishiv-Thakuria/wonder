@@ -49,3 +49,24 @@ To reproduce without a network connection, start with the [per-visit data](dr4fl
 
     python dr4times.py
     python dr4test.py
+
+## Can a few readings dominate a visit?
+
+![Two proposed transits and a known eclipsing control](dr4plot.png)
+
+Gaia recorded both stars within 90 seconds at all four relevant TOI-6257 visits and five of six TOI-1438 visits. Outside the test windows the corresponding [matching rates](dr4matches.csv) are 65/79 and 41/71. The [DR4 positions](dr4source.csv) confirm the same two pairs. A missing visit by itself does not indicate an eclipse.
+
+For each source, normalize each of the nine astrometric detectors by its own median outside the windows. Then take the median within each crossing and compare with other visit medians. Repeat after excluding entries with photometric processing bits 6 or 7 set. These [flags](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_photometry/ssec_dm_epoch_photometry_ccd.html) can exclude measurements from the accumulated source average even when the visit still includes them.
+
+* **TOI-6257 bright star.** The largest individual drops are 1.04% and 1.52% on detectors four and five. Both have bit 7 set. The overall visit changes from a reported 0.46% drop to 0.20% with either median estimate. That is about twice the robust scatter of 0.09% and still about nine times the proposed transit depth. A flag alone cannot identify the cause.
+* **TOI-1438 neighbor.** Median estimates of the two central drops are 10.4% and 9.9%. Removing flagged readings gives 10.2% and 21.9%. The latter estimate uses only five readings. These values warrant checking the images. They remain much shallower than the nominal required loss.
+* **Control star.** Filtering the flags removes every usable detector on three of the six real eclipses. All three surviving eclipses rank in the faintest three. This is why the primary test retains the full visits.
+
+[Detector measurements](dr4ccdraw.csv) · [Files and hashes](dr4ccdfiles.csv) · [All visit estimates](dr4ccdtest.csv)
+
+To reproduce the detector test and figure offline run
+
+    python dr4ccd.py
+    python dr4plot.py
+
+For the optional archive rebuild, run dr4source.py for the astrometry and dr4ccd.py --fetch for the individual readings.

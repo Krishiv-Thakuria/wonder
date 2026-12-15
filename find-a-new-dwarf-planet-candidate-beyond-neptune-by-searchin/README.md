@@ -8465,3 +8465,48 @@ python reflex_mosaic.py 22 679801
 python -c "from reflex_stars import folder,photometry; photometry(folder/'22-679801.npz')"
 python reflex_eight.py --freeze --all
 ```
+
+## Four more positions on the Galactic center track (R208)
+
+I reopened the NSC DR2 data around R202 without requiring a single
+detection or the original quality cuts. For groups containing up to
+four detections I searched for a unique set of nearby DECam exposures
+reproducing both the mean epoch and the span to 0.000005 day. Of 94
+catalog entries, 49 have reconstructed times. Four additional entries
+are within 0.219 arcsec of **every** sampled bound prediction at their
+times. Two are single detections with errors above 0.20 mag.
+Two combine three detections apiece. Their eight inferred exposures
+are distinct from the 23 used previously. The combined measurements
+contribute one centroid each at their mean time.
+
+The result is 27 positions representing 31 exposures in 31.41 hours.
+The best sampled fit has RMS 0.087 arcsec with median r = 22.50.
+At a nominal 0.15 arcsec error per coordinate, the best fit in the
+55–57 au bin is only about three units of chi-square above the minimum
+near 37 au. Color, albedo and distance are insufficiently constrained
+to infer the size. Four May 5 visits are being checked separately.
+
+I searched 24 overlapping strips in the 2014 June 6 and 23 observations.
+Of 1,111 distinct entries, 1,110 have unique reconstructed times including
+371 with multiple detections. I took r-band entries between 21.2 and
+23.8 mag within 24 arcsec of a dense grid prediction. I tried all 79
+as separate extensions. The closest nominal two-body prediction across
+the two 2014 nights for a fit under 0.15 arcsec missed by 31.91 arcsec.
+
+Of 79 gravitational fits to 2013 plus one 2014 position, 55 are
+elliptic with RMS at most 0.145 arcsec. Each was tested against 234,401
+later positions excluded from the fits at 522 times spanning 2016–19 from
+the R202 fields, within 1.15 mag of V = 22.8. Two predictions land
+within 10 arcsec, compared with 1–6 at the eight offset directions.
+The closest is 9.38 arcsec away. The formal major-axis uncertainties
+for both exceed 400 arcsec. These nominal forecasts give no persuasive
+third season, while allowing many orbits away from the central values.
+
+Run `python survey_api.py && python decam_newseason.py` to reconstruct
+the four positions and repeat the distance test, 2014 selection,
+gravitational fits and full later comparison. The archive includes
+all 234,401 later positions in `measurements/galactic2013/visits.npz`.
+For a fresh query start from the R202 working tables and run
+`python decam_strip.py --last 26`, `python decam_blends.py --freeze`
+and `python decam_newseason.py --freeze 26`. The last command needs
+the local R202 window table.

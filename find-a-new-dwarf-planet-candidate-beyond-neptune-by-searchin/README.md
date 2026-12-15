@@ -4823,3 +4823,282 @@ It finds 53 group–card pairs inside 150 arcsec, with 12 direct
 coincidences in six groups within 15 seconds and 1.5 arcsec. Different
 exposure lists often prevent direct comparisons. FUJ51Xp itself has
 no direct DAD measurement in C674, even though its other nights match.
+
+### A 16-billion-triple search and the Sloan repeat check
+
+The inclusive DAD search allows previously matched and reported
+tracklets as inputs. It combines 1,774 DAD groups with 54,198 archived
+visits, using a 140-day gap parameter. Of 16,086,623,920 triples,
+255,763 reached orbit correction and 205,631 passed the gravitational
+fit cuts described above. These counts include alternative associations
+of the same visits. Of the 84,673 surviving fits without an assigned MPC ID
+or nearby Distant.txt match, 84,626 include DAD detections already in
+the isolated file and 47 are from the earlier focused search.
+
+In the full sample the eight arcsec search for another date found 3,099
+orbit–position pairs. Of these, 56 were within one arcsec. I retrieved
+the other exposures with the same temporary name and telescope within
+0.52 days of each match. Refitting whole visits gave 16 four-season
+solutions from 2,044 trials. Twelve contain assigned or catalog-matched
+DAD observations. In the remaining four, pairs of DAD reductions share
+the exact same exposure times, leaving two distinct paths.
+
+| DAD reductions | RMS (arcsec) | Distance (AU) | Withheld DAD miss (arcsec) | Sloan anchor | Other Sloan nights | Median offset (arcsec) |
+|---|---:|---:|---:|---|---:|---:|
+| FFPm1J4 / AVX11Qf | 0.490 | 58.21 | 25.49 | s42c14 | 19 | 0.115 |
+| AVU11Ih / FFMs1If | 0.472 | 47.67 | 55.59 | s38345 | 17 | 0.213 |
+
+The first path's rough H of 5.35 made it worth checking. Both paths
+depend on a position in the Sloan Digital Sky Survey at which light
+recurs over more than nine years. I searched
+[SDSS DR18 SkyServer](https://skyserver.sdss.org/dr18/) within
+7.8 arcsec of the first optical point in each of six early visits.
+The table counts distinct nights at least 30 days away, with one
+detection per run inside 0.5 arcsec and r-band error below 0.25 mag.
+The recurrent sources have median r of 20.83 and 21.19. This undermines
+both identifications, particularly given the large errors predicting
+the omitted DECam visits. A blend cannot be excluded. The other four
+cones show no equivalent repeat. Eight SkyBoT queries returned no table.
+
+The [16 fits](measurements/dad-four-orbits.csv),
+[97 positions](measurements/dad-four-obs.csv) and
+[159 Sloan rows](measurements/dad-four-sloan.csv) are included.
+Check with a second integrator, omit each visit and test repeat light
+
+```sh
+python survey_api.py
+python dad_audit.py
+python stripe_stars.py
+```
+
+To reconstruct from the public inputs prepared for the previous search
+
+```sh
+python dad_links.py
+python dad_validate.py
+python dad_wide.py
+python dad_four.py
+python dad_audit.py --freeze --live
+python stripe_stars.py --live
+```
+
+The last two commands refresh the evidence tables. The optional
+`python dad_survey.py --limit 3` checks additional NOIRLab camera fields.
+A field pointing alone does not establish coverage by a working CCD.
+
+### Searching unmatched drift scans in Stripe 82
+
+I used the [SDSS DR18 public SQL service](https://skyserver.sdss.org/dr18/)
+to select individual Sloan scans with [SURVEY_BEST](https://www.sdss4.org/dr14/algorithms/resolve/)
+set. Bit 9 identifies detections absent from the survey's primary
+observation of that position. An unmatched detection may still appear
+in multiple scans. The
+[SDSS moving object notes](https://faculty.washington.edu/ivezic/sdssmoc/sdssmoc2.html)
+give the row-dependent timing correction. I used TAI in the r filter,
+added 3.0471 × 10⁻⁷ day per row, then converted to UTC. The fitted
+row and column rates in degrees per day give approximate eastward and
+northward rates in these equatorial fields.
+
+The first six fields deliberately include regions crossed by known
+bright bodies. Of 10,639 rows, 9,955 survived quality and repeat
+checks. Two complementary searches used the same input.
+
+* The four-date search found no groups in 126-day windows. A separate
+  search across three observing seasons found 13 initial orbits that
+  passed the two-body refinement. None gained a supporting fifth
+  position that passed gravitational fitting.
+* For the rate search 634 point sources have usable colours and measured
+  rates between 0.35 and 6.8 arcsec/hour. I tested 1,775 pairs with
+  compatible brightness and colour, 0.75 to 117 days apart. At each
+  trial distance the motion connecting the two positions must be
+  physically possible and reproduce both measured rates within 1.6
+  arcsec/hour. Four pairs pass this approximate screen.
+
+| Pair | Interval (days) | Outcome |
+|---|---:|---|
+| Field 1 | 58.83 | A PS1 stack detection is 0.234 arcsec from the first position at similar brightness. No secure link. |
+| Field 2 | 17.88 | Both positions match 2004 UX10 within 0.118 arcsec. |
+| Field 5 | 19.88 | Both positions match 1998 SN165 within 0.107 arcsec. |
+| Field 5 | 2.00 | Both positions match main-belt asteroid (150188) 1998 MT16 within 0.392 arcsec. |
+
+The last pair admits apparent bound solutions between 44 and 72 AU
+on a finer two-date grid. There is no PS1 stack source within five
+arcsec of either position. Yet the SkyBoT predictions for the same
+asteroid on both nights are only 0.294 and 0.391 arcsec away at
+heliocentric distances of about 2.53 AU. This is a reason to test even
+a bright two-date pair against foreground objects. Separately, the
+catalog check recovers seven measurements of five named distant bodies
+including Ritona, 2003 UZ413 and 2010 RE188. All seven agree with
+propagated Distant.txt positions to 0.15 arcsec on the search snapshot.
+This comparison measures positional agreement, not survey completeness.
+
+Repeat the pair selection, bound grids and control propagation using
+the [rate sample](measurements/sloan-motion.csv), [controls](measurements/sloan-controls.csv),
+[foreground check](measurements/sloan-foreground.csv) and
+[stack comparison](measurements/sloan-stack.csv)
+
+```sh
+python survey_api.py
+python stripe_report.py
+```
+
+The optional live procedure starts with six queries separated by
+pauses. Catalog revisions, missing tables and service limits may affect
+fresh downloads.
+
+```sh
+python stripe_controls.py
+python stripe_scan.py --end 6
+python stripe_search.py
+python stripe_pairs.py
+python stripe_check.py 1 5
+python stripe_recover.py 1 2 5
+python stripe_report.py --freeze
+```
+
+The optional --itf flag of stripe_recover.py uses the MPC archive
+prepared by fetch.py. Its grid intersections are leads for testing,
+not detections. The optional stripe_follow.py searches other runs,
+including primary detections. The rate thresholds and coarse grid
+can miss real objects.
+
+### Three COSMOS orbits tested on independent DECam images
+
+I fit the five discovery positions for each of three proposed orbits. I used
+the resulting positions and uncertainties to test images from other dates
+in the [Legacy Surveys DR10 viewer](https://www.legacysurvey.org/viewer/).
+The two DECam-only orbits were among the six remaining cases in field 56.
+The mixed Rubin and DECam orbit is trial 5768. Its first test in exposure
+637212 is included here once. The other six position tests are additional.
+
+| Solution | Barycentric distance in au | Exposure numbers | Signal at prediction in units of local noise |
+|---|---:|---|---|
+| 56-0-328 | 307.91 | 177345, 177732 | −0.54, +0.27 |
+| 56-8400-546 | 97.79 | 177345, 615556 | +0.45, +0.72 |
+| 5768 | 83.45 | 637212, 730388, 637197 | −0.77, −0.34, +0.59 |
+
+In six cutouts I added a stellar profile at 256 random offsets per
+position drawn from the fitted prediction covariance plus a 0.15 arcsecond
+floor per axis. I measured at the original fixed coordinate each time.
+All 1,536 trials exceeded five local noise units at the assumed brightness,
+and all did so again one magnitude fainter. One of the two cutouts for
+177345 was too small for this test. These trials reuse the same backgrounds.
+They test sensitivity at the stated flux and with the assumed orbital
+errors. They cannot measure survey completeness. I reject these three
+bright interpretations. Four other field 56 cases lack usable new images
+in this pass.
+
+Run `python survey_api.py && python cosmos_repeat.py` to refit the orbits,
+check the predicted positions and read the recorded measurements. Add
+`--images` to the last command to fetch the cutouts, remeasure the signals
+and repeat all injections. The wider exposure search in
+`south_extra_images.py` uses the local survey metadata from the earlier
+field 56 search. The compact replay needs only the files in this repository,
+the three public reference inputs and, for the image step, the viewer.
+
+### Five nights before the published arc of C733
+
+I propagated the astrometry in the
+[OpenRSI Astronomy DECam candidate release](https://huggingface.co/datasets/huangzs/decam-tno-candidates/tree/8a4843a7ce89b6bf69aca327899eda2b490d9e92)
+(CC BY 4.0, Huang et al.) to candidate associations from the
+[NOIRLab DECam Asteroid Database](https://datalab.noirlab.edu/data/decam-asteroid-database).
+The matching statistics and orbit fits here are my calculations. Of 53
+proposed associations with 47 reported objects, 40 short tracks with 138
+positions agree to within one arcsecond at every exposure for public fits
+below 0.35 arcseconds RMS. These cover 39 objects. Just 12 of the 138
+positions also match a public time to within 15 seconds. Only two tracks,
+C674 and C733, have all exposures more than 0.6 days from the public data.
+
+For [C733](https://huggingface.co/datasets/huangzs/decam-tno-candidates/tree/8a4843a7ce89b6bf69aca327899eda2b490d9e92/bodies/C733)
+I fit the ten 2015–2019 positions alone. The four 2014 measurements of
+FUJ01ca agree to within 0.744 arcseconds. I used the short 2014 track to
+choose five nearby nights in the NOIRLab Source Catalog DR2. Three yielded
+ten additional detections with comparable photometry. On MJD 56772 bright
+sources occupy the prediction area. The original ten-point orbit predicts
+all fourteen earlier detections to within 0.872 arcseconds. The residuals
+share a systematic offset, as expected for an uncertain extrapolation.
+After including the four FUJ01ca positions, the maximum error at the ten
+omitted catalog positions drops to 0.254 arcseconds. This tests the orbit
+on measurements excluded from that fit. The sky search itself was guided
+by FUJ01ca. The four nights with repeated measurements show displacements
+consistent with the predicted vectors to within 0.156 arcseconds.
+
+The 24-position fit has RMS 0.141 arcseconds and extends the published arc
+by 279.24 days to 1,937.94 days. Its barycentric semimajor axis is 43.52 au,
+eccentricity 0.1503 and inclination 4.94 degrees. I identify the 2014
+positions with this previously reported object. Its published H of 7.52 and
+diameter estimate of 132–186 km do not support a dwarf planet claim.
+
+Run `python survey_api.py && python dad_card_fit.py && python dad_733.py`.
+The last step fetches the ten public positions at the pinned revision.
+Use `python dad_card_fit.py --refit` to repeat the propagation of all 47
+candidate cards with the archived DAD inputs. With the earlier DAD tracks
+and exposure metadata in place, `python dad_733.py --search 5 --freeze`
+rebuilds the nearby-night search and its input file from the live archive.
+
+### New Subaru arc ab1034 and 15 public Rubin detections
+
+The [MPC isolated tracklet file](https://www.minorplanetcenter.net/iau/ITF/itf.txt.gz)
+changed between my downloads. The snapshots used here have SHA-256 digests
+`c1f6125647b4f93141f37917bb6ff4695f7caacb2682f6001b86bf8dbbd78094`
+and `f6c7abe5f8179fa62066d0b744417be51cecfb9d19bdab6ea7eb51482c24ac37`.
+I compared parsed optical measurements, retaining multiplicities and ignoring
+line numbers. Of 8,801,052 measurements in the second snapshot, 8,796,915
+were unchanged and 4,137 entered. Another 12,555 left the file. A change
+can reflect reprocessing or reidentification. The measurements themselves
+can be many years old.
+
+Of 1,183 new groups, 38 tracks comprising 144 positions passed the slow
+motion and observer velocity screens. All 38 come from Subaru (T09).
+I checked the 33 from MJD 61150 against 33,438 public Virgo-region rows
+from the Fink broker, ALeRCE and the earlier MPC archive. The brokers
+can carry the same Rubin exposures. The test keeps one of each alert ID.
+The velocity and orbit filters left 92 potential associations to four
+Subaru tracks. I tested all 2,606 pairs of potential partners separated
+by at least 86.4 seconds within each set. Two solutions passed, both
+involving ab1034, two overlapping sets of Rubin dates and a common alert.
+
+I fit the union of three Rubin measurements with all four Subaru positions
+under solar-system gravity. The RMS was 0.049 arcseconds. I queried the
+[ALeRCE TAP service](https://science.alerce.online/services/accessing-data-tap/)
+for a 0.16 degree radius around the predicted February path. Of 9,483
+returned measurements after selection, the fit predicts twelve additional
+distinct visits within 0.439 arcseconds, including six on MJD 61095, a
+date absent from the initial solution. This is a positional search in
+the same underlying Rubin survey. Repeated visits can share calibration
+errors. These detections span only a single observing season.
+
+| Joint solution | Value |
+|---|---:|
+| Positions, nights, span | 19, 4, 59.17 days |
+| RMS and largest residual | 0.133 and 0.260 arcseconds |
+| Barycentric distance at fit epoch | 47.93 au |
+| Approximate median V-band absolute magnitude | 7.43 |
+| Diameter for geometric albedo 0.04 to 0.25 | 87 to 217 km |
+
+The nominal orbital elements can change substantially as the radial
+velocity varies. The size calculation uses representative filter offsets
+and a phase coefficient of 0.14 magnitude per degree. A 400 km diameter
+would require an albedo near 0.012 under these assumptions. I see no basis
+for adopting that value. The object is a plausible extension of a public
+short track and does not qualify as a dwarf planet candidate. The nearest
+nominal MPC distant-body position is over 430 arcseconds away at each of
+the four daily checks. This preliminary screen cannot establish novelty.
+
+I inspected three Fink difference cutouts. The source in
+170032927115575305 has an ambiguous free centroid. Removing that position
+leaves an RMS of 0.133 arcseconds and a distance of 48.01 au. The other two
+free centroids lie within 0.6 pixel of their stamp centers. The Rubin
+catalog reliability values are low, so the agreement of repeated visits
+and the independent telescope is important.
+
+Run `python survey_api.py && python daily_regression.py && python daily_test.py && python daily_support.py --images`.
+This tests the file comparator, refits the 2,606 combinations using retained
+inputs, predicts the other positions and measures the discovery stamps.
+Use `python daily_1034.py --live` for the expanded query. For the full search
+supply the first snapshot to `fetch.py` as described above and put a second
+snapshot under `epoch/update/itf.txt.gz` in the same data directory. Run
+`python daily_change.py` and `python daily_rubin.py` with Fink cone 2 and
+`python rubin_groups.py --start 1 --stop 2` prepared first. Input archives
+change. The saved subset preserves the association tests independently of
+the current contents of the isolated file.

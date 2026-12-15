@@ -10,10 +10,10 @@ def epoch(code):
     return (dt.date(year,int(code[3],36),int(code[4],36))-dt.date(1858,11,17)).days
 
 class Catalog:
-    def __init__(self):
+    def __init__(self,folder=DATA):
         fields=[]
         names=[]
-        for l in (DATA/'Distant.txt').read_text().splitlines():
+        for l in (folder/'Distant.txt').read_text().splitlines():
             if len(l)<103: continue
             fields.append([epoch(l[20:25])]+[float(l[i:j]) for i,j in [(26,35),(37,46),(48,57),(59,68),(70,79),(80,91),(92,103)]])
             names.append(l[166:194].strip() or l[:7].strip())

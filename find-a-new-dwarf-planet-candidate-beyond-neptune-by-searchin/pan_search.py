@@ -14,12 +14,12 @@ site='F51'
 out=folder/'search'
 
 
-def model(x,r,limits):
+def model(x,r,limits,site=site):
     f=Fit(x.mjd.values,site,x.ra.values,x.dec.values,.14,epoch=r.epoch,limits=limits)
     return f.solve(r[cols].values.astype(float))
 
 
-def inspect(a,d,h,cat):
+def inspect(a,d,h,cat,site=site):
     s=[]
     m=d.set_index('id')
     done=set()
@@ -42,7 +42,7 @@ def inspect(a,d,h,cat):
             done.add(key)
             try:
                 limits=(min(t)-1,max(t)+1)
-                f=model(q,r,limits)
+                f=model(q,r,limits,site)
                 e=elements(f.state)
                 if e['a']<=0 or e['q']<5 or f.rms>.4:continue
                 # Add other dates with no new brightness or name constraint.
@@ -51,7 +51,7 @@ def inspect(a,d,h,cat):
                 add=d[(err<.85)&(~d.id.isin(q.index))].id
                 if len(add):
                     q2=m.loc[list(q.index)+list(add)].sort_values('mjd')
-                    g=model(q2,r,limits)
+                    g=model(q2,r,limits,site)
                     if g.rms<.35:
                         f,q=g,q2
                         e=elements(f.state)
@@ -59,7 +59,7 @@ def inspect(a,d,h,cat):
                 misses=[]
                 for day in q.mjd.astype(int).unique():
                     part=q[q.mjd.astype(int)==day]
-                    g=model(q[q.mjd.astype(int)!=day],r,limits)
+                    g=model(q[q.mjd.astype(int)!=day],r,limits,site)
                     pos,_,_=g.predict(part.mjd.values,site)
                     misses.append(max(AS*norm(vec(*pos.T)-vec(part.ra,part.dec))))
                 near=cat.near(q.mjd.iloc[0],site,q.ra.iloc[0],q.dec.iloc[0],1)[0]

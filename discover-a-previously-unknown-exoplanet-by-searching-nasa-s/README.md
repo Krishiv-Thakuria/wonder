@@ -179,3 +179,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Sixteen apparent clocks from one white dwarf field](EMBERHARMONIC.md) compare oscillation predictions with a known planet.
 
 [Second small-star forecasts](SMALLSECOND.md) compare simulated transit recovery across 48 stars before and after filtering.
+
+[Two possible hosts for 12 dips](DELAY325.md) account for the changing light travel time in a spectroscopic binary.

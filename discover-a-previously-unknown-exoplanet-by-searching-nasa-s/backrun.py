@@ -33,7 +33,7 @@ def check():
 
 def run_one(row, outdir):
     path = outdir / row["epic"]
-    path.mkdir(exist_ok=True)
+    path.mkdir(parents=True, exist_ok=True)
     if (path / "count.txt").exists():
         return
     start = monotonic()

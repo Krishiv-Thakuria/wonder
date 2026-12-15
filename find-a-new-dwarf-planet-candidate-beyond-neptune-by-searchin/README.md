@@ -7909,3 +7909,62 @@ python reflex_pixels.py --minutes 15
 python reflex_inject.py 1 68620 558552
 python reflex_replay.py --freeze --all
 ```
+
+### Foreground identifications resolve all 166 paths in R197
+
+**Both Rubin anchors in R197 are consistent with previously
+known main-belt asteroids.** Their apparently slow retrograde
+motion lasted only near a turn on the sky. The remote
+interpretation of all 166 paths fails. I also found a similar
+case in a third field.
+
+I fit each anchor's motion on a grid of distance and radial
+velocity suitable for inner solar system orbits, propagated
+those states to the other exposure times, and paired
+observations that implied compatible corrections to the
+initial velocity. I then fit the individual positions under
+gravity and checked predictions on other visits. The nominal
+catalog positions shown below were calculated separately at
+the observing site with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/).
+I used [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/)
+for possible names, including at earlier dates where motion
+was more conspicuous. An empty response at the original
+location of 2021 TW219 would have missed this association.
+
+| Group | Likely identification | Arc in days | Fitted distance in au | Fit RMS in arcsec | Largest JPL separation in arcsec |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | 2021 TW219 | 14.96 | 2.147 | 0.064 | 0.190 |
+| 3 | 2005 TH64 | 17.96 | 2.552 | 0.043 | 0.910 |
+| 5 | 2026 QO6 | 15.96 | 2.758 | 0.109 | 1.778 |
+
+Each fit uses seven detections on four nights. The
+separations of 2005 TH64 and 2026 QO6 have a systematic
+component. After subtracting the mean two-dimensional offset,
+the largest deviations are 0.062 and 0.195 arcsec. I report
+the unadjusted separations in the table. The largest errors
+on the individual additional detections used for selection
+were 0.616, 0.503 and 0.551 arcsec respectively. With a whole
+night removed and the other nights refitted, the worst errors
+were 8.45, 0.19 and 1.43 arcsec. The four-night fits have
+limited predictive precision. The catalog trajectories and
+measured changes in direction provide the stronger evidence
+for a foreground origin.
+
+To replay the gravitational and catalog checks offline using
+the frozen position tables after ephemeris setup, run
+
+```sh
+python survey_api.py
+python reflex_verify.py
+```
+
+To regenerate the associations in the live R197 search workspace
+after `reflex_return.py`, run
+
+```sh
+python reflex_alias.py
+python reflex_sky.py
+python reflex_other.py
+python reflex_inner.py
+python reflex_verify.py --freeze
+```

@@ -135,3 +135,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [A search for periodic delays in radio pulsars](PULSE.md) tests planetary motion without relying on a transit.
 
 [Radio pulse forecasts on the later dates](PULSETEST.md) show a 26-day signal that differs between receivers.
+
+[The TESS test on 265 reserved sectors](PLANEHOLD.md) recovers an independently reported candidate at twice the passing period.

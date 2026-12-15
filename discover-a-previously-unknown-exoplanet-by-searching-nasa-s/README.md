@@ -119,3 +119,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [16 Cygni A](CYG.md) has 26 Kepler long-cadence products at the primary’s coordinates, including custom apertures.
 
 [Predictions for 30 TESS systems](PLANELOCK.md) include recovery of known transits and checks against pipeline reports.
+
+[Two-mission results for 16 Cygni A](CYGRESULT.md) include a check for duplicate data and a transit sensitivity test.

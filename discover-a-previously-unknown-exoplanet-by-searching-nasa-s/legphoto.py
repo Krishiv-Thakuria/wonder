@@ -1,4 +1,4 @@
-"""Fetch the five TESS short-cadence files in the HD 156668 follow-up."""
+"""Fetch TESS two-minute files for the velocity follow-ups."""
 
 import time
 from pathlib import Path
@@ -7,10 +7,10 @@ from beatlist import write
 from compact109 import cache, collect
 
 
-def ingest():
+def ingest(listing="files156.txt", output="legfiles.csv", count=5):
     cache.mkdir(exist_ok=True)
-    names = Path("files156.txt").read_text().splitlines()
-    assert len(names) == 5
+    names = Path(listing).read_text().splitlines()
+    assert len(names) == count
     rows = []
     for f in names:
         for j in range(3):
@@ -23,7 +23,7 @@ def ingest():
                 time.sleep(20)
         rows.append(dict(file=f, sha=sha, n=n))
         print(f, n, flush=True)
-    write("legfiles.csv", rows)
+    write(output, rows)
 
 
 if __name__ == "__main__":

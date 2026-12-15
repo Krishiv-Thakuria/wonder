@@ -6027,3 +6027,60 @@ comparable to one position lowers this to 1.29 arcsec. Adding just the
 first 2013 night yields a maximum error of 0.224 arcsec on the ten later
 positions in that sequence, or 0.201 with equal nightly weights. Treat
 the formal covariance as conditional on the astrometric weights.
+
+### R158. Two unresolved single-season Rubin tracks near XMM-LSS
+
+Run `python survey_api.py && python xmm_verify.py`. This fits the
+individual astrometric measurements, predicts unseen nights, checks
+the closest frozen catalog comparisons and attempts joint fits with
+earlier groups. Files named `xmm-*` contain the selected visits, earlier
+candidates, initial states, final barycentric solutions and formal
+covariance matrices. These are internal search labels. Neither track
+qualifies as a dwarf planet candidate.
+
+The first wide cone is centered at RA 35.65°, Dec −4.75°, radius 1.40°,
+near one of [Rubin's deep fields](https://rubinobservatory.org/explore/how-rubin-works/lsst/survey-strategies).
+I searched individual ALeRCE alerts on MJD 61340–61390. Of 12,449
+positive unassigned detections, 3,721 survived the repeat and template
+cuts. A search requiring four distinct nights gave two high-support
+sets. From the first 26 visits of track 0, the gravitational orbit
+predicted two further observations in a wider search. Both are 1.508°
+from the original center, outside the search area and 13.04 days after
+the end of the training arc. The errors are 0.104 and 0.163 arcsec.
+The later Rubin visit IDs are 2026121400117 and 2026121400118. Both
+measurements come from one additional night.
+
+| Quantity | Track 0 | Track 1 |
+|---|---:|---:|
+| Visits on distinct nights | 28 on 15 | 18 on 10 |
+| Fit RMS in arcsec | 0.094 | 0.092 |
+| Distance in au | 37.70 | 34.96 |
+| Largest later error from first half of nights | 0.64″ | 5.15″ |
+| Largest earlier error from second half | 0.25″ | 0.26″ |
+| Approximate V absolute magnitude | 7.42 | 8.02 |
+| Diameter at geometric albedo 0.04 | 218 km | 165 km |
+| Albedo needed for 400 km | 0.0118 | 0.0068 |
+
+The photometry uses assumed band conversions and no phase correction.
+There is no independent evidence for such low albedos. The first
+and second halves were split by date. The quoted distance and the
+orbit use all visits with a radial velocity prior of 0.0011 au/day.
+The unregularized and regularized fits to the original visits agree
+closely in distance. Their short baselines leave considerable freedom
+in predicting other years.
+
+I searched the MPC Distant file with SHA-256
+`ade5996bb778f848f5c0ef3c3f7533943f8cb67240b27209cba607a7702707b3`
+at the beginning, middle and end of each training arc. Propagating
+the closest comparisons to all measurements leaves minimum separations
+above 1,379 arcsec. Among 8,809,470 older isolated observations the
+linearized covariance search retained 12 and 92 possible positions.
+No repeated faint or unmeasured group tested yielded a consistent
+joint orbit. The earlier alert queries contain coverage gaps. Prior
+identification remains unresolved, and the evidence covers one season.
+
+To repeat the initial extraction separately, use `python rubin_dec_sky.py --stop 1 && python rubin_dec_link.py && python xmm_paths.py` after setup.
+The last command optionally uses the local X05 isolated-observation table
+from the earlier update search. The optional `xmm_epochs.py` checks
+wider windows and `xmm_prior.py` searches the full parsed isolated file
+from `fetch.py`. Public catalogs may have changed since extraction.

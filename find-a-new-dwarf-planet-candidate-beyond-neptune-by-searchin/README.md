@@ -8288,3 +8288,67 @@ local data and DECam exposure lists. Run `python decam_short.py`,
 `python decam_triangle.py`, `python decam_triangle_test.py --freeze`,
 `python decam_long.py`, `python decam_calendar.py` and
 `python decam_finish.py --freeze` in that order.
+
+## Testing 179 sky predictions on one southern mosaic (R205)
+
+I refit all 323 R201 triples centered near RA 318°, Dec −66°.
+I selected a deep r exposure for trial 57845, then projected the whole
+set onto that exposure before looking at the pixels. No orbit used
+DECam exposure 562034 in its fit. This is NOIRLab InstCal
+`c4d_160809_035601_ooi_r_v1.fits.fz` with MD5
+`4c41962598e21938990a633872b58440`. It was taken on August 9, 2016.
+
+I kept elliptic trials with an observational gap above 0.55 day,
+pointing separation below 1.09°, formal major-axis uncertainty below
+1.1 arcsec, H proxy below 6.35 and estimated r brighter than the
+NSC depth95 value plus 0.3 mag. Of 225 predictions, 179 fell inside
+usable regions of 16 detectors. The nearest observation in the fit
+was more than 130 days away for 173 of these. The orbits share many
+input positions, so the tests are correlated.
+
+I compared narrow and broad Gaussian smoothing at the prediction
+and at eight locations on a circle 22 pixels away. The score is the
+difference in units of local robust scatter. I also took a maximum
+within 2.5 formal standard deviations, clipped to 1.6–4.6 pixels.
+Controls use the same aperture as the associated prediction.
+
+| Sample | Count | Center above 5 | Eight controls | Peak above 5 | Eight controls |
+|---|---:|---:|---|---:|---|
+| All usable | 179 | 5 | 6, 2, 4, 2, 9, 3, 7, 3 | 8 | 11, 4, 9, 10, 12, 5, 9, 10 |
+| Orbit fit p above 0.01 | 30 | 0 | 1, 0, 0, 1, 2, 0, 2, 1 | 1 | 1, 0, 0, 2, 2, 0, 3, 2 |
+
+Trial 57845, initially a 116.24 au orbit with 0.092 arcsec RMS and
+estimated r of 23.15, predicts a fourth season on detector N17.
+Its center score is −1.52. A separate forced PSF fit tied to 169 Gaia
+sources gives S/N −2.73. The best nearby peak on trial 57915, the only
+peak above five in the better fits, sits on the edge of the search
+aperture. A much brighter source 2.39 arcsec from the prediction
+matches a persistent NSC source with 588 detections.
+
+All eight fields with an aperture peak above five have a brighter
+local maximum within 3.16 arcsec that matches a persistent NSC entry
+to within 0.36 arcsec. Those entries have 256–919 detections spanning
+at least 1,869 days. This makes contamination plausible even where a
+peak does not fall exactly on a star. No reliable moving source was
+recovered.
+
+Run `python survey_api.py && python decam_contrast.py --all && python decam_ties.py`
+to refit all 323 orbits, measure the archived 81 by 81 pixel cutouts,
+check the WCS projections and compare local maxima to the NSC
+references. Omitting `--all` refits the 42 selected orbits with
+p above 0.01. Both runs test all cutouts. The separate Gaia-tied PSF
+measurement is archived as `pixel-562034.csv`. Repeating that specific
+fit needs the full chip and Gaia access. After building the local R201
+cache, the original exposure can be analyzed with
+
+```sh
+python decam_check.py 57845
+python decam_batch.py --prepare
+python decam_more.py 562034
+python -c "from decam_check import original; original(57845,562034)"
+```
+
+The general mosaic utility writes outputs into an exposure-specific
+directory. The frozen version uses the original single-exposure
+directory. `decam_fixed.py` contains the SkyMapper TAP query for the
+local NSC reference sample.

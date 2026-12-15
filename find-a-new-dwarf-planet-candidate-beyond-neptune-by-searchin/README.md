@@ -4711,3 +4711,63 @@ orbits. The second profiles a grid of distances and radial velocities
 for unmatched groups. The DAD rate and brightness limits are screening
 choices. The 28 to 400 AU profile grid, 0.15 arcsec error model and
 bounds on residuals do not yield precise distances for short tracks.
+
+### How many apparent three-season links survive the foreground check?
+
+I took 339 DAD groups with no assigned MPC ID, no close ITF match and
+no Distant.txt prediction within the five arcsec median cut. I required
+an admissible distance above 29 AU under the approximate rate screen,
+RMS below 0.48 arcsec and a bright-end magnitude proxy below 7.4.
+I allowed DAD at any of three dates and included 54,198 anonymous MPC
+visits, including single measurements. With a 70-day gap parameter the
+pivot search tried 337,347,404 triples. Its 73 preliminary fits all
+span three opposition seasons. The [seed states](measurements/dad-focus-seeds.csv)
+and [350 measured positions](measurements/dad-focus-obs.csv) allow
+the gravitational fits to be repeated without the large archive.
+
+Both the rapid integration and DOP853 differential correction retained
+47 fits (RMS < 0.50 arcsec, worst < 1.40, positive a, q > 8 AU, r > 29
+AU and median visit magnitude minus 10 log10 r at most 6.85). This
+magnitude is for screening only. The 47 fits reused just ten different
+DAD groups. For eight groups, used by 45 fits, the [IMCCE SkyBoT
+matches](measurements/dad-focus-skybot.csv) are within 0.296 arcsec
+and agree in vector motion to 0.187 arcsec/hour or better. Two groups
+are the same asteroid, 2015 FV107. The approximate search of the MPC
+isolated file, using an eight arcsec radius and requiring more than
+140 days from each of the three dates, gave one extra position 3.79
+arcsec away. Its seed uses a DAD group matching 2016 FK86.
+
+| Remaining seed | DAD group | Fitted distance (AU) | RMS (arcsec) | Chi squared / degrees of freedom | Error on withheld DAD (arcsec) |
+|---|---|---:|---:|---:|---:|
+| 29 | G3Ih1Iq | 45.68 | 0.260 | 18.8 / 12 | 908–909 |
+| 61 | GAlX1J8 | 60.75 | 0.457 | 31.5 / 8 | 1233–1235 |
+
+Fitting just two visits is underconstrained. The table reports local
+solutions initialized from the full fit, with major-axis uncertainties
+exceeding 14,000 arcsec for those DAD predictions. No held visit gives
+a precise confirmation. The two blank SkyBoT cones are inconclusive.
+There is no supported new dwarf planet in this test.
+
+Replay all fits and leave-one-visit-out checks with
+
+```sh
+python survey_api.py
+python dad_result.py
+```
+
+To rerun the live screening from public inputs, the longer sequence is
+
+```sh
+python fetch.py
+python tracks.py
+python dad_tracks.py
+python dad_screen.py
+python dad_links.py --gap 70 --focus
+python dad_validate.py --gap 70 --focus
+python dad_ids.py
+python dad_result.py --freeze
+```
+
+The last command rebuilds the local evidence files. Archive updates
+can change the selection and row indices. The optional dad_foreground.py
+checks a separate list ranked by apparent motion and brightness.

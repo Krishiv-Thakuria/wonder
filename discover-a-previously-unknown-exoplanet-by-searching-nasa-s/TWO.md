@@ -64,3 +64,5 @@ The first command is offline. The next two check the independent TESS scoring im
     python comparek2.py
 
 [Final K2 predictions and the full recovery benchmark](K2LOCK.md)
+
+[Full independent TESS results](MISSIONS.md) cover all 3,937 forecasts.

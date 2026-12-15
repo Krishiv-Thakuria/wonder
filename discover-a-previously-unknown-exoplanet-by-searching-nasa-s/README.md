@@ -21,6 +21,8 @@ Pink identified the Kepler leads on Wonder. I wrote separate extraction and vali
 
 [Timing matches on other stars](CLOCKS.md) · [Tests with every third sector withheld](SPLIT109.md) · [TOI-6257 source map](position6257.png)
 
+[K2 predictions tested on 540 TESS light curves](MISSIONS.md) includes all 3,937 decisions and two investigated eclipse contaminants.
+
 [Predicting older K2 transits from TESS](BACKWARD.md) includes a timing test on 15 known systems and a separate list of 256 stars.
 
 ## Initial TESS search in sectors 98–109

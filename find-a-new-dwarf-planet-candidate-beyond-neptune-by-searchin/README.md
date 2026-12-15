@@ -5773,3 +5773,45 @@ measurements and two share four of the five. Two positions of the
 Omitting the 2017 visit from the 140 and 139 au paths gives misses
 of 398 and 480 arcsec with large uncertainties. The evidence leaves
 these as unconfirmed alignments. Independent image tests are needed.
+
+### R151. Independent image tests of all four VST paths
+
+Run `python survey_api.py && python vst_archive_check.py` for a replay from
+the stored flux arrays. Add `--images` to retrieve and reduce the same
+196-pixel cutouts from the STScI Pan-STARRS1 warp archive. Each plan
+includes the sky coordinates, file paths and SHA-256 digests. For a new
+selection from the archive use `python vst_program.py --max 12` followed
+by `python vst_archive_check.py --freeze 12` in a separate copy.
+
+I fit the five VST measurements alone, then chose one PS1 exposure per
+night in order of predicted position uncertainty plus a filter penalty.
+Of the first 12 nights per path, 33 of the 48 cutouts gave usable target
+pixels on 20 distinct warp files. Some paths share exposures. All valid
+tests are more than ten days from the corresponding VST observations.
+The control uses a separate fit to four VST and ten DECam positions of
+Gonggong. No PS1 photometry enters any fit.
+
+The statistic is a weighted sum of clipped, locally filtered fluxes
+normalized by the scatter of 160 translated tracks. I tested the nominal
+trajectory plus 64 draws propagated from the linearized orbit covariance,
+repeating that search at every translation. The following counts compare
+the highest score at each translated location with the target maximum.
+
+| Path | Valid nights | Nominal | Maximum | Translations at least as high | Planted above 5 |
+|---|---:|---:|---:|---:|---:|
+| Gonggong | 6 | 11.03 | 11.03 | 0/160 | 24/24 |
+| 666 | 10 | −1.65 | −0.52 | 155/160 | 24/24 |
+| 613 | 8 | 0.12 | 1.49 | 63/160 | 24/24 |
+| 619 | 9 | 1.21 | 1.58 | 53/160 | 24/24 |
+| 635 | 6 | 1.32 | 1.87 | 21/160 | 23/24 |
+
+I added one Gaussian source at a time at 24 translated positions per
+path and repeated the pixel processing. The assumed V magnitudes were
+21.85 for Gonggong, 22.10 for case 666, and 22.60 for the other three.
+For all four test cases the artificial sources are 0.42–0.87 mag fainter
+than the median V inferred from the VST detections. At the fixed planted
+positions 95/96 passed, versus 0/96 at the same positions before addition.
+These are empirical sensitivity checks conditional on assumed color,
+profile and position. The trials share sky structure. The counts do not
+give a formal false alarm probability. None of the four proposed orbits
+has support from these images at the expected brightness.

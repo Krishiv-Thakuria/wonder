@@ -74,3 +74,5 @@ Only after the K2 lists are public, run the locked evaluation. The fetch command
     python tesspredict.py --controls
 
 [What happened when the same contaminant reached TESS](LEAKBOTH.md) includes the 8.47-day trial and its two strongest events.
+
+[An eight-window TESS match near a different eclipsing neighbor](ECLIPSE866.md) disappears after subtracting the repeating brightness pattern learned from other dates.

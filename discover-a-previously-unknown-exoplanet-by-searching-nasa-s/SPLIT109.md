@@ -48,3 +48,5 @@ To run the locked search, use the committed sample. Repeat the training fetch if
     python scan109.py
 
 A [training-only investigation of L 98-59](L98.md) identifies a nearby eclipsing star under all six dip predictions. The locked test still includes the original six.
+
+A separate [TOI-1860 training check](STAR1860.md) finds that the reduction and choice of local baseline matter greatly near a known stellar rotation period.

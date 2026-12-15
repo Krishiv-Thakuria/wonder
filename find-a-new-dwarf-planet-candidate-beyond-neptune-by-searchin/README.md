@@ -5914,3 +5914,47 @@ distance from 96.53 to 96.62 au but changes the semimajor axis from
 67 to 80 au. The nominal prior gives 0.130 arcsec RMS and a 0.317
 arcsec maximum when predicting one withheld night at a time. These
 data recover the motion well and leave the orbital energy uncertain.
+
+### R155. Motion across six high-cadence COSMOS nights
+
+This search starts with different nights. It needs no measurable
+within-visit trail. From nine overlapping ALeRCE cones on MJD 61090,
+61091, 61094, 61095, 61096 and 61097 I reduced stationary repeats and
+near-simultaneous alerts to 321,711 entries. Counts below include overlaps
+until paths are compared by exact sets of measurement identifiers.
+
+Using the same parallax geometry as R154, I tested 409,184,277 endpoint
+pairs and retained 17,726,791. I examined 350,549,172 possible middle
+positions and retained 278,089 triples. I grouped similar predictions in
+half-arcsecond cells and restored alerts from all six nights. At least
+five exposures on three nights had to agree. There were 4,233 distinct
+support sets within the fields. A straight-line fit in barycentric
+coordinates followed by overlap checks left 128 gravitational fits.
+
+Twelve fits passed the short-arc checks, with ten distinct sets of
+alerts. Six sets belong to known objects. Their full propagated catalog
+orbits predict all 2,506 positions within 0.394 arcsec.
+
+| Object | Visits | Nights | Largest error in arcsec |
+|---|---:|---:|---:|
+| 2026 DH64 | 68 | 5 | 0.231 |
+| 2026 DS78 | 849 | 6 | 0.307 |
+| 2025 YC23 | 788 | 5 | 0.299 |
+| 2026 DZ64 | 592 | 6 | 0.354 |
+| 2015 BO641 | 204 | 6 | 0.393 |
+| 2026 BA15 | 5 | 3 | 0.217 |
+
+The four unmatched fits have five positions each. For each I restored
+other measurements associated with the same Rubin alert identifiers.
+These show fast sources at 33.82, 32.33, 36.73 and 40.96 arcsec/hour
+over five or six exposures. Each motion is incompatible with the slow
+fit even allowing 7.5 arcsec/hour and a 0.12 arcsec error floor. All
+four are rejected. The search is incomplete for objects missing from
+the alert stream or affected by the cadence and brightness cuts.
+
+Run `python survey_api.py && python rubin_nodecheck.py` for the saved
+observations, independent ephemerides and restored groups. To obtain
+the nine input samples and rerun the entire selection in a separate
+copy use `python rubin_six.py && python rubin_between.py && python rubin_nodefit.py && python rubin_nearby.py && python rubin_nodecheck.py --freeze`
+after setup. Use `python rubin_nodefit.py --full` for a slower comparison
+without the linear prefilter.

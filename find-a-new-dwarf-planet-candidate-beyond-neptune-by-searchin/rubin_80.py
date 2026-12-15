@@ -56,8 +56,11 @@ def model(b,m):
         p=g.predict(t,r.code)[0]
         scale=24*np.ptp(t)
         h=basis(vec(r.ra,r.dec))[:2]
-        v=np.diff(vec(q.ra,q.dec),axis=0)[0]@h.T*AS/scale
-        a=np.diff(vec(*p.T),axis=0)[0]@h.T*AS/scale
+        dt=24*(t-t.mean())
+        def rate(u):
+            return (dt@(u-u.mean(axis=0)))@h.T*AS/(dt@dt)
+        v=rate(vec(q.ra,q.dec))
+        a=rate(vec(*p.T))
         try:
             f=fit(m.drop(q.index))
             u=f.predict(t,r.code)[0]
@@ -81,7 +84,7 @@ def rubin(g,m):
 
 def live(m):
     tbl=[]
-    for u in m.iloc[::2].itertuples():
+    for u in m.groupby(m.mjd.astype(int)).head(1).itertuples():
         if (ROOT/'halt').exists() or (base/'stop').exists():return
         print(u.id,u.name,u.mjd,flush=True)
         try:

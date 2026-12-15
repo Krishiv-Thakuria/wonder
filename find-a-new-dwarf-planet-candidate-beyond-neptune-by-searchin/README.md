@@ -5181,3 +5181,22 @@ I then propagated the ten other distinct detection lists into a deduplicated poo
 The 116 au path in tile 15 case 8 has no other-date alert within 22 arcsec of its nominal position. On 26 other dates there are at least five alerts within 220 arcsec. This only measures activity nearby, without establishing depth or coverage at that exact pixel. Four of seven input measurements have median reliability 0.134 and median template-to-alert flux ratio 42.95. A [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/) stack shows a strong persistent source 0.67 arcsec away in all four bands. The 31.78 au case in tile 18 lacks another date of support and is too faint to prioritize here. None of these paths meets the three-season requirement.
 
 Replay with `python survey_api.py && python rubin_blind.py cosmos && python rubin_cosmos.py && python rubin_residual.py && python rubin_dk64.py`. The frozen files include the three-date fit inputs, short trails, closest detections, coverage counts, central stack measurements, published February astrometry and January search hits. To rebuild from the service, run the R125 pipeline with `python rubin_stream.py --start 14 --stop 23` and `python rubin_blind.py cosmos --freeze 14 23` replacing its first field and last analysis commands. Follow with `python rubin_cosmos.py --freeze`, `python rubin_residual.py --live` and `python rubin_dk64.py --live`. The live MPC query needs the local parse executable built as in fetch.py. Later catalog updates can alter the results.
+
+## R127. Two more false four-season fits and a possible second season for 2025 NO190
+
+I extended the R124 search to grouped Rubin fields 30–99. The batches starting at 30, 50, 70 and 86 supplied 43, 16, 6 and 0 candidate groups respectively. The 65 groups have 151 detections. The search evaluated 2,759,107,455 triples, producing 51,068 starting solutions. Refitting the constituent measurements retained 45,844. A search of the isolated tracklet file produced 1,595 extra positions within eight arcsec, reducing to 897 distinct tests of complete extra visits. Only two passed the joint cuts.
+
+* A 42.08 au fit links s3e8cb, 0b7e04, 105be5 and six late Rubin detections. It spans 8,422 days with 0.252 arcsec RMS but misses the withheld Rubin visit by up to 245 arcsec. The Sloan endpoint has a bright source in all four Legacy DR10 stack bands.
+* A 45.83 au fit links s3f829, 0bf980, 108e14 and a Rubin pair. The 8,413 day fit misses the omitted Rubin visit by up to 1,368 arcsec. Its Sloan position also coincides with a persistent source. The measured rate of 108e14 differs sharply from the orbit's prediction. Both paths are rejected.
+
+The Rubin pair in the second case is worth retaining separately. A fit to the 18 published 2025 positions of 2025 NO190 predicts it to about 6.5 arcsec within a major-axis uncertainty of 33 arcsec. Including only the first October 30, 2026 alert predicts the second to 0.059 arcsec. The joint 20-point fit has RMS 0.147 arcsec and would extend the span from 57 to 485 days. This is a tentative association. Both new measurements come from one night less than 18 minutes apart. The other night sampled by the local Rubin query supplies no confirmation. No observation has been submitted.
+
+To replay the frozen cases after `python survey_api.py`, run
+
+```sh
+python rubin_case.py cross-30-50-90
+python rubin_case.py cross-50-70-90
+python rubin_no190.py
+```
+
+To regenerate the full search, use the R124 data and DAD preparation with `python rubin_groups.py --stop 100`. Run `python rubin_cross.py --start 30 --first 50` followed by `python rubin_expand.py cross-30-50-90` for the larger set. Repeat rubin_cross with boundaries 50 to 70, 70 to 86 and 86 to 100, then run `python rubin_four.py cross-50-70-90 cross-70-86-90`. Use `--rubin --live` then `--freeze` with each rubin_case command to retrieve the external checks and save the replay files. The nominal nearest detection per visit is kept. The NO190 script separately selects the nearest per visit to its 2025 fit when run with `--live`. Within-night angular rates now use least squares across all visits, retaining the two-point result when only two exposures are available.

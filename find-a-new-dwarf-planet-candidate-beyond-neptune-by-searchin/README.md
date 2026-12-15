@@ -6549,3 +6549,35 @@ python ptf_independent.py 107000 107001 --limit 21
 python ptf_independent.py 107000 107001 --limit 21 --measure
 python ptf_forecast.py --freeze
 ```
+
+### Pan-STARRS visit dates in eight additional fields
+
+I held the 0.022 day calendar cut fixed and tested 112 multiple-visit
+catalog entries from candidate tracks in fields 8, 18, 27, 46, 84,
+87, 107 and 113. I took up to 40 per field in order of object ID,
+independent of the individual exposure results. The selection is
+specific to the search, so these rates need not apply to all PS1 objects.
+
+MAST returned 276 individual detections for 111 entries. I used
+the same definition as in the pilot, requiring a detection within
+0.20 days of the catalog time. The cut rejected 35 of the 36
+unsupported dates and kept 74 of 75 supported dates. It kept all 74
+with a detection within half an hour. One rejected entry had a visit
+0.1645 days away. The other discrepancy was an accepted entry whose
+nearest returned detection was 0.9414 days away.
+
+Only 107 entries had all expected detections. In this subset the
+filter rejected all 33 unsupported dates and one of 74 supported dates.
+For the five incomplete entries I queried 5.4 arcsec cones around the
+mean positions. Among 196 returned rows there was no additional
+measurement within 1.5 arcsec and 0.20 days to resolve a missing
+visit. The discrepancy at 0.9414 days belongs to this incomplete
+set, so I cannot rule out a missing observation. One object had no
+measurements with its own ID in either query.
+
+Use the calendar only as a first pass. Individual exposures are still
+necessary to test simultaneity, direction and speed. This test adds
+no new body. To replay the comparisons use `python pan_clock_near.py`.
+For fresh measurements after the grouped and single PS1 runs, use
+`python pan_clock_field.py --freeze && python pan_clock_near.py --live`.
+The ongoing exposure sampler is in `pan_clock_hold.py`.

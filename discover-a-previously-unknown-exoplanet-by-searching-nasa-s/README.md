@@ -155,3 +155,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Duration of the known TOI-1438 transits](DURATION.md) compares three observing eras and four extractions.
 
 [Gravity and noise tests](TORQUE.md) check whether the duration change calls for another planet.
+
+[Three coupled transit paths](THREECHORD.md) checks how the known planets would affect the proposed inner orbit.

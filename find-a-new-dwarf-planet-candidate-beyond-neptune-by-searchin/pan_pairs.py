@@ -9,10 +9,10 @@ columns=cols+['posMeanChisq','nStackDetections','ng','nr','ni','nz','ny']
 colors=np.array([-.43,.32,.55,.70,.76])
 
 
-def fetch(ra,dec,radius,upper=.09,stack=2):
+def fetch(ra,dec,radius,upper=.09,stack=2,low=2,high=6):
     params=dict(ra=round(ra,7),dec=round(dec,7),radius=radius,pagesize=65000,
                 columns='['+','.join(columns)+']')
-    params.update({'nDetections.gte':2,'nDetections.lte':6,'raMeanErr.lte':upper,
+    params.update({'nDetections.gte':low,'nDetections.lte':high,'raMeanErr.lte':upper,
                    'epochMean.gte':54500,'nStackDetections.lte':stack})
     p=dest/(hashlib.sha256(str(params).encode()).hexdigest()[:18]+'.csv.gz')
     if not p.exists():
@@ -28,7 +28,7 @@ def fetch(ra,dec,radius,upper=.09,stack=2):
         print('retrieved',ra,dec,radius,a.count(b'\n')-1,'seconds',round(time.monotonic()-start,2),flush=True)
         write(p,a)
     d=pd.read_csv(p)
-    assert d.nDetections.between(2,6).all() and d.nStackDetections.le(stack).all() and d.raMeanErr.le(upper+.00001).all()
+    assert d.nDetections.between(low,high).all() and d.nStackDetections.le(stack).all() and d.raMeanErr.le(upper+.00001).all()
     return d
 
 

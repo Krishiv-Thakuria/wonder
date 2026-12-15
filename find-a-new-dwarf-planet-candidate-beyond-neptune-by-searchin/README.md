@@ -6621,3 +6621,119 @@ counts, fits, image filters and injections. From the NSC searches
 above, run `four_cross.py` then `four_border.py` separately with
 `--which edge` and `--which full`. Run `python four_reach.py --image 0`
 and `python four_outside.py --freeze` to refresh the image test.
+
+### Independent images for two Pan-STARRS calendar fits
+
+The calendar screen combining single measurements with dated mean
+objects yielded apparent five-night orbits in fields 102 and 46 at
+132 and 272 au respectively. Both covered four seasons. The initial
+fits had 0.175 and 0.200 arcsec RMS. I retrieved every expected
+detection. Using the established 0.20 day date cut retained eight of
+eight and nine of ten, with 0.314 and 0.281 arcsec RMS when refitted.
+The fits predicted omitted seasons with worst errors of 1.98 and
+1.65 arcsec. Only one of two and two of four intranight motions
+were predicted better than by a stationary source.
+
+I propagated the individual fits to 2018 ZTF images on 19 different
+nights per path. I ranked nights on coverage, seeing, filter,
+depth and uncertainty before measuring any flux. Scores are in
+robust scatter units relative to 372 translated controls. Each
+control performs its own search over orbit perturbations.
+
+| PS1 field | Fixed | Best of nearby trajectories | Alternating dates | Controls beating alternating |
+| --- | ---: | ---: | ---: | ---: |
+| 102 | 1.63 | 0.12 | 0.67 | 98 |
+| 46 | 0.92 | 0.68 | 1.49 | 48 |
+
+The median V proxies were 20.15 and 20.35. Adding individual
+Moffat sources along translated trajectories at r = 20.5 yielded
+36 of 36 stacks above five in each field. None cleared five before
+injection. At r = 21.5 the counts were 26 and 28. These estimates
+assume g minus r = 0.78, Gaussian seeing filters and a fixed path
+for the injected object. Neither orbit receives independent support.
+
+Use `python survey_api.py && python pan_calendar_test.py` for a
+replay including the ephemerides and measured stack statistics.
+Following the PS1 calendar run and individual detection checks,
+`python pan_calendar_images.py 1021 463` and
+`python ztf_add.py 1021 463 --pixels` regenerate the image tests.
+
+### Eight 2026 Rubin detections consistent with 2025 NM547
+
+In the first 46 larger bright-alert cones, 14 returned usable positive
+alerts after basic exclusions. There were 72,496 entries before the
+second filter and 17,055 after. I required flux above 2,450 nJy,
+a short catalog association and no assigned Solar System ID. The
+10 distinct fitted tracks contained 55 measurements. Nine tracks
+shared 43 alert IDs with [Cerati 2026](https://arxiv.org/abs/2611.38833).
+The remaining track in cone 30 contained eight positions from three
+nights, with none of those IDs in that table.
+
+The nearest catalog object was 2025 NM547. The gravitational fit
+to its 13 published positions spans only 19 days and misses the new
+positions by up to 485.5 arcsec. Adding just the first 2026 position
+brings all seven others within 0.611 arcsec. Adding the first night
+instead predicts five measurements 10 to 12 days later with errors
+of 0.342–0.517 arcsec. Removing each 2026 night separately gives a
+maximum error of 0.119 arcsec. All 21 positions together span
+372.92 days and give 0.099 arcsec RMS. The alert search used all
+three nights. The withheld tests measure predictions from subset fits made
+after finding the track.
+
+I also checked one additional alert each for 2015 KY162, 2025 MW394,
+2025 MF400 and 2025 MM396. With the earlier alert associations the
+prediction errors were below 0.085 arcsec on all four same-night
+additions.
+These comparisons use the downloaded MPC records and the specific
+alert table. They establish no discovery priority. NM547 is a known
+object, and its returning arc has just two observing seasons.
+
+Run `python survey_api.py && python rubin_nm.py` for the saved
+associations and fit tests. To search fresh alerts use
+`python rubin_brighter.py --stop 46` and `python rubin_brighter.py --link 0`.
+The optional archive refresh uses the compiled OBS80 parser from
+`fetch.py`, `python rubin_brightcheck.py` and `python rubin_nm.py --freeze`.
+
+### How one real TNO generated 1,206 cross-catalog associations
+
+I joined DELVE DR2 one-visit detections after MJD 58804 to NSC DR2
+measurements before that boundary, using up to four adjacent fields
+within 4.8 degrees. This prevents two reductions of the same exposure
+from creating a link. Nine of the first sixteen pointings had both
+kinds of data. I used 89,488 seed entries, including 11,455 from
+DELVE, and required both catalogs among the first four observations
+in three observing seasons. The 8,091 refined orbits yielded 1,214
+additional matches within 1.2 arcsec and 0.97 mag compared with
+4–21 per offset. All were in field 9 at RA 174, Dec 0 degrees.
+These are counts of associations, with repeated use of the same
+detections and overlapping sky.
+
+A gravitational prediction for **2016 EE367** identifies five 2014
+positions within 0.328 arcsec. Of the 1,214 associations, 1,206
+already contained two of these five in the initial quartet, and
+1,202 matched another as the additional observation. All 43 surviving
+six-position fits used four of the five. The best RMS was 0.230
+arcsec, but even the smallest worst omitted-night error exceeded
+7,893 arcsec. The nearest of the 344 DELVE points in this subset
+was over 23,000 arcsec from the catalog orbit. The remaining eight
+associations all have fitted perihelia below 1 au. The brightest,
+with approximate H = 4.98, misses an omitted night by 37 arcsec.
+There is no credible new orbit in this excess.
+
+I separately withheld all 2014 observations and fit the 18 later MPC
+measurements of 2016 EE367. This predicts all five 2014 positions
+within 0.565 arcsec. For these exposures, each MPC timestamp agrees
+with the NSC start time to within 0.030 s, while its difference from
+the derived midpoint is 60–87 s. Coordinates agree within 0.020
+arcsec. These five are repeat measurements of published visits.
+Checking only the midpoint could falsely identify them as new data.
+
+Run `python survey_api.py && python delve_overlap.py && python delve_known.py`.
+The frozen inputs include the field 9 matches, all 43 fits, the MPC
+snapshot and exposure times. For fresh searches after the earlier NSC
+fields, use `python delve_wide.py --stop 16` and
+`python delve_across.py`. The pointings in `measurements/delve-sky.csv`
+come from the visit ranking in `delve_recent.py` and `delve_cadence.py`.
+I retained the first twelve from the initial partial calendar and
+appended nonoverlapping pointings after collecting the remaining
+visit metadata. Archive coverage varies by field.

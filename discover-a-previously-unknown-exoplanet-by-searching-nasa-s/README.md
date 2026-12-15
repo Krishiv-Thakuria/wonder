@@ -157,3 +157,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Gravity and noise tests](TORQUE.md) check whether the duration change calls for another planet.
 
 [Three coupled transit paths](THREECHORD.md) checks how the known planets would affect the proposed inner orbit.
+
+[Two hot stars with repeating waves](LATEOSC.md) show how apparent transit signals can be predicted from the rest of the light curve.

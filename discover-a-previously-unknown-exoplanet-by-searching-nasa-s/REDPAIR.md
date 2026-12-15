@@ -29,3 +29,26 @@ The revised best fits on corrected TESS data predict a peak loss of **3.1–5.9%
     python dr4history.py
 
 For an offline check of the published fit table only the second command is needed. It regenerates both eclipse shapes, checks them against the fitted parameters and compares every visit.
+
+## A single object crossing the fainter star
+
+This is the closer alternative. A dark body blocks light from one star every 11.67 days. It can cross the fainter star slowly enough near the far end of a very elongated orbit. I used the [earlier orbit calculation](duration6257.py) at eleven eccentricities from zero to 0.90. At each of three light ratios I tested the original and scaled stellar mass, recalculated the stellar radius, fitted the time, period, impact and radius ratio, and included the exposure duration and local baselines. I refitted the bright-star transit with the same revised dilution. All 414 local optimizations report convergence. That does not guarantee global maxima.
+
+The model chosen on the fitting dates maximizes the weighted improvement over a straight line per window. Below, positive differences favor the bright-star planet. Ranges span six related cases.
+
+| Fit on | Compare on | Corrected score difference | Raw score difference |
+|---|---|---:|---:|
+| All | All | +0.09 to +0.35 | −1.60 to −1.30 |
+| Two-minute | Full-frame | −2.87 to −2.00 | +0.08 to +0.41 |
+| Full-frame | Two-minute | +3.85 to +4.61 | +9.45 to +11.61 |
+
+A circular crossing of the faint star scores 12.7 to 15.6 points below the planet on all dates together. The better faint-star solutions use eccentricity 0.75–0.88 and last 6.0–7.9 hours. Their radius ratios are about 0.24–0.28. This assumes negligible occulting mass and luminosity. It permits an additional planet on the neighbor as well as some stellar impostors. Shape alone cannot distinguish these cases.
+
+Each best full-data model of the faint star predicts a dimming on November 9, 2014. The corrected fits predict a 6.68–8.92% loss, while raw fits give 1.40–2.50%. [Gaia measured a 4.93% gain](GAIA4.md). No best fit predicts a dimming during the eight usable Pan-STARRS visits. One Gaia passage does not resolve the host, particularly with timing uncertainty, different passbands and possible contamination from the bright star.
+
+[414 fits](dr4single.csv) · [Scores](dr4singleresult.csv) · [Visits with nonzero predicted loss](dr4singleold.csv)
+
+    python dr4single.py
+    python dr4singleresult.py
+
+Run only the second command to reproduce the table from the archived results.

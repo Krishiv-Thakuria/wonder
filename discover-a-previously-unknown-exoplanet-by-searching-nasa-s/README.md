@@ -109,3 +109,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Which star dims?](KEST.md) Four Kepler fields tested with original pixels, simulated eclipses and high-resolution follow-up imaging.
 
 [Keck velocity predictions](LEGACY.md) reserve separate nights from the Automated Planet Finder for 77 stars.
+
+[APF results and alias checks](LEGRESULT.md) include the timing predictions for HD 156668.

@@ -20,6 +20,8 @@ def footprints(f,folder=DATA):
     co,cov,dist=f.predict(t,'F51')
     src=''.join('%.7f %.7f\n'%(x,y) for x,y in co)
     cache=folder/'ps1-list.txt'
+    if not cache.exists() and cache.with_suffix('.txt.gz').exists():
+        cache=cache.with_suffix('.txt.gz')
     if not cache.exists():
         r=requests.post(base+'ps1filenames.py',data={'type':'warp','filters':'grizy'},files={'file':('positions.txt',src)},timeout=180)
         r.raise_for_status()
@@ -36,6 +38,8 @@ def footprints(f,folder=DATA):
     epochs=d.drop_duplicates('mjd').sort_values('mjd')
     text=''.join('%.7f %.7f\n'%(r.pred_ra,r.pred_dec) for r in epochs.itertuples())
     cache2=folder/'ps1-check.txt'
+    if not cache2.exists() and cache2.with_suffix('.txt.gz').exists():
+        cache2=cache2.with_suffix('.txt.gz')
     if not cache2.exists():
         time.sleep(3)
         r=requests.post(base+'ps1filenames.py',data={'type':'warp','filters':'grizy'},files={'file':('positions.txt',text)},timeout=180)

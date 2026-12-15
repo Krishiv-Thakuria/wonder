@@ -5876,3 +5876,41 @@ December window MJD 61355–61390 the query returned 158 alerts and
 none within six arcsec. The search has no independent new season for
 this known body. Absence from the alert stream need not imply absence
 from images.
+
+### R154. Recovering motion from Palomar Transient Factory point sources
+
+I used [IRSA's Palomar Transient Factory archive](https://irsa.ipac.caltech.edu/Missions/ptf.html)
+to locate exposures overlapping Eris in 2012. The search uses single
+exposure measurements in `ptf_sources`. The first region includes Eris
+as a control. Eight neighboring cones were searched with identical cuts.
+No predicted object positions enter the linkage.
+
+Run `python survey_api.py && python ptf_control.py`. This rebuilds all
+nine searches from the selected measurements and checks membership,
+counts and omitted nights. To retrieve the underlying point sources
+from IRSA, run `python ptf_fields.py && python ptf_arc.py && python ptf_control.py --freeze`
+in a separate copy. The supplementary pointing search is
+`python ptf_select.py Eris --years 3`.
+
+The nine queries returned 110,462 rows before overlap removal. After
+rejecting fixed sources and applying brightness and shape cuts I kept
+2,849 field entries, 2,843 distinct measurement IDs. Six appear twice
+in the overlapping margins. Each cone was linked separately. For each
+pair of nights at least eleven days apart I estimated a range of inverse
+distances consistent with bound motion. A third night must lie close
+to the interpolated barycentric position for some value in this range.
+Of 5,335 possible middle positions, 634 passed the consistency test.
+Searching for a fourth night left four overlapping groups. Only one
+distinct orbit survived. It is Eris, recovered in 18 exposures on ten
+nights across 35.95 days. The largest separation from its propagated
+catalog orbit is 0.453 arcsec.
+
+This short baseline illustrates a problem with eliminating every
+apparently unbound solution. A free six-parameter fit gives eccentricity
+1.41 at 0.096 arcsec RMS. Using a zero-centered line-of-sight velocity
+prior of 0.0009 au/day gives eccentricity 0.45 at 0.109 arcsec RMS.
+Varying the prior width from 0.0003 to 0.002 au/day moves the fitted
+distance from 96.53 to 96.62 au but changes the semimajor axis from
+67 to 80 au. The nominal prior gives 0.130 arcsec RMS and a 0.317
+arcsec maximum when predicting one withheld night at a time. These
+data recover the motion well and leave the orbital energy uncertain.

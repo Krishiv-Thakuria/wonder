@@ -181,3 +181,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Second small-star forecasts](SMALLSECOND.md) compare simulated transit recovery across 48 stars before and after filtering.
 
 [Two possible hosts for 12 dips](DELAY325.md) account for the changing light travel time in a spectroscopic binary.
+
+[The earlier dates for TIC 32556882](DELAY325.md#outcome-on-earlier-data) fail all three predictions despite good sensitivity to artificial repeats.

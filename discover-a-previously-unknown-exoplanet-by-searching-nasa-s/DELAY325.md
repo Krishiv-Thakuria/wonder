@@ -27,3 +27,25 @@ Run the first command offline. For the actual comparison use the second and thir
     python delay325.py
     c++ -O3 -std=c++17 planeshape.cpp -o planeshape
     python delay325test.py --download
+
+## Outcome on earlier data
+
+**The original signal failed to repeat.** Each prediction had nine usable dates. For each, only four dates showed a positive depth in both measurements. Negative values below mean that the star brightened relative to the local baseline.
+
+| Prediction | Mean corrected loss, ppm | Mean raw loss, ppm | Score | Simulated repeats that passed |
+|---|---:|---:|---:|---:|
+| Straight clock | 359 | 408 | 0.41 | 206/256 |
+| Hot star, recent orbit | −1,155 | −990 | −0.72 | 216/256 |
+| G star, recent orbit | −978 | −801 | −0.51 | 213/256 |
+| Hot star, older orbit | 732 | 636 | 0.48 | — |
+| G star, older orbit | 49 | −22 | 0.15 | — |
+
+For the sensitivity calculation I injected the [measured median depths](lateaudit.csv) of 6,728 and 6,119 ppm into copies of the corrected and raw measurements with a 40.32-minute trapezoid. I varied the common orbital phase across 256 offsets per prediction, avoiding the original phase by at least three durations. Each injection uses the original cadence selection and the rejection threshold derived from the real data. The calculation refits depth and recomputes the noise scale. It tests sensitivity given the correct clock and template. In all three sets, even the weakest injected score exceeded that clock's real score.
+
+These simulations share the same noise and offsets across models. They give no discovery probability. A weaker signal, a period error, changed dilution or an inaccurate model could still escape. The original search could also have picked an unusually deep set of noise fluctuations. This lead lacks support from the older dates.
+
+[Products and hashes](delay325_files.csv) · [Windows](delay325_windows.csv) · [Tests](delay325_test.csv) · [Injected results](delay325_power.csv)
+
+    python delay325power.py
+
+The test and sensitivity commands use the cached data from the earlier download step.

@@ -119,6 +119,7 @@ def trial(mode):
         )
         print(h, n, pos, np.round([out[-1]["pdc"], out[-1]["sap"], stat, adj], 3), ok)
     write("delay325_test.csv", out)
+    return np.sort(maximum)
 
 
 if __name__ == "__main__":

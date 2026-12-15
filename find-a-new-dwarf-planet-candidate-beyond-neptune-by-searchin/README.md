@@ -6419,3 +6419,40 @@ stream downloads and building the MPC parser, run
 `python rubin_within.py && python rubin_within_prior.py`. This uses
 the live archive for missing comparison arcs. Later additions can
 change what counts as a withheld visit.
+
+### DELVE DR2 as a source of individually dated measurements
+
+I tested [DELVE DR2](https://arxiv.org/abs/2203.16565) using the
+[NOIRLab Astro Data Lab](https://datalab.noirlab.edu/data/delve)
+object table. Table 4 in the release paper gives the median observation
+time and per-band visit counts. Requiring exactly one visit summed
+over the four bands gives an individual epoch. I added half of the
+recorded duration. On four shared exposures the resulting times agree
+with NSC midpoints to within 0.00025 seconds.
+
+I tested the April 2013 sequence in two fields, radii 0.21 and
+0.60 degrees, containing 247 and 2,683 selected single detections
+respectively. Each had eight exposures across three nights.
+A parallax search requiring four measurements on at least three
+nights returned one sequence in the smaller field and none in
+the larger one. The fitted sequence has 0.046 arcsec RMS. Matching
+by exposure number to the 2025 ND497 recovery gives separations
+of 0.030–0.061 arcsec. These four positions come from the same
+images processed by different teams, so they must not be counted
+twice in a joint orbit.
+
+With a 45 au starting distance and the same radial speed prior
+as the earlier four-night test, this three-night fit predicts nine
+other NSC measurements within 0.341 arcsec. The three on the
+unseen fourth night miss by 0.222, 0.183 and 0.340 arcsec.
+This targeted check establishes that real distant objects can be
+recovered from the DELVE singleton selection. It provides no
+estimate of completeness, and 2025 ND497 is a known object.
+
+Run `python survey_api.py && python delve_quad.py` for the stored
+replay or `python delve_single.py --stop 2 && python delve_quad.py --freeze`
+to refresh both cones. The live query selects 16–23.6 PSF magnitude,
+reported error 0.001–0.22 and flags through 3 in the observed band.
+The data come from the DECam Local Volume Exploration Survey, which
+uses Dark Energy Camera observations at Cerro Tololo Inter-American
+Observatory. Astro Data Lab is part of NSF NOIRLab.

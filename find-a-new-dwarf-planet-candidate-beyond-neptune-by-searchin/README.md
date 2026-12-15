@@ -5381,3 +5381,37 @@ python gaia_transit.py --control
 python gaia_repeat.py
 python gaia_pair.py
 ```
+
+## R136. Independent TESS images for two apparent four-season Pan-STARRS paths
+
+In field 89, the search started with 24,868 PS1 DR2 groups and retained 24,090. After testing 3,190 preliminary orbits against other dates it produced nine apparent solutions. The two below fit five grouped positions over four seasons. None of their ten positions has a PS1 stack counterpart within one arcsecond. This does not establish motion.
+
+| Measurement | Case 0 | Case 6 |
+|---|---:|---:|
+| Span in days | 1,520 | 1,830 |
+| Trial distance in au | 86.73 | 93.75 |
+| RMS of group positions in arcseconds | 0.168 | 0.185 |
+| Individual detections | 12 | 10 |
+| RMS of individual positions in arcseconds | 0.437 | 0.373 |
+| Largest error omitting one season in arcseconds | 2.33 | 2.89 |
+| Same-night pairs favoring motion over a fixed source | 0/5 | 3/5 |
+| Range in approximate V magnitude | 1.77 | 2.24 |
+| TESS sector and contributing frames | 44, 3,050 | 18, 911 |
+| Score on predicted trajectory | 0.84 | 1.76 |
+| Displaced paths scoring at least as high | 133/691 | 34/1,059 |
+| Forward and opposite blind maxima | 7.45, 8.17 | 4.88, 4.67 |
+
+I used a nominal 0.25 arcsecond positional error for forward prediction and included spacecraft parallax. The largest formal one-sigma uncertainty over each sector was 8.85 and 1.79 arcseconds respectively. Both are smaller than one TESS pixel. Poor input fits could still invalidate these predictions. I measured the specified path before testing half-pixel shifts on either axis. Neither path has convincing support.
+
+Single-source injections at nine positions including the nominal location gave 9/9 and 1/9 recoveries at 0.60 electrons per second, then 9/9 and 7/9 at 1.00. At 0 and 0.30 both fields gave 0/9. These experiments use a Gaussian profile with width 0.76 pixel and the seven-point threshold from R132. I did not assume a unique conversion between PS1 magnitude and TESS count rate. The weak within-night motion evidence and failure of independent confirmation leave both paths unverified.
+
+Replay with `python survey_api.py && python pan_space_report.py`. To regenerate the individual fits and TESS results using the frozen PS1 timestamps, run `python pan_tess.py 0 6 --pixels --scan --inject`. The following commands also regenerate the grouped search and obtain the individual measurements from MAST. Updated services may return different rows or rankings.
+
+```sh
+python pan_lats.py --extra 24
+python pan_search.py
+python -c 'from pan_review import review,out; [review(89,k,out,True) for k in (0,6)]'
+python pan_anchor.py 89 0 6
+python pan_tess.py 0 6 --freeze --pixels --scan --inject
+python pan_space_report.py --freeze
+```

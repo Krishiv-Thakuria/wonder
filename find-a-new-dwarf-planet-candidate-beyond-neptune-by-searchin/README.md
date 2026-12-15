@@ -7124,3 +7124,60 @@ python rubin_two_rates.py sky --start 23 --stop 146
 python rubin_two_rates.py late --stop 35
 python rubin_two_report.py --freeze
 ```
+
+### Twenty-one proposed earlier measurements of 2026 TO128
+
+Four NSC group positions from the mixed-field search near RA 135.5°
+were measured within five days in January 2018. The fit to the 24
+published 2026 observations alone misses them by about 30 arcsec,
+within the formal 114 arcsec major axis. Adding just the first group
+predicts the other three within 0.136 arcsec. The grouped positions
+include means of two exposures. I used their effective times for this
+first check and switched to individual DECam measurements for the
+orbit below.
+
+The updated orbit guided 25 NSC DR2 measurement queries. I selected
+measurements within 5 arcsec and 4.5 error units, with a one magnitude
+tolerance, flags below four, magnitude error below 0.22, FWHM 0.35 to
+2.8 arcsec and axis ratio above 0.46. The two isolated earliest
+dates got a separate check with Pan-STARRS DR2.
+
+* Exposure 300935 in 2014 misses the fit to 2016 onward by 1.516 arcsec.
+  A fixed source at that position has 53 good PS1 measurements within
+  0.38 arcsec on 27 nights spanning 1,846 days. I excluded it.
+* Exposure 429298 in 2015 misses by 0.109 arcsec. The PS1 search
+  returned no detection within 17 arcsec there. This is a single
+  measurement and remains provisional.
+
+The 21 retained W84 measurements on 13 nights plus 16 X05 and eight
+T09 positions give 45 measurements over 4,211.54 days, up from
+223.45 days in the MPC extract. The gravitational fit has 0.174
+arcsec RMS, a semimajor axis of 39.37 au and perihelion of 30.17 au.
+Leaving out one early calendar year at a time gives a worst error
+of 0.209 arcsec, also below 0.2 arcsec with equal nightly weight.
+Fitting just the 2015–2018 observations from initial ranges of 30,
+35 and 40 au predicts every 2026 position within 1.884 arcsec. These
+are retrospective tests since the 2026 orbit guided selection.
+The largest joint residual is 0.918 arcsec at Subaru. Omitting that
+measurement yields 0.105 arcsec RMS on the remaining 44. The frozen
+solution retains it. The formal covariance omits survey systematics.
+
+The Cerati tables have no entry under this designation. The separate
+anonymous-archive screen found zero coarse matches in 8,809,470 rows.
+These checks cannot establish priority. This is a proposed arc
+extension of a known body with a rough absolute magnitude of 7.8.
+
+```sh
+python survey_api.py
+python four_to128.py
+python four_to128_report.py
+```
+
+The replay uses the frozen grouped positions, individual measurements,
+PS1 visits, catalog starting state and MPC observations in the TO128
+tables. It checks the fitted and omitted residuals. For the archive
+comparison after running the full `fetch.py` setup, run
+`python four_to128_prior.py`. To refresh the data after regenerating
+the deep mixed-field run, use `python four_to128.py --freeze`, then
+`python four_to128_visits.py` and `python four_to128_report.py --freeze`. The 25-query count and the
+initial seed count refer to the frozen survey version.

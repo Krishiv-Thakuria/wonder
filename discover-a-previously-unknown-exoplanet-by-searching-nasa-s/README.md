@@ -171,3 +171,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Similar dips halfway between predicted transits](HALVES.md) reveal two repeating brightness waves.
 
 [Hidden-window test on G29-38](G29.md) predicts much of the apparent dimming from surrounding pulsations.
+
+[Locked predictions for 193 small stars](SMALLLOCK.md) include 771 dimmings and 770 brightenings, with 47 of 48 simulated signals recovered.

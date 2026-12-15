@@ -7,7 +7,7 @@ from middle_pair import build,search,prepare,ROOT
 from galactic_case import folder
 
 
-def run(minutes):
+def run(minutes,maximum=30000):
     table=fields()
     f=build(folder)
     exp=exposures().sort_values('mjd').reset_index(drop=True)
@@ -22,7 +22,7 @@ def run(minutes):
             q=prepare(pd.read_csv(p),exp,wide=True)
             d=select(q)
             print('selected',key,len(q),len(d),flush=True)
-            if len(d)>30000:
+            if len(d)>maximum:
                 failed.add(key)
                 print('dense',key,len(d),flush=True)
                 continue
@@ -37,4 +37,6 @@ def run(minutes):
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--minutes',type=float,default=0)
-    run(cli.parse_args().minutes)
+    cli.add_argument('--maximum',type=int,default=30000)
+    args=cli.parse_args()
+    run(args.minutes,args.maximum)

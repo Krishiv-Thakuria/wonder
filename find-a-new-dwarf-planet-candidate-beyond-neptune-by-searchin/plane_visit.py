@@ -6,7 +6,7 @@ from survey_repeat import fetch
 from galactic_case import folder,cols,Fit,AS,vec,norm,filters,ROOT
 
 
-def run(label):
+def run(label,limit=0):
     w=folder/label
     d=pd.read_csv(w/'input.csv')
     a=pd.read_csv(w/'plane70-predictions.csv')
@@ -14,6 +14,11 @@ def run(label):
           limits=(53000,62500)).solve(d.iloc[0][cols].values.astype(float))
     a=a[(a.sigma<1.5)&(a.sep<1.1)].copy()
     a['day']=a.mid.astype(int)
+    if limit:
+        best=a[a.sep<.99].groupby('day').agg(scans=('mid','size'),median=('margin','median'),sigma=('sigma','max'))
+        selected=best.sort_values(['scans','median'],ascending=False).head(limit)
+        print('selected',selected.round(3).to_string(),flush=True)
+        a=a[a.day.isin(selected.index)]
     records=[]
     for j,g in a.groupby('day'):
         if (ROOT/'halt').exists():break
@@ -23,6 +28,8 @@ def run(label):
         try:u=fetch(x,y,radius,g.mjd.min()-.001,g.mjd.max()+.001)
         except Exception as e:
             print('unavailable',j,str(e)[:130],flush=True)
+            if getattr(getattr(e,'response',None),'status_code',0) in (401,403,429):return
+            time.sleep(25)
             continue
         for r in g.itertuples():
             p=u[abs(u.mjd-r.mjd)<.000006].copy()
@@ -45,4 +52,6 @@ def run(label):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('label',nargs='?',default='030-3824-26855')
-    run(p.parse_args().label)
+    p.add_argument('--limit',type=int,default=0)
+    args=p.parse_args()
+    run(args.label,args.limit)

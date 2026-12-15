@@ -9,6 +9,9 @@ def plan(ref):
     z=pd.read_csv(saved/'y4-paths.csv')
     r=z[z.ref==ref].iloc[0]
     g=fit(d,r)
+    return choose(d,g,ref)
+
+def choose(d,g,ref):
     ex=all_visits()
     h=ex[(abs(ex.dec-d.dec.mean())<4.)&(abs(ex.ra-d.ra.mean())<4.5)].copy()
     h['mid']=h.mjd+h.exptime/172800.

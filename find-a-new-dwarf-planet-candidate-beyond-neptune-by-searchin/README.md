@@ -8860,3 +8860,60 @@ with the full DECam exposure inventory, use `python decam_async.py 0 12`,
 then `python decam_chromatic.py && python decam_colorfour.py` and
 `python decam_colorid.py 0 --measure && python decam_colortest.py 0`.
 The exposure inventory and service responses can change.
+
+### Resolving all 31 June astrometric measurements and testing the May predictions
+
+[NSC DR2](https://datalab.noirlab.edu/data/nsc) returned the underlying
+31 measurements from the 27 R208 groups. I required distinct
+exposures and used the exposure midpoints. Keeping the three provisional
+PS1 positions from R209, the refitted 34-position orbit has RMS 0.093
+arcsec and distance 41.76 au. Changing from a common astrometric error
+to bounded per-detection errors gives 0.093 arcsec and 41.83 au.
+The approximate H values are 6.59 and 6.58. The two fits miss the
+suggested June 2014 position by 658 and 715 arcsec. Their propagated
+formal major axes there are 336 and 345 arcsec. Including the disputed
+point forces both fits near 40.92 au. That agreement cannot validate it.
+
+* For the 112 June 2013 exposures along the R209 path I looked at 90
+  nearby catalog IDs. All 27 input groups are represented. I retrieved
+  477 measurements of 14 other objects. Two additional positions are
+  within 0.15 arcsec of the prediction, but both belong to 142974_71463,
+  also measured there in 2014 and 2017. I excluded these potential blends.
+* In 2014, a search by catalog ID returned 1,480 measurements of
+  39 objects near the long forecast. Only the input point itself was
+  within 2 arcsec at a matching exposure. The predicted position is
+  outside the DECam pointings for four of the six dates and near the
+  edge for the other two. This is a limited identification check.
+* I tested all three R212 May forecasts against 1,945 detections from
+  four exposures on May 5. The nearest object to the short forecast
+  has 124 measurements over 2,267 days. In exposure 204186,
+  143487_12105 falls within 0.955 arcsec of the long prediction and
+  0.677 arcsec of the grid peak. It was also measured there on June
+  11 and 12, when the moving object would be far away.
+
+I independently subtracted the [PS1 r stack](https://ps1images.stsci.edu/)
+from the S16 crop of 204186. The archive mosaic MD5 is
+`6283c2418892676fd6ee6a821436a492`. A broad background filter
+gives a misleading score of 10.02 at the short prediction. The
+neighborhood is dominated by bright residuals. A compact Gaussian
+filter with background estimated on the same pixels gives 0.51,
+0.44 and 2.05 at the short, long and peak positions. Of 4,096 nearby
+offsets, respectively 1,304, 1,284 and 433 score at least as high.
+
+Ninety comparison stars give a median instrumental zero point of
+30.15 for this filter. An r = 22.5 point source would add about 2.6
+score units. I tested Gaussian additions at the comparison positions
+using the linear filter response with the subtraction kernel fixed.
+Only 42 of 4,096 exceeded the original local 99th percentile for
+each forecast, compared with 41 by construction before adding flux.
+This crowded exposure has little power to rule out the object. I do
+not extend the arc or infer an absence from this image.
+
+Run `python survey_api.py && python decam_mayverify.py`. The replay
+uses archived measurements, PS1 and DECam pixels, WCS, forecasts and
+the earlier R209 states. Live retrieval uses `decam_bulgeobs.py`,
+`decam_juneall.py`, `decam_bulgeindex.py`, `decam_may.py --live`,
+`decam_maycut.py 204186`, `decam_mayref.py` and `decam_maycal.py --download`
+with the full local DECam inventory. The optional `decam_bulge14.py`
+tries direct measurement cones. The successful 2014 replay uses
+the smaller object-ID queries.

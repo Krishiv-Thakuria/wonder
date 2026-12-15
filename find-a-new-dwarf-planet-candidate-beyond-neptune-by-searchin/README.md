@@ -4443,3 +4443,49 @@ python pan_refit.py 0 --live
 python pan_refit.py 1 --live
 python pan_refit.py 2 --live
 ```
+
+### Five apparently precise dates in the Galactic plane, field 30
+
+This is a rejection. The relaxed search of field 30 linked five NSC
+singletons over four seasons across 2,172 days. It tested 87,115 predicted
+locations from 1,008 refined seeds. The sole five-point fit has 0.076
+arcsec RMS and predicts each omitted date within 0.371 arcsec. But all
+five positions participated in selection. Its distance of 113.66 AU,
+inclination 147.8 degrees and nominal perihelion 2.04 AU are conditional
+on the identification. The brightness also varies
+by 1.52 magnitudes after approximate color corrections.
+
+One of 24 displaced prediction grids had a better fit at 0.053 arcsec
+RMS and 14 produced a passing fit. Away from the training dates, 31,418
+local positions gave no additional match within 3 arcsec. The survey
+singleton checks on eleven dates gave a minimum of 6.28 arcsec. The
+individual measurement query recovered 454 rows from 25 exposures on
+ten dates. Its request for MJD 56835 failed and is excluded. All five
+measurements within 1.5 arcsec were 1.5 to 2.6 magnitudes brighter than
+predicted. They belong to three sources with 28, 34 and 53 detections
+over at least 1,782 days each. Crowding or blending could hide a faint
+object. There is no independent confirmation here. No anonymous track
+matched the fit in the local archive.
+
+Replay the fit, omissions, displaced grid statistics, individual
+separations and source history joins from the saved tables with
+
+```sh
+python survey_api.py
+python plane114.py
+```
+
+To repeat the field search and remote tests, use the following after
+building the anonymous track archive as above. The live tests require
+the public services to respond. The internal name plane70 in the
+case-specific temporary directory refers to the original pilot's table
+format. The saved tables for this test use plane114.
+
+```sh
+python galactic_fields.py --start 30 --stop 31
+python plane_extension.py
+python plane_check.py --remote
+python plane_identity.py
+python plane_visit.py
+python plane_neighbors.py
+```

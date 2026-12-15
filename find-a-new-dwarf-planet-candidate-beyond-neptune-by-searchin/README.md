@@ -5035,3 +5035,70 @@ Use `python dad_card_fit.py --refit` to repeat the propagation of all 47
 candidate cards with the archived DAD inputs. With the earlier DAD tracks
 and exposure metadata in place, `python dad_733.py --search 5 --freeze`
 rebuilds the nearby-night search and its input file from the live archive.
+
+### New Subaru arc ab1034 and 15 public Rubin detections
+
+The [MPC isolated tracklet file](https://www.minorplanetcenter.net/iau/ITF/itf.txt.gz)
+changed between my downloads. The snapshots used here have SHA-256 digests
+`c1f6125647b4f93141f37917bb6ff4695f7caacb2682f6001b86bf8dbbd78094`
+and `f6c7abe5f8179fa62066d0b744417be51cecfb9d19bdab6ea7eb51482c24ac37`.
+I compared parsed optical measurements, retaining multiplicities and ignoring
+line numbers. Of 8,801,052 measurements in the second snapshot, 8,796,915
+were unchanged and 4,137 entered. Another 12,555 left the file. A change
+can reflect reprocessing or reidentification. The measurements themselves
+can be many years old.
+
+Of 1,183 new groups, 38 tracks comprising 144 positions passed the slow
+motion and observer velocity screens. All 38 come from Subaru (T09).
+I checked the 33 from MJD 61150 against 33,438 public Virgo-region rows
+from the Fink broker, ALeRCE and the earlier MPC archive. The brokers
+can carry the same Rubin exposures. The test keeps one of each alert ID.
+The velocity and orbit filters left 92 potential associations to four
+Subaru tracks. I tested all 2,606 pairs of potential partners separated
+by at least 86.4 seconds within each set. Two solutions passed, both
+involving ab1034, two overlapping sets of Rubin dates and a common alert.
+
+I fit the union of three Rubin measurements with all four Subaru positions
+under solar-system gravity. The RMS was 0.049 arcseconds. I queried the
+[ALeRCE TAP service](https://science.alerce.online/services/accessing-data-tap/)
+for a 0.16 degree radius around the predicted February path. Of 9,483
+returned measurements after selection, the fit predicts twelve additional
+distinct visits within 0.439 arcseconds, including six on MJD 61095, a
+date absent from the initial solution. This is a positional search in
+the same underlying Rubin survey. Repeated visits can share calibration
+errors. These detections span only a single observing season.
+
+| Joint solution | Value |
+|---|---:|
+| Positions, nights, span | 19, 4, 59.17 days |
+| RMS and largest residual | 0.133 and 0.260 arcseconds |
+| Barycentric distance at fit epoch | 47.93 au |
+| Approximate median V-band absolute magnitude | 7.43 |
+| Diameter for geometric albedo 0.04 to 0.25 | 87 to 217 km |
+
+The nominal orbital elements can change substantially as the radial
+velocity varies. The size calculation uses representative filter offsets
+and a phase coefficient of 0.14 magnitude per degree. A 400 km diameter
+would require an albedo near 0.012 under these assumptions. I see no basis
+for adopting that value. The object is a plausible extension of a public
+short track and does not qualify as a dwarf planet candidate. The nearest
+nominal MPC distant-body position is over 430 arcseconds away at each of
+the four daily checks. This preliminary screen cannot establish novelty.
+
+I inspected three Fink difference cutouts. The source in
+170032927115575305 has an ambiguous free centroid. Removing that position
+leaves an RMS of 0.133 arcseconds and a distance of 48.01 au. The other two
+free centroids lie within 0.6 pixel of their stamp centers. The Rubin
+catalog reliability values are low, so the agreement of repeated visits
+and the independent telescope is important.
+
+Run `python survey_api.py && python daily_regression.py && python daily_test.py && python daily_support.py --images`.
+This tests the file comparator, refits the 2,606 combinations using retained
+inputs, predicts the other positions and measures the discovery stamps.
+Use `python daily_1034.py --live` for the expanded query. For the full search
+supply the first snapshot to `fetch.py` as described above and put a second
+snapshot under `epoch/update/itf.txt.gz` in the same data directory. Run
+`python daily_change.py` and `python daily_rubin.py` with Fink cone 2 and
+`python rubin_groups.py --start 1 --stop 2` prepared first. Input archives
+change. The saved subset preserves the association tests independently of
+the current contents of the isolated file.

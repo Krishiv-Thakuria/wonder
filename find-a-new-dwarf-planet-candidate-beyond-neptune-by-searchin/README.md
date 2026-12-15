@@ -5415,3 +5415,25 @@ python pan_anchor.py 89 0 6
 python pan_tess.py 0 6 --freeze --pixels --scan --inject
 python pan_space_report.py --freeze
 ```
+
+## R137. Nine proposed second seasons in the next thirty Rubin fields
+
+Using the R129 method, I checked fields 52–81. Three returned no unassigned detections. The others contain 393,666 input rows across partly overlapping cones, with 215,009 retained. Testing 175,206,374 endpoint combinations gave 434,906 three-date proposals, 408 four-date sets and 339 initial fits. Grouping overlapping fits leaves ten paths. One four-observation path in field 73 has only one season, an estimated absolute magnitude of 7.86 and an omitted-night error of 110 arcseconds. It is a poor discovery lead.
+
+For nine possible matches I refit only the 2025 observations first. I then added the earlier 2026 dates, predicted the window after MJD 61300, and tested the full fit by omitting each 2026 date in turn. The following table records maximum errors, in arcseconds. The 2026 observations were selected together during the blind search, so the prediction tests measure consistency conditional on that selection.
+
+| Designation | Proposed additional positions | Days before and after | Prior alone | Later window | Omit a night | Joint RMS |
+|---|---:|---:|---:|---:|---:|---:|
+| 2025 OR737 | 4 | 27 to 484 | 306.24 | 0.84 | 0.84 | 0.131 |
+| 2025 OK344 | 7 | 47 to 485 | 58.93 | 0.29 | 0.29 | 0.153 |
+| 2025 NK190 | 8 | 74 to 501 | 30.11 | 1.06 | 0.12 | 0.135 |
+| 2025 NZ190 | 8 | 47 to 497 | 45.11 | 0.33 | 0.33 | 0.145 |
+| 2025 NR189 | 12 | 74 to 498 | 28.33 | 1.28 | 0.15 | 0.100 |
+| 2025 NT190 | 7 | 59 to 499 | 23.73 | 3.96 | 0.27 | 0.164 |
+| 2025 NL192 | 9 | 56 to 501 | 10.43 | 0.72 | 0.72 | 0.150 |
+| 2025 NW191 | 7 | 69 to 480 | 15.58 | 2.74 | 2.74 | 0.123 |
+| 2025 OH343 | 7 | 136 to 493 | 2.34 | 0.16 | 0.11 | 0.152 |
+
+These are tentative associations for designated bodies. In total, 69 measurements on 46 object-nights join 241 earlier positions. The separate late window contains 24 measurements. The 306 arcsecond miss for 2025 OR737 falls within the large uncertainty of its short prior arc. Adding just one 2026 night still leaves an error up to 43.7 arcseconds. The weaker late predictions for 2025 NT190 and NW191 warrant caution. Even at assumed albedo 0.04, approximate photometric sizes for the nine nominal orbits range from 232 to 369 km.
+
+Run `python rubin_band.py` for the saved summary and `python survey_api.py && python rubin_band.py --refit` to repeat the gravitational predictions and omissions. To regenerate from alerts run `python rubin_stream.py --start 52 --stop 82`, `python rubin_oplinks.py --start 52`, and `python rubin_opfit.py`. Prior observations and state vectors are frozen in the op files. Live catalog updates can change them. Use `python rubin_opjoin.py 64 0 '2025 OR737' --live` for an example, then `python rubin_band.py --freeze` once all fields are ready.

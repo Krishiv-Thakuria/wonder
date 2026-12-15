@@ -248,3 +248,16 @@ I also repeated the main two-position measurement from a fresh sparse checkout o
 Run `python verify_nt.py` for both association measurements. Add `--exposures` to check the eight dithers and reproduce [measurements.json](measurements.json). The tolerances in the script are for detecting changed products or fits. They do not represent measured uncertainties.
 
 For a looser June screen after lambert.py run `python solar_refit.py 300 100 > loose.txt && python solar_refit.py report loose.txt && python september.py loose.txt`. This uses an additional annulus from 100 to 300 mas around the working June position. It evaluates the wider model set against the September 2022 images. Models that do not converge are counted separately.
+
+### Refit the primary center in the September sensitivity tests
+
+With the CFHT inputs above and `mass_grid.txt` from pass_grid.py, run the following. The rings test takes longer and can run independently of the orbit search.
+
+```sh
+python cfht_profile.py mass_grid.txt 256 > path_tests.txt
+python profile_summary.py path_tests.txt
+python cfht_profile.py rings 128 > ring_tests.txt
+python profile_summary.py ring_tests.txt
+```
+
+The path test uses the 28 winning optimizer states. The ring test uses 36 directions at each of six separations. For each position and reference omission, inject 6% and 9% secondary light into copies of the omitted trailed star. Perturb the primary location independently in each exposure by up to 0.4 pixel per coordinate. Use the same set of translated background tracks across positions with independent approximate shot noise for the sum of both components. Reference stars contain their own residuals. For the actual images and for every trial, refit center, amplitude and background separately under both single and fixed-pair hypotheses. Six Gauss–Newton steps are used, with displacement updates limited to 0.4 pixel per coordinate. Compare the reduction in weighted squared error on adding a secondary. The numerical columns are reference, mass floor and Gemini limit (or radius and position angle), ratio, separation in arcsec, measured improvement, median simulated improvement, lower-tail count and sample size. Counts repeated across templates, offsets and ratios are dependent.

@@ -6234,3 +6234,48 @@ five-point search, run `python vst_coincidence.py 6383 --image 666 0`,
 `python vst_coincidence.py 6383 --image 666 1` and
 `python vst_coincidence.py 532 --image 613 0`. Each downloads a large
 mosaic and retains only the target detector.
+
+### Using single Pan-STARRS detections to check dates and motion
+
+I kept the six previously chosen control fields and collected the DR2
+mean entries with one detection, zero stack detections and reported
+RA uncertainty at most 0.054 arcseconds. I tested whether trajectories
+estimated only from the older multiple-detection entries could predict
+these singletons. I then expanded each apparent match back into its
+individual exposure times. The loose fit uses the catalog means. The
+exposure fit requires at least one measurement within 0.20 days of the
+mean date for every participating group.
+
+The six fields contain 236,979 selected singletons and 57,668 earlier
+groups. The 2,906 distinct input quartets within fields generated
+281,373 in-field predictions. The 992 apparent matches within 1.25
+arcseconds are highly redundant. Eris alone contributes 969. Five
+extended orbits passed the preliminary fit.
+
+* Eris has 42 retained positions on 18 nights after removing a
+  different-day detection from one group. Its RMS is 0.044 arcseconds.
+  Withholding a full season at a time gives a maximum error of 0.154
+  arcseconds. All 19 measurable internal displacements are closer to
+  the predictions from other nights than to zero.
+* Haumea has 17 positions on eight nights, 0.032 arcseconds RMS,
+  0.145 arcseconds maximum error when withholding a season, and seven
+  of seven internal motions in better agreement with the orbit.
+* In the three other apparent paths, one, two and two catalog groups
+  have no observation near the mean date. The largest minimum gaps
+  are 282, 497 and 29 days respectively. None of those paths survives.
+
+An empirical calendar provides an inexpensive preliminary check. For
+each field, I used all distinct times in its singleton sample. Across
+the 47 entries in these five fits, the nearest calendar time was at
+most 0.012 days away for all 42 entries with timestamp support. All
+five failures were at least 4.63 days away. A 0.022 day cut separates
+these examples. Singletons supply their own times, and I developed
+the check after seeing the failures. A field with missing visits could
+lose a real track. This is a diagnostic and requires further testing.
+
+For an exposure-level replay use `python survey_api.py && python pan_clock.py`.
+For live tables after the earlier Pan-STARRS grouped searches, first
+run `python pan_closer.py` for the shorter-distance trajectories, then
+`python pan_isolated.py && python pan_blend.py && python pan_solo_check.py`.
+The three paths in the Gonggong pointing have no demonstrated link
+to Gonggong. Neither recovered control constitutes a discovery.

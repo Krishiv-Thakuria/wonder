@@ -131,3 +131,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Resolved Pan-STARRS images from 2011](PAIRPS1.md) test an eclipse on the faint neighbor of TOI-6257.
 
 [Results from other observatories](LEGOTHERTEST.md) explain a repeating 12.90-day wave without an additional planet.
+
+[A search for periodic delays in radio pulsars](PULSE.md) tests planetary motion without relying on a transit.

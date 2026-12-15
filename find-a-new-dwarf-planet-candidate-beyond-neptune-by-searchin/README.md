@@ -8667,3 +8667,44 @@ rerun `parallax_z.py`, `parallax_four.py`, `parallax_field.py --begin
 18 --end 90` and `parallax_ninety.py --freeze`. Fresh broker and
 ephemeris results can differ. The full search counts are frozen in
 `measurements/ninety`.
+
+### One orbit across seven Pan-STARRS nights near the Galactic center
+
+Four more unused nights give nine usable PS1 exposures. The exact R209
+forecasts each have seven measurements after masks. The short forecast
+scores 0.545 with 237 of 800 usable displaced controls as high. The
+forecast including the 2014 association scores −0.244 with 356 of 569
+as high. The frames available at different positions can differ.
+
+I also searched these and the six R210 images together. The leading
+two directions of the projected orbit covariance move the predictions
+by RMS 13.39 and 1.81 arcsec per standard deviation. The remaining four
+together contribute 0.237 arcsec RMS. A grid over the first two
+directions contains 24,331 trial states. I retained 24,026 bound states
+within ten chi-square units of the R209 short fit on its training points.
+I interpolated the nonlinear gravity predictions using a Chebyshev
+polynomial in each direction. The largest discrepancy at 15 test states
+was below 0.00001 arcsec. The peak also received direct integration.
+
+For each orbit, clip each available image score at ±3.5, sum within a
+night, divide by the square root of its exposure count, then clip at ±3.
+Combine nights in the same way without the final clip, requiring at least
+four usable nights. This statistic has no assumed Gaussian calibration.
+The short prediction scores −0.221. The best grid point scores 4.640
+on six nights. In 26 of 512 complete searches displaced by 7–22 arcsec
+the peak is at least that high. This local comparison shares sky pixels
+and covers only two uncertainty directions. It does not establish a
+counterpart or extend the 34-day arc.
+
+[Predictions for May 5](measurements/galactic-check/may.csv) record
+the short, 2014-linked and peak trajectories for four DECam exposures
+before measuring those images. The grid peak is exploratory. All sky
+coordinates are in degrees, the times are UTC MJD and the uncertainty
+columns are formal major axes in arcsec.
+
+Run `python survey_api.py && python decam_correlated.py` for the full
+test. The new PS1 crops and acquisition lists are in
+`measurements/galactic-check`. The earlier crops and orbit states come
+from R209–210. To fetch the newer crops in the working directory,
+run `python decam_pannext.py 56387 56525 56543 56544` after preparing
+the R210 inputs, then `python decam_correlated.py --freeze`.

@@ -5639,3 +5639,35 @@ and `rubin_drift.py` checks additional exposures and saves the neighborhood.
 The frozen replay uses the shortlisted observations and neighboring
 measurements. Live queries can change. The orbit search is incomplete
 for dim detections, crowded positions and objects outside those footprints.
+
+### R147. Check the 2025 recoveries against published work
+
+Run `python survey_api.py && python rubin_prior.py`. The script downloads
+the [Cerati 2026 ancillary tables](https://arxiv.org/abs/2611.38833),
+checks SHA-256 digests and compares Rubin detection IDs and DECam
+exposures. This matters for R129, R131, R137 and R141. Of 139 proposed
+Rubin recoveries across sixteen bodies, 101 are already in the author's
+Rubin alert table, including all 29 for 2025 NB192. The other 38 are
+absent from that table. A table difference alone does not imply novelty.
+The table of DECam positions includes 2025 NK190 as a secure identification.
+The NB192 early DECam and VST observations are separate from its Rubin alerts.
+
+For 2025 NK190 the replay starts with 28 published Rubin measurements and
+eight later detections, fits each plausible NOIRLab Source Catalog position
+individually and checks its predictions on other nights. The frozen search
+covers 14 of 19 planned queries. The preferred fit adds 17 DECam positions
+on eight nights, including two exposures also measured by Cerati. Compared
+with the four DECam measurements in that paper, our selection includes
+15 different exposures and five additional UTC dates. We do not infer
+priority over other work or other measurements made on the same exposures.
+
+A separate orbit fitted from the 28 discovery measurements and the four
+previously reported DECam positions predicts the 15 different exposures
+to 0.306 arcsec or better. It also predicts the four additional Rubin
+detections outside the paper's alert table within 0.167 arcsec.
+Our 53-position fit uses just our 17 DECam measurements and 36 Rubin
+positions, with no duplicated exposures. It spans 4960.64 days, has RMS
+0.131 arcsec, and predicts every withheld calendar year within 0.465 arcsec.
+The elements are barycentric estimates at the stored TDB epoch. The
+covariance is formal and ignores correlations within a night. This result
+tests the linking method on a known object.

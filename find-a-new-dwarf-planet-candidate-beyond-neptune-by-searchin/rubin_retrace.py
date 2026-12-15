@@ -40,8 +40,8 @@ def ground(a):
     return m
 
 def error(g,a):
-    xy,c,_=g.predict(a.mid.values,'W84')
-    return norm(vec(*xy.T)-vec(a.ra,a.dec))*AS
+    xy,c,_=g.predict(a.mid.to_numpy(float),'W84')
+    return norm(vec(*xy.T)-vec(a.ra.to_numpy(float),a.dec.to_numpy(float)))*AS
 
 def predict(name,a):
     b=a[(a.distance<4.8)&(abs(a['diff'])<1.45)&(a['flags']<=3)].copy()

@@ -6279,3 +6279,180 @@ run `python pan_closer.py` for the shorter-distance trajectories, then
 `python pan_isolated.py && python pan_blend.py && python pan_solo_check.py`.
 The three paths in the Gonggong pointing have no demonstrated link
 to Gonggong. Neither recovered control constitutes a discovery.
+
+### Four nights of short-duration DECam groups
+
+I searched ten overlapping NSC DR2 pointings around the 2013 April 16–19
+W84 visits, including the known 2025 ND497 field. I allowed catalog
+groups lasting up to 0.23 days, with an r measurement from 15.5 to
+23.8 mag. I used the group time plus 30 seconds for these 60 second
+exposures. The first pass looks for three-night parallax and a fourth
+distinct time with consistent brightness. The gravity fit uses a radial
+speed prior. Its distance over three days is weakly determined.
+
+The ten queries returned 12,751 rows for 7,043 distinct catalog IDs.
+The shape cuts retained 5,936 distinct IDs. The only sequence to pass
+appeared twice in the overlapping pointings. Its seven catalog positions
+fit to 0.057 arcsec RMS. I then ran a separate search over the 1,147
+individual measurements from the much smaller 2025 ND497 prediction
+cones. One sequence passed with 13 measurements at 0.094 arcsec RMS.
+Every measurement ID matches the earlier 2025 ND497 recovery, with
+1, 2, 2, 1, 2, 2 and 3 visits per catalog group. Fitting the group
+positions again while leaving out each night predicts all individual
+positions on the omitted night within 0.311 arcsec, median 0.152.
+These are cross-validation errors on a selected track.
+
+This is a positive control for merged groups. A nearest-catalog test
+would have been misleading here, with roughly 480 arcsec separation
+from the nominal orbit in our starting snapshot. No second object passed.
+The measurement cones cover a much smaller area than the group queries.
+
+Run `python survey_api.py && python quad_check.py` for the stored
+input replay. Use `python quad_object.py && python quad_fit.py` for
+live group searches. `quad_2013.py` also provides a slower optional
+direct measurement query that may time out on large cones.
+
+### Four-season search in 154 more DECam pointings
+
+I ran the four-season search at 83–1,200 au on 107 earlier fields
+(cap 2,150) and 47 outer fields (cap 2,400). These are counts with
+overlap. Of 341,722 seed positions across 4,672,374 searchable rows,
+26,600,078,186 interpolation checks produced 877 preliminary solutions.
+613 survived refinement. There were 29 extra matches within 1.3 arcsec
+from 469,495 tests, versus 38–51 at each of eight shifted locations.
+
+Nine five-night fits survived the initial cuts. They use 44 distinct
+source IDs. Each misses one or more nights when held out by at least
+0.65 arcsec. No track passes a nominal 5% goodness-of-fit test with
+0.15 arcsec added in quadrature to each position uncertainty. Four
+would pass at 0.20 arcsec. These are sensitivity checks after selection,
+with four degrees of freedom and independent Gaussian coordinates.
+Three of those four vary by more than 1.97 mag in a single filter.
+One position of 000-0 coincides with a source visible in all four
+Legacy Surveys DR10 bands. The stacks may include survey exposures.
+
+The consistent-brightness exception, 005-0, has five nights over
+1,340 days, r = 20.47–20.92 mag, a nominal distance of 115.87 au and
+a worst omitted-night error of 3.24 arcsec. An additional DECam
+r exposure, 591490, seven days from the nearest fit input, covered
+its prediction on N20. Its survey 10-sigma depth was 22.62 mag.
+I calibrated 70 Gaia ties, with 0.007 and 0.009 arcsec scatter per
+axis. The signal at the prediction was −0.68 times the estimated
+noise, and the maximum within 1.2 arcsec was 1.28. The nominal
+major-axis prediction uncertainty is 0.093 arcsec. For 80 nearby
+background stamps, three exceeded 5 before injection and all 80
+did after adding a model signal of 12 noise units. In 77 the
+strongest peak was within 0.4 arcsec of the injection. This checks
+the filter on real backgrounds with the same fitted star shape,
+without converting a particular magnitude to a calibrated count rate.
+
+For the nine paths, no further nominal match appeared in the modern
+isolated-observation search (8,809,284 rows scanned, 15 arcsec initial
+geocentric cut). The three extra survey matches within 2 arcsec
+all missed by over 5.5 formal standard deviations with the 0.24 arcsec
+floor. All 44 requests to SkyBoT returned HTTP 204, so I leave
+foreground identifications open. No track has convincing support.
+
+Use `python survey_api.py && python four_assess.py && python four_chip.py`
+for the stored fits, error tests and full local image grid including
+the 80 noise stamps. To retrieve the image, after preparing the earlier
+W84 exposure table run `python four_pixels.py 005-0 --index 0` followed
+by `python four_chip.py --freeze`. For full searches with the earlier
+field caches use `python four_years.py fields --cap 2150 --stop 110`
+and `python four_years.py outer --cap 2400 --stop 60`, then
+`python four_external.py` with the isolated-observation archive.
+
+### Twenty-two proposed Rubin recoveries from short windows
+
+I searched the 64 available Rubin fields with three or more nights
+from the wider sample starting at field 23. The search uses short
+intervals up to 52 days to make seeds, then looks across the available
+window. Two modes allow either four nights or a close pair. I collapsed
+solutions sharing over 40% of their detections with retained tracks
+and checked 506 distinct alert IDs in 77 paths.
+
+Of the 506 IDs, 428 occur in the published
+[Cerati 2026](https://arxiv.org/abs/2611.38833) associations.
+Section 4.5 links 2000 QK252 to 2025 NJ194, which explains the
+two designations on one path. The table covers all detections on
+53 paths and some on 14 others. The latter 14 have 29 additional
+measurements. Fitting earlier MPC positions plus the overlapping
+alerts predicts these 29 with maximum separation 0.352 arcsec.
+
+I tested the remaining ten paths against catalog positions. Eight
+have plausible links to 2025 discoveries with 39 detections covering
+three nights each. For this set I fitted the MPC data and the first
+2026 night, withholding the other two nights. The median error of
+the 25 withheld visits is 0.162 arcsec. The largest error is 1.068
+arcsec for 2025 LF6. These are retrospective prediction tests after
+selection. They remain subject to the accuracy of the earlier short
+arcs and to any competing identifications.
+
+| Object | 2026 visits | Initial and joint arc in days | Joint RMS in arcsec | Worst later prediction in arcsec |
+|---|---:|---:|---:|---:|
+| 2025 NN549 | 8 | 44 to 370 | 0.147 | 0.179 |
+| 2025 NF497 | 6 | 64 to 378 | 0.141 | 0.124 |
+| 2025 NJ548 | 5 | 45 to 371 | 0.148 | 0.257 |
+| 2025 PV291 | 4 | 30 to 454 | 0.122 | 0.148 |
+| 2025 LK2 | 4 | 109 to 400 | 0.183 | 0.162 |
+| 2025 NK548 | 4 | 47 to 374 | 0.168 | 0.236 |
+| 2025 MK349 | 4 | 57 to 388 | 0.143 | 0.497 |
+| 2025 LF6 | 4 | 33 to 404 | 0.142 | 1.068 |
+
+The 68 detections absent from those comparison tables and MPC
+snapshots include six already used here for NY190 and OK344. This
+is a cross-check against specific inputs, with no claim of priority.
+The JPL-based orbit integrator uses equal 0.16 arcsec coordinate
+errors. A multi-visit night can dominate its formal uncertainty.
+The 2025 PV291 sequence has no measurement IDs in common with the
+earlier four-date path in the same field.
+
+The other two paths, 039-1-0 and 084-0-0, have six and four
+positions over 18 and 17 days. Their approximate absolute magnitudes
+of 8.39 and 7.84 fall far short of supporting a large diameter in
+the tested albedo range. Their identities remain open.
+
+Replay with `python survey_api.py && python rubin_within_list.py && python rubin_within_check.py`.
+The initial states, MPC rows, per-visit forecasts and inventory are
+under `measurements/within-*`. To regenerate after the R129–137
+stream downloads and building the MPC parser, run
+`python rubin_within.py && python rubin_within_prior.py`. This uses
+the live archive for missing comparison arcs. Later additions can
+change what counts as a withheld visit.
+
+### DELVE DR2 as a source of individually dated measurements
+
+I tested [DELVE DR2](https://arxiv.org/abs/2203.16565) using the
+[NOIRLab Astro Data Lab](https://datalab.noirlab.edu/data/delve)
+object table. Table 4 in the release paper gives the median observation
+time and per-band visit counts. Requiring exactly one visit summed
+over the four bands gives an individual epoch. I added half of the
+recorded duration. On four shared exposures the resulting times agree
+with NSC midpoints to within 0.00025 seconds.
+
+I tested the April 2013 sequence in two fields, radii 0.21 and
+0.60 degrees, containing 247 and 2,683 selected single detections
+respectively. Each had eight exposures across three nights.
+A parallax search requiring four measurements on at least three
+nights returned one sequence in the smaller field and none in
+the larger one. The fitted sequence has 0.046 arcsec RMS. Matching
+by exposure number to the 2025 ND497 recovery gives separations
+of 0.030–0.061 arcsec. These four positions come from the same
+images processed by different teams, so they must not be counted
+twice in a joint orbit.
+
+With a 45 au starting distance and the same radial speed prior
+as the earlier four-night test, this three-night fit predicts nine
+other NSC measurements within 0.341 arcsec. The three on the
+unseen fourth night miss by 0.222, 0.183 and 0.340 arcsec.
+This targeted check establishes that real distant objects can be
+recovered from the DELVE singleton selection. It provides no
+estimate of completeness, and 2025 ND497 is a known object.
+
+Run `python survey_api.py && python delve_quad.py` for the stored
+replay or `python delve_single.py --stop 2 && python delve_quad.py --freeze`
+to refresh both cones. The live query selects 16–23.6 PSF magnitude,
+reported error 0.001–0.22 and flags through 3 in the observed band.
+The data come from the DECam Local Volume Exploration Survey, which
+uses Dark Energy Camera observations at Cerro Tololo Inter-American
+Observatory. Astro Data Lab is part of NSF NOIRLab.

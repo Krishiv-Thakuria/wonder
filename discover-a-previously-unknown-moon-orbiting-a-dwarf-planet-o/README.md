@@ -261,3 +261,24 @@ python profile_summary.py ring_tests.txt
 ```
 
 The path test uses the 28 winning optimizer states. The ring test uses 36 directions at each of six separations. For each position and reference omission, inject 6% and 9% secondary light into copies of the omitted trailed star. Perturb the primary location independently in each exposure by up to 0.4 pixel per coordinate. Use the same set of translated background tracks across positions with independent approximate shot noise for the sum of both components. Reference stars contain their own residuals. For the actual images and for every trial, refit center, amplitude and background separately under both single and fixed-pair hypotheses. Six Gauss–Newton steps are used, with displacement updates limited to 0.4 pixel per coordinate. Compare the reduction in weighted squared error on adding a secondary. The numerical columns are reference, mass floor and Gemini limit (or radius and position angle), ratio, separation in arcsec, measured improvement, median simulated improvement, lower-tail count and sample size. Counts repeated across templates, offsets and ratios are dependent.
+
+### Additional DECam cross-checks
+
+The public [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/) has processed Dark Energy Camera images identified through the SSOIS query. Run the following with astropy, after generating `mass_grid.txt` as above. Six full focal-plane images require about 1.9 GB. Each download is checked against its archive MD5. Repeating the first command picks up completed files from the cache.
+
+```sh
+python decam_nt.py 6
+python decam_check.py 6
+python decam_trials.py 6 mass_grid.txt > decam_tests.txt
+python decam_summary.py decam_tests.txt
+```
+
+The file selection includes examples from DECaLS and DELVE at different epochs. A catalog pointing can fall in a detector gap. Use topocentric Horizons coordinates and rates for W84, transform to each detector, and compare with local Gaia DR3 stars. The 2017 field has a bright star about 9″ away. Its background gradient skewed the initial fit. After diagnosing this problem I added a rejection rule for centroid residual above one pixel or widths differing from the stellar medians by over 40%.
+
+At the remaining positions, project out the empirical trailed profile, two position derivatives and a background plane. For each of four omitted reference stars, compare the result with a shifted copy at the limiting path's predicted offset. Use noise from up to 2,048 local blank positions. Each test row gives exposure index (order in decam_nt.py), star index, assumed ratio, mass floor, 2009 radius limit, east and north in arcsec, measured coefficient, standard deviation on blank sky, lower-tail count and number of samples. The flux normalization, stellar interpolation, omitted source shot noise and low signal limit this comparison. Multiple models predict almost the same position in an image. These are checks of particular paths and provide no direct satellite astrometry.
+
+### Direction of excess light
+
+Run `python nt_fetch.py && python nt_second.py && python skew.py` with the same dependencies as verify_nt.py. To include comparison images, run `python webb.py && python prism.py && python grating_refs.py && python skew.py --controls` after the target commands. The three output pairs give position angle in degrees east of north and magnitude in pixels cubed for Gaussian widths 1.5, 2 and 2.5 pixels respectively.
+
+Use the median 3.4–4.1 μm image. Find the peak after smoothing with a 0.6 pixel Gaussian. Require a central peak within six pixels, full coverage through five pixels and peak signal above 40 robust sky deviations. Subtract the median sky at radii 6–9 pixels. In a fixed five-pixel disc around the peak, iterate the Gaussian-weighted center and require convergence within 0.0001 pixel by step 100. Average each displacement vector times its squared length using the same normalized weights. Opposite points cancel in a symmetric image. This vector has no assumed position angle or binary separation. The outer pixels have considerable leverage, so compare the widths and inspect the controls before interpreting it.

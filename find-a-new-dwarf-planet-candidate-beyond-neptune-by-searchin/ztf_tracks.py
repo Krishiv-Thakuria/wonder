@@ -55,18 +55,18 @@ def prepare(raw,simple):
     return d.drop(index=remove).reset_index(drop=True)
 
 
-def coords(d,center):
+def coords(d,center,station=site):
     m,ix=np.unique(d.mjd.values,return_inverse=True)
     b=basis(vec(*center))
-    o=observer(m,site)@b.T
+    o=observer(m,station)@b.T
     t=tdb(m)+o[:,2]/C
     o[:,:2]*=AS
     xy=project(d[['ra','dec']].values,center)
     return np.column_stack([t[ix],xy,o[ix],d.V])
 
 
-def match(fn,d,center,span,where):
-    q=coords(d,center)
+def match(fn,d,center,span,where,station=site):
+    q=coords(d,center,station)
     order=np.lexsort((q[:,1],q[:,0]))
     p=np.ascontiguousarray(q[order],dtype='f8')
     a=d.iloc[order].reset_index(drop=True)

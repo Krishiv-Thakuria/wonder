@@ -4056,3 +4056,436 @@ python ztf_compare.py --live
 python ztf_rumina.py --live
 python rumina_prior.py --live
 ```
+
+## A moon of Neptune in two independent searches
+
+A blind search in the [SkyMapper Southern Survey DR4](https://skymapper.anu.edu.au/how-to-access/)
+returned a track with 18 positions over 130 days. Its fitted orbit
+as a minor planet looked plausible at 29.94 au with 0.287″ RMS.
+In ZTF, the first 18 wider non-control fields gave four groups of
+four to 22 positions each, also near 30 au. No catalogued distant
+minor planet explained them.
+
+All five groups trace **Nereid**, a moon of Neptune. I checked the
+[SkyMapper centroids](measurements/skymapper-nereid.csv) and
+[ZTF groups](measurements/ztf-nereid.csv) against
+[JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
+target 802 at stations Q55 and I41. In ZTF the offset from Neptune's
+barycenter ranged from 87″ to 442″. A narrow veto around the planet
+would miss the moon.
+
+I then requested the original detections. Each catalog group has at
+least one measurement within 1.5″ of the satellite prediction.
+
+| Survey | Retrieved rows | Within 1.5″ | Distinct accepted exposure times | RMS of accepted rows |
+|---|---:|---:|---:|---:|
+| [SkyMapper](measurements/nereid-sky.csv) | 44 | 43 | 43 | 0.167″ |
+| [ZTF](measurements/nereid-ztf.csv) | 93 | 93 | 91 | 0.222″ |
+
+SkyMapper timestamps use the image date plus half the exposure
+time. One g detection with magnitude error 0.378 was 1.760″ away.
+Including it raises the SkyMapper RMS to 0.313″. The ZTF detections
+all have positive difference flux. Two exposure times occur twice.
+No new distant minor planet is established here.
+
+### Search coverage and controls
+
+I ranked fields using 116,641 exposure records before inspecting
+source detections. The [first 18 SkyMapper fields](measurements/skymapper-fields.csv)
+include three control fields and 15 ranked cones. I selected compact
+time ranges from the [DR4 master table](https://skymapper.anu.edu.au/table-browser-standalone/dr4/)
+and excluded close counterparts in Gaia, PS1, Legacy Surveys and
+NSC. The initial counts include rows before this last cut in the
+three control fields, where the cuts were applied locally. There
+were 214,210 eligible positions from 248,523 returned rows. The
+nightly ZTF sample from [18 non-control fields](measurements/nightly-survey.csv)
+retained 45,761 out of 49,539 alert groups.
+
+The four-date SkyMapper pass within 140 days also recovered Eris
+on five dates. A second search beginning with two dates in each
+of two seasons started from 132,192 higher quality positions. Its
+1,245 preliminary associations gave 641 refined orbits including
+Orcus. There was no fifth position passing the cuts in 455,918
+in-field predictions. Eight shifted tracks per orbit gave three
+matches in total. The independent catalog predictions agree with
+the [Eris and Orcus positions](measurements/skymapper-controls.csv)
+to within 0.36″. The bright controls do not measure sensitivity
+to faint objects.
+
+Replay counts, control fits and satellite comparisons.
+
+```sh
+python survey_api.py
+python sky_validation.py
+python sky_moon.py
+python ztf_moon.py
+python satellite_check.py
+```
+
+For the live selection and the separate satellite queries use the
+following after preparing the ephemeris. The service results and
+ranked centers may change. The two satellite scripts use the saved
+field indices. The SkyMapper script also uses a group ID specific
+to this run.
+
+```sh
+python skyfields.py --stop 18
+python skyfit.py
+python skypairs.py
+python ztf_nightly.py --start 6 --stop 24
+python sky_moon.py --live
+python ztf_moon.py --live
+python satellite_check.py --live
+```
+
+## Complete field 28 search with z-band starting positions
+
+The final [52 blocks](measurements/z-last-blocks.csv) extend the
+previous 18 and six. Together they cover 455,390 detections in
+1,492 visits. The enumeration tested 18,732,085,929 combinations
+of four positions. It retained 1,126,401 quartets for the next stage.
+These counts include correlated trials.
+
+Of 17,241 proposed extensions, 1,443 reached gravitational fitting.
+507 passed the omitted-night test, giving 488 distinct sets of
+positions. Seven overlap fast tracks. For the remaining 481,
+170,575 predictions gave 114 matches. The eight offset tests produced
+93 to 113 each, averaging 101.5. After 127 refits of 99 paths,
+18 trials passed and 15 distinct sets remained. They cover just
+75 to 146 days each. None of the eight additional passing trials
+gained support in the search of anonymous observations.
+
+The least variable of the 15 sets had six unflagged positions
+over 126.7 days. Its nominal orbit at 109.6 au fit to 0.246 arcsec
+RMS. I checked [346 other exposures](measurements/red-109-dates.csv)
+on 41 nights with predicted uncertainty below 1.5 arcsec.
+On 36 of those nights at least one nominal depth exceeded the
+expected brightness by over half a magnitude. Among [2,669 objects](measurements/red-109-objects.csv)
+from small cones, 366 were compatible in date and none lay within
+three arcseconds. This check includes sources merged within half a
+day. It cannot exclude losses in chip gaps, persistent blends or
+catalog cuts. No convincing multi-season candidate emerged.
+
+Replay all 127 gravitational fits, the prediction counts, and the
+additional cone check from the archived measurements with
+
+```sh
+python survey_api.py
+python red_complete.py
+python red109.py
+```
+
+For a full run, use the field 28 pipeline above through
+`crowded_confirmation.py`, including all z blocks. Then run
+
+```sh
+python red_blocks.py --freeze
+python crowded_six.py --live --band z
+python crowded_history.py --band z
+python red_complete.py --live
+python red109.py --live
+```
+
+## An eleven-year fit built from persistent light sources
+
+I paired two public [Rubin alerts from Fink](https://api.lsst.fink-portal.org/)
+0.8 to 125 days apart with two older [NSC DR2](https://datalab.noirlab.edu/data/nsc)
+positions separated by 175 days or more. I searched in both directions
+on the sky, without constraining orbital inclination. The recent pair
+constrains the distance. The older two observations must be consistent
+with that range and a common radial velocity. The first screen uses
+approximate gravitational acceleration and a bound on escape speed.
+A two-body fit then precedes numerical integration with the Sun and planets.
+
+The [23 completed fields outside COSMOS](measurements/exchange-counts.csv)
+include 28,682 recent rows and 565,975 older rows counted with reuse
+across searches. Rubin selection uses approximate V brighter than 23.25,
+or 22.5 for tile 24. DECam starts brighter than 22.5. Among 313,705
+eligible Rubin pairs, the code evaluated 9,386,578,433 combinations with
+two older positions. 2,430 passed the initial profile. 1,333 passed
+the two-body step. An extra visit within 2.5 arcsec and 1.35 mag of
+the seed median gave [nine matches](measurements/exchange-tests.csv).
+The eight comparison directions gave 7 to 20 matches each.
+In an isolated circular-orbit test, 3,067 of 3,072 simulated sets of
+four measurements passed both initial cuts. This is conditional on
+those measurements already existing at the right times and brightness.
+It does not measure survey completeness.
+
+One fit in field 23 passed every night omission. Its 4,041.8-day arc
+has four seasons, a nominal distance of 65.8 au and 0.215 arcsec RMS.
+The first four positions predicted the 2015 position within 0.468 arcsec
+with a gravitational fit. This fifth position was selected in the search
+and needs further verification. The five approximate V magnitudes span 1.89.
+
+* Four of the five positions lie within 0.38 arcsec of
+  [persistent sources](measurements/exchange-persistent.csv) with
+  10 to 38 detections over more than six years. They also coincide
+  with strong light in [Legacy Surveys images](measurements/exchange-references.csv).
+  The centers of the two Rubin difference detections lie 0.88 and
+  0.20 pixels from the corresponding template sources.
+* For the other DECam visits, I checked short-lived catalog objects
+  along 28 predicted positions on ten nights. None matched within
+  1.5 arcsec. Individual Legacy Surveys downloads did not yield the
+  requested DECam frames. SkyBoT gave no table for any of the five
+  directions. This provides no identification evidence.
+* Of 32 earlier [Pan-STARRS image requests](measurements/exchange-requested.csv),
+  24 passed the image checks and 17 had usable pixels on the predicted
+  track. Among 428 displaced controls, [69 scored at least as high](measurements/exchange-stack.csv)
+  as the nominal orbit. Allowing a shift along the main uncertainty
+  axis gave 149 of 428 controls at least as high.
+
+I reject this association. Its apparent orbital precision is compatible
+with picking unrelated detections. It lacks independent image support.
+
+Replay the nine geometric screens, gravitational fits and held predictions
+from the saved measurements. The optional second run retrieves the six
+Rubin stamps and 32 Pan-STARRS images, repeating the image analysis.
+
+```sh
+python survey_api.py
+python exchange_report.py
+python exchange_report.py --pixels
+python exchange_recovery.py
+```
+
+To repeat the full search, prepare the Fink cone tables with
+`fink_archive.py` and `fink_search.py` and the southern and Galactic
+field tables as above. The file lists reflect surveys available at run
+time. Live results may change. The dense script also starts COSMOS,
+which is excluded in this report.
+
+```sh
+python exchange.py
+python exchange_dense.py
+python exchange_follow.py
+python exchange_id.py 23 74 --remote
+python exchange_extra.py 23 74 --remote
+python exchange_background.py 23 74 --remote
+python exchange_images.py 23 74 Rubin
+python exchange_images.py 23 74 PS1
+```
+
+## Looking for a fifth night in independent ZTF samples
+
+I searched [43 fields](measurements/ztf-few-counts.csv) using positive
+single detections with reported magnitudes of 16 to 21.5, filtering
+on photometric errors and real/bogus scores. I excluded any row with
+an association at 0 to 2 arcsec in the ALeRCE solar-system table.
+I then removed close reference blends and recurrent positions from
+the initial search.
+
+From 598,201 rows, 523,142 positions entered the pairing stage.
+The 3,141 four-night fits surviving the brightness check gave
+2,504,400 additional in-field predictions. Three matched within
+2.5 arcsec. Eight displaced controls gave 5 to 16 each.
+None of the [three five-night trials](measurements/ztf-few-trials.csv)
+passed the orbit, brightness and omitted-night checks together.
+
+The best RMS was 0.134 arcsec over 804 days. Its approximate V
+magnitudes span 1.66 and its worst omitted-night miss was 1.27 arcsec.
+[SkyBoT at Palomar](measurements/ztf-few-foreground.csv) places
+(397117) 2005 VE102 and (52161) 4302 T-1 within 0.309 and 0.220
+arcsec of its first two measurements. Both were moving over 33 arcsec
+per hour. A missing broker association is weak evidence of novelty.
+
+A second sample used 30 wider fields of repeated alerts spanning
+part of a single night. Across [62 overlapping field pairs](measurements/ztf-few-links.csv),
+4,029,321 predictions gave 1,028 coarse matches. I propagated
+positional uncertainty using finite differences. Ten matches warranted
+full gravitational prediction. One passed in a displaced control,
+none at the nominal position.
+
+A separate blind four-night search within the wider fields gave nine
+groups. Four were Nereid, as described above. The other five, in
+field 35, initially caused the gravitational integrator to fail.
+All [67 grouped positions](measurements/ztf-pluto.csv) agree with
+the DE440s Pluto-system barycenter within 0.85 arcsec after accounting
+for light time and observatory location. Their times span 1,605 days.
+I now compare against Pluto before fitting a test particle subject to
+Pluto's gravity. The comparison uses approximate nightly means and
+does not resolve individual components of the system.
+
+Replay the three gravitational refits and Pluto comparison with
+
+```sh
+python survey_api.py
+python ztf_screen.py
+```
+
+For the live queries and uncertainty checks, use
+
+```sh
+python ztf_blind.py --stop 49
+python ztf_nightly.py --start 6 --stop 36
+python ztf_cross.py
+python ztf_veto.py 24 1 --remote
+python ztf_pluto.py --live
+```
+
+## The COSMOS extension and a decisive test in a DECam image
+
+In this denser direction I limited the two recent Rubin detections to
+approximate V brighter than 21.25. I combined 567 recent positions with
+50,013 DECam positions. The 7,139 recent pairs led to 8,512,604,981
+four-position tests and 22,395 refined preliminary trajectories.
+Of 22,591,672 predictions inside the comparison regions, 813 matched
+within the adopted position and brightness cuts. Eight comparison
+shifts gave 712 to 1,029 matches each.
+
+Only [one of the 813 trials](measurements/cosmos-trials.csv) passed
+the orbit and night omission tests. Its nominal distance was 83.45 au
+and inclination 162.5 degrees. Five positions spanning 3,963 days
+in four seasons gave 0.209 arcsec RMS with no omission worse than
+0.564 arcsec. A [sixth position](measurements/cosmos-six.csv), from
+a Rubin z exposure outside the initial brightness selection, lay
+0.483 arcsec from the prediction. Including that point gives
+0.253 arcsec RMS and a spread of 2.36 mag in approximate V. Cross-band
+conversion, especially from u, is uncertain.
+
+Three different checks argue against a common distant body.
+
+* Two of the 68 positions of the unlinked group RL00UJn come
+  within one arcsecond. The [whole night's motion](measurements/cosmos-itf-test.csv)
+  measures 38.50 arcsec per hour. The trial predicts 2.05.
+* The NSC search of 150 exposures over 37 additional nights returned
+  no short-lived catalog object within 1.5 arcsec. In 24 usable
+  Pan-STARRS images, 252 of 428 [comparison tracks](measurements/cosmos-stack.csv)
+  scored at least as high as the prediction.
+* I measured the predicted position in [DECam exposure 637212, chip S26](measurements/cosmos-check-legacy.csv).
+  The nominal r magnitude from the five initial positions is 20.47.
+  The measured signal is −0.77 times the empirical noise. I drew
+  256 positions from the propagated covariance with an added
+  0.15 arcsec per coordinate, and inserted a normalized model
+  of the stellar profile. The fixed-position filter recovered
+  [all 256 above five times the local noise](measurements/cosmos-check-injections.csv)
+  at the nominal flux and again one magnitude fainter. This tests
+  the adopted orbit and brightness model in this exposure.
+
+I reject the association. A close prediction in a crowded field
+requires corroboration in independent images. The measurements
+allow the following replay. The default checks the six fits eligible
+for omissions. The other two options rerun the independent image
+experiment and the complete set of gravitational fits.
+
+```sh
+python survey_api.py
+python cosmos_check.py
+python cosmos_check.py --pixels
+python cosmos_check.py --all
+```
+
+For the original search, use the same inputs and scripts as the
+previous Rubin–DECam run. Run `exchange_dense.py` followed by
+`exchange_follow.py`. Use tile 1, trial 5768 for the identification,
+background and imaging scripts. `python exchange_motion.py` checks
+the observed motion and the additional Rubin position.
+
+## Searching the short groups in Pan-STARRS1
+
+A singleton cut discarded an entire set of observations in a test near
+Eris. The [MAST DR2 catalog](https://catalogs.mast.stsci.edu/docs/panstarrs.html)
+had grouped twelve detections from four nights into six entries.
+I therefore looked for small groups. I used their mean positions and
+epochs only for initial discovery. I then fetched their
+[individual exposure times and positions](https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812397/PS1%2BDetection%2Btable%2Bfields).
+
+The [six pointings](measurements/pan-control-fields.csv) were chosen
+using known bodies to test sensitivity. The linkage uses no object
+name or catalog orbit. The query selects two to six detections, up
+to two stack detections and up to 0.09 arcsec reported RA uncertainty.
+Of 59,771 rows, 57,668 had usable positions and photometry.
+Initial quartets used 19,033 groups from one filter with no stack
+detections and additional photometric cuts. I searched three seasons
+using one pair separated by 1.4 to 60 days at either end of an arc.
+748 preliminary fits beyond 52 au predicted other positions. I expanded
+the matches into groups and refit the actual individual detections.
+
+| Body | Exposures | Nights | Seasons | RMS in arcsec | Worst error leaving a season out |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Eris](measurements/pan-0-0-dates.csv) | 39 | 17 | 4 | 0.045 | 0.159″ |
+| [Sedna](measurements/pan-1-0-dates.csv) | 18 | 9 | 4 | 0.079 | 0.165″ |
+| [Gonggong](measurements/pan-2-0-dates.csv) | 20 | 7 | 4 | 0.099 | 0.339″ |
+
+All 36 short groups show motion in the direction predicted from
+other nights. In every case the measured displacement agrees better
+with the prediction than with zero motion. One of 40 detections
+attached to Eris groups occurred 430 days outside its group epoch.
+A time cut of 0.20 days excluded it before orbit fitting.
+
+These leave-one-season-out errors measure consistency on already linked
+data. They do not represent a blind discovery rate. The three shorter
+distance controls did not pass the same multi-season search. The
+separate four-night search produced one short group in the Haumea
+pointing. Makemake had no matching position in the selected mean
+catalog rows. I am treating these results as positive and negative
+controls.
+
+Recompute the 77-position validation from the saved inputs with
+
+```sh
+python survey_api.py
+python pan_report.py
+```
+
+The following commands repeat the live pilot. The first two demonstrate
+the effect of using the singleton table and the individual detections
+in the small Eris cone. The larger fields use the mean catalog with
+groups selected by multiplicity. The last steps retrieve individual
+detections for the recovered groups, then redo the fits.
+
+```sh
+python pan_single.py
+python pan_positions.py
+python pan_fields.py --stop 6
+python pan_search.py
+python pan_exact.py
+python pan_refit.py 0 --live
+python pan_refit.py 1 --live
+python pan_refit.py 2 --live
+```
+
+### Five apparently precise dates in the Galactic plane, field 30
+
+This is a rejection. The relaxed search of field 30 linked five NSC
+singletons over four seasons across 2,172 days. It tested 87,115 predicted
+locations from 1,008 refined seeds. The sole five-point fit has 0.076
+arcsec RMS and predicts each omitted date within 0.371 arcsec. But all
+five positions participated in selection. Its distance of 113.66 AU,
+inclination 147.8 degrees and nominal perihelion 2.04 AU are conditional
+on the identification. The brightness also varies
+by 1.52 magnitudes after approximate color corrections.
+
+One of 24 displaced prediction grids had a better fit at 0.053 arcsec
+RMS and 14 produced a passing fit. Away from the training dates, 31,418
+local positions gave no additional match within 3 arcsec. The survey
+singleton checks on eleven dates gave a minimum of 6.28 arcsec. The
+individual measurement query recovered 454 rows from 25 exposures on
+ten dates. Its request for MJD 56835 failed and is excluded. All five
+measurements within 1.5 arcsec were 1.5 to 2.6 magnitudes brighter than
+predicted. They belong to three sources with 28, 34 and 53 detections
+over at least 1,782 days each. Crowding or blending could hide a faint
+object. There is no independent confirmation here. No anonymous track
+matched the fit in the local archive.
+
+Replay the fit, omissions, displaced grid statistics, individual
+separations and source history joins from the saved tables with
+
+```sh
+python survey_api.py
+python plane114.py
+```
+
+To repeat the field search and remote tests, use the following after
+building the anonymous track archive as above. The live tests require
+the public services to respond. The internal name plane70 in the
+case-specific temporary directory refers to the original pilot's table
+format. The saved tables for this test use plane114.
+
+```sh
+python galactic_fields.py --start 30 --stop 31
+python plane_extension.py
+python plane_check.py --remote
+python plane_identity.py
+python plane_visit.py
+python plane_neighbors.py
+```

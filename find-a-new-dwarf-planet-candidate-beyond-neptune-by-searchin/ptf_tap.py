@@ -8,7 +8,7 @@ def query(sql,limit=100000):
     if not f.exists():
         folder.mkdir(exist_ok=True,parents=True)
         if (ROOT/'halt').exists() or (folder/'stop').exists():raise RuntimeError('paused')
-        r=requests.get('https://irsa.ipac.caltech.edu/TAP/sync',params=p,timeout=(25,150))
+        r=requests.get('https://irsa.ipac.caltech.edu/TAP/sync',params=p,timeout=(25,325))
         if not r.ok:print(r.text[:300],flush=True)
         r.raise_for_status()
         if r.content.lstrip().startswith(b'<') or len(r.content)>30e6:raise ValueError(r.content[:240])

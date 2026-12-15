@@ -6456,3 +6456,96 @@ reported error 0.001–0.22 and flags through 3 in the observed band.
 The data come from the DECam Local Volume Exploration Survey, which
 uses Dark Energy Camera observations at Cerro Tololo Inter-American
 Observatory. Astro Data Lab is part of NSF NOIRLab.
+
+### Ten five-night fits in a deeper search down to 60 au
+
+I repeated the four-season test with larger seed samples and a
+lower distance threshold. The search used 107 earlier fields,
+64 Galactic pointings and 41 outer fields (indices 6 onward).
+The caps were 4,470, 4,600 and 4,120 respectively. The 907,528
+seed entries and 8,622,737 prediction entries include field overlaps.
+Of 229,513,530,911 interpolation checks, 12,225 preliminary orbits
+yielded 8,671 refined solutions. The 1,713,363 additional tests
+found 41 matches against 29–64 in eight offset trials. Ten paths
+survived the initial screening. Only one survived a nominal
+5% fit test with 0.15 arcsec added in quadrature per coordinate.
+
+That one, fields-073-1 at 91.64 au with 0.112 arcsec RMS, has two
+points with independent indications of much faster motion.
+
+* In exposures 303551, 303555 and 303559 a straight line fits to
+  0.010 arcsec RMS with speed 34.63 arcsec per hour.
+* In exposures 304234, 304238 and 304242 the speed is 32.70
+  arcsec per hour at 0.039 arcsec RMS.
+
+The distant orbit predicts about 1.54 arcsec per hour. Each triple
+uses one fit position and two neighboring detections in the same
+night. The alternative solution in this field selects different
+members of both of those triples. In field 53 a separate sequence
+moves at 35.16 arcsec per hour. These tracks are consistent with
+foreground contamination, without assigning an asteroid identity.
+A single neighbor in a dense field is much weaker evidence.
+
+I also tested the earlier 115.87 au path on a second DECam
+exposure, 588651, 14 days from its nearest input. With 51 Gaia ties,
+the fixed position gave −1.69 noise units and the maximum over
+317 surrounding grid positions was 1.82. Of 80 nearby stamps,
+two crossed five before injection and 79 after adding the model
+signal. Neither independent visit supports that orbit.
+
+Run `python survey_api.py && python four_close.py && python four_chip.py 588651`.
+For the live image use `python four_pixels.py 005-0 --index 1` and
+`python four_chip.py 588651 --freeze`. To repeat the search on the
+earlier caches, run the following commands.
+
+```sh
+python four_years.py fields --stop 110 --cap 4470 --lower 60
+python four_years.py galactic --stop 64 --cap 4600 --lower 60
+python four_years.py outer --start 6 --stop 60 --cap 4120 --lower 60
+python four_close.py --freeze
+```
+
+### Two five-night Palomar solutions checked in Pan-STARRS images
+
+In Palomar Transient Factory cone 107, centered at 170.0, +4.30537
+degrees with radius 0.53 deg, the public light-curve query returned
+30,397 rows. The 11,513 retained detections covered 61 nights in
+six seasons. The edge-pair search yielded 26,750 trial quartets,
+14,096 after refinement, and 2,968 for additional-date predictions
+after binding energy and brightness cuts. Three had an extra match
+compared with 1–9 for eight displaced searches. Two orbits survived
+the five-night screen.
+
+I selected 21 different Pan-STARRS nights per path before measuring
+flux. In the usable images I tested the fixed prediction and 64
+draws propagated from the orbit covariance, repeated at translated
+positions. For the injection test I used the faintest V estimate in
+each Palomar set, with the same simple filter conversions as for the
+VST checks. Scores are empirical relative to the displaced controls.
+
+| Nominal distance | Palomar days spanned | Palomar RMS | Valid nights | Fixed score | Best score | Offset peaks as high | Planted above 5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 284.27 au | 1,845 | 0.284 arcsec | 8 | −1.00 | 0.57 | 126/155 | 23/23 |
+| 78.28 au | 1,152 | 0.262 arcsec | 12 | −0.13 | 2.08 | 41/160 | 24/24 |
+
+There were 20 usable files. Of 48 planned injections, 47 had
+enough valid pixels. None of the 47 control positions exceeded five
+before injection. The second path's fixed score alternates between
+positive and negative when splitting the nights by rank. Neither
+path has independent support. The very large distance on the first
+orbit would also imply an implausibly bright absolute magnitude.
+
+Use `python survey_api.py && python ptf_forecast.py --search` to
+repeat the Palomar search from the filtered input and the image
+statistics from the saved scores. To retrieve the data again use
+the commands below. The live search requires the C++ compiler used
+elsewhere here and can take several minutes.
+
+```sh
+python ptf_sky.py --start 107 --stop 108
+python ptf_link.py --start 107 --stop 108
+python ptf_repeat.py --stop 108
+python ptf_independent.py 107000 107001 --limit 21
+python ptf_independent.py 107000 107001 --limit 21 --measure
+python ptf_forecast.py --freeze
+```

@@ -103,12 +103,12 @@ def profile(t, y, width):
     return val, z, dep, ok
 
 
-def coarse(t, y):
+def coarse(t, y, make_profile=profile):
     span = (t[-1] - t[0]) * day
     out = []
     profiles = {}
     for d, step in zip(widths, steps):
-        z, terms, delta, ok = profile(t, y, d)
+        z, terms, delta, ok = make_profile(t, y, d)
         profiles[d] = (z, terms, delta, ok)
         a = z[::step].astype("f4")
         pmin = max(0.165 * day, 14 * d)
@@ -137,8 +137,8 @@ def coarse(t, y):
     return out, profiles
 
 
-def refine(t, y):
-    peaks, bank = coarse(t, y)
+def refine(t, y, make_profile=profile):
+    peaks, bank = coarse(t, y, make_profile)
     span = (t[-1] - t[0]) * day
     out = []
     for sign, d, p, e, score, ntry in peaks:

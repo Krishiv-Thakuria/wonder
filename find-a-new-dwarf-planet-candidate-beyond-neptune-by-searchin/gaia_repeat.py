@@ -9,10 +9,11 @@ def get_sky(d):
         cones=["1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',%.9f,%.9f,0.0032))"%(r.ra,r.dec) for r in z.itertuples()]
         sql="""SELECT g.source_id,g.ra,g.dec,g.pmra,g.pmdec,g.phot_g_mean_mag,g.visibility_periods_used,
                g.astrometric_n_good_obs_al FROM gaiadr3.gaia_source AS g WHERE ("""+' OR '.join(cones)+')'
+        before=time.monotonic()
         x=query(sql)
         print(i,'sources',len(x),flush=True)
-        a.append(x)
-        time.sleep(14)
+        if len(x):a.append(x)
+        if time.monotonic()-before>.7:time.sleep(14)
     return pd.concat(a,ignore_index=True).drop_duplicates('source_id').reset_index(drop=True)
 
 

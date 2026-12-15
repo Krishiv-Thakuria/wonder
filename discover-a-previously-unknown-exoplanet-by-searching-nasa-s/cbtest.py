@@ -69,9 +69,16 @@ def eventrows(r, frame, part):
     return rows, q, z
 
 
-def evaluate(v, rows, part):
+def evaluate(v, rows, part, phase=False):
     k = v["kic"]
-    series = prepare(v, part)
+    if phase:
+        import cbphase
+
+        series = cbphase.raw(v, part)
+        bank = cbphase.widths
+    else:
+        series = prepare(v, part)
+        bank = widths
     rng = np.random.default_rng(71000 + int(k))
     offsets = np.column_stack((np.zeros(18), rng.uniform(size=(18, trials))))
     answers, ev, sim = [], [], []
@@ -79,9 +86,12 @@ def evaluate(v, rows, part):
     for r in rows:
         shifts[float(r["shift"])].append(r)
     for shift, group in shifts.items():
-        data = profile(series, shift)
+        if phase:
+            data = cbphase.build(v, series, float(group[0]["speed"]))
+        else:
+            data = profile(series, shift)
         for r in group:
-            frame = data[widths.index(float(r["width"]))]
+            frame = data[bank.index(float(r["width"]))]
             records, q, z = eventrows(r, frame, part)
             ev.extend(records)
             if part == "train":
@@ -119,7 +129,8 @@ def evaluate(v, rows, part):
 
 def run():
     control = "--controls" in sys.argv
-    tag = "cbcontrol" if control else "cb"
+    phase = "--phase" in sys.argv
+    tag = ("phase" if phase else "cb") + ("control" if control else "")
     fields = read("cbcontrols.csv" if control else "cbstars.csv")
     preds = read(tag + "pred.csv")
     part = "train" if "--train" in sys.argv else "test"
@@ -131,7 +142,7 @@ def run():
         choose = [r for r in preds if r["kic"] == k]
         if not choose:
             continue
-        a, b, s = evaluate(v, choose, part)
+        a, b, s = evaluate(v, choose, part, phase)
         ev += b
         for r, ref in zip(a, s):
             sign = "dip" if r["sign"] == "1" else "rise"

@@ -47,14 +47,15 @@ def check(r, ev, train):
 
 def run():
     control = "--controls" in sys.argv
-    tag = "cbcontrol" if control else "cb"
+    phase = "--phase" in sys.argv
+    tag = ("phase" if phase else "cb") + ("control" if control else "")
     fields = read("cbcontrols.csv" if control else "cbstars.csv")
     fixed = read(tag + "pred.csv")
     selected = select(fields, read(tag + "grid.csv"))
     assert [{k: str(v) for k, v in r.items()} for r in selected] == fixed
     sha = hashlib.sha256(Path(tag + "pred.csv").read_bytes()).hexdigest()
     if not control:
-        assert sha == Path("cbsha.txt").read_text().strip()
+        assert sha == Path(tag + "sha.txt").read_text().strip()
     print("predictions", len(fixed), "fields", len(set(r["kic"] for r in fixed)), sha)
     rows = unique(fixed)
     for part in ["train", "test"]:

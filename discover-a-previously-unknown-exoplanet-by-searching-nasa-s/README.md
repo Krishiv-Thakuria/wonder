@@ -101,3 +101,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Skipped binary orbits](SKIPPED.md) explain a strong 45-day false alarm on V583 Lyr.
 
 [Transit durations in 30 more TESS systems](PLANE.md) compares geometric models and tests the search on reported transits.
+
+[Comparing repeated stellar orbits](BINARYPHASE.md) reports the revised calibration and 61 synthetic planet tests.

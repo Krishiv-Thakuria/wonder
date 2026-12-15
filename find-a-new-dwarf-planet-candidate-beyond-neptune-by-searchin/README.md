@@ -4646,3 +4646,68 @@ python ztf_sweep.py --start 6 --stop 109
 python ztf_review.py --stop 109
 python ztf_joins.py --live
 ```
+
+### An independent recovery of GCT0072 in a database of slow tracks
+
+I started with the [DECam Asteroid Database DR2](https://datalab.noirlab.edu/data/decam-asteroid-database).
+The archive returned 6,666 individual measurements on 2,094 short
+tracks with reported rates under 6 arcsec per hour. I reconstructed
+the midpoints from the exposure starts and durations, then fitted a
+line on each local tangent plane. The median absolute difference from
+the reported speed is 0.026 arcsec per hour. The group magnitude is
+only a proxy for ranking. It is not independent photometry of every
+exposure. An empty identification field is insufficient to establish
+novelty.
+
+I searched the NOIRLab Source Catalog around the paths allowed by
+the three measurements of **G5sJ2Bj**, on 2015 June 21 and 22.
+A grid in distance and radial velocity retained 4,165 bound states
+with sky-plane RMS below 0.32 arcsec. The camera pointings and depths
+gave five [possible dates](measurements/dad-0072-options.csv) at
+other times that season. I queried the four highest ranked by number
+of usable exposures then by patch radius. Several distinct sources
+can land in the same predicted patch. No detection in the small
+June 24 patch passed the proximity cut.
+
+**This is a previously reported object.** Four positions coincide
+in time to 0.54 seconds and on the sky to 0.064 arcsec with
+[Gioele Cerati's GCT0072 measurements](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part11_part1_catalog_objects.psv).
+His [catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv)
+lists a diameter range of 189–327 km.
+
+I reserved all five nights in the recovered sample. Fitting just the
+five other published positions on four nights from March 2015 to
+August 2019 gave 0.065 arcsec RMS. The resulting orbit predicts 14
+of the [20 measured positions](measurements/dad-0072-search.csv)
+within 0.328 arcsec. Six nearby points fall more than 22 arcsec
+away. Of the 14 matches, ten do not appear in the linked ten-row
+GCT0072 subset. This comparison makes no claim about their availability
+elsewhere. The first to last measured displacement on May 24 was 1.003
+arcsec versus 0.919 predicted, and on June 22 it was 4.603 versus
+4.596. The shorter May 21 pair has a larger motion discrepancy of
+0.369 arcsec. I make no size inference from the recovery.
+
+Recompute the identification, withheld positions and motion with
+
+```sh
+python survey_api.py
+python dad_0072.py
+```
+
+To reconstruct the database query and search patches, run
+
+```sh
+python dad_inventory.py
+python dad_tracks.py
+python dad_patch.py --stop 1 --limit 4
+python dad_0072.py --live
+```
+
+Use the optional scripts dad_screen.py and dad_profile.py in that
+order after constructing the anonymous MPC archive to repeat the
+broader selection. The first tests optical coincidences within 1.5
+arcsec and 130 seconds at W84, then integrates nearby Distant.txt
+orbits. The second profiles a grid of distances and radial velocities
+for unmatched groups. The DAD rate and brightness limits are screening
+choices. The 28 to 400 AU profile grid, 0.15 arcsec error model and
+bounds on residuals do not yield precise distances for short tracks.

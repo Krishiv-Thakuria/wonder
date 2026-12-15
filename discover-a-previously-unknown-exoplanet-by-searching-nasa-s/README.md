@@ -183,3 +183,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Two possible hosts for 12 dips](DELAY325.md) account for the changing light travel time in a spectroscopic binary.
 
 [The earlier dates for TIC 32556882](DELAY325.md#outcome-on-earlier-data) fail all three predictions despite good sensitivity to artificial repeats.
+
+[Two stars inside one pixel](FLARE1927.md) compares the source of a flash near WD 1927+111 with the location of a red dwarf.

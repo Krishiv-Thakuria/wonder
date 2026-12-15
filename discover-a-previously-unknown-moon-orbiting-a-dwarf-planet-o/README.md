@@ -158,3 +158,36 @@ Run `python gemini.py && python augtest.py solutions.txt` to check the central e
 Run `python nt_second.py && python ref_exposures.py && python dither_bias.py 768 > bias.txt && python dither_bias.py report bias.txt`. At each of two other GO 4627 targets, draw 768 static companions near the 2024 candidate position. Fit them through the four independent detector placements with the same procedure used on NT33. Keep cases localized within 100 mas in all four images, report the median error by exposure and compare the fitted first-to-last shift with NT33. The references have different subpixel phases. Subtracting the mean error as if it were universal would be unjustified.
 
 Run `python webb.py && python prism.py && python color_controls.py 360` to check constant-contrast injections on all usable prism cubes other than NT33. Require each window's brightest smoothed peak within six pixels of center, finite data through radius four, and robust outer scatter ≤2.5% of peak. Output lists the fitted short-wave ratio before injection, minimum/median/maximum change of the injected ratio, count at or above 0.158 and direction count. The input set includes binaries and contaminated fields. A contrast change can be mimicked by overlapping sources.
+
+### Search for more NT33 dates by sky coordinates
+
+Run `python matching.py` to request a daily topocentric ICRF track from JPL Horizons for observatory 568 (Mauna Kea) and search annual boxes around it in MAST. Compare positions at catalog start times, using generous 0.16° HST and 0.19° JWST radii to accommodate field extent and parallax. This covers 2001 onward for HST and 2022 onward for Webb. It depends on catalog coordinates, time metadata and indexed collections. It does not inspect every detector footprint.
+
+To check Keck NIRC2 use the public [replication table](https://koa.ipac.caltech.edu/UserGuide/data_replication.html) and the same daily track. This is a large download (about 700 MB) and the table changes. The December 2026 copy had 1,465,583 lines including the header. The code skips invalid dates and nonnumeric positions.
+
+```sh
+curl -fSL https://koa.ipac.caltech.edu/UserGuide/nirc2.csv -o data/nirc2.csv
+python track.py data/nirc2.csv
+```
+
+This research has made use of the Keck Observatory Archive (KOA), which is operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute (NExScI), under contract with the National Aeronautics and Space Administration.
+
+### Wide transfer search and the limits of the June evidence
+
+Run `python gemini.py && python june_joint.py` to stack the 12 J, 18 water-filter and 18 methane-filter June images. Use the same six field stars and translated sky coordinates for all three filters. Compare the best common location with a scaled single star from the omitted reference plus real noise, and inject a pair with ratio 0.12 and offset (+0.5,−2) pixels for sensitivity. Recenter every stack. The plain method projects out the primary, position derivatives and a background plane. The shape variant removes second spatial derivatives too. The odd variant uses only differences across the center. Joint scores use relative noise weights without a pixel covariance model. Read empirical ranks, not Gaussian significances. The shape and odd tests weaken the June case and also recover substantially fewer injected sources.
+
+Run the following for the two-body search and solar refit. The large run produces several hundred MB of compressed local arrays and can take tens of minutes.
+
+```sh
+python lambert.py 28
+python solar_refit.py 100 > refit.txt
+python solar_refit.py report refit.txt
+python gemini.py
+python aug_wide.py refit.txt
+```
+
+For each of 2²⁸ Sobol draws try both transfer directions, using [Izzo's formulation of Lambert's problem](https://doi.org/10.1007/s10569-014-9587-y). Vary the Webb positions and mass as before. Draw first depth uniformly within ±3 million km. For half the draws use the same range independently for the second depth, otherwise put it within ±200,000 km of the first. Solve only positive-energy two-body transfers, requiring periapsis over 300 km. Check the first block's second endpoint by hyperbolic propagation. Save states within 3″ of the tentative June mean, with their predictions in August. This is a screen with finite coverage, no astrophysical prior and no probability interpretation.
+
+Starting from each model within 100 mas of that June mean, include differential solar acceleration and fit the two Webb positions and the particular June position predicted in the screen. Keep converged cases with positive initial energy and residual norm <0.1 mas. Guard the numerical integrator against impacts or excessive evaluations. The initial filter ignores the Sun, so solutions can be missed. August is held out of these fits. The output gives sign, index, June discrepancy, GM, initial depth in million km, relative velocity in m/s, residual, initial energy, August pair position, then Webb and June inputs. Offsets are in mas.
+
+At each August prediction use a local matched filter with a plane projected out. The four brightest reference stars below the star selection ceiling in each band take turns supplying a scaled primary and synthetic secondary. Subtract the expected contribution of primary light to the local filter, then compare with 4,096 noise tracks shifted across the images. Report the largest lower-tail count at each contrast and the number of positions with a tail fraction of at least 5%. Sky sampling omits fields with very bright contaminants. Nearby directions are correlated, the secondary contrast is assumed and some templates in the narrow filters have neighbors. Inspect the results separately by star and band.

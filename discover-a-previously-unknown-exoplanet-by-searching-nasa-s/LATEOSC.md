@@ -1,5 +1,7 @@
 # A repeating wave can imitate a transit
 
+**Correction to R197.** The TIC column of the two summary tables for 67584818 originally named 161402643. The writer used a fixed label. I reran both reductions using an explicit input ID check. All 24 entries now identify the right star and every other field was identical in the comparison. The figure, table above the methods, and conclusions are unchanged.
+
 Two of the hot stars in the [small-star search](SMALLSTARS.md) show remarkably regular dips. In each case a much faster oscillation repeats almost exactly an integer number of times per proposed orbit. Both stars also have strong periodic *brightenings*. Their apparent transit strengths deserve a closer look.
 
 ![Two apparent transit signals compared to oscillations fitted away from their centers](lateosc.png)

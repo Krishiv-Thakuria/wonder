@@ -163,3 +163,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Twenty-second transit search](EMBERCONTROL.md) recovers WD 1856+534 b in a blind positive control and tests the period on two earlier sectors.
 
 [Selecting 3,816 likely white dwarfs](EMBER.md) pairs widely separated observations and defines the repeat test.
+
+[Three rapidly varying red stars](LATEROTATION.md) tests whether other cycles predict apparently regular dips.

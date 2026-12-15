@@ -59,6 +59,7 @@ def harmonic(t, y, mask, maxn=12, threshold=27):
 
 
 def evaluate(v, r, pooled=None):
+    assert v["tic"] == r["tic"]
     p, e, d = [float(r[k]) for k in ["new_p", "new_e", "d"]]
     h = int(r["sign"])
     full = []
@@ -123,7 +124,7 @@ def evaluate(v, r, pooled=None):
 
     obs, rem, add = np.split(a, 3, axis=1)
     row = dict(
-        tic=tic,
+        tic=v["tic"],
         rank=r["rank"],
         sign=h,
         p=p,

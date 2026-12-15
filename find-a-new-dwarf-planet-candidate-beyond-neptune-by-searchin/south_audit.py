@@ -11,8 +11,8 @@ from known import Catalog,intersections
 from orbit import Fit
 
 
-def passing(i):
-    w=dest/f'{i:03d}'
+def passing(i,w=None):
+    if w is None:w=dest/f'{i:03d}'
     if not (w/'trials.csv').exists():return
     a=pd.read_csv(w/'trials.csv')
     if 'hold' not in a:return
@@ -21,10 +21,10 @@ def passing(i):
         yield j,s,p.loc[s.ids.split()].sort_values('mjd').reset_index()
 
 
-def test(i,remote=False):
-    trials=list(passing(i))
+def test(i,remote=False,w=None):
+    trials=list(passing(i,w))
     if not trials:return
-    w=dest/f'{i:03d}'
+    if w is None:w=dest/f'{i:03d}'
     raw=pd.read_csv(ROOT/'fields'/f'{i:04d}.csv.gz')
     q=prepare(raw,exposures().sort_values('mjd').reset_index(drop=True),wide=True).reset_index(drop=True)
     xyz=vec(q.ra,q.dec)

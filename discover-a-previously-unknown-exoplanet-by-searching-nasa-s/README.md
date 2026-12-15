@@ -111,3 +111,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Keck velocity predictions](LEGACY.md) reserve separate nights from the Automated Planet Finder for 77 stars.
 
 [APF results and alias checks](LEGRESULT.md) include the timing predictions for HD 156668.
+
+[Locked binary predictions](CBLOCK.md) compare two approaches using each predicted start and end time.

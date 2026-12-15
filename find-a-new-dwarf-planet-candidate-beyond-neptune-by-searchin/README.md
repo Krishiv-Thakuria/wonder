@@ -5102,3 +5102,48 @@ snapshot under `epoch/update/itf.txt.gz` in the same data directory. Run
 `python rubin_groups.py --start 1 --stop 2` prepared first. Input archives
 change. The saved subset preserves the association tests independently of
 the current contents of the isolated file.
+
+### Four-season test of short Rubin groups
+
+I selected individual positive measurements from public Rubin DIA groups
+with 2–8 detections spanning 0.006 to 0.4 day. I used the ALeRCE band
+lookup and converted Rubin midpoint times from TAI to UTC. The first 30
+cones left 7,173 measurements in 3,133 groups after photometry and timing
+cuts. Of these, 72 groups with 189 detections met the astrometric, motion
+and brightness filters for time-separated links. The rate filter includes
+observer velocity and permits a range of bound distances.
+
+For each group I tried to find two more epochs in the isolated MPC visits
+and the earlier DECam Asteroid Database sample, in either time order.
+I fit the individual positions of each promising combination and then
+searched for a fourth observation in the isolated archive. Each nearby
+observation triggered a check of the full visit at its observatory.
+
+| Fields | Triple trials | Seeds | Fitted paths | Fourth positions within 8″ | Distinct visit tests | Passes |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–17 | 825,306,704 | 2,572 | 1,791 | 49 | 28 | 0 |
+| 18–29 | 1,386,080,889 | 18,672 | 16,768 | 962 | 405 | 1 |
+
+The one pass links the Rubin group 171141194250190876 to s18f70,
+0db8b2 and 133f81. Eight positions over 9,089.86 days give a retrograde
+fit near 80.6 au with RMS 0.353 arcseconds. I reject this association.
+
+* The maximum errors on omitting each whole visit in time order are
+  22.87, 2.89, 16.55 and 330.90 arcseconds.
+* A persistent source in the Legacy Surveys DR10 stack is within
+  0.19 arcseconds of the first Sloan position. Its central filtered light
+  is over 52 times the local noise scale in all four bands.
+* The other three dates in the local ALeRCE cone have no measurement
+  closer than 288 arcseconds to the fitted predictions. Detection limits
+  and exposure coverage are unknown, so this alone is inconclusive.
+
+Run `python survey_api.py && python rubin_80.py` for the archived
+eight-position fit, visit omissions, recorded stack measurements and
+checks of the nearest returned alert per visit. For live queries first
+reconstruct the wider search. Use `python rubin_groups.py --stop 30`,
+then run `python rubin_cross.py` and
+`python rubin_cross.py --start 18 --first 30` with the DAD ranges,
+Fink visit index and MPC inputs from above. Run
+`python rubin_four.py cross-0-18-90 cross-18-30-90` and
+`python rubin_80.py --live --rubin` if the same association is recovered.
+The file and broker contents change over time.

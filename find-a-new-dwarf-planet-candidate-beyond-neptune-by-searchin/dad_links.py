@@ -69,6 +69,10 @@ def run(gap,focus=False):
     s['hours']=s.hours.clip(lower=.002)
     w=base/(('focus' if focus else 'links')+str(gap))
     w.mkdir(exist_ok=True)
+    return match(w,s,before,gap)
+
+
+def match(w,s,before,gap):
     s.to_csv(w/'sample.csv.gz',index=False)
     r=Pivot(s,maglim=6.5,gate=4.)
     r.fn=library()
@@ -127,6 +131,8 @@ def run(gap,focus=False):
         h=z[z.seasons>=3]
         print('three seasons',len(h),'H under five',sum(h.H<5))
         print(h.nsmallest(8,'loss')[['i','j','k','H','loss','sep']].round(4).to_string(index=False))
+
+    return z
 
 
 if __name__=='__main__':

@@ -9,7 +9,7 @@ from sky import AS,vec,norm,basis,observer,tdb,rows,DATA,elements,stations
 import numpy as np,pandas as pd
 
 
-def packets(w,s,ids):
+def packets(w,s,ids,external=None):
     obs=rows()
     ix=np.load(DATA/'fink'/'obsid.npy')
     d=sample()
@@ -18,7 +18,9 @@ def packets(w,s,ids):
     records=[]
     for i in sorted(ids):
         p=s.iloc[i]
-        if pd.isna(p.start):
+        if external is not None and i in external:
+            b=external[i]
+        elif pd.isna(p.start):
             q=d.iloc[g[p.key]]
             b=[('D'+str(j),r.mjd,r.ra,r.dec,'W84',r.mag,p['name']) for j,r in q.iterrows()]
         else:
@@ -39,10 +41,10 @@ def matrices(d):
     return np.ascontiguousarray(a),1./np.where(d.code.isin(['W84','F51','F52','X05','T09','568']),.18,.30)
 
 
-def integrate(w,a,s,tag):
+def integrate(w,a,s,tag,external=None):
     fast=Rapid(10.,tag)
     triplets=a[['i','j','k']].to_numpy()
-    tab,m=packets(w,s,np.unique(triplets))
+    tab,m=packets(w,s,np.unique(triplets),external)
     print('observations',len(m),'seeds',len(a),flush=True)
     mat,weights=matrices(m)
     mag=s.mag.to_numpy()[triplets]

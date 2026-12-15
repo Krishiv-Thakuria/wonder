@@ -7784,3 +7784,128 @@ python parallax_sitefit.py
 python parallax_archive.py
 python parallax_replay.py --freeze --all
 ```
+
+### Test three measured motions on a fourth ZTF night
+
+I applied the three-season solver to 18 ZTF cones. From
+37,293 short groups I selected 23,628 using individual
+alert brightnesses, motion fits and quality fields. I
+thinned dense repeats of known bodies before testing
+3,389,508,174 possible middle visits. There were 80,857
+refined triples and 101,439,011 further predictions within
+the search fields. I kept additional groups within two
+arcsec and 1.3 magnitudes and repeated the search at eight
+offsets using the combinations of 0 and ±11 arcsec in
+the two tangent coordinates.
+
+The 14 resulting orbit fits include seven recoveries of
+five known objects. Eris, Uni, Makemake, Orcus and Varuna
+predict all 657 distinct detections on those paths within
+0.63 arcsec using separately propagated MPC elements.
+The other 13 fields gave 74 additional matches before
+the final orbit tests. The shifted counts were 62, 87,
+51, 34, 32, 55, 92 and 77. Repeated paths are correlated.
+
+The seven remaining fits contained 69 distinct detections.
+Every one had only four UTC nights. A single detection can
+appear under multiple broker identifiers, so I deduplicated
+by detection number and withheld entire nights. Even the
+smallest worst-night miss was 334 arcsec, in field 14.
+The initial two paths in field 2 missed by up to 7,807
+and 826 arcsec. There is no credible new orbit in this set.
+
+Replay the archived detections and the omission tests with
+
+```sh
+python survey_api.py
+python parallax_ztest.py
+```
+
+For a live run after obtaining the orbital and station
+files, including the December snapshot in R186, use
+
+```sh
+python ztf_nightly.py --stop 18
+python ztf_multi.py --stop 18
+python parallax_z.py
+python parallax_four.py
+python parallax_ztest.py --freeze 18
+```
+
+### Predict older DECam visits from one night of Rubin motion
+
+I used two single-night Rubin groups with measured motion,
+170653057310261654 and 170635519557370015. The first has
+three positions spanning 42.5 minutes on July 10, 2026, and
+the second has two spanning 44.8 minutes on July 6. I used
+an initial prograde circular orbit to select two older
+fields per group, near plausible locations a decade earlier.
+The actual search allows eccentric and inclined orbits.
+The range is poorly constrained at the outset. This test
+only covers part of the possible sky.
+
+The inputs are positive [ALeRCE](https://science.alerce.online/services/accessing-data-tap/)
+Rubin detections and the [NOIRLab Source Catalog DR2](https://datalab.noirlab.edu/data/nsc)
+as served by [SkyMapper](https://skymapper.anu.edu.au/table-browser-standalone/dr4/)
+in `ext.nsc_dr2`. I matched the NSC positions to DECam exposure
+times, used mid-exposure epochs and required morphology and
+brightness compatible with the Rubin measurements.
+
+I tried 463,846,217 pairs of older detections among 67,659
+selected rows, counting field overlaps. With the Rubin visit
+as the origin I solved for inverse distance and radial rate,
+tested the measured velocity and corrected the surviving
+orbits. The 256,179 refined paths gave 11,345,493 predictions
+in the fields. A third DECam night was within 1.5 arcsec for
+286 matches. Eight shifts of the predicted positions by 11
+arcsec along one or both tangent coordinates gave 299, 284,
+317, 302, 297, 307, 318 and 307 matches. I saw no excess.
+There were 166 bound gravitational fits below 0.34 arcsec RMS
+after joining these nights. All had just three DECam nights
+in the filtered input plus one Rubin night.
+
+For field 1 the lowest residual fit, trial 68620, used six
+positions spanning four seasons. It gave 59.81 au,
+approximate H of 5.02 and RMS of 0.060 arcsec. I predicted
+a position on DECam 558552, over eight days before the
+first input. The major-axis formal uncertainty was 0.156
+arcsec. I used the separate r-band image from the
+[Legacy Surveys viewer](https://www.legacysurvey.org/viewer)
+with its local point spread function. The fitted central
+signal was −0.30 in units of local noise and the largest
+within three pixels was 0.92. I expected 12.73 at the
+median estimated brightness. At 80 offset sites, a
+threshold of five recovered all 80 planted sources and
+77 of 80 half a magnitude fainter. None of the 80 original
+sites crossed the threshold. This tests detectability under
+the adopted flux and point spread model. I reject this
+particular orbit. The other paths still need independent
+evidence and checks for known objects.
+
+The input coordinates, original detection IDs, fitted states
+and a small independent image with its point spread model
+are archived under `measurements/reflex-*`. For a complete
+offline search after obtaining the ephemeris files, run
+
+```sh
+python survey_api.py
+python reflex_replay.py --all
+```
+
+Omit `--all` to reproduce only the counts, trial 68620, the
+unused exposure prediction and the injection test. For a live
+run, start with the first 130 fields from `rubin_groups.py`,
+the R186 catalog, and `north_fields.py` exposure data. The
+following stages can also be run independently using their
+cached outputs. A changed archive can change trial numbers.
+
+```sh
+python reflex_return.py
+python reflex_nsc.py --limit 0
+python reflex_anu.py --limit 4
+python reflex_search.py
+python reflex_plan.py
+python reflex_pixels.py --minutes 15
+python reflex_inject.py 1 68620 558552
+python reflex_replay.py --freeze --all
+```

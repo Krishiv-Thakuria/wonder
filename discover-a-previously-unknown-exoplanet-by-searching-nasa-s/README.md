@@ -95,3 +95,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Locked K2 predictions before opening the TESS files](K2LOCK.md)
 
 [Planets around two stars](MOVING.md) compares two known transit signals to a search that follows the motion of the star.
+
+[The Kepler orbital gap study](CHAINDONE.md) tests all 312 predictions against separate observing quarters.

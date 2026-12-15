@@ -236,3 +236,9 @@ Each pass_grid row lists mass floor (10¹⁹ kg), Gemini radius limit (mas), suc
 ### Forward and backward integration of illustrative compact orbits
 
 After `python orbits.py 26`, run `python bound_check.py`. This starts the circular and eccentric examples selected by september.py in Cartesian coordinates and integrates differential solar acceleration and mutual attraction directly over the ground and space baseline. The printed energy uses the instantaneous relative velocity and mutual potential. A negative value characterizes each assumed orbit. It does not measure the energy of the actual system. The check omits other bodies and nonspherical gravity.
+
+### Center-of-light comparison
+
+With astropy and matplotlib installed, run `python webb.py && python prism.py && python grating_refs.py && python nt_fetch.py && python nt_second.py && python photocenter.py > shifts.txt && python photoplot.py shifts.txt`. The two windows are 2.91–3.05 and 3.40–3.65 μm. Require a central smoothed peak in both windows, finite coverage to five pixels and a peak over 40 times the robust local scatter. Measure weighted centroids in a common circular window positioned using the longer-wavelength image. Output is east and north shift in mas at Gaussian widths of 1.5, 2.5 and 4 pixels, followed by the middle result's magnitude. The direction plotted for comparison comes from the 3.4–4.1 μm double-source fit. The last individual 2022 cube fails the cuts. The grating program supplies only two comparison targets.
+
+I also repeated the main two-position measurement from a fresh sparse checkout of revision `b37e812` with an empty data cache and the same installed Python packages. The nominal offsets and the two original figures reproduced exactly. This is a local reproducibility check by the original author.

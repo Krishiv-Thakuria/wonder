@@ -6960,3 +6960,51 @@ uses `rubin_july.py 069-0-1`, the same command with `--archive`,
 `rubin_intact.py` and `rubin_july_report.py --freeze`. Generate
 the 2023 comparison with `rubin_within_prior.prepare('2023 ')`
 after setting its module variable `out` to `rubin_brighter.area`.
+
+### Why the deeper mixed-field search has 253 hits
+
+I raised the per-group cap to 15,850 across 45 overlapping groups
+from 183 distinct NSC fields. The search selected 681,472 inputs
+with repetitions across groups. It retained 98,848 four-point
+solutions for 145,989,124 predictions. After the 1.1 arcsec and
+0.86 magnitude cuts, the true coordinates gave 253 apparent
+extra detections. The eight shifted controls gave 146 to 179 each.
+
+I fit published positions for three bodies and propagated to W84
+without fitting any of the candidate W84 points. None of these
+catalog snapshots contained a W84 observation. Several NSC entries
+average two visits, so the timing and positions in this analysis
+are the same effective ones used in the original search.
+
+| Known body | Input MPC positions | NSC entries | Hit count | Worst prediction error in arcsec |
+|---|---:|---:|---:|---:|
+|2014 HB200|114|7|72|0.170|
+|2014 AL55|166|4|26|0.199|
+|2014 WS510|227|2|2|0.097|
+
+These 13 NSC entries explain 100 hits. The remaining 153 lie
+inside the raw shifted range. Repeated detections, pointing overlap
+and selection after inspecting the data preclude a significance
+claim. This comparison does not establish that the remaining 153
+are unrelated to any other known object. Tile 26 includes another
+four-night group under separate investigation.
+
+There are 76 gravitational fits spanning at least five nights and
+three seasons. Five repeat lists of IDs from the smaller search.
+Fifteen pass the uncertainty-weighted check at p above 0.05 and
+three of those predict every omitted night to within one arcsec.
+Two of the three are the persistent DECaPS stars in group 5.
+The third is 031-6938, under independent image checks.
+
+Run `python survey_api.py` then
+
+```sh
+python four_collect.py --cap 15850 --limit 45 --tag deepmix --no-image
+python four_excess.py
+```
+
+Rebuild from the initial field tables using
+`python four_mosaic.py --cap 15850 --stop 45` then
+`python four_mixed.py --cap 15850`. Add `--freeze` to the
+two replay commands with the parsed observation reader available.
+The MPC files can change as more observations arrive.

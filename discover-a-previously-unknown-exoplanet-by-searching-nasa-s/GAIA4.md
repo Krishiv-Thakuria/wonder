@@ -1,5 +1,7 @@
 # Can Gaia see the neighbors eclipse?
 
+**Brightness update.** [Red-band measurements](REDLIGHT.md) suggest the neighbor could mimic the signal with a substantially shallower eclipse than the original catalog estimate used below.
+
 Gaia recorded [individual visits](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_archive/sec_cu9arch_intro/ssec_cu9arch_DataLink.html) of both brighter stars, both faint neighbors and a known eclipsing source previously seen beside [L 98-59](L98.md). I downloaded the five DR4 light curves and used only the visit times to plan this comparison. It is a test of where the light comes from. Gaia's visits are too sparse to establish a roughly 100 to 200 parts-per-million transit on the bright stars here.
 
 ## Predictions and a timing correction

@@ -143,3 +143,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Additional dates for three near misses](PLANEX.md) include an exposure-averaging check for sparse observations.
 
 [Resolved Gaia visits](GAIA4.md) test whether nearby stars fade during the proposed TOI-1438 and TOI-6257 transits.
+
+[Revised eclipse requirements](REDLIGHT.md) use the neighbors’ observed colors in place of a single catalog magnitude.

@@ -6904,3 +6904,59 @@ For refreshed queries run `rubin_legacy.py` and then
 DECam exposure metadata present. Repeat the first two analyses
 with `--freeze`. The frozen files include the queried neighborhoods,
 matched exposures, orbit states, covariance and date checks.
+
+### A five-detection Rubin arc and four spurious archive extensions
+
+In bright tile 69 the four X05 detections of 069-0-1 cover
+16.92 days in June and July 2026. An independent extraction
+of 6,535 rows in a 0.82 degree cone without the short-object
+cut adds alert 170644228532601399 on July 8. The four-point
+orbit misses it by 0.088 arcsec. The fifth detection adds no
+new night. The unregularized five-point fit gives 0.038 arcsec
+RMS and r = 33.93 au with a linear distance uncertainty of
+3.87 au. With a radial velocity prior of 0.0011 au/day the fit
+gives 34.02 au and H approximately 7.87. This implies 177 km
+at assumed albedo 0.04. Reaching 400 km requires about 0.00785
+at those parameters, without a phase correction. The size
+estimate has no thermal measurement.
+
+None of the five IDs occurs in the Cerati alert table. The
+nearest nominal catalog orbit was 2023 PN5, but forcing its four
+published measurements together with the four seed observations
+gives 29.54 arcsec RMS. The identity remains open.
+
+I found a failure mode in the archival screen. Dropping individual
+bright measurements left pairs with missing magnitudes. Each pair
+appeared to link the Rubin arc back to 1998. Refit with the first
+point restored in each case, using the same four Rubin measurements.
+
+| Archive group | First R | RMS with pair | RMS with all three | End-to-end motion error |
+|---|---:|---:|---:|---:|
+|05508M|18.3|0.077|1.541|5.100|
+|0550DO|17.8|0.214|1.167|4.058|
+|0550DQ|17.9|0.058|1.201|3.854|
+|06T009|18.5|0.224|0.587|1.823|
+
+All errors are arcseconds. The last column compares the measured
+and modeled displacement vectors over each complete early group.
+The XMM screen now rejects bright groups together. The new test
+also retrieves observations outside the initial ellipse.
+
+The ellipse screen selected 8,126 of 8,809,470 archive records.
+I restored the full groups by identifier and site, splitting at
+gaps over half a day. The 3,166 groups with at least two selected
+records contain 8,114 observations, including 83 outside the cut.
+After brightness, 10 arcsec/hour plus 2 arcsec endpoint tolerance,
+and 2 arcsec linearity checks, 188 remained. Of the 14 formal
+fits below 0.5 arcsec projected RMS, all were unbound. A
+first-order sky ellipse over decades and a local differential
+correction cannot exhaust all possible orbits. This remains
+a small, one-season possibility.
+
+Run `python survey_api.py && python rubin_july_report.py`.
+Add `--full` to repeat the 188 archival trials. Rebuilding from the
+bright search through tile 69 and the parsed isolated observations
+uses `rubin_july.py 069-0-1`, the same command with `--archive`,
+`rubin_intact.py` and `rubin_july_report.py --freeze`. Generate
+the 2023 comparison with `rubin_within_prior.prepare('2023 ')`
+after setting its module variable `out` to `rubin_brighter.area`.

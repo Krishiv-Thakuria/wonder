@@ -8570,3 +8570,53 @@ is separate. For live data use `python decam_warps.py`, then
 retrieval can include more reference images than the frozen analysis.
 The starting coordinates, group times and DECam positions come from
 R202 and R208. Pan-STARRS1 data are served by STScI through MAST.
+
+## Checking the published 2013 predictions against unused PS1 images (R210)
+
+I tested the two R209 forecasts on July 28, August 8 and August 12.
+The six distinct usable PS1 warps comprise three r, one g and two r
+frames respectively. For overlaps I kept one image per exposure using
+the valid fraction across the frame. Detector gaps and quality masks
+also limit coverage at the target itself.
+
+The 2013-only orbit scored −0.35 on four valid positions. The orbit
+including the 2014 point scored −0.80 on five. Out of 2,048 random
+offsets at 5–17 arcsec, 1,301 and 1,115 respectively had coverage on
+the same set of frames. Of these, 798 and 859 equaled or exceeded the
+unshifted score. The test clips individual responses to ±4 and uses
+the header photometric estimate, taking g to be 0.73 mag fainter
+than r. These images do not corroborate either fixed prediction.
+
+A separate scan along each uncertainty ellipse allows centering on
+positive residuals. On July 28 the best short-orbit sum was 5.07,
+2.2 arcsec along the major axis away from the nominal prediction.
+The individual values were masked, 2.21 and 6.36. On August 12 the
+best short-orbit score of 4.09 required an 11 arcsec displacement
+along the major axis. These are selected peaks. There is insufficient
+evidence for adding them to the orbit.
+
+I also reexamined the projected uncertainty of the short fit in the
+R208 detections. I used the 234,401 later positions plus 282 possible
+2014 measurements with 20.9 < r < 24. Among 2,593 inside a 4.6
+formal-error ellipse, I tried 2,002 within 3.8. The calculation adds
+0.22 arcsec per coordinate in quadrature in this first screen.
+For 1,910 elliptic refits with RMS at most 0.16 arcsec I searched
+within four formal errors on
+other nights among positions within 0.95 mag of V = 22.8, with a
+3,000 arcsec limit on the coarse search and a 0.175 arcsec floor.
+Eight ordered associations correspond to five distinct pairs. Each
+pairs one June 2014 position with one September 2018 measurement.
+The joint gravitational RMS values are 0.105–0.143 arcsec. Omitting
+the 2014 point yields 1.88–4.03 arcsec errors. Omitting 2018 yields
+64.12–112.15 arcsec errors, against major-axis uncertainties of
+45–46 arcsec. A good combined RMS alone is inconclusive on these
+sparse arcs. There is no reliable third season.
+
+Run `python survey_api.py && python decam_panfollow.py` for image
+subtraction, fixed and offset tests, comparison of the eleven 2014
+options inside the initial ellipse, joint fits and omitted-night
+predictions. Add `--all` to regenerate the large association search
+from R208 and R209. This takes several minutes. The exact image
+inputs and tested links are in `measurements/galactic-follow`.
+For live cutouts after R209 use `python decam_panpix.py --first 56501
+--last 56501` and `python decam_pannext.py 56516 56512`.

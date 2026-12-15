@@ -72,8 +72,8 @@ def difference(s,ref):
     gain=(1./2-1./(1+3.5**2))/(2*np.pi*sig**2)
     return SimpleNamespace(w=s.w,t=s.t,r=s.r,score=v,valid=ok,width=sig,nref=len(ref),ksum=filt.sum(),
             expected=s.scale*gain/sigma,noise=sigma)
-def images(directory,days=(56486,56488),show=True):
-    d=pd.read_csv(directory/'pan-plan.csv')
+def images(directory,days=(56486,56488),show=True,plan="pan-plan.csv"):
+    d=pd.read_csv(directory/plan)
     for (day,band,sub),q in d[d.day.isin(days)].groupby(['day','band','sub']):
         folder=directory/'cuts'
         data=[read(r,folder) for r in q.itertuples() if (folder/(r.key+'.gz')).exists()]

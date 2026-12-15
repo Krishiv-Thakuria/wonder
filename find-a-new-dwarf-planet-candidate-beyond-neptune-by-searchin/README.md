@@ -4601,3 +4601,48 @@ python south_stack.py 0 328 --count 22
 python south_remaining.py
 python south_report.py --snapshot
 ```
+
+### Linking ZTF detections across the northern survey
+
+This completes the cross-field comparison over 103 untargeted fields
+(6 through 108). I tested 233 starting groups containing 1,040 unique
+single-detection positions. Of 9,821 possible time-separated pairs,
+33 directed proposals reached the joint integration step. The 32 that
+passed reduced to 16 distinct sets of positions and four components
+after joining sets that shared an observation. I used the positions
+and preliminary states for the comparisons. The catalog identities
+are assigned after linking.
+
+The four fitted trajectories predicted 116 more alert positions in
+the same survey, outside the starting groups, within 1.0 arcsec. None
+of the eight displaced trajectories per object had a match within
+the original 1.5 arcsec window. These positions are excluded from
+the initial fit but come from the same underlying survey. They do
+not constitute an independent survey or a count of new discoveries.
+
+| Identification | Initial positions | Additional positions | New dates | Total nights | Seasons | Full RMS, arcsec |
+|---|---:|---:|---:|---:|---:|---:|
+| (145453) 2005 RR43 | 55 | 42 | 38 | 84 | 6 | 0.192 |
+| (84922) 2003 VS2 | 66 | 54 | 48 | 104 | 6 | 0.196 |
+| (145451) Rumina | 13 | 8 | 8 | 19 | 3 | 0.261 |
+| (445473) 2010 VZ98 | 24 | 12 | 12 | 36 | 4 | 0.184 |
+
+All 274 positions agree with their respective known orbits within
+0.80 arcsec. The Rumina subset overlaps the earlier report. The
+saved data allow replay of both the selection and the additional
+astrometric tests. Newer catalog elements may change the final
+identification residuals.
+
+```sh
+python survey_api.py
+python ztf_joins.py
+```
+
+Repeat the archive retrieval and the complete test, including the
+displaced controls, with
+
+```sh
+python ztf_sweep.py --start 6 --stop 109
+python ztf_review.py --stop 109
+python ztf_joins.py --live
+```

@@ -8620,3 +8620,50 @@ from R208 and R209. This takes several minutes. The exact image
 inputs and tested links are in `measurements/galactic-follow`.
 For live cutouts after R209 use `python decam_panpix.py --first 56501
 --last 56501` and `python decam_pannext.py 56516 56512`.
+
+## Three foreground bodies per false orbit in the wider ZTF search (R211)
+
+I extended R196 from 18 to 90 overlapping fields. The 124,111
+same-night groups give 76,251 after cuts and 75,954 after thinning
+dense repeats. Across 6,954,770,765 middle-visit tests, 161,350
+refined triples led to 36 retained fits. The 75 fields without a
+retained distant-object control contribute 170 additional matches
+versus 293, 279, 171, 180, 170, 179, 297 and 321 at shifted positions.
+The counts include repeated associations.
+
+Twenty fits align with twelve known distant bodies. Propagating
+their archived catalog states independently puts all 960 distinct
+control detections within 0.783 arcsec. Each of the 16 remaining fits
+uses four nights. On omitting entire nights one at a time, even the
+smallest worst error is 84.14 arcsec.
+
+For the nine newly added fits without distant identifications I
+searched [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/)
+for foreground names and queried [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+at the individual ZTF times and Palomar site I41. All nine have
+at least two detections matching a named body within 1.5 arcsec.
+Fifteen asteroids account for 38 distinct alerts (44 of 84 appearances).
+Three fits have all eight detections accounted for. Each combines
+three different known objects.
+
+| Field | Trial | Matching objects | Largest separation in arcsec |
+| --- | --- | --- | ---: |
+| 19 | 583 | 1999 FJ, 1999 RB187, 2000 AL154 | 0.335 |
+| 31 | 90 | 2003 OX21, 2004 PA54, 2007 PU1 | 0.257 |
+| 61 | 1232 | 1994 PG22, 1998 QP45, 2003 PS8 | 0.491 |
+
+The last of these is the fit with the smallest worst error. It
+appears to trace a 56.59 au orbit with RMS 0.379 arcsec. In fact,
+1994 PG22 accounts for the 2022 pair, 1998 QP45 for the 2023 pair
+and 2003 PS8 for both 2026 nights. For the six partly matched cases
+I leave the remaining detections unassigned.
+
+Run `python survey_api.py && python parallax_ninety.py` to verify
+the catalog predictions, repeat all gravitational fits and omissions,
+and measure the archived Horizons offsets. Use `--live` to request
+current foreground ephemerides. To regenerate the working data,
+extend the two R196 ZTF acquisition commands to `--stop 90`, then
+rerun `parallax_z.py`, `parallax_four.py`, `parallax_field.py --begin
+18 --end 90` and `parallax_ninety.py --freeze`. Fresh broker and
+ephemeris results can differ. The full search counts are frozen in
+`measurements/ninety`.

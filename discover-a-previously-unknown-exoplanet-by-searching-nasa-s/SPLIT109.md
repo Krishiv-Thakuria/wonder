@@ -50,3 +50,27 @@ To run the locked search, use the committed sample. Repeat the training fetch if
 A [training-only investigation of L 98-59](L98.md) identifies a nearby eclipsing star under all six dip predictions. The locked test still includes the original six.
 
 A separate [TOI-1860 training check](STAR1860.md) finds that the reduction and choice of local baseline matter greatly near a known stellar rotation period.
+
+## Fixed training results before retrieval of the reserved files
+
+All 1,228 training products yielded measurements, totaling 19,318,728 valid two-minute samples. The search generated 720 fixed predictions with 41,314 event measurements. The [prediction list](predictions109.csv) has SHA-256 `d41a7da4a4324675ce38d236b23473acf7b427eb24f2ba726ce0523b497b9897`. The 612 test products were absent from the extraction directory at the time of the check.
+
+[Training file identities and hashes](trainfiles109.csv) · [Raw and corrected scores](paired109.csv) · [Individual events, gzip CSV](training_events109.csv.gz) · [Matches to previous pipeline detections](aliases109.csv)
+
+Twelve of the 60 leading dimmings and nine of the 60 leading brightenings score at least six in both reductions of the same data. Neither the raw score nor a match to a past detection changes the ranking. The three highest corrected dip scores belong to TOI-175, TOI-1224 and TOI-218. The latter two have even higher scores for brightenings.
+
+* All six dip periods on TOI-175 match multiples of an earlier threshold crossing. The [eclipsing neighbor](L98.md) explains them. Two other predictions allow only partial matches to long-duration pipeline triggers on TIC 420112589 and TIC 377293776. The [pipeline search](TRIGGERS.md) checks a finite set of reports. Absence of a match cannot certify novelty.
+* On TOI-186, the leading 19.60348-day trial scores 7.52 in corrected and 2.77 in raw flux. One event at BTJD 1413.347 shows a 1,935 ppm dip in corrected flux and an 11,828 ppm brightening in raw flux. The weaker score after omitting one sector can fall to 1.42.
+* On TOI-1154 the two strongest 9.76969 and 17.09703-day trials score 7.30 and 7.11 in corrected flux but only 3.59 and 2.47 in raw flux. Ten training windows agree within their 0.135-day duration. They cannot serve as independent corroboration.
+
+The first three commands check the saved results without downloading telescope data. The remaining commands rebuild the training predictions before test data are present. In an existing training run the scan can resume from the previous field boundary.
+
+    python audit_sample109.py
+    python lock109.py
+    python identify109.py 109
+    c++ -std=c++17 -O3 phase109.cpp -o phase109
+    python test109.py
+    python compact109.py train
+    python scan109.py
+    python repeat109.py
+    python lock109.py --before-test

@@ -6148,3 +6148,53 @@ ITF archive and parser from `fetch.py` available, run
 The archive scan for the least certain orbit can take a long time. Only
 the 000-0-3 isolated observations enter the compact Sloan test. The
 separate bright-to-faint prediction is available in `xmm_faint.py`.
+
+### Four seasons in the Galactic plane with no close pair
+
+I tried one detection per season in four separate years. This lets an
+object enter the search even if every visit lacks a usable second date
+in the same observing window. The data come from the 64 earlier NSC DR2
+Galactic fields. The discovery pass selects 2,200 positions per field.
+It rejects repeats on different nights, cuts on shape and uncertainty,
+and takes the best-ranked positions across the available years. Only
+140,800 positions from a much larger pool enter this first pass.
+
+For a first and last position, the observer displacement and escape
+speed constrain the inverse distance. Each possible middle observation
+gives an interval with allowances for perspective, solar acceleration
+and measurement error. I intersect intervals from different years,
+then profile inverse distance and radial speed with the existing
+Lagrange coefficient model. This is an approximate filter, with a
+distance window of 83 to 1,200 au. Gravitational integration including
+the planets is used to assess the control predictions and for any
+candidate with an additional position.
+
+* 57,726,195 outer pairs led to 11,717,841,500 middle-position tests.
+  These reuse detections. They yielded 186 preliminary quartets and
+  131 refined orbits.
+* I looked for a fifth date among 4,452,822 positions, including the
+  less restrictive set. At 23,529 in-field prediction times, zero
+  matches fell within 1.3 arcseconds. Eight offset tracks gave seven
+  matches in total. The fields can overlap. There is no candidate in
+  this pass and no exclusion of a population.
+* To measure the loss after detection, I planted 16 trajectories at
+  each of six nominal distances. Their times follow DECam visits in
+  outer field 0, with only one position in each of five seasons,
+  0.105 arcsecond coordinate noise and 0.14 magnitude scatter. I held
+  the middle season out of all seeds. With 480 real background rows,
+  92 of 96 trajectories passed refinement. The prediction search found
+  91 withheld points, respectively 16, 15, 15, 16, 16 and 13 at 95,
+  135, 200, 310, 480 and 750 au. Full gravitational refits of the 92
+  four-position tracks had median withheld error 0.197 arcseconds and
+  maximum 1.407 arcseconds. This assumes five measured positions inside
+  the field and bypasses source selection. It does not measure image
+  detection efficiency or sky coverage.
+
+Run `python survey_api.py && python four_check.py` for the complete
+injection test, the first real field's quartet search and the recorded
+per-field totals. A C++17 compiler is needed. To repeat the survey from
+the source, run `python north_fields.py`, `python galactic_fields.py --stop 64 --cap 850`
+and `python four_years.py galactic --stop 64`. Repeat the field retrieval
+if the archive times out. Use `python four_rank.py` to review totals.
+The independent time sample for `four_controls.py` comes from
+`python north_rank.py --stop 1`.

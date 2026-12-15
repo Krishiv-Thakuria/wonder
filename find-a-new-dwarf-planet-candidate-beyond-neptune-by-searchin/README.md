@@ -8187,3 +8187,45 @@ python decam_bridge.py --freeze
 The frozen tables include the 345 tracks, the tested offsets within
 4 arcsec, and all inputs for the gravitational fits. Repeating the
 wide search requires the original survey cones and exposure lists.
+
+## Independent pixels for two more R200 predictions (R203)
+
+Two fits in field 12 use the same three Rubin positions and different
+sets of older DECam positions. One calibrated DECam r exposure on
+August 27, 2019 UTC tests both, on separate detectors. The exposure
+was outside both fits by at least 1.1 days. I fetched NOIRLab InstCal
+`c4d_190827_073353_ooi_r_v1.fits.fz` (MD5
+`7fc54447121864d88e16c14bd6130f3c`), verified the checksum and used
+the full chip WCS to extract the two 173 by 173 pixel cutouts.
+
+| Trial | Chip | Fitted r (au) | H proxy | RMS (arcsec) | Major axis σ (arcsec) | Center | Peak | Expected |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 12105 | S13 | 57.63 | 5.62 | 0.072 | 0.182 | 0.53 | 1.02 | 9.14 |
+| 16581 | S6 | 57.71 | 5.62 | 0.117 | 0.127 | 0.37 | 0.97 | 8.52 |
+
+The last three columns are filtered pixel scores in units of local
+robust scatter. The peak is the maximum within 2.5 formal standard
+deviations or 0.45 arcsec, whichever is larger. I compared narrow and
+broad Gaussian smoothing using the exposure FWHM. Three and five
+nearby repeated NSC DR2 sources with reliable r photometry establish
+the median peak response scaled to r = 22.92. Some references are
+extended. The most stellar references individually predict scores of
+about 12. The reference matches are all within one pixel.
+
+Injecting a Gaussian at the median scaled response at 80 positions
+per chip gives 77 and 76 scores above five versus 3 and 1 before
+injection. At half a magnitude fainter the counts fall to 59 and 54.
+These are sensitivity tests on the actual backgrounds with an assumed
+profile and color. Unknown light curves or a large brightness error
+could change the interpretation. Neither predicted source is visible
+at its expected brightness. This result weakens both associations
+and leaves the shared Rubin observations unresolved.
+
+Run `python survey_api.py && python reflex_chiptest.py` to refit both
+orbits, verify the precomputed sky predictions and repeat all pixel
+and injection tests. The cutouts, local reference tables, pixel
+origins and exposure metadata are in `measurements/mosaics`. The
+optional commands `python reflex_mosaic.py 12 890766` and
+`python reflex_stars.py` retrieve fresh survey inputs, including the
+321 MB original mosaic. The analysis uses the frozen cutouts by
+default.

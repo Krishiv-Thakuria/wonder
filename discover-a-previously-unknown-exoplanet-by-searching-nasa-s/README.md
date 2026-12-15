@@ -151,3 +151,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Short transits around 193 small stars](SMALLSTARS.md) uses 668 recent products and reserves 715 older ones.
 
 [Nearby comparison stars in the same Gaia visits](DR4FIELD.md) test for changes shared with the rest of the field.
+
+[Duration of the known TOI-1438 transits](DURATION.md) compares three observing eras and four extractions.

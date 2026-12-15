@@ -17,6 +17,15 @@ def centers():
         yield round(150.1+dra,5),round(2.1+ddec,5),61115.,.20
     for ra,dec,t in [(333.68,-11.84,61226.),(334.60,-15.59,61226.),(346.47,-11.49,61349.),(328.,-6.94,61228.)]:
         yield ra,dec,t,1.48
+    # Later season. Choose regions with the most distinct nights in
+    # the grouped search, but restore every unassigned exposure.
+    from rubin_groups import fields,ecliptic
+    for tile in (41,27,26,29,40,39,42,6,25,63,28,80,77,7,24,64,43,44,78,79,30,31,32,33,34,35,36,37,38,45,46):
+        ra,dec,r=fields()[tile]
+        yield float(ra),float(dec),61285.,min(1.90,r)
+    for ra in np.arange(310.,358.,4.):
+        for dy in (-2.4,2.4):
+            yield float(ra),float(np.round(ecliptic(ra)+dy,5)),61285.,1.69
 
 
 def raw(i):

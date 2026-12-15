@@ -5211,3 +5211,29 @@ The test profiles bound positions and velocities against the two discovery dates
 * In a separate sensitivity test I drew 256 trial states with random pixel displacements and added the measured stellar profile in each frame at the mean discovery magnitude in that band. The same estimator on the original pixels gives zero trials with two positive dates. Adding the source gives 251 with at least two and 220 with at least three. The r band alone has 831 recoveries in 862 available frame tests and nine positives without the added source. This test measures sensitivity at the specified brightness and sampled positions. Effects of color variation and orbital solutions outside the grid remain untested.
 
 The original pair lacks convincing additional support. Replay the dynamical grid, control statistics and source tests with `python survey_api.py && python stripe_verdict.py`. Run `python stripe_verdict.py --images` to fetch the 17 frames directly and redo the image measurements. Add `--freeze` to update the replay tables. This does not require fresh Sloan SQL queries.
+
+## R129. Two-apparition recovery of three short-arc Rubin objects
+
+I tested a new four-night search across two 2026 observing windows separated by about four months. The first six cones used public ALeRCE detections with positive flux and no associated solar system ID. A modified endpoint search uses 84–160 day separations. For each triple the program solves approximate depth as a function of radial velocity from the change in topocentric parallax. It samples that velocity, predicts positions in the other visits, and searches for a fourth distinct date within 1.7 arcsec. Each surviving set receives a gravitational range fit. The code adds supporting exposures within 0.77 arcsec and fits a numerical gravitational orbit after merging overlapping solutions.
+
+The six cones have 86,991 input rows and 45,270 filtered detections including overlaps. Of 59,310,359 endpoint pairs, 116,592 trial triples led to 76 distinct four-date sets and 66 accepted fits. Merging repeated detections gives three proposed tracks containing 20 distinct Rubin detections on 15 object-nights. I checked each against the prior positions of the closest object in the MPC distant-object file. All three are consistent with objects already catalogued in 2025.
+
+| Object | Previously published positions | Later positions | Arc before and after in days | Joint RMS in arcsec | Maximum error in the late 2026 window in arcsec |
+|---|---:|---:|---:|---:|---:|
+| 2025 NY190 | 26 | 9 | 74 to 496 | 0.163 | 0.192 |
+| 2025 ND497 | 31 | 5 | 64 to 502 | 0.156 | 1.091 |
+| 2025 NF191 | 17 | 6 | 43 to 494 | 0.101 | 0.194 |
+
+The last column uses the 2025 data plus the early 2026 visits, leaving out the entire late window. These are retrospective tests of selected linkages. For ND497 the less precise final prediction still falls within the estimated major-axis uncertainty of 2.62 arcsec. The 2025 NF191 arc alone gives nominal errors of 53–68 arcsec at the six measurements. A fixed small proximity veto could have made this look like a new body. The same-season fits also illustrate the risk of extrapolation. Leaving out the last date using 2026 alone gives errors of 132–409 arcsec. All three associations remain proposals. No observations have been submitted.
+
+Replay the gravitational fits and omissions with `python survey_api.py && python rubin_opreport.py`. The measurements directory stores the earlier positions, new alert rows, starting states and search counts. To repeat the initial search from the live service and rebuild the examples, use the following commands with a C++17 compiler, the observation parser from fetch.py and an empty survey cache. Live observation IDs and MPC arcs can change.
+
+```sh
+python rubin_stream.py --start 27 --stop 33
+python rubin_oplinks.py --start 27
+python rubin_opfit.py
+python rubin_opjoin.py 27 0 '2025 NY190' --live
+python rubin_opjoin.py 29 0 '2025 ND497' --live
+python rubin_opjoin.py 32 0 '2025 NF191' --live
+python rubin_opreport.py --freeze
+```

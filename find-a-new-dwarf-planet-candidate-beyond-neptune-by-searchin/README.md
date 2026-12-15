@@ -5519,3 +5519,28 @@ python rubin_dig.py "2025 NB192"
 python -c 'from vst_source import collect; collect([19113,18523,18657])'
 python rubin_span.py --freeze
 ```
+
+### R142 · Linking detached Gaia crossings to three ground visits
+
+I tried every single unidentified Gaia DR4 transit as a possible anchor, even if other crossings in the same bundle indicated fast motion. The initial search used 3,670 transits and 49,393 ITF visits. There were 39,593,949,186 distinct eligible combinations before date cuts and 387,617 preliminary orbit seeds. Testing another night and restoring the full ground observations gave 224 apparent three-season solutions involving 48 distinct Gaia crossings. The fit uses the supplied spacecraft coordinates. The coarse velocity screen initially uses a broad tolerance and Earth's velocity.
+
+A recurring Gaia DR3 source is within 0.6 arcsec for 25 crossings accounting for 108 fits. I measured the motion along the Gaia scan direction over each short CCD sequence, including the supplied coordinate correlations. Of the remaining 116 fits, 103 exceed an approximate 28 au speed bound by over three formal errors and 94 exceed it by over five. One Pluto crossing in 638 control sequences exceeds even the higher threshold. The speed screen is diagnostic and subject to outliers.
+
+For the 22 solutions remaining under the more permissive test, I performed 66 full gravitational refits omitting one season at a time. Each solution misses at least one omitted season by 235 arcsec or more, rounded to the nearest arcsec. The uncertainties are huge and preclude predictive validation. All five corresponding spacecraft crossings lack measured G and fall on strongly structured Legacy Surveys DR10 backgrounds. The provisional brightness for missing G was 20.65 and cannot establish any size. No new candidate.
+
+Run `python survey_api.py && python gaia_report.py && python gaia_hold.py --freeze` to check the counts and recompute the omissions using saved inputs. To rebuild from public catalogs, the following requires the complete ITF file. This changes as observations are reassigned, and exact indices depend on the snapshot.
+
+```sh
+python fetch.py
+python tracks.py
+python gaia_transit.py --freeze
+python gaia_transit.py --control --freeze
+python gaia_pivot.py
+python gaia_fourth.py
+python gaia_screen.py --freeze
+python gaia_rate.py --freeze
+python gaia_ground.py --live
+python gaia_images.py --live
+python gaia_hold.py --freeze
+python gaia_report.py --freeze
+```

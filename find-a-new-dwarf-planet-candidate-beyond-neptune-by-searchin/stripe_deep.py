@@ -6,8 +6,8 @@ from scipy.ndimage import gaussian_filter
 import warnings
 
 
-def analyze(u):
-    with fits.open(reference('stripe-'+u.id,u.ra,u.dec,size=128)) as hd,warnings.catch_warnings():
+def analyze(u,layer='ls-dr10'):
+    with fits.open(reference('stripe-'+u.id,u.ra,u.dec,layer=layer,size=128)) as hd,warnings.catch_warnings():
         warnings.simplefilter('ignore')
         image=hd[0].data
         head=hd[0].header

@@ -25,3 +25,20 @@ Recovery rows give radius in pixels, magnitude difference, successes and trials.
 ## Makemake positive control
 
 Run `python fetch.py MAKEMAKE/13668 && python makemake.py` after inventory. Use the two groups of six 725 s exposures. Subtract the opposite visit's median in detector coordinates, blank the saturated inner 12 pixels before filtering, and rank the residual median between radii 13 and 55 pixels. Columns are empirical score, detector offset, approximate separation from the header CD matrix and individual residual pixels in electrons. The primary is saturated, so centering and the separation are approximate. Differencing can erase stationary sources. See [Parker et al.](https://arxiv.org/abs/1604.07461) for the previously reported satellite at 0.57 arcsec in the first visit. This check uses the separation and visit, without an absolute position angle constraint.
+
+## Quaoar short arc
+
+Run the following after inventory.
+
+```sh
+python fetch.py 17827
+python quaoar.py
+python qtrials.py null 3500 11000
+python qtrials.py 4096 3500 11000 > trials.txt
+```
+
+Use the first six visits of program 17827 (24 frames over 8.38 days). The seventh has a guide-star failure in its first exposure and poor registration. Median four frames per visit, subtract the six-visit median in detector coordinates and suppress the inner four pixels. Rank projected circular tracks with a sum of clipped empirical scores (−4 to 5), dropping the largest contribution. Bilinear interpolation uses the local CD matrix. The result can saturate for bright objects, so the 12,000–14,500 km Weywot control is a sensitivity check only. The known satellite remains in the frames.
+
+Assume a fixed ring pole of 259.5°, +55.0° ([Proudfoot et al.](https://arxiv.org/abs/2506.07898)), approximate GM 80.5 km³/s² ([orbit fits](https://arxiv.org/abs/2511.07351)), sky position 280.2°, −14.9° and distance 41.64 au ([JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), target 50000, geocenter, July 2025). The radius grid spans 3500–11000 km in 5 km steps, with 128 phases per radius in one orbital sense. The time null repeats the same search over all 720 orderings, preserving sky orientation per frame. Visit-specific artifacts and the known satellite make this a diagnostic rather than an exact probability. A previously reported [occultation feature](https://arxiv.org/abs/2606.23850) lies within the search range. No prior identification is assumed.
+
+The slower injection command draws 4096 continuous radius and phase pairs with a fixed seed. At each of five contrasts, shift a tapered copy of the primary into every registered frame, recompute the reference and repeat the full search. Output fields are trial index, radius, magnitude difference, best score and RMS distance of that track from the injection in detector pixels. No new photon noise is drawn. Near conjunction and at small radii the central mask strongly limits sensitivity.

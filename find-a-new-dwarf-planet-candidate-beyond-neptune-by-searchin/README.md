@@ -5357,3 +5357,27 @@ python tess_refine.py '2022 TW58' Sedna '2017 HT119'
 ```
 
 For a full reduction, follow the sector 5 commands above, substituting each quoted name for Sedna. Then add `--pixels` to the refinement command. The spacecraft vectors used for these reductions are included.
+
+## R135. Rebuilding short pairs from unidentified Gaia DR4 transits
+
+I used [Gaia DR4 solar system sources](https://gea.esac.esa.int/archive/documentation/GDR4/Catalogue_consolidation/chap_cu9val/sec_cu9val_sso/ssec_cu9val_sso_src.html) with type 5. Unidentified in Gaia processing does not establish novelty. From the [observation table](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_solar_system/ssec_dm_sso_observation.html) I averaged the unit directions of 20,909 CCD measurements into 3,670 transits in 1,957 groups. This avoids treating several strips within one crossing as separate visits. Observation times use epoch_utc plus 55197 to obtain MJD. I used the spacecraft's tabulated barycentric position. The screening test uses conservative tolerances in place of a full fit of correlated scan errors.
+
+Among 1,237 groups with multiple transits the slowest first-to-last displacement is 6.93 arcseconds per hour. I discarded the group boundaries and tested all nearby pairs between 0.01 and 10 days apart. After a broad speed cut, 499 remained. I searched a grid from 28 to 410 au for enough transverse motion to explain the change in direction after accounting for spacecraft displacement. The speed limit includes a 3 percent allowance above escape speed at the near edge. At three arcseconds tolerance, 34 pairs pass, all between different groups. At a 40 au lower limit, 27 pass. As a control, all 1,581 short pairs in 641 transits of 12 known distant bodies pass the 28 au test at 0.6 arcsecond.
+
+Of the 42 distinct transit positions in the 34 pairs, 35 lie within 0.6 arcsecond of a Gaia DR3 source with at least four visibility periods. I propagated the published proper motion when available. Four declination offsets give one to four matches each. Both endpoints overlap stars for 27 pairs and one endpoint for six. The remaining pair has two separate [NOIRLab Source Catalog](https://datalab.noirlab.edu/data/nsc) DR2 counterparts.
+
+| Transit | NSC ID | Separation in arcseconds | Detections | Span in days |
+|---|---|---:|---:|---:|
+| 66064930488512952 | 161413_22191 | 0.145 | 33 | 1821 |
+| 66272423103489463 | 161413_43517 | 0.250 | 36 | 1821 |
+
+These two transits would require 5.15 arcseconds per hour. Even allowing three arcseconds of total displacement error, a straight-line escape-speed check places the largest compatible starting barycentric radius near 28.6 au. The DECaPS2 stack also has a bright peak at the first position in all four bands. The second stack has inadequate coverage. The repeated survey detections are the decisive evidence against this pair. Chance superpositions remain possible, especially in crowded fields.
+
+Replay the included transit summaries and position checks with the following commands. Add `--freeze` to the first three to regenerate the measurements via ESA TAP. For live images and the NSC query, add `--images --nsc` to the fourth. This work uses data from the European Space Agency mission Gaia processed by the Gaia Data Processing and Analysis Consortium (DPAC).
+
+```sh
+python gaia_transit.py
+python gaia_transit.py --control
+python gaia_repeat.py
+python gaia_pair.py
+```

@@ -8708,3 +8708,49 @@ test. The new PS1 crops and acquisition lists are in
 from R209–210. To fetch the newer crops in the working directory,
 run `python decam_pannext.py 56387 56525 56543 56544` after preparing
 the R210 inputs, then `python decam_correlated.py --freeze`.
+
+### Cross-checking the mixed-site triples with other Palomar nights
+
+Starting from R201, I used the ZTF alert groups on other nights as
+a separate check. I considered bound preliminary orbits with median
+estimated V below 22.85 within a 21 degree chord-distance screen of
+each field center. Of the first 221 fields, 147 contributed to this test.
+There are 106,530 group entries and 1,186,516 field and trial combinations,
+including overlaps. The predictor made 48,153,119 in-field projections.
+
+The 2.2 arcsec search returned 60 matches to 59 preliminary trajectories,
+compared with 59, 73, 178, 53, 51, 176, 95 and 39 at the eight offsets
+on the 11 arcsec grid. The counts are correlated. Only 18 additional
+alert groups appear in the unshifted matches. Some fourth nights can
+also serve as a seed for the reverse test. The 60 four-night fits
+represent 35 different sets of positions, with 126 distinct detections
+across those sets. No fit counts a detection twice.
+
+All 60 gravitational fits have nominal chi-square tail probability
+below 0.000001 using 0.17 arcsec DECam and 0.205 arcsec ZTF errors.
+The best RMS is 0.503 arcsec. In each test the largest error in
+predicting the extra observations from the original three nights is at
+least 1.147 arcsec. For the 14 elliptic solutions below 0.6 arcsec RMS,
+leaving out each whole UTC night gives at least one error over 1,162
+arcsec per solution. Short or poorly constrained arcs can make this
+extrapolation very unstable.
+
+Among the 126 detections, 30 match ten objects in the archived
+[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) checks within
+0.302 arcsec. These identifications affect 29 tests. All detections
+in eight tests, four distinct sets, are explained. Trials 76035 and
+76151 combine 2001 RP132, 2013 EL60 and 1998 ST19. The other six
+combine 1994 GM3, 2000 DH111 and 1999 LA7. These checks were targeted
+and incomplete. No inference of novelty follows for the rest.
+
+Run `python survey_api.py && python decam_paltest.py && python decam_palprior.py`
+for the individual predictions, refits, omissions and checks against
+the archived foreground positions. Search counts and matched inputs
+are in `measurements/palomar-mixed`. The distant catalog file has only
+a header because no first group position generated a match within the
+25 arcsec screen. With the original R201 working files and the expanded
+ZTF data, run `python decam_pal.py --last 221` followed by
+`python decam_paltest.py --freeze`. The foreground search used
+`decam_names.py --count 42` and the first seven calls of
+`decam_palnames.py` before `decam_palprior.py --freeze`. Live
+catalogs, availability and query order can change.

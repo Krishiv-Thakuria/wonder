@@ -20,7 +20,7 @@ I evaluated the [456 recorded predictions](BEATLOCK.md) on [437 products](beatfi
 
 The last columns show how many of [8,192 shifted searches](beatmax.csv) had a maximum at least this large over the search stars and both signs. The cut is 408. The first-choice comparison passes one trial. The broader comparison passes two. One brightening on this same field clears the basic gates but fails the maximum test. See [all counts and scores](beattest.csv). No field survives the [additional](BEATS.md) within-field maximum test after accounting for 44 stars. The [largest 32 draws per field](beattails.csv) suffice to verify that threshold.
 
-The 1.82325-day prediction tracks an older 0.911694-day pipeline detection. The 1.37194-day period is nearly three times the second choice, but that arithmetic alone cannot identify its source. A follow-up should fit the modulation and check how much of each signal remains, with injected transits to measure suppression.
+The 1.82325-day prediction tracks an older 0.911694-day pipeline detection. The 1.37194-day period is nearly three times the second choice, but that arithmetic alone cannot identify its source. [A follow-up using only data outside each dip](TWOWAVES.md) reproduces both signals and checks sensitivity with injected transits.
 
 ## Testing an explanation for the apparent timing changes
 

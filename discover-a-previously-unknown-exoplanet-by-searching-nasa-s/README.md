@@ -117,3 +117,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [HD 156668 transit follow-up](LEGPHOTO.md) checks the velocity predictions against five TESS sectors.
 
 [16 Cygni A](CYG.md) has 26 Kepler long-cadence products at the primary’s coordinates, including custom apertures.
+
+[Predictions for 30 TESS systems](PLANELOCK.md) include recovery of known transits and checks against pipeline reports.

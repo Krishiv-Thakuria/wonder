@@ -5237,3 +5237,33 @@ python rubin_opjoin.py 29 0 '2025 ND497' --live
 python rubin_opjoin.py 32 0 '2025 NF191' --live
 python rubin_opreport.py --freeze
 ```
+
+## R130. Are the slowest unidentified Sloan movers actually moving?
+
+I queried the [Sergeyev and Carry Sloan Solar System Objects catalogue](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A%2BA/652/A59) for unidentified sources with r from 15 to 22.75 and reported speed at most 8.5 arcsec/hour. Of 22,009 rows, 22,007 are faster than 7.5 arcsec/hour. The median formal speed error is 3.72 arcsec/hour. Selection at this boundary can promote very noisy static detections. Eight positions agree with isolated MPC observations from Sloan within 1.5 arcsec and 400 seconds.
+
+I used r-band TAI times converted to UTC, three-band color cuts and a loose speed consistency check with a floor on the uncertainty. On 21,586 detections, the search tested 2,688,561,759 triples. The 224,232 survivors gave nine predictions within 2.5 arcsec of another detection more than 0.55 day from every input date. These correspond to seven distinct four-position sets. Three pass the gravitational fit and orbit cuts. For comparison, 2,005 detections selected separately using known distances led to same-name triples for 49 objects and fourth detections for 31. Multiple overlapping triples of heavily sampled bodies dominate the control counts. This does not measure completeness for faint unidentified objects.
+
+| Seed | Seasons | Span in days | Distance in au | Joint RMS in arcsec | Predicted speeds in arcsec/hour |
+|---|---:|---:|---:|---:|---:|
+| 60615 | 3 | 1,101 | 58.18 | 0.126 | 1.41–2.77 |
+| 124803 | 4 | 1,860 | 53.56 | 0.213 | 2.31–3.12 |
+| 209042 | 4 | 1,839 | 53.54 | 0.363 | 1.89–2.53 |
+
+All 12 inputs have a visible source in the independent Legacy Surveys DR10 stacks. All 45 available band images give a central signal above five local noise units with a nearby peak within 0.75 arcsec. These band measurements are correlated. Together with the speed discrepancy, the repeated alignments with deeper sources disfavor all three paths. I reject them as discovery evidence.
+
+Replay the numerical fits and image statistics with `python survey_api.py && python movers_replay.py`. To rebuild the archive search from the public services, run the following from a clean data directory. The ITF and catalogue versions may change. The last step copies the compact case tables to measurements.
+
+```sh
+python fetch.py
+python movers_sdss.py
+python movers_audit.py
+python movers_links.py --controls
+python movers_four.py --controls
+python movers_confirm.py --controls
+python movers_links.py
+python movers_four.py
+python movers_confirm.py
+python movers_stack.py local
+python movers_replay.py --freeze
+```

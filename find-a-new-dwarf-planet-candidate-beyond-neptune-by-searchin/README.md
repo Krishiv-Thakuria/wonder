@@ -6000,3 +6000,30 @@ seek confirmation in seasons independent of strong known tracks.
 For R155 I also completed the comparison without the initial linear
 prefilter across all nine fields. The two searches selected identical
 lists of measurement IDs in every field, including repetitions.
+
+### R157. Additional DECam positions for 2025 ND497 and nightly weighting
+
+Run `python survey_api.py && python rubin_prior.py --name '2025 ND497' && python rubin_nightweight.py`.
+The comparison fits use 31 discovery positions and four earlier
+[Cerati positions](https://arxiv.org/abs/2611.38833) to predict the
+additional measurements. I checked exposure names and times to avoid
+duplicating measurements.
+
+Of 1,202 NSC rows screened against a two-season orbit, 42 passed the
+initial cuts and 15 are consistent with a single gravitational solution.
+Two are shared with the published set. Of the other 13, twelve are from
+April 2013 and one is from 2019. Four nights have no observation in
+that comparison table. The 35 prior positions predict the 13 additional
+positions within 0.224 arcsec. The sequence in April moves from
+RA 315.02850°, Dec −17.85320° to RA 315.05733°, Dec −17.84621°
+in just over three days.
+
+Combining unique exposures including the five later Rubin positions
+gives 53 positions over 4,960.65 days in six calendar years at RMS
+0.167 arcsec. This does not extend the earliest published observation.
+The entire 2013 season is harder to predict. With all 2013 observations
+removed, its worst error is 1.74 arcsec. Giving each night total weight
+comparable to one position lowers this to 1.29 arcsec. Adding just the
+first 2013 night yields a maximum error of 0.224 arcsec on the ten later
+positions in that sequence, or 0.201 with equal nightly weights. Treat
+the formal covariance as conditional on the astrometric weights.

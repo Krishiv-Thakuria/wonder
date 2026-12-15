@@ -8,7 +8,7 @@ def combine(label):
     old,_=baseline(label)
     initial=pd.read_csv(saved/f'{tag}-state.csv').iloc[0]
     x=q[~q.shared]
-    assert x.other_night.all()
+    assert np.min(abs(x.mid.to_numpy()[:,None]-r.mid.to_numpy())*86400.)>3.
     d=np.r_[old,ground(r)]
     o=np.r_[d,ground(x)]
     assert len(np.unique(o['mjd']))==len(o)

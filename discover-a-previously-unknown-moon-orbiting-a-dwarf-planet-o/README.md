@@ -158,3 +158,16 @@ Run `python gemini.py && python augtest.py solutions.txt` to check the central e
 Run `python nt_second.py && python ref_exposures.py && python dither_bias.py 768 > bias.txt && python dither_bias.py report bias.txt`. At each of two other GO 4627 targets, draw 768 static companions near the 2024 candidate position. Fit them through the four independent detector placements with the same procedure used on NT33. Keep cases localized within 100 mas in all four images, report the median error by exposure and compare the fitted first-to-last shift with NT33. The references have different subpixel phases. Subtracting the mean error as if it were universal would be unjustified.
 
 Run `python webb.py && python prism.py && python color_controls.py 360` to check constant-contrast injections on all usable prism cubes other than NT33. Require each window's brightest smoothed peak within six pixels of center, finite data through radius four, and robust outer scatter ≤2.5% of peak. Output lists the fitted short-wave ratio before injection, minimum/median/maximum change of the injected ratio, count at or above 0.158 and direction count. The input set includes binaries and contaminated fields. A contrast change can be mimicked by overlapping sources.
+
+### Search for more NT33 dates by sky coordinates
+
+Run `python matching.py` to request a daily topocentric ICRF track from JPL Horizons for observatory 568 (Mauna Kea) and search annual boxes around it in MAST. Compare positions at catalog start times, using generous 0.16° HST and 0.19° JWST radii to accommodate field extent and parallax. This covers 2001 onward for HST and 2022 onward for Webb. It depends on catalog coordinates, time metadata and indexed collections. It does not inspect every detector footprint.
+
+To check Keck NIRC2 use the public [replication table](https://koa.ipac.caltech.edu/UserGuide/data_replication.html) and the same daily track. This is a large download (about 700 MB) and the table changes. The December 2026 copy had 1,465,583 lines including the header. The code skips invalid dates and nonnumeric positions.
+
+```sh
+curl -fSL https://koa.ipac.caltech.edu/UserGuide/nirc2.csv -o data/nirc2.csv
+python track.py data/nirc2.csv
+```
+
+This research has made use of the Keck Observatory Archive (KOA), which is operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute (NExScI), under contract with the National Aeronautics and Space Administration.

@@ -4,12 +4,18 @@
 #include <algorithm>
 #include <vector>
 #include <random>
+#include <string>
+#include <cstdint>
 struct trial { double period; int row; };
-int main(){
+int main(int argc,char** argv){
+ const bool shared=(argc==2 && std::string(argv[1])=="--shared");
  int n,m,s,reps;unsigned seed;
  if(scanf("%d%d%d%d%u",&n,&m,&s,&reps,&seed)!=5||n<100||n>500000||m<1||m>10||s<1||s>110)return 1;
  std::vector<int> l(s),h(s);
  for(int i=0;i<s;i++)if(scanf("%d%d",&l[i],&h[i])!=2||l[i]<0||h[i]>n||l[i]>=h[i])return 2;
+ // Optional mode uses the same fractional circular shift for all stars in a sector.
+ std::vector<unsigned> ids(s);
+ if(shared)for(auto &id:ids)if(scanf("%u",&id)!=1||id==0||id>5000)return 5;
  std::vector<std::vector<float>> orig(m,std::vector<float>(n));
  for(auto &v:orig)for(auto &x:v)if(scanf("%f",&x)!=1)return 3;
  std::vector<trial> grid;trial t;
@@ -23,6 +29,10 @@ int main(){
   auto z=orig;
   if(rep)for(int i=0;i<s;i++){
     int j=l[i]+std::uniform_int_distribution<int>(0,h[i]-l[i]-1)(gen);
+    if(shared){
+     std::mt19937 rng(482915U+ids[i]+8192U*unsigned(rep));
+     j=l[i]+int((uint64_t(rng())*uint64_t(h[i]-l[i]))>>32);
+    }
     for(auto &v:z)std::rotate(v.begin()+l[i],v.begin()+j,v.begin()+h[i]);
   }
   double best[2]={}; int which[2]={},phase[2]={},nevent[2]={};

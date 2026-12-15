@@ -18,15 +18,19 @@ from resonant import (
 
 def field(item):
     line, reps = item
+    scan(line, reps, rs.files(line), rs.periods, "family", False)
+
+
+def scan(line, reps, blocks, grid_for, directory, shared):
     k, masks, _, _ = rs.inputs(line)
-    f = Path("family", k + ".csv")
-    first, last, middle = rs.files(line)
+    f = Path(directory, k + ".csv")
+    first, last, middle = blocks
     if min(len(first), len(middle)) < 2 or f.exists():
         return
     names = sorted(first + last + middle)
     t0 = fits.getheader(names[0], 1)["TSTART"] - 1
     times = np.arange(t0, fits.getheader(names[-1], 1)["TSTOP"] + 1, step)
-    grid = rs.periods(masks, np.ptp(times), names[0])
+    grid = grid_for(masks, np.ptp(times), names[0])
     if not len(grid):
         return
     mask = np.ones(len(grid), bool)
@@ -45,12 +49,20 @@ def field(item):
     buf = io.StringIO()
     buf.write(f"{len(times)} {len(D)} {len(names)} {reps} {k}\n")
     np.savetxt(buf, edges, fmt="%d")
+    if shared:
+        sectors = [int(f.split("-")[1][1:]) for f in names]
+        assert len(set(sectors)) == len(names)
+        assert all(a[1] <= b[0] for a, b in zip(edges, edges[1:]))
+        buf.write(" ".join(map(str, sectors)) + "\n")
     np.savetxt(buf, z, fmt="%.5f")
     np.savetxt(buf, grid / [step, 1], fmt=["%.12f", "%d"])
-    path = Path("family", k + ".log")
+    path = Path(directory, k + ".log")
     with path.open("wb") as h:
         subprocess.run(
-            ["./family_scan"], input=buf.getvalue().encode(), stdout=h, check=True
+            ["./family_scan"] + (["--shared"] if shared else []),
+            input=buf.getvalue().encode(),
+            stdout=h,
+            check=True,
         )
     rows = []
     for rep, sign, score, i, phase, n in np.loadtxt(path):

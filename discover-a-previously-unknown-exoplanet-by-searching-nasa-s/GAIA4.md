@@ -70,3 +70,27 @@ To reproduce the detector test and figure offline run
     python dr4plot.py
 
 For the optional archive rebuild, run dr4source.py for the astrometry and dr4ccd.py --fetch for the individual readings.
+
+## What do the underlying images show?
+
+I extracted independent brightness estimates from the same visits, using [Gaia's image samples](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html). The image files have 388 records. I used only the 359 visits previously matched to published flux. AF2 to AF8 are present consistently. AF1 has a different format and AF9 is missing in some rows. For bright stars I summed across each two-dimensional scan. Faint stars already have one-dimensional scans. The [profiles](dr4pixels.csv) retain those sample values.
+
+Aperture one takes the central six samples for faint stars, ten for bright stars, subtracting the mean at the outer two samples on each side. Aperture two uses four and eight respectively, with three samples at each end for the background. Normalize each detector and exposure gate to its median on at least four comparison visits and take the median over at least four detectors. Neither extraction uses the photometric rejection flags.
+
+| Faint source | Central measurement | Wider drop | Narrower drop | Wider scatter |
+|---|---|---:|---:|---:|
+| TOI-1438 neighbor | 11 minutes before center | 15.9% | 25.7% | 13.6% |
+| TOI-1438 neighbor | 7 minutes after center | 14.8% | 7.8% | 13.6% |
+| TOI-6257 neighbor | November 2014 planet window | −7.1% | −11.6% | 4.2% |
+| TOI-6257 neighbor | September 2015 largest predicted eclipse | −1.4% | −0.4% | 4.2% |
+| Eclipsing control | Six windows | 17.6–37.8% | 16.7–36.8% | 3.5% |
+
+The wider measurement again recovers the six faintest control visits. The faint TOI-1438 source does have two moderately low measurements. Each is only about one robust scatter below baseline. Its nominal 79% eclipse requirement depends on the faint star's TESS magnitude. [Red-band survey data](ps1checks.csv) motivate a fresh estimate before interpreting these values. For the bright TOI-6257 star the November visit is the *brightest* of 78 usable images. Scatter around 2% prevents using this extraction to test a transit of 0.0215%. Calibrated and image estimates reuse the same photons.
+
+The [catalog query](dr4known.csv) returned no planetary transit, eclipsing binary or two-body orbit entry in these three DR4 tables for any of the five IDs, even the control. That absence provides little reassurance.
+
+[Input products](dr4imagefiles.csv) · [All measurements](dr4imagestest.csv)
+
+    python dr4images.py
+
+The optional downloads use dr4images.py --fetch and dr4known.py.

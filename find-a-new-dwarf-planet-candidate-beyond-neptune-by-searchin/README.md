@@ -7784,3 +7784,50 @@ python parallax_sitefit.py
 python parallax_archive.py
 python parallax_replay.py --freeze --all
 ```
+
+### Test three measured motions on a fourth ZTF night
+
+I applied the three-season solver to 18 ZTF cones. From
+37,293 short groups I selected 23,628 using individual
+alert brightnesses, motion fits and quality fields. I
+thinned dense repeats of known bodies before testing
+3,389,508,174 possible middle visits. There were 80,857
+refined triples and 101,439,011 further predictions within
+the search fields. I kept additional groups within two
+arcsec and 1.3 magnitudes and repeated the search at eight
+offsets using the combinations of 0 and ±11 arcsec in
+the two tangent coordinates.
+
+The 14 resulting orbit fits include seven recoveries of
+five known objects. Eris, Uni, Makemake, Orcus and Varuna
+predict all 657 distinct detections on those paths within
+0.63 arcsec using separately propagated MPC elements.
+The other 13 fields gave 74 additional matches before
+the final orbit tests. The shifted counts were 62, 87,
+51, 34, 32, 55, 92 and 77. Repeated paths are correlated.
+
+The seven remaining fits contained 69 distinct detections.
+Every one had only four UTC nights. A single detection can
+appear under multiple broker identifiers, so I deduplicated
+by detection number and withheld entire nights. Even the
+smallest worst-night miss was 334 arcsec, in field 14.
+The initial two paths in field 2 missed by up to 7,807
+and 826 arcsec. There is no credible new orbit in this set.
+
+Replay the archived detections and the omission tests with
+
+```sh
+python survey_api.py
+python parallax_ztest.py
+```
+
+For a live run after obtaining the orbital and station
+files, including the December snapshot in R186, use
+
+```sh
+python ztf_nightly.py --stop 18
+python ztf_multi.py --stop 18
+python parallax_z.py
+python parallax_four.py
+python parallax_ztest.py --freeze 18
+```

@@ -145,3 +145,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Resolved Gaia visits](GAIA4.md) test whether nearby stars fade during the proposed TOI-1438 and TOI-6257 transits.
 
 [Revised eclipse requirements](REDLIGHT.md) use the neighbors’ observed colors in place of a single catalog magnitude.
+
+[Alternating eclipses with revised dilution](REDPAIR.md) test whether the newly estimated neighbor brightness changes the TOI-6257 comparison.

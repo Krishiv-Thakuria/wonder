@@ -5478,3 +5478,25 @@ python vst_measure.py --live --freeze
 python vst_blind.py 0 --force
 python vst_report.py --freeze
 ```
+
+### R140 · Testing five-night fits at northern declinations and high ecliptic latitudes
+
+I selected new DECam pointings using NSC DR2 exposure metadata, including short same-day pairs if both exposure starts could be reconstructed. The 47 completed cones in `outer-search.csv` contain 3,002,132 catalog rows. The search retained 236,858 positions for initial orbit linking, including 9,125 pairs. Four-date linking and prediction onto a fifth night produced eight distinct bound proposals that predict every omitted night within 1 arcsec. Their nominal distances are 84–282 au. None predicted another selected source on an unused night within the larger of 1 arcsec and four times the model's major-axis uncertainty. The 142 au solution had 26,484 comparisons and 95 other nights with predicted sky positions inside the cone. Its closest match was 2.95 arcsec away. Coverage of a cone does not guarantee an active detector or sufficient depth.
+
+For each of five deep fields and the two wide fields with passes, I reran the complete last-stage correction after moving the extra detection by one of eight offsets on an 11 arcsec grid. There were 15 shifted passes versus one unshifted in the deep set and 31 versus seven in the two wide fields. These controls are correlated, and the wide sample was selected on success. SkyBoT associates one of the five positions of the 103.75 au solution with (290434) 2005 TP110 within 0.149 arcsec. There is no credible discovery in these fits.
+
+Run `python survey_api.py && python north_report.py` to reproduce the orbit fits, omission tests and control counts from saved tables. To rebuild the measurement tables from the public services, use the following. Different availability of individual cones can change the sample. Select the 47 recorded field IDs for an exact comparison.
+
+```sh
+python survey_api.py
+python north_rank.py --start 0 --stop 51 --cap 400
+python north_search.py
+python north_search.py --dense
+python north_check.py --live
+python north_null.py
+python north_null.py --wide
+python north_all.py
+python north_all.py --reference
+python north_all.py --skybot
+python north_report.py --freeze
+```

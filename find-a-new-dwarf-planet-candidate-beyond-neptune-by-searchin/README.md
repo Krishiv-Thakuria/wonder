@@ -5608,3 +5608,34 @@ do not establish limiting magnitudes. See `plane_chips.py`, `plane_pixel.py`
 and `north_independent.py` for image selection and measurement. The
 replay checks the fitted projections and flux ratios against the saved
 photometry, which includes archive filenames and checksums.
+
+### R146. A 76 au false association in the December COSMOS search
+
+`python survey_api.py && python rubin_faint_report.py` replays the joint
+fits from the 26 December positions and 158 earlier observations that
+each gave a plausible orbit individually. The 25 positions on the first
+night span 1.210 h and move 1.074 arcsec. The second night contributes a
+single tentative position. A bound range and range-rate grid with 0.14
+arcsec errors admits distances from 27 to 78.6 au within 13 units of
+the best chi-square. The lower bound is imposed by the search.
+
+Of 11,208 pairs of earlier detections at least 12 h apart, ten distinct
+sets survive fitting and restoration of nearby exposures. These overlap
+heavily. Four yield H estimates below 5.8 and all four use the same
+February trail. Twelve visits, spanning multiple Rubin identifiers,
+measure 39.060 arcsec/h with RMS 0.101 arcsec around a straight path.
+Each proposed distant orbit predicts under 1.88 arcsec/h and misses
+the last visit by over 23 arcsec. None of the ten predicts another
+night to 1.2 arcsec in the 406,972-row check. Neither the December
+association nor a large size is established. The magnitude proxy uses
+median approximate V and assumes equal geocentric and solar distances.
+
+The ALeRCE TAP extraction is in `rubin_return.py`, `rubin_faint.py --gather`
+and `rubin_followdec.py`. Start with all nine cones for each interval
+61020–61047 and 61047–61089, adding cone zero at 61089–61141 for the
+wider check. `rubin_recover.py` tests each potential match from 116,116
+isolated low-template detections. `rubin_quartet.py --local` tests pairs
+and `rubin_drift.py` checks additional exposures and saves the neighborhood.
+The frozen replay uses the shortlisted observations and neighboring
+measurements. Live queries can change. The orbit search is incomplete
+for dim detections, crowded positions and objects outside those footprints.

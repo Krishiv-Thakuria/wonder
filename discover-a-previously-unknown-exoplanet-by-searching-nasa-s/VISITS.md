@@ -74,3 +74,21 @@ The test has sensitivity at this exact phase and width. It does not exclude othe
 To redo the injection test after downloading the TESS products, run the following.
 
     python visit55.py
+
+## All five fields before the remaining comparisons
+
+The [50 forecasts](visitpred.csv) use [458 measurements](visitevents.csv.gz) from [the CHEOPS files](trojanfiles_cheops.csv). The first ten clocks reproduce the published 55 Cnc table exactly. The other four stars have a stronger rise than dip. The TESS half of the separate co-orbital analysis has been run, so these fields have prior scrutiny. No TESS scores at these 40 new timings were used in their selection.
+
+| Star | Best dimming period (d) | Visits | Events | Dimming score | Best rise score |
+|---|---:|---:|---:|---:|---:|
+| 55 Cnc | 2.80319 | 7 | 7 | 6.73 | 5.64 |
+| HD 209458 | 5.32259 | 6 | 6 | 8.80 | 8.92 |
+| K2-138 | 1.36789 | 6 | 6 | 8.00 | 9.35 |
+| TOI-178 | 1.33455 | 6 | 8 | 8.62 | 9.83 |
+| WASP-76 | 5.34397 | 7 | 7 | 9.08 | 9.94 |
+
+SHA-256 for visitpred.csv
+
+    4bbd53bc57d435579fb59a7b9261bc12873e16656d6d9bd169240753c9878858
+
+    python visitcheck.py

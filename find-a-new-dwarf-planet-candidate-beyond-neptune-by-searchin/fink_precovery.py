@@ -5,7 +5,7 @@ from sky import AS,DATA,tdb,observer,earth,norm,unit,vec,basis,rows,C,stations
 from orbit import Fit
 from fink_search import ROOT
 
-def precover(name,base,controls=False):
+def precover(name,base,controls=False,retain=100):
     s=np.load(base/(name.replace(' ','_')+'-joint.npz'))
     f=Fit([60860.],'500',[0.],[0.],.2,epoch=float(s['epoch']),limits=(47880,61615))
     f.state,f.cov=s['state'],s['cov']
@@ -42,7 +42,7 @@ def precover(name,base,controls=False):
     v=v.sort_values('distance')
     print(name,'screened',total,'close',len(v),'under 5',sum(chi<5),'closest',round(chi.min(),3),flush=True)
     if (chi<5).any():print(v[v.distance<5].head(20).round(3).to_string(index=False),flush=True)
-    v.head(100).to_csv(base/(name.replace(' ','_')+'-precovery.csv'),index=False)
+    v.head(retain).to_csv(base/(name.replace(' ','_')+'-precovery.csv'),index=False)
 if __name__=='__main__':
     for v in pd.read_csv(ROOT/'recoveries.csv').itertuples():
         precover(v.name,ROOT/v.cone)

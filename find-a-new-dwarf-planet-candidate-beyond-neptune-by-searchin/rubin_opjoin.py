@@ -52,7 +52,7 @@ def join(i,k,name,live):
         errors.extend(y.err)
     print('omit each new night RMS',np.sqrt(np.mean(np.square(errors))),'max',max(errors),flush=True)
     # The campaigns are separated by more than 100 days in the later season.
-    pred=offset(solve(np.r_[p,to_obs(x[t<61300])],u.state,b.epoch),x[t>=61300])
+    pred=offset(solve(np.r_[p,to_obs(x[t<61300])],f.state,b.epoch),x[t>=61300])
     print('late visits predicted',pred[['utc','err','sigma']].round(4).to_string(index=False))
     return u
 

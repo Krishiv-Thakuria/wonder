@@ -5584,3 +5584,27 @@ python rubin_ew.py --freeze
 python rubin_december.py --freeze --itf
 python rubin_dec_report.py --freeze
 ```
+
+### R145. Crowded fields and independent images
+
+Run `python survey_api.py && python plane_later.py`. The saved measurements
+include the two five-night solutions in Galactic field 52, the direct
+SkyBoT matches, two longer fits in field 45, their predicted DECam visits,
+shifted controls and photometry on four independent DECam images.
+`plane_repeat.py --live` queries the moving-object catalogue. The 78.67 s
+pair moves 0.752 arcsec while the purported 107 au orbits predict only
+0.030. Asteroid 2006 QT69 accounts for both centroids within 0.11 arcsec.
+
+In field 45 the sparse fits give RMS 0.199 and 0.131 arcsec at 67.7 and
+63.9 au. Eighteen of 24 displaced searches produce at least as many
+passing fits, and five shifted fits beat the best RMS. No extra source
+in the wider selection falls within 9 arcsec. The positive point-source
+fit on exposure 854489 has 70 of 620 higher comparison apertures and
+does not repeat on 853799. Exposure 742737 has strong structured residuals.
+For the 142 au high-latitude path in R140, exposure 381504 has 558 of
+620 higher comparisons. These are failures of corroboration. The formal
+flux errors underestimate structure in crowded fields, so these tests
+do not establish limiting magnitudes. See `plane_chips.py`, `plane_pixel.py`
+and `north_independent.py` for image selection and measurement. The
+replay checks the fitted projections and flux ratios against the saved
+photometry, which includes archive filenames and checksums.

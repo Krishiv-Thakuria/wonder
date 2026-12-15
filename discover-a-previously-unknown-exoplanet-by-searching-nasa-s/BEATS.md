@@ -57,3 +57,13 @@ The injection has a 7.168-day orbit, 0.14-day transit and 0.21-day timing amplit
 [Comparison across all 32 controls](BEATCONTROLS.md) includes a separate strictly periodic search, individual timing errors and an added-noise test.
 
 [The high-scoring KOI-1546 field](SLOPE1546.md) shows a previously detected variation with a dip halfway between the predicted dips.
+
+## Additional comparison declared during training
+
+The strong [nonplanetary modulation on KOI-1546](SLOPE1546.md) motivates reporting a separate field-specific check. The original rank-one and all-rank rules above stay unchanged, including this field. As a training-only illustration, shift the top three peaks per sign by the same method planned for the reserved observations. The 95th percentiles of the within-field maxima are 11.18 on KIC 5475431 and 2.13 on KIC 4242147. These are two selected fields and the shifts reuse training observations. This comparison is about differences in background variation. It cannot assign significance to those training peaks.
+
+On the reserved observations, also count how often the maximum of all six predictions of the same star reaches or exceeds the observed weaker score. Take a plus-one fraction out of 8,193. Multiply by 44 for the 44 search stars. Record a supplementary flag when the other coverage, score, positive-window and strongest-event conditions hold and this value is at most 0.05 (at most eight equal or higher maxima). The top 32 shifted maxima per field suffice to audit this decision. This test can flag an unusual result on a quiet star even if another star has very strong correlated variation. It is descriptive and does not override either original rule. No correction is made across different diagnostics or past searches.
+
+The two training examples can be checked after compiling beatgrid and fetching training quarters.
+
+    python beatreplay.py

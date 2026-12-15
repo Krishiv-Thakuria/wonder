@@ -86,11 +86,19 @@ def evaluate():
         pred[v["kic"]].append(v)
     maxima = np.full((2, 2, trials), -np.inf)
     a, ev = [], []
+    tails = []
     for r in read("beatstars.csv"):
         k = r["kic"]
         rows, events, sim = one(k, pred[k])
         ev.extend(events)
+        if not rows:
+            continue
+        localmax = np.max(sim, axis=0)
+        if not r["hidden"]:
+            for j, x in enumerate(sorted(localmax, reverse=True)[:32], 1):
+                tails.append(dict(kic=k, position=j, maximum=x))
         for v, s in zip(rows, sim):
+            v["field_ge"] = int(np.sum(localmax >= v["weak"]))
             v["control"] = int(bool(r["hidden"]))
             if not v["control"]:
                 j = int(int(v["sign"]) < 0)
@@ -104,12 +112,19 @@ def evaluate():
             v["positive"] >= 3 and v["nq"] >= 2 and v["weak"] >= 3.5 and v["omit"] >= 2
         )
         v["basic"] = int(basic)
+        # Supplementary diagnostic. These flags do not affect either original rule.
+        v["field_flag"] = int(
+            not v["control"]
+            and basic
+            and 44 * (1 + v["field_ge"]) / (trials + 1) <= 0.05
+        )
         for i, leg in enumerate(("first", "all")):
             use = not v["control"] and (i == 1 or int(v["rank"]) == 1)
             ne = int(np.sum(maxima[i].max(axis=0) >= v["weak"]))
             v[leg + "_ge"] = ne if use else ""
             v[leg + "_pass"] = int(use and basic and ne <= 408)
     write("beattest.csv", a)
+    write("beattails.csv", tails)
     write("beatevents.csv", ev)
     write(
         "beatmax.csv",

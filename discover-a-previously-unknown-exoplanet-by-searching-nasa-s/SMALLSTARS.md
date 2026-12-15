@@ -22,3 +22,30 @@ Processing had begun on the recent sample before this report. No older light cur
     python latefit.py
 
 Run only the first command for the offline sample selection. The search downloads the public files, verifies the product IDs and retains compact time and flux arrays. Repeating the download step uses cached arrays. The selection inputs are snapshots. An optional catalog refresh uses latepool.py --fetch. The original sample construction in latepool.py requires the sector manifests from files109.py, the CDPP files named cd98 through cd109, catalog downloads toi.csv, ctoi.csv and ps.csv, and the trigger files listed in sources109.txt.
+
+## Testing the number of elapsed orbits
+
+Even a small period error can place an old transit hours from the predicted time. A free offset for each date could fit noise. Instead, anchor the midpoint of the recent search and allow **one common period correction** per prediction. Keep the cumulative correction across the recent search within 0.30 transit durations. Choose a grid fine enough that two adjacent corrections displace the most distant prior sector by at most 0.20 durations. Each sector uses its central cycle count for this displacement. The final event table records the deviation in minutes from an exact linear sequence including exposure rounding.
+
+A [synthetic check](lateverify.csv) uses the first twelve stars in priority order. I superimposed a transit on the recent observations, advanced the reference epoch by about 2,000 days, then perturbed the period to accumulate about four durations of offset. Depths ranged from 582 to 3,607 ppm. This is a targeted recovery test with approximate period and width supplied, separate from the original blind scan. No reserved data are needed. The C++ calculation is checked against a separate vectorized Python implementation for the first 50 offsets.
+
+* All twelve tests recover the injected sequence within a median timing error of 0.14 duration or better per star, across 667 measured windows in total.
+* Median score with no period correction is approximately zero. The corrected median is 10.13. The check exercises 61–63 possible corrections per injection. The scores are empirical statistics, without an assumed Gaussian significance.
+
+## Rule for testing the actual forecasts
+
+Freeze up to four periods per sign per star on the recent observations. Rank by the minimum of the weaker quadratic score, the weaker linear score plus one, and the weakest score after leaving out a sector plus 1.6. Skip near integer multiples of preceding choices. At each period correction on the earlier observations sum the signed standardized event scores divided by the square root of their count. Cap that value at 1.6 above its weakest leave-one-sector-out score. Require at least six windows across two sectors.
+
+For each of 32,768 simulations shift the phase independently per earlier sector. Use the same fractional phase across predictions in that sector. Refit the best allowed drift, then take the maximum over the predictions of **both signs** per star. Require (one plus the number of simulations at least as strong) divided by 32,769, multiplied by 193, to be at most 0.05. This approximates a search-wide comparison if the phase shifts represent the null. It cannot exclude recurring instrumental signals, variable stars or eclipsing binaries. Also require
+
+* Recent weaker quadratic score at least 5, at least 2 after deleting a sector.
+* Earlier capped score at least 4, both quadratic scores at least 3.5 and both linear scores at least 2.
+* Four events with the predicted sign in both reductions, spanning at least two sectors.
+
+Run the following after building the two executables above and obtaining the recent data. The first two commands check only the simulated cases. The last three condense actual forecasts and test the old data.
+
+    c++ -O3 -std=c++17 latealias.cpp -o latealias
+    python lateverify.py 12
+    python latechoose.py
+    python latestars.py hold
+    python latehistory.py

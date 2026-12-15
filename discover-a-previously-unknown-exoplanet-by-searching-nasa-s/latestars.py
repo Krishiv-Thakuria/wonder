@@ -74,10 +74,10 @@ def select():
     write("latestars.csv", rows)
 
 
-def get(tag):
+def get(tag, count=None):
     assert tag in ("search", "hold")
     cache.mkdir(exist_ok=True)
-    stars = read("latestars.csv")
+    stars = read("latestars.csv")[:count]
     out = []
     fail = 0
     for i, v in enumerate(stars):
@@ -100,11 +100,14 @@ def get(tag):
                 raise RuntimeError("Pause after repeated data access failures")
         if i % 5 == 0 or i == len(stars) - 1:
             print(tag, i + 1, len(out), sum(w["n"] for w in out), flush=True)
-            write("latefiles_" + tag + ".csv", out)
+            write(
+                "latefiles_" + tag + (str(count) if count is not None else "") + ".csv",
+                out,
+            )
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:
         select()
     else:
-        get(sys.argv[1])
+        get(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None)

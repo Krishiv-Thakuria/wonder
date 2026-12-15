@@ -97,3 +97,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Planets around two stars](MOVING.md) compares two known transit signals to a search that follows the motion of the star.
 
 [The Kepler orbital gap study](CHAINDONE.md) tests all 312 predictions against separate observing quarters.
+
+[Skipped binary orbits](SKIPPED.md) explain a strong 45-day false alarm on V583 Lyr.

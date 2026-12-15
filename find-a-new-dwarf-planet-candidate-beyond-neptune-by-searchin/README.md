@@ -7462,3 +7462,62 @@ python daily_warp.py
 python daily_bx_report.py --freeze --prior
 python daily_bx_stack.py --freeze --both
 ```
+
+### Four-night motion search in VISTA infrared catalogs
+
+I used the ESO [VIDEO release](https://www.eso.org/rm/api/v1/public/releaseDescriptions/189)
+and selected 30 short stacks from 15,836 ESO source-list entries.
+The pointings deliberately include known objects and paths from the
+earlier DECam search. The linkage itself sees no catalog orbits.
+Coordinates are individual VIRCAM stack positions at mid-exposure.
+I used station W91. The V column in the compact files is a relative
+magnitude from aperture 3 for screening. It is not a V-band estimate.
+
+I rejected repeats within 0.92 arcsec on different dates and required
+good detector confidence, usable morphology and S/N above 5.15.
+
+| Region | Stacks | Catalog positions | Selected | Four-night sets |
+| --- | ---: | ---: | ---: | ---: |
+| XMM-LSS | 12 | 226,202 | 30,242 | 262 |
+| CDFS | 18 | 374,773 | 29,688 | 0 |
+
+Of the 262 proposals, 65 have a bound solution with q above 5 au
+and RMS below 0.39 arcsec using a weak radial velocity prior. Only
+five predict another selected date within two arcsec and 140 days
+of the mean epoch. All five trace the same known object, 2014 QS441.
+The five withheld errors run from 0.035 to 0.702 arcsec. A separate
+free fit to all five gives 0.051 arcsec RMS over 63.93 days.
+A four-night solution also recovers 2013 TV158.
+
+A separate pointed check against the catalog orbit finds 2013 TV158
+on all six selected dates within 0.264 arcsec and 2014 QS441 on
+five of six. That includes an edge measurement for QS441. Four
+visits put 031-1 safely on a detector, with no source within
+2.25 arcsec of the prediction. None of the planned frames for
+031-6938 or 031-8056 passed the detector margin checks. They do
+not constrain those paths. No size exclusion follows from these
+catalog non-detections.
+
+```sh
+python survey_api.py
+python vista_report.py
+```
+
+The compact replay repeats the two searches, both control
+comparisons and the fifth-night tests on the control orbits.
+Use --all to refit every quartet and test every accepted orbit.
+To rebuild the catalogs using the saved DECam inputs from the
+mixed-field search, run the following. Row indices assume the
+same ESO inventory. The compact frame table also records product
+identifiers and SHA256 hashes.
+
+```sh
+python vista_plan.py VIDEO
+python vista_select.py
+python vista_select.py --gather 6
+python vista_measure.py
+python vista_blind.py XMM
+python vista_blind.py CDFS
+python vista_fit.py XMM 12
+python vista_report.py --freeze --all
+```

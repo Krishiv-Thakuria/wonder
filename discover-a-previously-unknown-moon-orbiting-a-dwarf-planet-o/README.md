@@ -242,3 +242,9 @@ After `python orbits.py 26`, run `python bound_check.py`. This starts the circul
 With astropy and matplotlib installed, run `python webb.py && python prism.py && python grating_refs.py && python nt_fetch.py && python nt_second.py && python photocenter.py > shifts.txt && python photoplot.py shifts.txt`. The two windows are 2.91–3.05 and 3.40–3.65 μm. Require a central smoothed peak in both windows, finite coverage to five pixels and a peak over 40 times the robust local scatter. Measure weighted centroids in a common circular window positioned using the longer-wavelength image. Output is east and north shift in mas at Gaussian widths of 1.5, 2.5 and 4 pixels, followed by the middle result's magnitude. The direction plotted for comparison comes from the 3.4–4.1 μm double-source fit. The last individual 2022 cube fails the cuts. The grating program supplies only two comparison targets.
 
 I also repeated the main two-position measurement from a fresh sparse checkout of revision `b37e812` with an empty data cache and the same installed Python packages. The nominal offsets and the two original figures reproduced exactly. This is a local reproducibility check by the original author.
+
+### Regression check and wider June tolerance
+
+Run `python verify_nt.py` for both association measurements. Add `--exposures` to check the eight dithers and reproduce [measurements.json](measurements.json). The tolerances in the script are for detecting changed products or fits. They do not represent measured uncertainties.
+
+For a looser June screen after lambert.py run `python solar_refit.py 300 100 > loose.txt && python solar_refit.py report loose.txt && python september.py loose.txt`. This uses an additional annulus from 100 to 300 mas around the working June position. It evaluates the wider model set against the September 2022 images. Models that do not converge are counted separately.

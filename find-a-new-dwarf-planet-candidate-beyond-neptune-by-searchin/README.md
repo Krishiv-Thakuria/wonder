@@ -5147,3 +5147,25 @@ Fink visit index and MPC inputs from above. Run
 `python rubin_four.py cross-0-18-90 cross-18-30-90` and
 `python rubin_80.py --live --rubin` if the same association is recovered.
 The file and broker contents change over time.
+
+## R125. Search individual Rubin exposures in the February 2026 fields
+
+I used public [ALeRCE TAP](https://science.alerce.online/services/accessing-data-tap/) Rubin difference detections. The 14 overlapping cones include a calibration pointing near the R123 ab1034 trajectory. No orbit, proposed measurement IDs or designation entered the seed selection. The times are converted from TAI to UTC. Start with positive unassigned detections above the flux cuts, remove close repeats on different dates, and try three dates with compatible brightness, bound transverse motion and a parallax-dependent bend. Some fields have hundreds of measurements of one object. For tiles 2 and 4–13 the seeding step uses each ID's first and last detection each night. Support then uses all selected measurements.
+
+Across fields including overlap I counted 408,713 input rows, 141,451 after filtering, 178,047,184 endpoint combinations, 13,300 triplets and 940 sets with six or more supporting exposures across at least three dates. The short-arc gravitational range and range-rate grid retained 73 hypotheses after overlap suppression within fields, perihelion and RMS cuts. Some hypotheses reuse observations. The grid distances are provisional. Individual field and orbit tables are in measurements/virgo-*.
+
+* 58 hypotheses use an ID showing fast motion that night. One more includes a source that recurs at the same location. Seven remaining fits have a reference observation within 0.47 arcsec of a catalogued object. Together they contain 578 distinct measurements across five known-object associations. An eighth catalog neighbor overlaps the fast group.
+* Five others combine fragments of fast trails spanning multiple IDs. I require at least eight distinct visits, a fitted speed above 8 arcsec/hour, travel above 2 arcsec, RMS below 0.23 arcsec and two shared detections. Each failed on two dates. Tile 2 case 1 looked like seven detections at 59.49 au with 0.248 arcsec RMS. Its first and last dates actually share four and two positions with 46 and 52 position trails moving 19.60 and 19.87 arcsec/hour. A four-point accidental alignment at ab1034 shares only one position. Such alignments are insufficient for rejection.
+* The last two fits recover the identical 15 distinct Rubin measurements of ab1034 in overlapping fields. The short February arc alone prefers 49.51 au and permits a wide interval. The more informative joint solution with Subaru from R123 implies a much smaller body. No new candidate passes.
+
+Replay the count, trail slopes and two range fits with `python survey_api.py && python rubin_blind.py`. Recollect and regenerate with the commands below in a clean data directory. This requires the live public service and a C++17 compiler. New alerts and revised catalogs can change the counts.
+
+```sh
+python survey_api.py
+python rubin_stream.py --stop 14
+python rubin_triplets.py
+python rubin_consensus.py
+python rubin_audit.py
+python rubin_trails.py
+python rubin_blind.py --freeze 0 14
+```

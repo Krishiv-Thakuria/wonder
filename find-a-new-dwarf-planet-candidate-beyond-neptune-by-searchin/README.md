@@ -7521,3 +7521,41 @@ python vista_blind.py CDFS
 python vista_fit.py XMM 12
 python vista_report.py --freeze --all
 ```
+
+### A five-night 87.6 au solution fails an independent image test
+
+Continuing the DELVE and NSC search in fields 16 through 67,
+19 of 52 pointings had the coverage to combine. They contributed
+22,428 newer seed rows including overlapping fields. There were
+11,422 refined seeds and 2,951,331 predictions. The 17 matches
+at the predicted positions compare with 10, 18, 27, 17, 18, 12,
+13 and 15 in the offset samples.
+
+Four paths fit five nights each. Leaving out one night at a time
+gives maximum errors of 10.86, 0.71, 9.90 and 4.98 arcsec in
+fields 17, 28, 30 and 64. Only field 28 looked convincing in
+that check. Its orbit at 87.60 au has 0.181 arcsec RMS over
+2,510 days, with an approximate V absolute magnitude of 2.82.
+
+I tested that path on the independent DECam r exposure 205671.
+On detector N27, the fitted prediction uncertainty along its
+major axis is 0.15 arcsec. The center score is −0.04 and the
+maximum is 1.16 across 317 positions within 1.2 arcsec.
+Adding artificial point sources with nominal S/N 12 to 80
+local control stamps produced 80 scores over five, 77 within
+0.4 arcsec of the planted point. Six of the control stamps also
+exceeded five before injection. The test checks the filter using
+real sky noise. It does not calibrate a limiting magnitude.
+With no supporting signal in this deep exposure, I reject this
+association as a discovery candidate.
+
+```sh
+python survey_api.py
+python delve_extend.py
+```
+
+To repeat the image download and reduction after the earlier
+DELVE search has processed through field 67, run
+`python delve_extra.py 28 288 --exp 205671` followed by
+`python delve_extend.py --freeze`. The scanner persists the
+archive plan separately from the downloaded detector.

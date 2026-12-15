@@ -84,3 +84,15 @@ For a sensitivity experiment run `python drift_inject.py 2048 > drift_trials.txt
 Install Astropy with `python -m pip install astropy`. Run `python nt_fetch.py && python nt_second.py && python nt.py`. The fetch scripts request public MAST NIRSpec s3d files by byte range, retaining science data, wavelength grid, science header and the DO_NOT_USE flag. Repeat a fetch script if any products fail. The two association products are jw02418-o124_t042_nirspec_prism-clear and jw04627-o002_t001_nirspec_g395m-f290lp. The first is from 2022, the second from 2024. The NIRSpec output spatial sampling is 0.1 arcsec per pixel.
 
 The fit compares an elliptical Gaussian plus constant to a pair sharing a shape, trying 12 initial directions. Per wavelength band the columns are central x and y, approximate secondary-to-primary amplitude ratio, dx and dy in cube pixels, separation in pixels and robust single and double fit costs. The association cubes have east toward decreasing x, north toward increasing y. Gaussian fits are approximate because the PSF is undersampled and wavelength dependent. Wavelength bands from a single cube are correlated, and reduced loss alone does not prove a satellite. Use independent visits and check for processing artifacts.
+
+## Recovery summaries
+
+After the compact and drift preparations respectively, run
+
+```sh
+python pairtests.py 4 > pairs.txt
+python calibrate.py pairs.txt
+python calibrate.py drift_trials.txt
+```
+
+Compact trials inject shifted, tapered primary cores into each of four registered frames for 30 targets outside the catalogued set. Per radius and flux ratio the output gives recoveries and number tried. A recovery must improve robust cost by more than 65 and localize within 0.75 pixel. The threshold was chosen after inspecting the unmodified fits, so it is descriptive. Drift trials require score above 2.3865 (approximately the 95th percentile of maxima in the larger bank) and RMS track error ≤1.5 pixels. Both tests neglect extra photon noise. At high flux the clipped drift score can tie, degrading localization.

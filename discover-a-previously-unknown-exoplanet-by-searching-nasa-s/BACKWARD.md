@@ -30,3 +30,5 @@ Use a clean challenge folder for each experiment. The first command checks the s
     python -c 'from twosky import select; select(True)'
 
 [Outlier flags and the test rules for the 256 new systems](FLAGGED.md)
+
+[An alias that switches cycles between observing seasons](WRAP756.md) explains the leading TESS dimming on EPIC 210666756.

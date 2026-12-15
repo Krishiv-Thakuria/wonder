@@ -149,3 +149,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Alternating eclipses with revised dilution](REDPAIR.md) test whether the newly estimated neighbor brightness changes the TOI-6257 comparison.
 
 [Short transits around 193 small stars](SMALLSTARS.md) uses 668 recent products and reserves 715 older ones.
+
+[Nearby comparison stars in the same Gaia visits](DR4FIELD.md) test for changes shared with the rest of the field.

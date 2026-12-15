@@ -6693,3 +6693,47 @@ associations and fit tests. To search fresh alerts use
 `python rubin_brighter.py --stop 46` and `python rubin_brighter.py --link 0`.
 The optional archive refresh uses the compiled OBS80 parser from
 `fetch.py`, `python rubin_brightcheck.py` and `python rubin_nm.py --freeze`.
+
+### How one real TNO generated 1,206 cross-catalog associations
+
+I joined DELVE DR2 one-visit detections after MJD 58804 to NSC DR2
+measurements before that boundary, using up to four adjacent fields
+within 4.8 degrees. This prevents two reductions of the same exposure
+from creating a link. Nine of the first sixteen pointings had both
+kinds of data. I used 89,488 seed entries, including 11,455 from
+DELVE, and required both catalogs among the first four observations
+in three observing seasons. The 8,091 refined orbits yielded 1,214
+additional matches within 1.2 arcsec and 0.97 mag compared with
+4–21 per offset. All were in field 9 at RA 174, Dec 0 degrees.
+These are counts of associations, with repeated use of the same
+detections and overlapping sky.
+
+A gravitational prediction for **2016 EE367** identifies five 2014
+positions within 0.328 arcsec. Of the 1,214 associations, 1,206
+already contained two of these five in the initial quartet, and
+1,202 matched another as the additional observation. All 43 surviving
+six-position fits used four of the five. The best RMS was 0.230
+arcsec, but even the smallest worst omitted-night error exceeded
+7,893 arcsec. The nearest of the 344 DELVE points in this subset
+was over 23,000 arcsec from the catalog orbit. The remaining eight
+associations all have fitted perihelia below 1 au. The brightest,
+with approximate H = 4.98, misses an omitted night by 37 arcsec.
+There is no credible new orbit in this excess.
+
+I separately withheld all 2014 observations and fit the 18 later MPC
+measurements of 2016 EE367. This predicts all five 2014 positions
+within 0.565 arcsec. For these exposures, each MPC timestamp agrees
+with the NSC start time to within 0.030 s, while its difference from
+the derived midpoint is 60–87 s. Coordinates agree within 0.020
+arcsec. These five are repeat measurements of published visits.
+Checking only the midpoint could falsely identify them as new data.
+
+Run `python survey_api.py && python delve_overlap.py && python delve_known.py`.
+The frozen inputs include the field 9 matches, all 43 fits, the MPC
+snapshot and exposure times. For fresh searches after the earlier NSC
+fields, use `python delve_wide.py --stop 16` and
+`python delve_across.py`. The pointings in `measurements/delve-sky.csv`
+come from the visit ranking in `delve_recent.py` and `delve_cadence.py`.
+I retained the first twelve from the initial partial calendar and
+appended nonoverlapping pointings after collecting the remaining
+visit metadata. Archive coverage varies by field.

@@ -20,6 +20,10 @@ def run(i,trial,mode):
     if mode!='DECam':return
     a=pd.read_csv(w/'plane70-predictions.csv')
     a=a[(a.sep<.87)&(a.sigma<.55)&a['filter'].isin(['i','g','r','z'])].copy()
+    if (i,trial)==(1,5768):
+        a['recent']=a.mjd>57700
+        a=a.sort_values(['recent','margin','sep'],ascending=[False,False,True])
+        a=a.assign(day=a.mid.astype(int)).drop_duplicates('day').head(7)
     a['ra'],a['dec']=a.ra0,a.dec0
     a['expected']=x.V.median()-a['filter'].map(filters)
     tag=f'exchange-{i}-{trial}'

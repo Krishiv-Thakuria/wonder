@@ -4321,3 +4321,61 @@ python ztf_cross.py
 python ztf_veto.py 24 1 --remote
 python ztf_pluto.py --live
 ```
+
+## The COSMOS extension and a decisive test in a DECam image
+
+In this denser direction I limited the two recent Rubin detections to
+approximate V brighter than 21.25. I combined 567 recent positions with
+50,013 DECam positions. The 7,139 recent pairs led to 8,512,604,981
+four-position tests and 22,395 refined preliminary trajectories.
+Of 22,591,672 predictions inside the comparison regions, 813 matched
+within the adopted position and brightness cuts. Eight comparison
+shifts gave 712 to 1,029 matches each.
+
+Only [one of the 813 trials](measurements/cosmos-trials.csv) passed
+the orbit and night omission tests. Its nominal distance was 83.45 au
+and inclination 162.5 degrees. Five positions spanning 3,963 days
+in four seasons gave 0.209 arcsec RMS with no omission worse than
+0.564 arcsec. A [sixth position](measurements/cosmos-six.csv), from
+a Rubin z exposure outside the initial brightness selection, lay
+0.483 arcsec from the prediction. Including that point gives
+0.253 arcsec RMS and a spread of 2.36 mag in approximate V. Cross-band
+conversion, especially from u, is uncertain.
+
+Three different checks argue against a common distant body.
+
+* Two of the 68 positions of the unlinked group RL00UJn come
+  within one arcsecond. The [whole night's motion](measurements/cosmos-itf-test.csv)
+  measures 38.50 arcsec per hour. The trial predicts 2.05.
+* The NSC search of 150 exposures over 37 additional nights returned
+  no short-lived catalog object within 1.5 arcsec. In 24 usable
+  Pan-STARRS images, 252 of 428 [comparison tracks](measurements/cosmos-stack.csv)
+  scored at least as high as the prediction.
+* I measured the predicted position in [DECam exposure 637212, chip S26](measurements/cosmos-check-legacy.csv).
+  The nominal r magnitude from the five initial positions is 20.47.
+  The measured signal is −0.77 times the empirical noise. I drew
+  256 positions from the propagated covariance with an added
+  0.15 arcsec per coordinate, and inserted a normalized model
+  of the stellar profile. The fixed-position filter recovered
+  [all 256 above five times the local noise](measurements/cosmos-check-injections.csv)
+  at the nominal flux and again one magnitude fainter. This tests
+  the adopted orbit and brightness model in this exposure.
+
+I reject the association. A close prediction in a crowded field
+requires corroboration in independent images. The measurements
+allow the following replay. The default checks the six fits eligible
+for omissions. The other two options rerun the independent image
+experiment and the complete set of gravitational fits.
+
+```sh
+python survey_api.py
+python cosmos_check.py
+python cosmos_check.py --pixels
+python cosmos_check.py --all
+```
+
+For the original search, use the same inputs and scripts as the
+previous Rubin–DECam run. Run `exchange_dense.py` followed by
+`exchange_follow.py`. Use tile 1, trial 5768 for the identification,
+background and imaging scripts. `python exchange_motion.py` checks
+the observed motion and the additional Rubin position.

@@ -7968,3 +7968,43 @@ python reflex_other.py
 python reflex_inner.py
 python reflex_verify.py --freeze
 ```
+
+### Alternative explanations for the last 34 bright mixed-site fits
+
+R195 had 44 three-season orbits with nominal H below 5.5 and a formal
+fit probability above 0.01. Ten already conflict with visits recorded
+under the same labels. None of the other 34 succeeded on the independent
+dates searched there. Here are two additional tests.
+
+I examined common positions first and stopped checking a path once a
+[Legacy Surveys DR10](https://www.legacysurvey.org/dr10/) coadd showed a
+central score of at least six local robust scales with at least two bands
+at three or above. The filter and annulus match the Subaru image test.
+Seventeen of 25 retrieved cutouts pass, flagging 29 paths. In 4,096
+repetitions I displaced each center independently by 4 to 14 arcsec,
+uniformly in area, using one displacement per shared group. The mean was
+1.50 flagged paths and the maximum was 14. This describes how often a
+source falls on these particular positions. The cutout choice was
+adaptive, the fits overlap, and the coadds can include survey exposures.
+These are confusion warnings, with no formal false-alarm probability.
+
+* Trials 118 and 119 share 92E118 and UY919C7. The Pan-STARRS DR2 stack
+  has primary sources 0.653 and 0.953 arcsec from the respective group
+  centers. UY919C7 also has a strong DR10 signal in only one band. Both
+  links remain unresolved. A nearby source alone cannot exclude motion.
+* Trials 503, 508 and 517 each use one of H500027, H500003 and H500013.
+  All 13 positions together form the seven-day Subaru arc from trial 466
+  in the earlier Subaru search. With the same short-arc radial speed
+  prior it fits at 49.79 au and 0.211 arcsec RMS, with nominal H 8.65.
+  The three long fits at 94.6 to 107.5 au miss the omitted 2015 positions
+  by 21.1 to 82.9 arcsec. Refitting all 20 positions from each initial
+  state gives 21.24 arcsec RMS. The short arc is a compelling alternative
+  association. Its range remains dependent on the prior.
+
+Run `python survey_api.py && python parallax_follow.py` to repeat the
+photometry, shifts, catalog separations and gravitational checks with
+the archived FITS bytes and positions. After the full R195 build,
+`python parallax_common.py` requests coadds and
+`python parallax_follow.py --north --freeze` requests the four
+[Pan-STARRS stack](https://catalogs.mast.stsci.edu/panstarrs/) cones and
+regenerates the image archive. Live service coverage may change.

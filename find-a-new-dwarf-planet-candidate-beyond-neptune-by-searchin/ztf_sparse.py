@@ -55,10 +55,10 @@ def trial(f,d,center,out,gap=9.,span=1200.,minimum=1.4,projection=coords):
     return q,n
 
 
-def fitall(d,q,center):
+def fitall(d,q,center,station=site,minimum=53.):
     p=vec(d.ra,d.dec)
     v,ix=np.unique(d.mjd.values,return_inverse=True)
-    o=observer(v,site)[ix]
+    o=observer(v,station)[ix]
     t=tdb(v)[ix]
     results=[]
     for j in range(0,len(q),2500):
@@ -66,7 +66,7 @@ def fitall(d,q,center):
         idx=w[keys].to_numpy()
         guess,epoch=initial(w,idx,center,p,o,t)
         b,r=refine(guess,t[idx]-epoch[:,None],o[idx],p[idx])
-        keep=(r<.34)&(norm(b[:,:3])>53)
+        keep=(r<.34)&(norm(b[:,:3])>minimum)
         a=w[keep].copy()
         a['rms2']=r[keep]
         a['epoch']=epoch[keep]

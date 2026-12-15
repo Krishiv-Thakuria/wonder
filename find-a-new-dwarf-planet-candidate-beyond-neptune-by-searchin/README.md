@@ -4056,3 +4056,84 @@ python ztf_compare.py --live
 python ztf_rumina.py --live
 python rumina_prior.py --live
 ```
+
+## A moon of Neptune in two independent searches
+
+A blind search in the [SkyMapper Southern Survey DR4](https://skymapper.anu.edu.au/how-to-access/)
+returned a track with 18 positions over 130 days. Its fitted orbit
+as a minor planet looked plausible at 29.94 au with 0.287″ RMS.
+In ZTF, the first 18 wider non-control fields gave four groups of
+four to 22 positions each, also near 30 au. No catalogued distant
+minor planet explained them.
+
+All five groups trace **Nereid**, a moon of Neptune. I checked the
+[SkyMapper centroids](measurements/skymapper-nereid.csv) and
+[ZTF groups](measurements/ztf-nereid.csv) against
+[JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
+target 802 at stations Q55 and I41. In ZTF the offset from Neptune's
+barycenter ranged from 87″ to 442″. A narrow veto around the planet
+would miss the moon.
+
+I then requested the original detections. Each catalog group has at
+least one measurement within 1.5″ of the satellite prediction.
+
+| Survey | Retrieved rows | Within 1.5″ | Distinct accepted exposure times | RMS of accepted rows |
+|---|---:|---:|---:|---:|
+| [SkyMapper](measurements/nereid-sky.csv) | 44 | 43 | 43 | 0.167″ |
+| [ZTF](measurements/nereid-ztf.csv) | 93 | 93 | 91 | 0.222″ |
+
+SkyMapper timestamps use the image date plus half the exposure
+time. One g detection with magnitude error 0.378 was 1.760″ away.
+Including it raises the SkyMapper RMS to 0.313″. The ZTF detections
+all have positive difference flux. Two exposure times occur twice.
+No new distant minor planet is established here.
+
+### Search coverage and controls
+
+I ranked fields using 116,641 exposure records before inspecting
+source detections. The [first 18 SkyMapper fields](measurements/skymapper-fields.csv)
+include three control fields and 15 ranked cones. I selected compact
+time ranges from the [DR4 master table](https://skymapper.anu.edu.au/table-browser-standalone/dr4/)
+and excluded close counterparts in Gaia, PS1, Legacy Surveys and
+NSC. The initial counts include rows before this last cut in the
+three control fields, where the cuts were applied locally. There
+were 214,210 eligible positions from 248,523 returned rows. The
+nightly ZTF sample from [18 non-control fields](measurements/nightly-survey.csv)
+retained 45,761 out of 49,539 alert groups.
+
+The four-date SkyMapper pass within 140 days also recovered Eris
+on five dates. A second search beginning with two dates in each
+of two seasons started from 132,192 higher quality positions. Its
+1,245 preliminary associations gave 641 refined orbits including
+Orcus. There was no fifth position passing the cuts in 455,918
+in-field predictions. Eight shifted tracks per orbit gave three
+matches in total. The independent catalog predictions agree with
+the [Eris and Orcus positions](measurements/skymapper-controls.csv)
+to within 0.36″. The bright controls do not measure sensitivity
+to faint objects.
+
+Replay counts, control fits and satellite comparisons.
+
+```sh
+python survey_api.py
+python sky_validation.py
+python sky_moon.py
+python ztf_moon.py
+python satellite_check.py
+```
+
+For the live selection and the separate satellite queries use the
+following after preparing the ephemeris. The service results and
+ranked centers may change. The two satellite scripts use the saved
+field indices. The SkyMapper script also uses a group ID specific
+to this run.
+
+```sh
+python skyfields.py --stop 18
+python skyfit.py
+python skypairs.py
+python ztf_nightly.py --start 6 --stop 24
+python sky_moon.py --live
+python ztf_moon.py --live
+python satellite_check.py --live
+```

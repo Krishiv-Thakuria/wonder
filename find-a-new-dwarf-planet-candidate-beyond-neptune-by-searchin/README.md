@@ -7181,3 +7181,33 @@ comparison after running the full `fetch.py` setup, run
 the deep mixed-field run, use `python four_to128.py --freeze`, then
 `python four_to128_visits.py` and `python four_to128_report.py --freeze`. The 25-query count and the
 initial seed count refer to the frozen survey version.
+
+### Second deep image at two southern field predictions
+
+Exposure 497730, a 400 second r-band DECam exposure, covers two
+additional predictions. The measured positions for track 031-6938
+fit a 61.93 au orbit and survive omitting individual nights to
+0.375 arcsec. In this unused image 9.12 days from the nearest
+measurement, the predicted uncertainty is 0.130 arcsec along the
+major axis. The score is −1.56 at the prediction and at most 2.38
+over 317 offsets within 1.2 arcsec. For 031-8056, the corresponding
+scores are 0.57 and 2.43. The third prediction 031-1 falls outside
+the active detectors.
+
+A 12-sigma artificial source in each of 80 nearby real backgrounds
+on each chip passed the threshold of five in all 160 trials.
+The recovered peak lies within 0.4 arcsec of the injected location
+in 149 trials. The corresponding unmodified patches exceeded five
+in 18 trials. These are tests of sensitivity in units of local sky
+noise, without a new photometric calibration. Neither predicted
+location has support in this exposure.
+
+```sh
+python survey_api.py
+python four_mixed_later.py
+```
+
+To repeat from the full mixed-field search, run
+`python four_common.py --cap 15850 --group 31 --exp 497730` and
+`python four_mixed_later.py --freeze`. The replay uses the two
+measured stamps, filters and neighboring patches.

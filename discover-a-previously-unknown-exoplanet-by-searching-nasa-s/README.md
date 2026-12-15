@@ -133,3 +133,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Results from other observatories](LEGOTHERTEST.md) explain a repeating 12.90-day wave without an additional planet.
 
 [A search for periodic delays in radio pulsars](PULSE.md) tests planetary motion without relying on a transit.
+
+[Radio pulse forecasts on the later dates](PULSETEST.md) show a 26-day signal that differs between receivers.

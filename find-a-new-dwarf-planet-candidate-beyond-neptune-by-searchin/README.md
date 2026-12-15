@@ -4885,3 +4885,79 @@ python stripe_stars.py --live
 The last two commands refresh the evidence tables. The optional
 `python dad_survey.py --limit 3` checks additional NOIRLab camera fields.
 A field pointing alone does not establish coverage by a working CCD.
+
+### Searching unmatched drift scans in Stripe 82
+
+I used the [SDSS DR18 public SQL service](https://skyserver.sdss.org/dr18/)
+to select individual Sloan scans with [SURVEY_BEST](https://www.sdss4.org/dr14/algorithms/resolve/)
+set. Bit 9 identifies detections absent from the survey's primary
+observation of that position. An unmatched detection may still appear
+in multiple scans. The
+[SDSS moving object notes](https://faculty.washington.edu/ivezic/sdssmoc/sdssmoc2.html)
+give the row-dependent timing correction. I used TAI in the r filter,
+added 3.0471 × 10⁻⁷ day per row, then converted to UTC. The fitted
+row and column rates in degrees per day give approximate eastward and
+northward rates in these equatorial fields.
+
+The first six fields deliberately include regions crossed by known
+bright bodies. Of 10,639 rows, 9,955 survived quality and repeat
+checks. Two complementary searches used the same input.
+
+* The four-date search found no groups in 126-day windows. A separate
+  search across three observing seasons found 13 initial orbits that
+  passed the two-body refinement. None gained a supporting fifth
+  position that passed gravitational fitting.
+* For the rate search 634 point sources have usable colours and measured
+  rates between 0.35 and 6.8 arcsec/hour. I tested 1,775 pairs with
+  compatible brightness and colour, 0.75 to 117 days apart. At each
+  trial distance the motion connecting the two positions must be
+  physically possible and reproduce both measured rates within 1.6
+  arcsec/hour. Four pairs pass this approximate screen.
+
+| Pair | Interval (days) | Outcome |
+|---|---:|---|
+| Field 1 | 58.83 | A PS1 stack detection is 0.234 arcsec from the first position at similar brightness. No secure link. |
+| Field 2 | 17.88 | Both positions match 2004 UX10 within 0.118 arcsec. |
+| Field 5 | 19.88 | Both positions match 1998 SN165 within 0.107 arcsec. |
+| Field 5 | 2.00 | Both positions match main-belt asteroid (150188) 1998 MT16 within 0.392 arcsec. |
+
+The last pair admits apparent bound solutions between 44 and 72 AU
+on a finer two-date grid. There is no PS1 stack source within five
+arcsec of either position. Yet the SkyBoT predictions for the same
+asteroid on both nights are only 0.294 and 0.391 arcsec away at
+heliocentric distances of about 2.53 AU. This is a reason to test even
+a bright two-date pair against foreground objects. Separately, the
+catalog check recovers seven measurements of five named distant bodies
+including Ritona, 2003 UZ413 and 2010 RE188. All seven agree with
+propagated Distant.txt positions to 0.15 arcsec on the search snapshot.
+This comparison measures positional agreement, not survey completeness.
+
+Repeat the pair selection, bound grids and control propagation using
+the [rate sample](measurements/sloan-motion.csv), [controls](measurements/sloan-controls.csv),
+[foreground check](measurements/sloan-foreground.csv) and
+[stack comparison](measurements/sloan-stack.csv)
+
+```sh
+python survey_api.py
+python stripe_report.py
+```
+
+The optional live procedure starts with six queries separated by
+pauses. Catalog revisions, missing tables and service limits may affect
+fresh downloads.
+
+```sh
+python stripe_controls.py
+python stripe_scan.py --end 6
+python stripe_search.py
+python stripe_pairs.py
+python stripe_check.py 1 5
+python stripe_recover.py 1 2 5
+python stripe_report.py --freeze
+```
+
+The optional --itf flag of stripe_recover.py uses the MPC archive
+prepared by fetch.py. Its grid intersections are leads for testing,
+not detections. The optional stripe_follow.py searches other runs,
+including primary detections. The rate thresholds and coarse grid
+can miss real objects.

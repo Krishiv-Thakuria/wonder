@@ -1,0 +1,4 @@
+pl_name,pl_orbper,pl_tranmid,pl_trandur,pl_trandep,pl_refname
+"TOI-431 b",0.49005200000,2458596.66680000,,,"<a refstr=KOKORI_ET_AL__2023 href=https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract target=ref>Kokori et al. 2023</a>"
+"TOI-431 b",0.49005894131,2458438.37596500,1.0123328,0.02910400,"<a refstr=EXOFOP href=https://exofop.ipac.caltech.edu/tess/view_toi.php target=ref>ExoFOP</a>"
+"TOI-431 b",0.49004700000,2458627.53800000,,,"<a refstr=OSBORN_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021MNRAS.507.2782O/abstract target=ref>Osborn et al. 2021</a>"

@@ -8229,3 +8229,62 @@ optional commands `python reflex_mosaic.py 12 890766` and
 `python reflex_stars.py` retrieve fresh survey inputs, including the
 321 MB original mosaic. The analysis uses the frozen cutouts by
 default.
+
+## Extending 48 individual DECam motions (R204)
+
+I used the R202 velocity measurements to search for two additional
+detections within 124 days. This permits isolated points on nights
+without a second exposure. In a tangent plane the required velocity
+depends approximately linearly on inverse depth and fractional radial
+velocity. I screened both quantities using escape speed, then refined
+the survivors with two-body propagation and light time.
+
+Of the 48 sequences that pass the loose brightness and prior screens,
+37 have at least one plausible extra detection and 25 have possibilities
+on two dates. There are 1,878 possible extra positions before linking.
+The final screen yields 31 combinations. Twenty describe the two known
+nights of R202. The other eleven span three nights each and come from
+six starting sequences. Four of the eleven include positions on one
+11-point rapid track. Another includes a position on a 15-point rapid
+track.
+
+Sequence 259 has two overlapping solutions. Together they give six VR
+detections in 56.75 days in 2015. Omitting either position from the
+earliest night gives bound-grid prediction errors of 0.17 and 0.19
+arcsec. The middle night is less secure at 0.87 arcsec. The unrestricted
+fit is hyperbolic. A bound short-arc fit has RMS 0.092 arcsec and coarse
+support from 38.6 to 45.2 au. At the far end the magnitude proxy is
+still about H = 7.4. With assumed albedo 0.04 this corresponds to about
+220 km. The short arc remains provisional.
+
+After the rapid-track check I projected up to 1,400 bound states per
+remaining sequence through the local DECam fields, then tested the
+151 retained extensions against other visits. None predicts another
+position within three arcseconds. Two apparent three-season links
+appear inside eight arcseconds. Both fail full gravitational checks
+with 0.155 arcsec uncertainty per coordinate.
+
+| Sequence | Years | Positions | Distance (au) | Joint RMS (arcsec) | Worst omitted night (arcsec) |
+|---|---|---:|---:|---:|---:|
+| 327 | 2016–18 | 7 | 107.17 | 1.053 | 20.26 |
+| 259 | 2014, 2015, 2019 | 8 | 44.24 | 1.249 | 742.74 |
+
+These errors reject the multi-year associations. The poor 259 fit
+with two extra seasons leaves the original 2015 track open.
+
+To repeat the linking of the 1,878 positions, the rapid-motion check,
+range profiles, counts and last two orbit fits, run
+
+```sh
+python survey_api.py
+python decam_triangle_test.py
+python decam_profile.py
+python decam_finish.py
+```
+
+The input positions and later projection hits are archived in
+`measurements/short2015`. The optional wide search uses the R202
+local data and DECam exposure lists. Run `python decam_short.py`,
+`python decam_triangle.py`, `python decam_triangle_test.py --freeze`,
+`python decam_long.py`, `python decam_calendar.py` and
+`python decam_finish.py --freeze` in that order.

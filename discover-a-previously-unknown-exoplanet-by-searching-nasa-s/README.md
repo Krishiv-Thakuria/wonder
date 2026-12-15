@@ -127,3 +127,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Independent velocity checks at other observatories](LEGOTHER.md) include eleven preselected signals.
 
 [TOI-6257 and the doubled-period binary test](PAIR6257.md) compare physical eclipse shapes on separate dates.
+
+[Resolved Pan-STARRS images from 2011](PAIRPS1.md) test an eclipse on the faint neighbor of TOI-6257.

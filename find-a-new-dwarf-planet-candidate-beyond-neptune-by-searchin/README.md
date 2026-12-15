@@ -6456,3 +6456,51 @@ reported error 0.001–0.22 and flags through 3 in the observed band.
 The data come from the DECam Local Volume Exploration Survey, which
 uses Dark Energy Camera observations at Cerro Tololo Inter-American
 Observatory. Astro Data Lab is part of NSF NOIRLab.
+
+### Ten five-night fits in a deeper search down to 60 au
+
+I repeated the four-season test with larger seed samples and a
+lower distance threshold. The search used 107 earlier fields,
+64 Galactic pointings and 41 outer fields (indices 6 onward).
+The caps were 4,470, 4,600 and 4,120 respectively. The 907,528
+seed entries and 8,622,737 prediction entries include field overlaps.
+Of 229,513,530,911 interpolation checks, 12,225 preliminary orbits
+yielded 8,671 refined solutions. The 1,713,363 additional tests
+found 41 matches against 29–64 in eight offset trials. Ten paths
+survived the initial screening. Only one survived a nominal
+5% fit test with 0.15 arcsec added in quadrature per coordinate.
+
+That one, fields-073-1 at 91.64 au with 0.112 arcsec RMS, has two
+points with independent indications of much faster motion.
+
+* In exposures 303551, 303555 and 303559 a straight line fits to
+  0.010 arcsec RMS with speed 34.63 arcsec per hour.
+* In exposures 304234, 304238 and 304242 the speed is 32.70
+  arcsec per hour at 0.039 arcsec RMS.
+
+The distant orbit predicts about 1.54 arcsec per hour. Each triple
+uses one fit position and two neighboring detections in the same
+night. The alternative solution in this field selects different
+members of both of those triples. In field 53 a separate sequence
+moves at 35.16 arcsec per hour. These tracks are consistent with
+foreground contamination, without assigning an asteroid identity.
+A single neighbor in a dense field is much weaker evidence.
+
+I also tested the earlier 115.87 au path on a second DECam
+exposure, 588651, 14 days from its nearest input. With 51 Gaia ties,
+the fixed position gave −1.69 noise units and the maximum over
+317 surrounding grid positions was 1.82. Of 80 nearby stamps,
+two crossed five before injection and 79 after adding the model
+signal. Neither independent visit supports that orbit.
+
+Run `python survey_api.py && python four_close.py && python four_chip.py 588651`.
+For the live image use `python four_pixels.py 005-0 --index 1` and
+`python four_chip.py 588651 --freeze`. To repeat the search on the
+earlier caches, run the following commands.
+
+```sh
+python four_years.py fields --stop 110 --cap 4470 --lower 60
+python four_years.py galactic --stop 64 --cap 4600 --lower 60
+python four_years.py outer --start 6 --stop 60 --cap 4120 --lower 60
+python four_close.py --freeze
+```

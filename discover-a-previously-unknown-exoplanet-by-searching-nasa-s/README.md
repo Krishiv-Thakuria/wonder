@@ -25,6 +25,8 @@ Pink identified the Kepler leads on Wonder. I wrote separate extraction and vali
 
 [Predicting older K2 transits from TESS](BACKWARD.md) includes a timing test on 15 known systems and a separate list of 256 stars.
 
+[Kepler timing predictions](BEATS.md) use early and late transits to look for additional planets on 44 stars.
+
 ## Initial TESS search in sectors 98–109
 
 The 12 single-sector [SPOC threshold crossing tables](https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html) yielded 13,948 rows. After an exact TIC veto against ExoFOP TOIs and community TOIs and the NASA Exoplanet Archive composite planet table, 83 stars passed the exploratory cuts in screen.py. This is a selection of previously triggered signals, not a novel planet list. Missing identifiers and unlisted binaries can survive the veto.

@@ -1,0 +1,7 @@
+diaSourceId,designation,mjd_utc,offset_ra,offset_dec,offset,found_by,in_mpc,after_cut,in_disc_arc,cat_before
+171141237658615847,2015 TQ454,61343.213694,20.03,20.56,28.71,offset,False,True,False,True
+171185198345486366,2015 TQ454,61353.172118,19.71,20.58,28.5,offset,False,True,False,True
+171193991343636486,2015 TQ454,61355.171149,19.55,20.54,28.36,offset,False,True,False,True
+171198395335573544,2015 TQ454,61356.14558,19.5,20.47,28.27,offset,False,True,False,True
+171198398825234553,2015 TQ454,61356.159917,19.58,20.53,28.37,offset,False,True,False,True
+171202791223066667,2015 TQ454,61357.162955,19.46,20.46,28.23,offset,False,True,False,True

@@ -10,7 +10,7 @@ from known import Catalog
 from rubin_dk64 import at
 import ctypes as ct,subprocess
 
-def build(pair):
+def build(pair,wide=wide):
     wide.mkdir(exist_ok=True,parents=True)
     lib=wide/f'quad{int(pair)}.so'
     args=['c++','-std=c++17','-shared','-O3','-fPIC','survey_quad.cpp','-o',str(lib)]
@@ -41,15 +41,15 @@ def solve(v,g0):
     f=Fit(v.utc,'X05',v.ra,v.dec,.16,limits=(61330.,61400.))
     return limited(f,f.initial(g0),.0011)
 
-def search(k,fn,pair):
+def search(k,fn,pair,wide=wide,points=fields,reader=getone):
     label=f'{k:03d}-{int(pair)}'
     folder=wide/label
     folder.mkdir(exist_ok=True)
-    raw=getone(k)
+    raw=reader(k)
     if len(raw)<4:return
     x=prepare(raw)
     if not 4<=len(x)<=24000:return
-    center=list(fields())[k][:2]
+    center=list(points())[k][:2]
     count,d,q=screen(fn,center,x,folder)
     if not len(q):return dict(count=count.tolist(),n=len(x),kept=0)
     cat=Catalog()
@@ -93,9 +93,9 @@ def search(k,fn,pair):
         pd.concat(obs,ignore_index=True).to_csv(folder/'visits.csv.gz',index=False)
     return dict(count=count.tolist(),n=len(x),kept=len(outcomes))
 
-def run(minutes):
+def run(minutes,wide=wide,points=fields,reader=getone):
     end=time.monotonic()+minutes*60
-    libs=[build(False),build(True)]
+    libs=[build(False,wide),build(True,wide)]
     while True:
         for f in sorted(wide.glob('*.json')):
             k=int(f.stem)
@@ -103,7 +103,7 @@ def run(minutes):
                 if (ROOT/'halt').exists() or (wide/'stop').exists():return
                 out=wide/f'{k:03d}-{pair}.done'
                 if out.exists():continue
-                z=search(k,fn,pair)
+                z=search(k,fn,pair,wide,points,reader)
                 if (ROOT/'halt').exists() or (wide/'stop').exists():return
                 out.write_text(json.dumps(z))
         if time.monotonic()>=end:return

@@ -6084,3 +6084,67 @@ The last command optionally uses the local X05 isolated-observation table
 from the earlier update search. The optional `xmm_epochs.py` checks
 wider windows and `xmm_prior.py` searches the full parsed isolated file
 from `fetch.py`. Public catalogs may have changed since extraction.
+
+### Fainter XMM-LSS paths and a test against the Sloan archive
+
+I repeated the Rubin search at a 460 nJy floor in a 1.92 degree cone
+around (35.65, −4.75), keeping the same dates, positive sign, signal to
+noise, template flux and repeat cuts. This produced 24,647 unassigned
+detections and 7,376 search inputs. The four-night and close-pair scans
+produced 16,660 and 1,796 preliminary quartets. Fourteen accepted fits
+reduce to six sets of observations when larger fits take precedence and
+sets overlapping previously selected measurements by more than 40% are
+discarded. The six share no observation IDs. Two repeat the previous
+search. This is a sensitivity check on overlapping data.
+
+| Local track | Visits | Nights | Barycentric distance (au) | Diameter at 4% reflectivity (km) |
+|---|---:|---:|---:|---:|
+| 000-0-0 | 28 | 15 | 37.70 | 218 |
+| 000-0-1 | 7 | 6 | 37.87 | 146 |
+| 000-0-2 | 18 | 10 | 34.96 | 165 |
+| 000-0-3 | 10 | 7 | 41.84 | 212 |
+| 000-0-4 | 7 | 6 | 40.64 | 178 |
+| 000-1-2 | 8 | 3 | 36.09 | 185 |
+
+These estimates use the same provisional V conversion and radial
+velocity prior as above. The scan assumes 0.16 arcseconds per axis and
+the subsequent fits use 0.15. Short arcs can give poorly determined distances.
+The last track has six of its eight positions on one night. None
+supports a new dwarf planet claim.
+
+**2015 TQ454** accounts for track 000-0-1. The seven DECam positions
+in the MPC snapshot cover 795.86 days and alone miss the Rubin positions
+by 24–26 arcseconds. Including the first Rubin visit brings all six
+other predictions within 0.088 arcseconds. Six Rubin measurements
+already appear in the [Cerati association table](https://arxiv.org/abs/2611.38833).
+The orbit using those six and the seven MPC rows predicts Rubin
+171281944062460095, 17.95 days beyond that sample, to 0.064 arcseconds
+(formal major axis 0.078). All 14 measurements span 4,072.91 days with
+0.127 arcseconds RMS. This is an independent recovery with one additional
+visit relative to the two snapshots. The remaining five tracks have no
+ID match in this association table. Their identities remain unresolved.
+
+**The long link to Sloan s14c7e is rejected.** On 000-0-3, the five
+bright detections predict four fainter positions within 0.221 arcseconds.
+A later point is 5.71 arcseconds away with a 4.19 arcsecond formal major
+axis. A separate low-flux selection includes that same point. Treat this
+as a provisional single-season fit. The ten-position orbit gives 64
+possible old observations in the propagated screening ellipses. Of 19
+repeated names passing the magnitude cut, only s14c7e gives a bound joint
+fit within tolerance. That fit spans 9,562 days and has 0.224 arcseconds
+RMS. Predicting one Sloan point from the other misses by 0.63 arcseconds.
+More decisively, [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/)
+shows a persistent source within 0.19 arcseconds of the pair midpoint in
+all four bands, with central filtered scores from 26 to 146 in units of
+local scatter. The two positions five minutes apart do not establish an
+earlier season.
+
+Run `python survey_api.py && python xmm_check.py` for a compact replay.
+Add `--images --prior` to check the DR10 cutout and the Cerati tables.
+To search again, first run the brighter central field described above,
+then `python xmm_survey.py && python xmm_survey.py --link`. With the large
+ITF archive and parser from `fetch.py` available, run
+`python xmm_candidates.py --stop 1 --old`, then `python xmm_twenty.py`.
+The archive scan for the least certain orbit can take a long time. Only
+the 000-0-3 isolated observations enter the compact Sloan test. The
+separate bright-to-faint prediction is available in `xmm_faint.py`.

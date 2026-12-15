@@ -4137,3 +4137,51 @@ python sky_moon.py --live
 python ztf_moon.py --live
 python satellite_check.py --live
 ```
+
+## Complete field 28 search with z-band starting positions
+
+The final [52 blocks](measurements/z-last-blocks.csv) extend the
+previous 18 and six. Together they cover 455,390 detections in
+1,492 visits. The enumeration tested 18,732,085,929 combinations
+of four positions. It retained 1,126,401 quartets for the next stage.
+These counts include correlated trials.
+
+Of 17,241 proposed extensions, 1,443 reached gravitational fitting.
+507 passed the omitted-night test, giving 488 distinct sets of
+positions. Seven overlap fast tracks. For the remaining 481,
+170,575 predictions gave 114 matches. The eight offset tests produced
+93 to 113 each, averaging 101.5. After 127 refits of 99 paths,
+18 trials passed and 15 distinct sets remained. They cover just
+75 to 146 days each. None of the eight additional passing trials
+gained support in the search of anonymous observations.
+
+The least variable of the 15 sets had six unflagged positions
+over 126.7 days. Its nominal orbit at 109.6 au fit to 0.246 arcsec
+RMS. I checked [346 other exposures](measurements/red-109-dates.csv)
+on 41 nights with predicted uncertainty below 1.5 arcsec.
+On 36 of those nights at least one nominal depth exceeded the
+expected brightness by over half a magnitude. Among [2,669 objects](measurements/red-109-objects.csv)
+from small cones, 366 were compatible in date and none lay within
+three arcseconds. This check includes sources merged within half a
+day. It cannot exclude losses in chip gaps, persistent blends or
+catalog cuts. No convincing multi-season candidate emerged.
+
+Replay all 127 gravitational fits, the prediction counts, and the
+additional cone check from the archived measurements with
+
+```sh
+python survey_api.py
+python red_complete.py
+python red109.py
+```
+
+For a full run, use the field 28 pipeline above through
+`crowded_confirmation.py`, including all z blocks. Then run
+
+```sh
+python red_blocks.py --freeze
+python crowded_six.py --live --band z
+python crowded_history.py --band z
+python red_complete.py --live
+python red109.py --live
+```

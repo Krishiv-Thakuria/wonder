@@ -5295,3 +5295,28 @@ python rubin_opjoin.py 38 1 '2025 NJ561' --live
 python rubin_twoyear.py --freeze --search
 python rubin_old.py --live
 ```
+
+## R132. Scanning a month of space telescope images for faint moving sources
+
+This search works directly on a TESS time series. The [TESS search by Han et al.](https://arxiv.org/abs/2611.18452) motivates using curved paths, checks over separate time segments and an opposite-motion control. I implemented a small-field search with a local background model and temporal components estimated from bright pixels. The input here is a 78 by 38 pixel cutout in [TESS sector 5](https://heasarc.gsfc.nasa.gov/docs/tess/sector.html), selected to include Sedna. The field center is targeted. The scan chooses its path from the image data without supplying Sedna's velocity or exact positions. This is a recovery test and a separate search for other bodies in the same patch.
+
+* I requested the calibrated full-frame data through [TESSCut](https://mast.stsci.edu/tesscut/docs/getting_started.html). The archive contains 1,196 frames. I used 1,168 with a zero quality flag and retained 1,138 after clipping unusually noisy frames. A separate trial on Eris in sector 3 fell outside the sensitive imaging area, as checked against the physical coordinates in the [TESS instrument handbook](https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/active-missions/tess/_documents/TESS_Instrument_Handbook_v0.1.pdf). It supplies no upper limit.
+* After subtracting the temporal median, fit a smooth quadratic background per frame from 36 spatial regions. Estimate 12 common temporal components from the brighter 35 percent of pixels. Clip extreme samples and apply a Gaussian point-source filter weighted by inverse variance. Accumulate 87 time bins no wider than 0.28 day each.
+* The scan uses geocentric TESS vectors from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) plus DE440s Earth positions. For each trial endpoint displacement, estimate a range in 30–360 au by minimizing the transverse speed required and check against escape speed with a grid allowance. Follow the resulting curved parallax path at every time bin. This approximation is for detection. The grid's range is not an orbital distance measurement.
+* I tried 1,060 displacements at integer pixel centers, keeping paths with at least 80 percent temporal support inside the cutout. Each direction has 1,215,156 evaluations. Scores are standardized by the median and median absolute deviation across positions for each displacement. Trials are correlated and the scores do not give Gaussian false-alarm probabilities.
+
+The strongest forward path scores 31.13 and follows the predicted Sedna path to 0.073 pixel RMS. The largest opposite-motion score is 4.87. Measuring directly on the ephemeris gives 30.18 with none of 1,027 displaced positions as strong. All five time sections are positive, with the weakest scoring 10.31. Traversing the track backwards scores −0.13. Masking a 3.5 pixel radius along Sedna's path and repeating the scan gives maxima of 3.95 forward and 4.57 in reverse. I find no other persuasive source in this small area.
+
+I also added one artificial point source at a time to the original images in 24 displaced locations for each input level. Each realization repeats the full reduction. Requiring a score above seven and positive flux in at least four of five sections gives 0, 0, 0, 3 and 18 successes for input rates of 0, 0.12, 0.20, 0.30 and 0.40 electrons per second. The last rate gives a median score of 7.51. Adding all 24 simultaneously with a common background calibration reduced the count at 0.40 to five. The one-at-a-time test better represents a sparse population. Both tests evaluate supplied tracks and a model profile. They do not establish blind-search completeness.
+
+Replay the recorded measurements with `python tess_report.py Sedna`. To rerun from pixels with the published spacecraft vectors and a C++17 compiler, use the following commands. The final single-source experiment performs 120 reductions. The spacecraft table can be regenerated with `python tess_site.py Sedna`.
+
+```sh
+python survey_api.py
+python tess_footprint.py Sedna
+python tess_stack.py Sedna
+python tess_blind.py Sedna
+python tess_sensitivity.py Sedna
+python tess_one.py Sedna
+python tess_report.py Sedna --freeze
+```

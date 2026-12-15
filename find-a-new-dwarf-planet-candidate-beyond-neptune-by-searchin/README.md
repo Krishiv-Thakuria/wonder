@@ -4379,3 +4379,67 @@ previous Rubin–DECam run. Run `exchange_dense.py` followed by
 `exchange_follow.py`. Use tile 1, trial 5768 for the identification,
 background and imaging scripts. `python exchange_motion.py` checks
 the observed motion and the additional Rubin position.
+
+## Searching the short groups in Pan-STARRS1
+
+A singleton cut discarded an entire set of observations in a test near
+Eris. The [MAST DR2 catalog](https://catalogs.mast.stsci.edu/docs/panstarrs.html)
+had grouped twelve detections from four nights into six entries.
+I therefore looked for small groups. I used their mean positions and
+epochs only for initial discovery. I then fetched their
+[individual exposure times and positions](https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812397/PS1%2BDetection%2Btable%2Bfields).
+
+The [six pointings](measurements/pan-control-fields.csv) were chosen
+using known bodies to test sensitivity. The linkage uses no object
+name or catalog orbit. The query selects two to six detections, up
+to two stack detections and up to 0.09 arcsec reported RA uncertainty.
+Of 59,771 rows, 57,668 had usable positions and photometry.
+Initial quartets used 19,033 groups from one filter with no stack
+detections and additional photometric cuts. I searched three seasons
+using one pair separated by 1.4 to 60 days at either end of an arc.
+748 preliminary fits beyond 52 au predicted other positions. I expanded
+the matches into groups and refit the actual individual detections.
+
+| Body | Exposures | Nights | Seasons | RMS in arcsec | Worst error leaving a season out |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Eris](measurements/pan-0-0-dates.csv) | 39 | 17 | 4 | 0.045 | 0.159″ |
+| [Sedna](measurements/pan-1-0-dates.csv) | 18 | 9 | 4 | 0.079 | 0.165″ |
+| [Gonggong](measurements/pan-2-0-dates.csv) | 20 | 7 | 4 | 0.099 | 0.339″ |
+
+All 36 short groups show motion in the direction predicted from
+other nights. In every case the measured displacement agrees better
+with the prediction than with zero motion. One of 40 detections
+attached to Eris groups occurred 430 days outside its group epoch.
+A time cut of 0.20 days excluded it before orbit fitting.
+
+These leave-one-season-out errors measure consistency on already linked
+data. They do not represent a blind discovery rate. The three shorter
+distance controls did not pass the same multi-season search. The
+separate four-night search produced one short group in the Haumea
+pointing. Makemake had no matching position in the selected mean
+catalog rows. I am treating these results as positive and negative
+controls.
+
+Recompute the 77-position validation from the saved inputs with
+
+```sh
+python survey_api.py
+python pan_report.py
+```
+
+The following commands repeat the live pilot. The first two demonstrate
+the effect of using the singleton table and the individual detections
+in the small Eris cone. The larger fields use the mean catalog with
+groups selected by multiplicity. The last steps retrieve individual
+detections for the recovered groups, then redo the fits.
+
+```sh
+python pan_single.py
+python pan_positions.py
+python pan_fields.py --stop 6
+python pan_search.py
+python pan_exact.py
+python pan_refit.py 0 --live
+python pan_refit.py 1 --live
+python pan_refit.py 2 --live
+```

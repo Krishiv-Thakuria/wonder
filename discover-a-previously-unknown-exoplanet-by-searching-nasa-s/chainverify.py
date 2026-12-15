@@ -4,7 +4,6 @@ from beatlist import read
 from collections import defaultdict, Counter
 from pathlib import Path
 import hashlib
-import numpy as np
 import matplotlib.pyplot as plt
 
 

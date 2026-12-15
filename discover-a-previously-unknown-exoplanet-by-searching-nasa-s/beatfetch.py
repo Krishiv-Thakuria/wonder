@@ -53,13 +53,15 @@ def get(sess, url):
                 raise
 
 
-def run(mode, controls=False, only=None):
+def run(
+    mode, controls=False, only=None, *, fields="beatstars.csv", prefix="beatfiles_"
+):
     assert mode in ("train", "test")
     folder.mkdir(exist_ok=True)
     rows = []
     failures = []
     with requests.Session() as sess:
-        for host in read("beatstars.csv"):
+        for host in read(fields):
             if controls and not host["hidden"]:
                 continue
             kic = host["kic"]
@@ -109,7 +111,7 @@ def run(mode, controls=False, only=None):
     if failures:
         raise RuntimeError(failures)
     write(
-        (f"beat{only}_" if only else ("beatctrl_" if controls else "beatfiles_"))
+        (f"beat{only}_" if only else ("beatctrl_" if controls else prefix))
         + mode
         + ".csv",
         rows,

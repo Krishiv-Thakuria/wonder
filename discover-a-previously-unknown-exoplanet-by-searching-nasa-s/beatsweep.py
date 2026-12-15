@@ -6,8 +6,9 @@ from beatlist import read, write
 from beatprofile import profiles, mapped, extract, durations, modulations, centers, np
 
 
-def scan_one(kic, offsets=modulations, provided=None):
-    bands = [b for b in read("beatscan.csv") if b["kic"] == kic]
+def scan_one(kic, offsets=modulations, provided=None, *, bands=None):
+    if bands is None:
+        bands = [b for b in read("beatscan.csv") if b["kic"] == kic]
     prof, cycle, phase = profiles(kic, "train") if provided is None else provided
     buf = bytearray(f"{len(centers)} {len(durations)}|".encode())
     buf.extend(prof.tobytes())

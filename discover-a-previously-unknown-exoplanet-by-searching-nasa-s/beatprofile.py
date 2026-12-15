@@ -41,8 +41,8 @@ def contrast(t, y, u, d):
     return ok, l[:, 1:] + w[:, None] * (r[:, 1:] - l[:, 1:]) - m[:, 1:]
 
 
-def profiles(kic, part, noise_ppm=0.0, realization=0):
-    cycle, phase, masks = known(kic)
+def profiles(kic, part, noise_ppm=0.0, realization=0, *, masks_only=None):
+    cycle, phase, masks = known(kic) if masks_only is None else (10.0, 0.0, masks_only)
     out = np.zeros((len(durations), len(centers), 3), dtype="f4")
     for q in range(18):
         if leg(q) != part:

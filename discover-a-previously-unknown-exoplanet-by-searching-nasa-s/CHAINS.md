@@ -54,3 +54,39 @@ To rebuild the tables from the [journal data file](https://content.cld.iop.org/j
     python chainverify.py
 
 The source checksum is checked before parsing. Times are in days relative to BJD 2454833, adding 67 days to the table's time coordinate. Durations are in hours. Negative periods in the source mark single transits.
+
+## When a brightening becomes an apparent dip
+
+A test before using mission photometry exposed a way to pass all the timing checks with no transit. The local filter estimates normal brightness from intervals immediately before and after a putative event. If a star brightens in one of these intervals once per orbit, it can make the center look dim every time.
+
+I used the first target's two proposed orbits and known exclusion windows, with artificial cadence times and brightness. Simulate 18 quarters with gaps, partially shared noise in the two products, a smooth variation in the raw product, and masked 2,900 ppm signals. Inject either a 350 ppm dip every 6.748622 days or, in a separate run, a 350 ppm brightening every 6.717450 days. Use the same search grid, epoch fits, held quarters and shift procedure as for observations. Only this simulated field enters the maxima. These checks do not estimate the false alarm rate on real stars.
+
+| Injection | Best matching sign and range | Held windows | Score | Left loss | Center loss | Right loss |
+|---|---|---:|---:|---:|---:|---:|
+| Dip | Dip, narrow | 40 | 7.67 | 1 | 352 | 65 |
+| Dip | Dip, wide | 38 | 6.88 | 16 | 329 | 40 |
+| Brightening | Brightening, wide | 45 | 7.96 | −2 | −376 | −6 |
+| Brightening | **Dip, wide** | 44 | 5.18 | **−363** | **17** | 11 |
+
+The last three columns are signed losses of light in ppm from the corrected channel. Negative means brighter. I added this diagnostic after seeing the false positive. At each forecast, fit a line through intervals 1.9 to 3.4 durations away. Subtract each nearby interval and the center from that line separately. Require at least three exposures and half a duration of good samples per interval. The false dip about four hours after the brightening has 35 complete windows, giving a mean center loss of 17 ± 46 ppm in corrected flux and 20 ± 50 ppm in raw flux. The preceding comparison interval is 363 ± 36 ppm brighter in corrected flux. Errors are standard errors across events. [Both products and all passing fits](chainmock.csv) are included.
+
+The synthetic tests use +1 for a dip, −1 for a brightening. The new diagnostic will run on both signs. It leaves the published statistical comparison unchanged.
+
+    python chainflux.py
+    c++ -std=c++17 -O3 beatgrid.cpp -o beatgrid
+    python chainmock.py
+
+## Photometry stages
+
+The first stage retrieves only the training dates. Set mask half-widths to 1.2 catalog durations or 0.08175 days, whichever is greater. Keep both single-event masks without repetition. Search centered on the middle prediction, preserving the alternative extension as a comparison in chainpred.csv. Each prediction is indexed by its one-based row number. Where no trial has five valid events in three quarters the interval is recorded as unfilled in the audit count.
+
+    python chainfetch.py train
+    python chainscan.py
+    python chaincheck.py
+
+The later stage requires the recorded chainclocks.csv and its SHA-256 in chainsha.txt. For each held forecast, count quarters containing events dim or bright in both products as appropriate. All 8,192 shifts use the same fractional offset for every trial in the same quarter.
+
+    python chainfetch.py test
+    python chainhold.py
+    python chaincheck.py --test
+    python chainwings.py

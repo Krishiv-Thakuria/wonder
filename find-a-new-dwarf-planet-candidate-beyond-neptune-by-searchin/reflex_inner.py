@@ -2,11 +2,14 @@
 from reflex_anu import *
 from pathlib import Path
 import re,hashlib
-def ephemeris(label,t):
+def ephemeris(label,t,station="X05",folder=None):
+    assert re.fullmatch("[A-Z0-9]{3}",station)
+    base=out if folder is None else folder
+    prefix="" if station=="X05" else station+"-"
     assert re.fullmatch(r'[0-9]{4} [A-Z]{2}[0-9]*',label)
-    file=out/(label.replace(' ','')+'-'+hashlib.sha256(np.asarray(t).tobytes()).hexdigest()[:12]+'.txt')
+    file=base/(prefix+label.replace(' ','')+'-'+hashlib.sha256(np.asarray(t).tobytes()).hexdigest()[:12]+'.txt')
     if not file.exists():
-        q=dict(format='json',COMMAND=f"'DES={label};'",CENTER="'X05@399'",EPHEM_TYPE='OBSERVER',
+        q=dict(format='json',COMMAND=f"'DES={label};'",CENTER=f"'{station}@399'",EPHEM_TYPE='OBSERVER',
            OBJ_DATA='NO',TLIST="'"+','.join('%.9f'%(x+2400000.5) for x in t)+"'",
            TLIST_TYPE='JD',TIME_TYPE='UT',ANG_FORMAT='DEG',QUANTITIES="'1,9,19,20'",EXTRA_PREC='YES',
            CSV_FORMAT='YES',TIME_DIGITS='FRACSEC')

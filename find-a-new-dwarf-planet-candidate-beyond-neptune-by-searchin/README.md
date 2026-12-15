@@ -4995,3 +4995,43 @@ and repeat all injections. The wider exposure search in
 `south_extra_images.py` uses the local survey metadata from the earlier
 field 56 search. The compact replay needs only the files in this repository,
 the three public reference inputs and, for the image step, the viewer.
+
+### Five nights before the published arc of C733
+
+I propagated the astrometry in the
+[OpenRSI Astronomy DECam candidate release](https://huggingface.co/datasets/huangzs/decam-tno-candidates/tree/8a4843a7ce89b6bf69aca327899eda2b490d9e92)
+(CC BY 4.0, Huang et al.) to candidate associations from the
+[NOIRLab DECam Asteroid Database](https://datalab.noirlab.edu/data/decam-asteroid-database).
+The matching statistics and orbit fits here are my calculations. Of 53
+proposed associations with 47 reported objects, 40 short tracks with 138
+positions agree to within one arcsecond at every exposure for public fits
+below 0.35 arcseconds RMS. These cover 39 objects. Just 12 of the 138
+positions also match a public time to within 15 seconds. Only two tracks,
+C674 and C733, have all exposures more than 0.6 days from the public data.
+
+For [C733](https://huggingface.co/datasets/huangzs/decam-tno-candidates/tree/8a4843a7ce89b6bf69aca327899eda2b490d9e92/bodies/C733)
+I fit the ten 2015–2019 positions alone. The four 2014 measurements of
+FUJ01ca agree to within 0.744 arcseconds. I used the short 2014 track to
+choose five nearby nights in the NOIRLab Source Catalog DR2. Three yielded
+ten additional detections with comparable photometry. On MJD 56772 bright
+sources occupy the prediction area. The original ten-point orbit predicts
+all fourteen earlier detections to within 0.872 arcseconds. The residuals
+share a systematic offset, as expected for an uncertain extrapolation.
+After including the four FUJ01ca positions, the maximum error at the ten
+omitted catalog positions drops to 0.254 arcseconds. This tests the orbit
+on measurements excluded from that fit. The sky search itself was guided
+by FUJ01ca. The four nights with repeated measurements show displacements
+consistent with the predicted vectors to within 0.156 arcseconds.
+
+The 24-position fit has RMS 0.141 arcseconds and extends the published arc
+by 279.24 days to 1,937.94 days. Its barycentric semimajor axis is 43.52 au,
+eccentricity 0.1503 and inclination 4.94 degrees. I identify the 2014
+positions with this previously reported object. Its published H of 7.52 and
+diameter estimate of 132–186 km do not support a dwarf planet claim.
+
+Run `python survey_api.py && python dad_card_fit.py && python dad_733.py`.
+The last step fetches the ten public positions at the pinned revision.
+Use `python dad_card_fit.py --refit` to repeat the propagation of all 47
+candidate cards with the archived DAD inputs. With the earlier DAD tracks
+and exposure metadata in place, `python dad_733.py --search 5 --freeze`
+rebuilds the nearby-night search and its input file from the live archive.

@@ -5320,3 +5320,21 @@ python tess_sensitivity.py Sedna
 python tess_one.py Sedna
 python tess_report.py Sedna --freeze
 ```
+
+## Adding a fourth visit from the isolated observations file to Sloan triples
+
+I propagated the same 224,232 three-date solutions against 8,809,470 archived observations. A seven arcsecond search with same-date exclusions gave 7,130 proximity matches on 4,075 distinct input solutions. Restoring all positions on each matched visit and removing duplicate combinations left 4,187 sets. Gravitational fits converged on 4,186. Requiring RMS under 0.50 arcsecond, worst error below 1.4 arcseconds, positive semimajor axis, perihelion above 8 au and distance above 29 au left 186. Of these 180 span at least three seasons. The apparent fourth visit is usually only a short pair. The 178 pairs from station 705 have a median interval of 72 seconds. An accurate joint fit alone gives little evidence of real motion.
+
+I compared the 500 distinct Sloan positions in both searches against NOIRLab Source Catalog DR2 objects observed at least three times over more than 90 days. At a radius of 0.6 arcsecond, 433 have a counterpart. Shifting the declination by −12, −6, +6 or +12 arcseconds gives 5, 3, 0 or 3. The central matches have median separation 0.238 arcsecond and a median 37 observations over 1,870 days. Of the 180 fits, 118 have a counterpart at all three Sloan points, 54 at two, and eight at one. Both Subaru fourth visits fall in the first two groups. All 80 fits with approximate absolute magnitude below 5.65 are affected.
+
+For the eight least affected orbits, I measured the other 16 sky positions in Legacy Surveys DR10 images. Seven positions on six orbits give a central signal above five times the local scatter in at least one band. The other measurements are inconclusive. A genuine moving object can cross a star. At 0.5 arcsecond three fits lack any counterpart, so the count depends on radius. I find no clean orbit with independently demonstrated motion here.
+
+Replay with `python movers_report.py && python movers_tail.py`. For live data first run the Sloan triple and local fourth-visit search above, plus `python fetch.py` for the isolated observation file. Then run the following commands. Catalog updates can change row numbers.
+
+```sh
+python movers_four.py --itf
+python movers_confirm.py --itf
+python movers_repeat.py
+python movers_report.py --freeze
+python movers_tail.py --live
+```

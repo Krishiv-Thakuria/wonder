@@ -1,4 +1,10 @@
-# Hubble satellite search
+# A search for satellites of distant minor planets
+
+**Main result** · [Evidence for a candidate companion to (444030) 2004 NT33](NT33.md). Two Webb programs show a co-moving source on different sides of the primary. The linked report includes the images, a short reproduction procedure, archive checks and the remaining uncertainty about binding and priority.
+
+[Webb commands](#2004-nt33) · [Gemini comparison](#independent-gemini-north-test-for-nt33) · [CFHT comparison](#september-2022-at-the-canadafrancehawaii-telescope)
+
+## Hubble satellite search
 
 Run from this directory with Python 3, curl, NumPy and SciPy. Tested with Python 3.14, NumPy 2.5.5 and SciPy 1.18.1 on Apple silicon.
 
@@ -226,3 +232,7 @@ python pass_grid.py 48 > mass_grid.txt
 The accelerated integrator implements adaptive Dormand–Prince 5(4) in C and is checked against the separate SciPy DOP853 propagation. Use SLSQP to minimize the predicted 18 September 2022 separation subject to nonnegative relative energy at the first Webb visit, the same Webb coordinate windows as before, initial depth within ±3 million km, each velocity component within ±100 m/s, and an upper limit on separation at both 2009 dates. No Gemini position angle enters the optimization. The optional starting adjustment minimizes Webb and ground-based discrepancies with least squares. The starting points come from both directions of the earlier screen and have both 2009 two-body projected radii under 1.5″, so this is a local search. The screen selection, finite number of seeds and unsuccessful starts prevent a global bound.
 
 Each pass_grid row lists mass floor (10¹⁹ kg), Gemini radius limit (mas), successful starts, total starts and maximum cross-check difference (mas), then the winning optimizer row. That row contains seed direction and index, solver status, worst constraint slack, September separation in mas, mass, initial depth (million km), relative velocity in m/s, initial east/north divided by 100 mas, energy in m²/s², then offsets in mas at Webb 2024, June 2009, August 2009 and September 2022. Minima near zero energy are limiting parabolic cases. Mass and brightness are assumed, and there is no absolute lower mass measurement.
+
+### Forward and backward integration of illustrative compact orbits
+
+After `python orbits.py 26`, run `python bound_check.py`. This starts the circular and eccentric examples selected by september.py in Cartesian coordinates and integrates differential solar acceleration and mutual attraction directly over the ground and space baseline. The printed energy uses the instantaneous relative velocity and mutual potential. A negative value characterizes each assumed orbit. It does not measure the energy of the actual system. The check omits other bodies and nonspherical gravity.

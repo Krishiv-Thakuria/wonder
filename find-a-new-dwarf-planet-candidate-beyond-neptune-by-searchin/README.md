@@ -8399,3 +8399,69 @@ field list, source groups, classifications, detections and intermediate
 fits. With a populated nightly cache the live sequence is
 `ztf_bends.py`, `ztf_bendfit.py`, `ztf_bendobs.py`,
 `ztf_bendyears.py` and `ztf_bendtest.py`. Live catalog results change.
+
+## Four further Rubin groups and an independent 2017 image (R207)
+
+I searched eight overlapping fields for earlier DECam detections of
+groups 14, 18, 20 and 27 from R197. These are fields 19–24 and 33–34.
+The 144,930 input rows count overlap. Of 1,015,474,629 pairs, 315,691
+paths went through refinement. The initial search found 295 third-night
+matches versus 303–374 at each of eight displaced positions. After
+selection there were 128 fits (126 distinct sets of measurements).
+At 54,534 further predicted times the R200 search found zero matches
+within 1.5 arcsec and 1.1 mag. One control had a single match.
+
+Seven of the fitted paths use an older position also on a much faster
+same-night track. Three of the tracks have at least six measurements.
+They move at 32.91–42.80 arcsec per hour and the worst positional
+disagreements with the distant orbits are 9.98, 11.94 and 29.64 arcsec.
+These tracks were found in a search seeded with the original detections.
+
+I checked eight predictions in the 2017 September 21 r exposure
+679801, file `c4d_170921_004031_ooi_r_ls9.fits.fz` (archive MD5
+`b61e323fee85e2268fc7fe02203f10b9`). Six were inside the detector
+margins. In particular trial 44334 has **no measurement** on this
+image. I fit again from the initial state and verified each of the
+six image predictions before measuring the filtered response inside
+the larger of 0.45 arcsec and 2.5 times the formal major-axis error.
+The highest peak was 1.65 times the robust background scatter.
+
+I used 14 repeat sources on five detectors to estimate the median
+filtered response at r = 22 across this exposure. The 16th, 50th and
+84th percentiles were 27.14, 30.24 and 33.46 in detector units.
+Each site received 80 separate Gaussian source injections. The table
+counts scores above five at the injected coordinates. The assumed
+brightness uses median V from each linkage and the fixed r conversion.
+The same locations were used at both magnitudes and for blanks.
+
+| Trial | Gap in days | H | Measured peak | Blank | Nominal | 0.5 mag fainter |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 71094 | 361.99 | 5.74 | −0.12 | 1 | 39 | 3 |
+| 60952 | 349.12 | 5.45 | −0.07 | 0 | 65 | 6 |
+| 55682 | 3.96 | 4.98 | 1.65 | 2 | 66 | 12 |
+| 55004 | 361.99 | 4.50 | −1.44 | 1 | 73 | 7 |
+| 86603 | 3.96 | 4.93 | −0.75 | 2 | 40 | 5 |
+| 35081 | 56.82 | 4.52 | 0.86 | 2 | 42 | 3 |
+
+The test is most informative for 55004 at nominal brightness.
+Sensitivity falls sharply if the objects are fainter. The calibration
+assumes similar photometric response across chips, and an injected
+Gaussian is only an approximation to the measured point spread function.
+
+Run `python survey_api.py && python reflex_eight.py --all` to refit all
+128 paths, check the archived rapid motions and repeat the image
+tests from `measurements/reflex-eight`. Omitting `--all` refits the
+13 paths used in the trail and image tests. The full field counts
+are archived. For live acquisition use the R197 inputs and exposure
+lists, the R200 neighboring fields and the following commands.
+
+```sh
+python reflex_anu.py --limit 35
+python reflex_search.py
+python reflex_plan.py
+python reflex_further.py
+python reflex_trails.py 19 20 21 22 33 34
+python reflex_mosaic.py 22 679801
+python -c "from reflex_stars import folder,photometry; photometry(folder/'22-679801.npz')"
+python reflex_eight.py --freeze --all
+```

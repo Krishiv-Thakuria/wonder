@@ -25,6 +25,8 @@ Pink identified the Kepler leads on Wonder. I wrote separate extraction and vali
 
 [Predicting older K2 transits from TESS](BACKWARD.md) includes a timing test on 15 known systems and a separate list of 256 stars.
 
+[Secondary eclipses](SECONDARIES.md) explain two TESS leaders after comparing the periods of both eclipses.
+
 [Kepler timing predictions](BEATS.md) use early and late transits to look for additional planets on 44 stars.
 
 [Predicting orbits in the gaps](CHAINS.md) tests three-body period relations on 369 known triples and proposes 80 trials on 51 more Kepler stars.

@@ -147,3 +147,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Revised eclipse requirements](REDLIGHT.md) use the neighbors’ observed colors in place of a single catalog magnitude.
 
 [Alternating eclipses with revised dilution](REDPAIR.md) test whether the newly estimated neighbor brightness changes the TOI-6257 comparison.
+
+[Short transits around 193 small stars](SMALLSTARS.md) uses 668 recent products and reserves 715 older ones.

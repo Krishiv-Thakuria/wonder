@@ -1,0 +1,26 @@
+# Can the next three TESS signals predict more dates?
+
+The [30-field test](PLANEHOLD.md) recovered a reported signal in TOI-4572 and a known trigger in TOI-1208. I took the next three strongest dimming predictions outside those systems. They missed the original threshold. The first two were also the highest training choices on their stars. This is a follow-up on that selection.
+
+| Star | Frozen period in days | Width in minutes | Additional sectors listed by TESSCut |
+|---|---:|---:|---|
+| TOI-1347 | 3.591826734 | 54.72 | 18, 48, 81 |
+| TOI-4156 | 1.177357113 | 129.60 | 14, 15, 19, 26, 40, 41 |
+| TOI-4567 | 3.319348420 | 54.72 | 5, 8, 10, 32 |
+
+I subtracted all training and test sector numbers from the [TESSCut](https://mast.stsci.edu/tesscut/) footprints. These [13 opportunities](planeextra.csv) may land near detector gaps. TESS full-frame observations on those dates can be as sparse as one image per 30 minutes, giving very few points in a transit. The [QLP products](https://archive.stsci.edu/hlsp/qlp) on those dates have yet to be tested here.
+
+## Fixed comparison
+
+In each available sector use corrected and raw flux with quality zero. Mask the recorded catalog transits. At the unchanged phase, period and width fit an exposure-averaged box and a local line with at least three baseline points on either side. Require integrated coverage of 45% of the crossing. Use a window on either side extending 2.8 widths or five exposure intervals, whichever is larger.
+
+For each product take the average depth after deleting its deepest event and divide by the standard error across the original event depths. Use the smaller score. Require at least five measured events with four positive in both products across two or more sectors, a score of three, and a plus-one upper-tail fraction no greater than 0.05 after multiplying by three. Compare with 4,096 draws of independent phase shifts per sector. The two products share photons. These tests assess repeatability only.
+
+The noiseless check recovers the imposed ±347.5 ppm at all 24 paired windows with a sloped baseline across three cadences. Run
+
+    python planexscore.py --test
+
+To query the footprint again run planeextra.py. To apply the fixed table first fetch and then score.
+
+    python planeextra.py --fetch
+    python planexscore.py

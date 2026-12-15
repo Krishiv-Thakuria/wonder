@@ -139,3 +139,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [The TESS test on 265 reserved sectors](PLANEHOLD.md) recovers an independently reported candidate at twice the passing period.
 
 [Australian timing data for J1909−3744](PARKES.md) test the same 26-day signal on a different telescope.
+
+[Additional dates for three near misses](PLANEX.md) include an exposure-averaging check for sparse observations.

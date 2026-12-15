@@ -8510,3 +8510,63 @@ For a fresh query start from the R202 working tables and run
 `python decam_strip.py --last 26`, `python decam_blends.py --freeze`
 and `python decam_newseason.py --freeze 26`. The last command needs
 the local R202 window table.
+
+## A possible 34-day arc and two competing predictions (R209)
+
+For the crowded R208 field I used [Pan-STARRS1 warp images](https://ps1images.stsci.edu/)
+from July 1, 6, 13 and 15, 2013. The frozen set includes 22 attempted
+science cutouts and 35 comparison cutouts at the same sky positions
+in other seasons. Some have entirely missing pixels. I required matching
+sky grids, scaled reference images using header photometry and combined
+them by pixel median. A regularized 7 by 7 convolution kernel plus a
+sloping background fits the science frame outside the central search
+box. I filtered the difference image at the seeing scale, rejecting
+masked positions and kernel sums outside 0.5–1.5.
+
+I evaluated the 55 elliptic predictions of R208 in these images. The
+best fixed path, based on NSC 141952_117771 on June 23, 2014, scores
+6.35 across ten usable image positions. None of 1,024 shifted searches
+at radii 6–18 arcsec has a maximum as high. This comparison shares
+images and sky pixels between trials. The input set and reference
+images evolved during inspection. The score is a weighted sum of
+clipped, normalized residuals, not a Gaussian detection significance.
+
+I then measured the peak on each night over a common tangent-plane
+offset of up to 1.1 arcsec per axis, requiring at least 96 percent
+coverage of the search grid. Nine warps yield three provisional
+centroids. July 6 gives no centroid with that coverage rule.
+
+| UTC date | Filters | RA (deg) | Dec (deg) | Peak |
+| --- | --- | ---: | ---: | ---: |
+| 2013 July 1 | gg | 268.362552 | −26.966222 | 4.54 |
+| 2013 July 13 | iir | 268.098886 | −26.937505 | 5.73 |
+| 2013 July 15 | iirr | 268.057597 | −26.932493 | 5.72 |
+
+The 27 DECam positions plus these three nightly centroids span
+34.28 days with 0.092 arcsec RMS. The gravitational solution gives
+41.79 au and approximate H = 6.64. Adding the original 2014 lead
+gives 40.92 au and 0.134 arcsec RMS. The short fit predicts the
+2014 point 682 arcsec away, with a formal major-axis uncertainty of
+341 arcsec. The 2014 position helped select the 2013 measurements,
+so this is not independent validation. Both fits imply a diameter
+under 320 km at assumed geometric albedo 0.04. A diameter of 400 km
+would require an albedo near 0.024 or lower at H = 6.64. The evidence
+does not justify that assumption or establish novelty.
+
+The archived `forecasts.csv` records predictions at the listed F51
+visit times before testing their flux. In particular, the two orbits
+differ by 3.07 arcsec on July 28 and 10.29 arcsec on August 12.
+Some images were already requested. These nights are outside both
+centroid fits. Accurate tests should use the UTC mid-exposure time
+from each image header.
+
+Run `python survey_api.py && python decam_pancheck.py` for the
+fixed-path search, shifted controls, centroid measurements, both
+perturbed orbit fits and forecast checks. The data in
+`measurements/galactic-ps1` include the specific science and reference
+cutouts used here. The exploratory family scan in `decam_pansearch.py`
+is separate. For live data use `python decam_warps.py`, then
+`python decam_panpix.py` and `python decam_predict13.py`. A fresh
+retrieval can include more reference images than the frozen analysis.
+The starting coordinates, group times and DECam positions come from
+R202 and R208. Pan-STARRS1 data are served by STScI through MAST.

@@ -6,7 +6,7 @@ from sky import vec,norm,AS
 from scipy.spatial import cKDTree
 
 sky=folder/'sky'
-def centers():
+def original():
     yield 25.35,-3.63,1.24
     yield 189.80,27.60,1.39
     yield 205.37,18.97,1.39
@@ -16,6 +16,12 @@ def centers():
             d=round(float(ecliptic(ra)+beta),5)
             if d<-22:continue
             yield ra,d,1.38
+
+def centers():
+    yield from original()
+    # Smaller independent footprints where source densities limit the row count.
+    for ra,dec,r in list(original())[1:]:
+        yield ra,dec,.53
 
 def sample(i):
     x,y,r=list(centers())[i]

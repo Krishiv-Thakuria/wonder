@@ -6504,3 +6504,48 @@ python four_years.py galactic --stop 64 --cap 4600 --lower 60
 python four_years.py outer --start 6 --stop 60 --cap 4120 --lower 60
 python four_close.py --freeze
 ```
+
+### Two five-night Palomar solutions checked in Pan-STARRS images
+
+In Palomar Transient Factory cone 107, centered at 170.0, +4.30537
+degrees with radius 0.53 deg, the public light-curve query returned
+30,397 rows. The 11,513 retained detections covered 61 nights in
+six seasons. The edge-pair search yielded 26,750 trial quartets,
+14,096 after refinement, and 2,968 for additional-date predictions
+after binding energy and brightness cuts. Three had an extra match
+compared with 1–9 for eight displaced searches. Two orbits survived
+the five-night screen.
+
+I selected 21 different Pan-STARRS nights per path before measuring
+flux. In the usable images I tested the fixed prediction and 64
+draws propagated from the orbit covariance, repeated at translated
+positions. For the injection test I used the faintest V estimate in
+each Palomar set, with the same simple filter conversions as for the
+VST checks. Scores are empirical relative to the displaced controls.
+
+| Nominal distance | Palomar days spanned | Palomar RMS | Valid nights | Fixed score | Best score | Offset peaks as high | Planted above 5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 284.27 au | 1,845 | 0.284 arcsec | 8 | −1.00 | 0.57 | 126/155 | 23/23 |
+| 78.28 au | 1,152 | 0.262 arcsec | 12 | −0.13 | 2.08 | 41/160 | 24/24 |
+
+There were 20 usable files. Of 48 planned injections, 47 had
+enough valid pixels. None of the 47 control positions exceeded five
+before injection. The second path's fixed score alternates between
+positive and negative when splitting the nights by rank. Neither
+path has independent support. The very large distance on the first
+orbit would also imply an implausibly bright absolute magnitude.
+
+Use `python survey_api.py && python ptf_forecast.py --search` to
+repeat the Palomar search from the filtered input and the image
+statistics from the saved scores. To retrieve the data again use
+the commands below. The live search requires the C++ compiler used
+elsewhere here and can take several minutes.
+
+```sh
+python ptf_sky.py --start 107 --stop 108
+python ptf_link.py --start 107 --stop 108
+python ptf_repeat.py --stop 108
+python ptf_independent.py 107000 107001 --limit 21
+python ptf_independent.py 107000 107001 --limit 21 --measure
+python ptf_forecast.py --freeze
+```

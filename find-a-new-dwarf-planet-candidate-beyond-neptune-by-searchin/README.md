@@ -4537,3 +4537,67 @@ python pan_closer.py
 python pan_review.py --live
 python -c "from pan_refit import run; from pan_closer import where; run(5,live=True,base=where)"
 ```
+
+### Complete five-night search across 108 DECam fields
+
+The shorter pair can be at either end of the three-season arc. In
+107 fields, this search started with 6,654,109 NSC rows, refined 78,786
+seeds and tested 10,261,145 predictions. There were 638 centered matches
+and 572–658 per offset grid. Of 584 distinct five-point associations,
+15 passed the omitted-night test. These are exactly the 12 Gonggong
+subsets and three rejected cases from the four-field report above.
+
+Field 56 required a separate pass in 24 blocks, partitioning the
+endpoint loop in both time directions. From 361,138 rows, 151,197
+survived the broad cuts and 27,717 were usable as initial positions.
+I moved the pairwise brightness filters earlier in the computation.
+173,446 refined seeds produced 125,284,298 predictions. There were
+7,536 centered matches versus 6,865–7,404 per displaced grid, with
+strong dependence among seeds. Of 7,311 trials, 7,244 have unique
+sets of positions. All 29 passing sets are distinct.
+
+* Ten contain an observation on a fast track. Fitting only the other
+  points of that track predicts the disputed position within 0.281
+  arcsec at a speed of at least 14.68 arcsec per hour.
+* Thirteen others have [SkyBoT](https://ssp.imcce.fr/webservices/skybot/)
+  coincidences within 0.283 arcsec with faster objects. The 17 matches
+  have predicted speeds above 6.3 arcsec per hour.
+* The remaining six have no additional selected detection on a separate
+  night within 3 arcsec. In 109 PS1 image measurements, 91 have a
+  finite value at the predicted location. None of the fixed trajectory
+  stacks stands out against the 428 local controls. This test by itself
+  does not exclude faint objects.
+
+| Nominal AU | Nearest unused night, arcsec | Usable PS1 values | Fixed score | Controls at least as high | Controls matching the best peak |
+|---:|---:|---:|---:|---:|---:|
+| 307.91 | 4.08 | 15 | 0.63 | 122 | 59 |
+| 54.30 | 5.27 | 10 | 1.35 | 45 | 263 |
+| 76.08 | 5.96 | 16 | −0.13 | 225 | 13 |
+| 114.73 | 3.15 | 16 | −0.94 | 347 | 362 |
+| 59.53 | 13.70 | 19 | 0.35 | 155 | 231 |
+| 97.79 | 3.01 | 15 | −0.50 | 294 | 163 |
+
+The final column compares each control's own maximum over the same
+241 trial offsets to the target maximum. The 76 AU peak occurs away
+from the predicted track and 13 controls reach it. The astrometric
+selections and these multiple trials do not justify a discovery.
+
+Replay the 44 gravitational fits, fast tracks and image statistics
+from the retained measurements with
+
+```sh
+python survey_api.py
+python south_report.py
+```
+
+After preparing the original NSC fields and anonymous MPC archive,
+repeat the larger live analysis with
+
+```sh
+python south_edge.py
+python south_chunks.py
+python south_batch.py --remote
+python south_stack.py 0 328 --count 22
+python south_remaining.py
+python south_report.py --snapshot
+```

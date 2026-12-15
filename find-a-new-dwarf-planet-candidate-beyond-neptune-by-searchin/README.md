@@ -7605,3 +7605,61 @@ python ztf_nightly.py --stop 108
 python ztf_oppositions.py --stop 108 --cap 3800
 python ztf_yearcheck.py --freeze --all
 ```
+
+### Subaru triples from the full archive checked in deep optical coadds
+
+I included all 875,996 Subaru T09 positions from the original
+ITF and the 1,791 new positions in the December 15 difference.
+This union includes older entries that have since left the file.
+Of 227,304 visit groups, 31,456 passed the initial cadence,
+endpoint and linear residual tests. I used 22,078 groups on
+236 dates for the three-night search. They include objects
+whose within-night motion is statistically indistinguishable
+from zero. The initial search allows distances from 27 to
+650 au, spans of 4 to 125 days and overlapping sky fields.
+Only the central cell can contribute the first member of a
+triple, to avoid duplicate trials.
+
+The 488 candidate triples give 70 fitted sets after the
+gravitational fit with a weak radial velocity prior and a
+search for additional dates. Six contain four or more nights.
+They include both faint COSMOS sets from the earlier search.
+Three of the 70 have a screening absolute magnitude below 6.6,
+using approximate V minus ten times the logarithm of the
+fitted distance. I tested all nine of their positions in
+[Legacy Surveys DR10](https://www.legacysurvey.org/dr10/).
+
+| Trial | AU | H proxy | RMS in arcsec | Weakest central score across the three positions |
+| --- | ---: | ---: | ---: | ---: |
+| 59 | 65.67 | 6.11 | 0.160 | 13.55 |
+| 74 | 100.19 | 4.27 | 0.153 | 11.00 |
+| 83 | 77.61 | 4.68 | 0.253 | 9.09 |
+
+All nine positions coincide with strong sources in three
+or more bands. The scores use the local median absolute
+deviation after smoothing and combining the four bands.
+I shifted each triple together to 4,096 offsets between
+2.5 and 14 arcsec and compared the weakest of its three
+scores. No shifted triple matched the unshifted result
+in any of the three cases. This is a local comparison,
+not a global false-alarm probability. The coadds alone
+cannot establish that a source is stationary. With no
+convincing motion within those nights and strong evidence
+of contamination at every position, I reject all three.
+
+```sh
+python survey_api.py
+python hsc_test.py --all
+```
+
+This repeats all 70 fits and the tests on the nine FITS
+cutouts. For the live search after the snapshot comparison
+and with the original observations still available, run
+
+```sh
+python hsc_all.py
+python hsc_triplets.py
+python hsc_triplets.py --fit
+python hsc_static.py
+python hsc_test.py --freeze --all
+```

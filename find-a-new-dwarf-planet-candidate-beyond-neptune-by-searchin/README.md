@@ -6737,3 +6737,57 @@ come from the visit ranking in `delve_recent.py` and `delve_cadence.py`.
 I retained the first twelve from the initial partial calendar and
 appended nonoverlapping pointings after collecting the remaining
 visit metadata. Archive coverage varies by field.
+
+### Predictions on five detectors in the same DECam image
+
+I grouped neighboring NSC fields **before** testing any orbits, allowing
+the four initial detections to come from several fields. Across 52
+groups of 197 distinct fields the pilot used 462,267 seed entries
+with a cap of 8,950 per group. Counts include overlapping groups.
+The 20,951 refined paths gave 70 additional matches against 59–82
+at eight displaced positions. Twenty-six had five-night gravitational
+fits, seven passed a nominal chi-square probability of 0.05 after
+adding 0.15 arcsec in quadrature to each larger coordinate error.
+None had a further unused night within 1.5 arcsec in the grouped
+data. The cut is a screen after selection, without a false discovery
+probability interpretation.
+
+Five of the seven were in group 45. I ranked unused exposures by
+the number of strong and total predictions covered, then by the
+estimated depth, orbit uncertainty, seeing and distance from the
+center of the field. The top exposure was **601765**, a 150 s r
+image at MJD 57740.04679. It covered every one of these five.
+After checking the image checksum I located each detector and
+fit its own astrometric correction and point spread function.
+These are the signed scores at the predictions and the largest
+scores on a 317-point grid within 1.2 arcsec.
+
+| Trial | Distance (au) | Days to nearest input | Chip | Center | Maximum |
+| --- | ---: | ---: | --- | ---: | ---: |
+| 2505 | 49.53 | 19.02 | N9 | −1.13 | 0.84 |
+| 4327 | 81.15 | 39.02 | N12 | −1.55 | 0.99 |
+| 4830 | 94.29 | 19.02 | N3 | 0.30 | 2.37 |
+| 5232 | 52.12 | 16.93 | S9 | −1.09 | 1.11 |
+| 1498 | 68.62 | 377.00 | N4 | 0.32 | 0.87 |
+
+For a local brightness scale I used 108 compact, unflagged NSC
+detections on these same detectors in this exposure. Their catalog
+r magnitudes and cutouts predict a median response of 40–56 local
+noise units at r = 22 depending on detector. At 80 nearby sky
+locations per detector I added a shifted stellar profile in the
+linear filter space, using the measured local noise. I required a
+peak above five within 0.4 arcsec of the planted location.
+One of 400 passed without injection, 387 at r = 22, 378 at r = 23
+and 345 at r = 24. The latter two levels extrapolate the flux
+scaling. These are local sensitivity estimates for stellar
+profiles. They do not account for rotation, color uncertainty,
+photon noise of an injected source or errors in the orbits outside
+the searched region. None of the five predictions is supported.
+
+Replay `python survey_api.py && python four_collect.py && python four_photometry.py`.
+The inputs include the 26 fits, 130 positions, predicted chip locations,
+local sky arrays, filter kernels and calibration stars. From the original
+NSC downloads, run `four_mosaic.py`, `four_mixed.py`, then
+`python four_common.py --exp 601765`, `python four_collect.py --freeze`
+and `python four_photometry.py --freeze`. The Galactic plane fits in
+group 16 need separate checks.

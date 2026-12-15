@@ -7,12 +7,12 @@ from collections import defaultdict, Counter
 tables = ["q1_q12_tce", "q1_q16_tce", "q1_q17_dr24_tce", "q1_q17_dr25_tce"]
 
 
-def fetch():
-    hosts = {v["kic"] for v in read("beatstars.csv")}
+def fetch(hostfile="beatstars.csv", output="beattce.csv", prefix=""):
+    hosts = {v["kic"] for v in read(hostfile)}
     url = "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/nstedAPI/nph-nstedAPI"
     out = []
     for table in tables:
-        f = Path(table + ".csv")
+        f = Path(prefix + table + ".csv")
         if not f.exists():
             time.sleep(3)
             r = requests.get(
@@ -48,7 +48,7 @@ def fetch():
                     rogue=v.get("tce_rogue_flag", ""),
                 )
             )
-    write("beattce.csv", out)
+    write(output, out)
 
 
 def screen(peaks):

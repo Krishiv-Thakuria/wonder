@@ -21,6 +21,15 @@ def leg(q):
     return "test" if q % 3 == 1 else "train"
 
 
+def cloud_location(kic):
+    from urllib.parse import urlencode
+
+    key = str(kic).zfill(9)
+    root = "https://stpubdata.s3.amazonaws.com/"
+    prefix = f"kepler/public/lightcurves/{key[:4]}/{key}/"
+    return root + prefix, root + "?" + urlencode({"list-type": "2", "prefix": prefix})
+
+
 def archive(kic):
     k = str(kic).zfill(9)
     return f"https://archive.stsci.edu/missions/kepler/lightcurves/{k[:4]}/{k}/"
@@ -67,10 +76,15 @@ def run(
             kic = host["kic"]
             if only is not None and kic != only:
                 continue
-            base = archive(kic)
+            if "--cloud" in sys.argv:
+                base, index = cloud_location(kic)
+            else:
+                base = index = archive(kic)
             listing = folder / f"{kic}.txt"
             if not listing.exists():
-                html = get(sess, base).decode()
+                html = get(sess, index).decode()
+                if "--cloud" in sys.argv:
+                    assert "<IsTruncated>false</IsTruncated>" in html
                 found = sorted(
                     set(
                         re.findall(r"kplr" + kic.zfill(9) + r"-(\d{13})_llc.fits", html)

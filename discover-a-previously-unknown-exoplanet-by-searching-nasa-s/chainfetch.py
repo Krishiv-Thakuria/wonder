@@ -7,6 +7,13 @@ import hashlib, sys
 
 def verify(mode):
     expected = {r["kic"] for r in read("chainstars.csv")}
+    # KIC 10788461 has just the Q10 light curve in both public directories.
+    # It has no training dates and therefore cannot generate a forecast.
+    if mode == "train":
+        listing = Path("quarters/10788461.txt")
+        if listing.exists():
+            assert listing.read_text().split() == ["2011271113734"]
+        expected.remove("10788461")
     rows = read("chainfiles_" + mode + ".csv")
     assert {v["kic"] for v in rows} == expected
     assert (

@@ -6361,3 +6361,61 @@ by `python four_chip.py --freeze`. For full searches with the earlier
 field caches use `python four_years.py fields --cap 2150 --stop 110`
 and `python four_years.py outer --cap 2400 --stop 60`, then
 `python four_external.py` with the isolated-observation archive.
+
+### Twenty-two proposed Rubin recoveries from short windows
+
+I searched the 64 available Rubin fields with three or more nights
+from the wider sample starting at field 23. The search uses short
+intervals up to 52 days to make seeds, then looks across the available
+window. Two modes allow either four nights or a close pair. I collapsed
+solutions sharing over 40% of their detections with retained tracks
+and checked 506 distinct alert IDs in 77 paths.
+
+Of the 506 IDs, 428 occur in the published
+[Cerati 2026](https://arxiv.org/abs/2611.38833) associations.
+Section 4.5 links 2000 QK252 to 2025 NJ194, which explains the
+two designations on one path. The table covers all detections on
+53 paths and some on 14 others. The latter 14 have 29 additional
+measurements. Fitting earlier MPC positions plus the overlapping
+alerts predicts these 29 with maximum separation 0.352 arcsec.
+
+I tested the remaining ten paths against catalog positions. Eight
+have plausible links to 2025 discoveries with 39 detections covering
+three nights each. For this set I fitted the MPC data and the first
+2026 night, withholding the other two nights. The median error of
+the 25 withheld visits is 0.162 arcsec. The largest error is 1.068
+arcsec for 2025 LF6. These are retrospective prediction tests after
+selection. They remain subject to the accuracy of the earlier short
+arcs and to any competing identifications.
+
+| Object | 2026 visits | Initial and joint arc in days | Joint RMS in arcsec | Worst later prediction in arcsec |
+|---|---:|---:|---:|---:|
+| 2025 NN549 | 8 | 44 to 370 | 0.147 | 0.179 |
+| 2025 NF497 | 6 | 64 to 378 | 0.141 | 0.124 |
+| 2025 NJ548 | 5 | 45 to 371 | 0.148 | 0.257 |
+| 2025 PV291 | 4 | 30 to 454 | 0.122 | 0.148 |
+| 2025 LK2 | 4 | 109 to 400 | 0.183 | 0.162 |
+| 2025 NK548 | 4 | 47 to 374 | 0.168 | 0.236 |
+| 2025 MK349 | 4 | 57 to 388 | 0.143 | 0.497 |
+| 2025 LF6 | 4 | 33 to 404 | 0.142 | 1.068 |
+
+The 68 detections absent from those comparison tables and MPC
+snapshots include six already used here for NY190 and OK344. This
+is a cross-check against specific inputs, with no claim of priority.
+The JPL-based orbit integrator uses equal 0.16 arcsec coordinate
+errors. A multi-visit night can dominate its formal uncertainty.
+The 2025 PV291 sequence has no measurement IDs in common with the
+earlier four-date path in the same field.
+
+The other two paths, 039-1-0 and 084-0-0, have six and four
+positions over 18 and 17 days. Their approximate absolute magnitudes
+of 8.39 and 7.84 fall far short of supporting a large diameter in
+the tested albedo range. Their identities remain open.
+
+Replay with `python survey_api.py && python rubin_within_list.py && python rubin_within_check.py`.
+The initial states, MPC rows, per-visit forecasts and inventory are
+under `measurements/within-*`. To regenerate after the R129–137
+stream downloads and building the MPC parser, run
+`python rubin_within.py && python rubin_within_prior.py`. This uses
+the live archive for missing comparison arcs. Later additions can
+change what counts as a withheld visit.

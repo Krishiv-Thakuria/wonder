@@ -25,6 +25,24 @@ def targets():
     return {r["tic"] for r in read(base / "cheopsplan.csv") if int(r["centers"]) >= 3}
 
 
+def latest():
+    """Use the last available reduction per pointing, selected only by version."""
+    stars = targets()
+    rows = [v for v in read(base / "cheopsvisits.csv") if v["tic"] in stars]
+    assert len(rows) == 130
+    by = {}
+    for v in sorted(rows, key=lambda v: v["file_key"]):
+        root = v["file_key"].rsplit("_V", 1)[0]
+        if root in by:
+            assert (v["tic"], v["bjd_start"]) == (
+                by[root]["tic"],
+                by[root]["bjd_start"],
+            )
+        by[root] = v
+    assert len(by) == 93
+    return list(by.values())
+
+
 def ingest(v, reply):
     fields = columns_as_lists(reply, names)
     assert set(fields["file_key"]) == {v["file_key"]}

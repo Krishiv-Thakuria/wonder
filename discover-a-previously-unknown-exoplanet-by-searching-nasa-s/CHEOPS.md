@@ -41,3 +41,35 @@ Download the qualifying public visits from the committed snapshot using the dire
     python cheopsfetch.py
 
 Credit to the CHEOPS mission, the contributing observing teams, the [CHEOPS archive](https://cheops.unige.ch/archive_browser/) and the [DACE platform](https://dace.unige.ch/). See the [CHEOPS public data guidance](https://cheops.space.unibe.ch/fr/science/using-cheops-public-data) for publication acknowledgments and coordination.
+
+## Outcome on public flux
+
+**No forecast passed.** All 130 products were retrieved. On inspection, 37 are other reductions of the same observations. The object, program and visit identifiers and the start times match. We kept the highest version number for each file key before its final version suffix. This refinement was made during download, after a partial score on the first two K2-155 predictions. The original product count overstates independent visits. The prediction list and scoring thresholds stand.
+
+| Field | Products | Distinct visits | Forecasts | At least three usable visits |
+|---|---:|---:|---:|---:|
+| K2-155 | 5 | 5 | 6 | 2 |
+| GJ 9827 | 56 | 47 | 9 | 0 |
+| HIP 41378 | 50 | 31 | 16 | 16 |
+| K2-266 | 11 | 6 | 2 | 0 |
+| WASP-85 A | 8 | 4 | 8 | 0 |
+
+There are 35,640 samples before filtering, 34,528 with zero event code and [103 event fits](cheopsevents.csv) before imposing the minimum number of visits. Ten dimming predictions and eight brightening predictions retain three or more usable visits. The highest [score](cheopstest.csv) is 0.79 on K2-155, exceeded or matched by 7,480 of 8,192 [shifted maxima](cheopsmax.csv). The comparison draws keep the same visits and choose a common random quantile for all forecasts on each visit. The 95th percentile is 3.24. The [measurement grid](cheopsgrid.csv.gz) contains all 7,576 alternative event fits used in these draws.
+
+### What could have been detected?
+
+Two retrospective sensitivity checks put the negative result in context.
+
+* [Box additions](cheopsinject.csv) on the ten eligible dip predictions, one prediction at a time. Multiply the flux by one minus the chosen depth inside each retained event, repeat the full visit normalization and grid fits, then check the basic score, count and deletion requirements. Zero pass with no addition, one with 200 ppm, six with 500 ppm and eight with 1,500 ppm. This measures neither survey completeness nor the probability of passing the full shifted comparison.
+* [Reference timings](cheopsknown.csv) from the masks. Group periods within 0.5% of the shortest member and use the latest listed epoch with the shortest duration in a tie. Unmask that group for the test. Only three groups have three or more valid visits. At WASP-85 A the four 2.656-day windows have median roll-corrected depth 12,350 ppm yet the score is only 3.46. Short visits can include the eclipse in many alternative boxes. That makes this comparison insensitive even to some large dips. Neither noisy scores nor a lack of observed times can exclude small planets.
+
+Run the offline score reconstruction below. It checks the predictions, visit version, times, distinct cycles, counts, per-visit normalization, all paired alternatives and survey maxima from the saved tables. Photometry itself is available through the archive.
+
+    python cheopsaudit.py
+
+Rerun from public photometry in a fresh checkout.
+
+    python cheopsfetch.py
+    python cheopstest.py
+    python cheopsaudit.py
+    python cheopscontrol.py

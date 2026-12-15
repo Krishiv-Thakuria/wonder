@@ -27,7 +27,7 @@ Pink identified the Kepler leads on Wonder. I wrote separate extraction and vali
 
 [Kepler timing results](HELDBEATS.md) find both statistical passes on one eclipsing field. [Two previously seen cycles](TWOWAVES.md) explain both.
 
-[CHEOPS coverage](CHEOPS.md) identifies 41 timing hypotheses to check with a third telescope.
+[CHEOPS photometry](CHEOPS.md) offers three usable visits for 18 predictions. None passes, with limited sensitivity to small dips.
 
 [The complete TESS predictions](BACKLOCK.md) include 4,064 trials with all windows and checks on the six highest-ranking dips.
 

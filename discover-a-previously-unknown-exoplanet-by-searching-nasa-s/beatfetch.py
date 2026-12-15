@@ -53,7 +53,7 @@ def get(sess, url):
                 raise
 
 
-def run(mode, controls=False):
+def run(mode, controls=False, only=None):
     assert mode in ("train", "test")
     folder.mkdir(exist_ok=True)
     rows = []
@@ -63,6 +63,8 @@ def run(mode, controls=False):
             if controls and not host["hidden"]:
                 continue
             kic = host["kic"]
+            if only is not None and kic != only:
+                continue
             base = archive(kic)
             listing = folder / f"{kic}.txt"
             if not listing.exists():
@@ -106,7 +108,12 @@ def run(mode, controls=False):
                     failures.append((kic, q))
     if failures:
         raise RuntimeError(failures)
-    write(("beatctrl_" if controls else "beatfiles_") + mode + ".csv", rows)
+    write(
+        (f"beat{only}_" if only else ("beatctrl_" if controls else "beatfiles_"))
+        + mode
+        + ".csv",
+        rows,
+    )
 
 
 if __name__ == "__main__":

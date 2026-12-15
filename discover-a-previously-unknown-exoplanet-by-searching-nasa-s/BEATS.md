@@ -55,3 +55,5 @@ Compile with a C++17 compiler, then run an injection and the first control only.
 The injection has a 7.168-day orbit, 0.14-day transit and 0.21-day timing amplitude. It recovered 7.167997 days with the correct modulation and 56 reserved windows. These are simulated observations. To redraw only the real control from the published measurements run python beatpilot.py --plot.
 
 [Comparison across all 32 controls](BEATCONTROLS.md) includes a separate strictly periodic search, individual timing errors and an added-noise test.
+
+[The high-scoring KOI-1546 field](SLOPE1546.md) shows a previously detected variation with a dip halfway between the predicted dips.

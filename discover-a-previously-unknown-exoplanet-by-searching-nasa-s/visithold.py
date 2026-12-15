@@ -24,7 +24,7 @@ def run():
     peak = np.full(N, -np.inf)
     for r in rows:
         k = r["tic"]
-        a = tess(r, fields[k], jobs[k])
+        a = tess(dict(r, id=k + "_" + r["sign"] + "_" + r["rank"]), fields[k], jobs[k])
         z, sim = metrics(a, int(r["sign"]))
         peak = np.maximum(peak, sim)
         out.append(dict(**r, **{"ts_" + key: v for key, v in z.items()}))

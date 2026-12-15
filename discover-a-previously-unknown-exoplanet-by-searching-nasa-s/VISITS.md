@@ -45,3 +45,32 @@ For actual measurements, retrieve both sets of files with the commands in [the c
     python visithold.py
 
 The full prediction table and digest must be in the script directory before the last command. Data credits and archive links are in [the observing list](TROJANS.md).
+
+## 55 Cnc comparison
+
+**The predicted 2.803189-day dip fails on TESS.** No timing was adjusted. The first preview run stopped before evaluating the first TESS prediction because the event logger expected a numerical identifier. I supplied an identifier based on star, sign and rank. This change has no effect on the scores or forecasts.
+
+![Losses at the same predicted timing on seven CHEOPS and fifteen TESS dates](visit55.png)
+
+CHEOPS gives a median loss of 100 ppm with the roll correction and 86 ppm without it. The first measurement is particularly large. Of 15 TESS windows across four sectors, only seven dim in both estimates. The mean is 6.6 ± 7.4 ppm in corrected flux and 7.2 ± 13.0 ppm in raw flux. Uncertainties are standard errors across events. The spacecraft have different passbands and the events come from different observing windows.
+
+[All ten tests](visittest_332064670.csv) give scores below 1 across [460 TESS windows](visitwindows_332064670.csv). The [local shifts](visitmax_332064670.csv) here cover only 55 Cnc. The planned five-star comparison is separate.
+
+### Would the TESS test see the predicted depth?
+
+I added flat dips on the exact schedule to both TESS products, repeated normalization, masking, local measurements and the comparison with shifted times. [The controls](check55.csv) also include the known planet, with its primary mask lifted.
+
+| Measurement | Positive in both | Score | Score after dropping strongest |
+|---|---:|---:|---:|
+| Known 55 Cnc e | 118/119 | 51.59 | 51.35 |
+| 2.803189 days | 7/15 | 0.07 | −0.61 |
+| Same timing with 50 ppm added | 13/15 | 5.20 | 4.49 |
+| Same timing with 100 ppm added | 15/15 | 10.18 | 9.29 |
+
+The test has sensitivity at this exact phase and width. It does not exclude other orbits, transit timing variation or errors from extrapolating the period.
+
+    python visit55plot.py
+
+To redo the injection test after downloading the TESS products, run the following.
+
+    python visit55.py

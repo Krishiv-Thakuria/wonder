@@ -8352,3 +8352,50 @@ The general mosaic utility writes outputs into an exposure-specific
 directory. The frozen version uses the original single-exposure
 directory. `decam_fixed.py` contains the SkyMapper TAP query for the
 local NSC reference sample.
+
+## A curvature search across ZTF field boundaries (R206)
+
+The starting data are the grouped ALeRCE ZTF alerts from
+`ztf_nightly.py`, two or more detections spanning 0.012–0.4 day.
+There are 203 available 5.5 degree fields from indices 0 through 204,
+excluding 164 and 166. I collapsed duplicate object IDs and retained
+136,870 groups for prediction. I excluded 631 previously identified
+groups from the initial triple search. Each starting group belongs to
+one field but its partners can come from any field in a larger local
+neighborhood. Within 3.4–162 days I require gaps of at least 0.62 day
+and a middle point displaced at least 0.78 arcsec from straight
+interpolation. The departure must be compatible with reflex motion
+over the projected inverse-distance interval (nominally 28–1800 au).
+The 110,441,630 endpoint pairs count overlapping searches.
+
+Of 7,460 distinct triples, 3,968 align with Pluto and 50 with other
+nominal distant-object positions at all three times within 4 arcsec.
+Another 3,014 are within 700 arcsec of Neptune throughout. This is a
+directional exclusion. After additional checks for partial matches,
+426 go on to a bound-state search. Of these, 39 give a grouped RMS
+below 0.55 arcsec. I retrieved 182 distinct alert IDs, covering 87 of
+88 groups. ZTF24abutjet had no rows in the detection query. Among
+the 38 complete triples all seven unconstrained fits under 0.4 arcsec
+are hyperbolic. This alone is weak evidence over such short arcs.
+
+I also searched bound alternatives using the individual astrometry.
+Nine have grid RMS at most 0.56 arcsec. For each I propagated 520
+samples across the archive, tested 55 possible extensions in total
+within 129 arcsec and kept 17 fits below 0.51 arcsec at more than 28 au.
+These come from just four starting triples. Refitting each with the
+additional individual alerts and planetary gravity, the lowest RMS
+is 0.331 arcsec but the estimated V magnitudes span 5.83 mag. The
+closest unused group to any of the 17 nominal trajectories at a time
+at least 0.63 day from every fitted measurement is 31.23 arcsec away.
+These sparse groups and nominal predictions cannot rule out
+unobserved objects or alternatives within the orbit uncertainty.
+
+Run `python survey_api.py && python ztf_bendcheck.py --all` with a
+C++17 compiler to repeat the geometric search, group screening from
+archived catalog distances, short and extended fits, and propagation
+at all group times. Omit `--all` for just the final fits, predictions
+and counts. The frozen inputs in `measurements/bends` include the
+field list, source groups, classifications, detections and intermediate
+fits. With a populated nightly cache the live sequence is
+`ztf_bends.py`, `ztf_bendfit.py`, `ztf_bendobs.py`,
+`ztf_bendyears.py` and `ztf_bendtest.py`. Live catalog results change.

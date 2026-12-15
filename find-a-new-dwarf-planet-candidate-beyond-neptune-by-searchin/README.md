@@ -7559,3 +7559,49 @@ DELVE search has processed through field 67, run
 `python delve_extra.py 28 288 --exp 205671` followed by
 `python delve_extend.py --freeze`. The scanner persists the
 archive plan separately from the downloaded detector.
+
+### One grouped ZTF visit in each of four seasons
+
+I looked for objects appearing at widely separated oppositions
+in the ZTF same-night data. I used 104 of the first 108 cones,
+retaining those with at most 3,800 groups. There were 110,020
+groups across overlapping cones. For the initial search only, I
+retained one group per year on previously matched tracks with
+all positions within 1.5 arcsec of a known object. I tested the
+predictions against the full selected data. The value 20 in
+temporary orbit files is a placeholder unused for photometry.
+I retrieved actual magnitudes and times for the final check.
+
+The search made 26,142,375,079 tests of intermediate positions.
+There were 371 fitted seeds, 364 of them the same 182 Eris
+combinations in two overlapping cones. The only two extended
+solutions describe the same 177 groups from 165 nights. The
+joint fit to group means spans 3,015.8 days in nine seasons
+with 0.238 arcsec RMS. The largest error leaving out a night
+is 0.733 arcsec. The Eris orbit from Distant predicts every
+group within 0.732 arcsec.
+
+The other seven sets have no fifth-night match. Refitting each
+to its individual exposures gives 0.604 to 1.566 arcsec RMS,
+with within-night motions opposing the fitted track on at least
+one night each. In field 10 the mean positions give 0.113 arcsec
+RMS at 64.1 au, yet the nine individual alerts have a 3.59 mag
+range after approximate color corrections. Two field 23 paths
+share the same physical alert under two object IDs. The code
+keeps both associations and checks that no fit counts it twice.
+
+```sh
+python survey_api.py
+python ztf_yearcheck.py --all
+```
+
+Without --all the replay skips the 165 omissions and individual
+control subarc fits. For the live search, use these commands with
+the same public broker snapshot. Fields without complete data
+are skipped, so inspect coverage before comparing counts.
+
+```sh
+python ztf_nightly.py --stop 108
+python ztf_oppositions.py --stop 108 --cap 3800
+python ztf_yearcheck.py --freeze --all
+```

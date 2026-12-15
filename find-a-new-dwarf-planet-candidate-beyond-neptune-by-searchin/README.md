@@ -7008,3 +7008,43 @@ Rebuild from the initial field tables using
 `python four_mixed.py --cap 15850`. Add `--freeze` to the
 two replay commands with the parsed observation reader available.
 The MPC files can change as more observations arrive.
+
+### Independent images for five of the deeper mixed-field fits
+
+The only remaining orbit with subarcsecond omitted-night errors,
+031-6938 at 61.93 au, has seven useful Pan-STARRS dates. Its
+fixed stack score is −0.304. Of 160 offset tests, 114 match or
+exceed its best perturbed-orbit score. The 103.11 and 60.32 au
+fits 031-1 and 031-8056 give −0.112 and −1.700 on ten and eleven
+dates. The 28 files have distinct hashes. At the respective
+faintest input V proxies of 21.39, 22.40 and 21.26 and assumed
+band colors, all 72 injections passed a score of five. None did
+before injection. The stacks give no independent support.
+
+DECam r exposure 379331 had usable pixels for 031-8056 and
+031-13620, with peaks 1.50 and 1.22 over 317 offsets within
+1.2 arcsec of each prediction. In each cutout, 13/80 controls
+and 80/80 with a 12-sigma synthetic source passed five.
+The other two paths fell outside the usable detector regions.
+
+For 018-2302 at 58.00 au, DECam i exposure 491003 was 324 days
+from the nearest input date. The initial 21 by 21 pixel fit
+gave −8.07 sigma. A bright peak 13.5 pixels from the center
+can affect the fitted sky. I repeated the sky and source fits
+in circular regions with radii from ten down to five pixels.
+The nominal scores are between −0.64 and 0.23. The largest score
+within 0.45 arcsec is 1.43. I placed the same artificial source,
+normalized to a 12-sigma signal in the original filter, at each
+of 45 offsets inside that radius in the actual target patch.
+The full square recovered 19/45 above five. Every smaller region
+recovered 45/45 with 0/80 blank controls passing. These are
+sensitivity checks correlated across radii, without a photometric
+zero point. The negative score depends strongly on the background
+region. No fit reveals a source consistent with the prediction.
+
+Run `python survey_api.py && python four_mixed_pixels.py --deep && python four_aperture.py`.
+To rebuild, run `four_warps.py` with keys 15850-031-6938, 15850-031-1
+and 15850-031-8056 and `--limit 18`, repeating with `--measure`.
+Run `four_mixed.py --cap 15850 --key 018-2302 --image 2` and
+`four_common.py --cap 15850 --group 31 --exp 379331`. Repeat the
+two replays with `--freeze`.

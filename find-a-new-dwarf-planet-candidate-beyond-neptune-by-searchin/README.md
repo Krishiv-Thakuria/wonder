@@ -4823,3 +4823,65 @@ It finds 53 group–card pairs inside 150 arcsec, with 12 direct
 coincidences in six groups within 15 seconds and 1.5 arcsec. Different
 exposure lists often prevent direct comparisons. FUJ51Xp itself has
 no direct DAD measurement in C674, even though its other nights match.
+
+### A 16-billion-triple search and the Sloan repeat check
+
+The inclusive DAD search allows previously matched and reported
+tracklets as inputs. It combines 1,774 DAD groups with 54,198 archived
+visits, using a 140-day gap parameter. Of 16,086,623,920 triples,
+255,763 reached orbit correction and 205,631 passed the gravitational
+fit cuts described above. These counts include alternative associations
+of the same visits. Of the 84,673 surviving fits without an assigned MPC ID
+or nearby Distant.txt match, 84,626 include DAD detections already in
+the isolated file and 47 are from the earlier focused search.
+
+In the full sample the eight arcsec search for another date found 3,099
+orbit–position pairs. Of these, 56 were within one arcsec. I retrieved
+the other exposures with the same temporary name and telescope within
+0.52 days of each match. Refitting whole visits gave 16 four-season
+solutions from 2,044 trials. Twelve contain assigned or catalog-matched
+DAD observations. In the remaining four, pairs of DAD reductions share
+the exact same exposure times, leaving two distinct paths.
+
+| DAD reductions | RMS (arcsec) | Distance (AU) | Withheld DAD miss (arcsec) | Sloan anchor | Other Sloan nights | Median offset (arcsec) |
+|---|---:|---:|---:|---|---:|---:|
+| FFPm1J4 / AVX11Qf | 0.490 | 58.21 | 25.49 | s42c14 | 19 | 0.115 |
+| AVU11Ih / FFMs1If | 0.472 | 47.67 | 55.59 | s38345 | 17 | 0.213 |
+
+The first path's rough H of 5.35 made it worth checking. Both paths
+depend on a position in the Sloan Digital Sky Survey at which light
+recurs over more than nine years. I searched
+[SDSS DR18 SkyServer](https://skyserver.sdss.org/dr18/) within
+7.8 arcsec of the first optical point in each of six early visits.
+The table counts distinct nights at least 30 days away, with one
+detection per run inside 0.5 arcsec and r-band error below 0.25 mag.
+The recurrent sources have median r of 20.83 and 21.19. This undermines
+both identifications, particularly given the large errors predicting
+the omitted DECam visits. A blend cannot be excluded. The other four
+cones show no equivalent repeat. Eight SkyBoT queries returned no table.
+
+The [16 fits](measurements/dad-four-orbits.csv),
+[97 positions](measurements/dad-four-obs.csv) and
+[159 Sloan rows](measurements/dad-four-sloan.csv) are included.
+Check with a second integrator, omit each visit and test repeat light
+
+```sh
+python survey_api.py
+python dad_audit.py
+python stripe_stars.py
+```
+
+To reconstruct from the public inputs prepared for the previous search
+
+```sh
+python dad_links.py
+python dad_validate.py
+python dad_wide.py
+python dad_four.py
+python dad_audit.py --freeze --live
+python stripe_stars.py --live
+```
+
+The last two commands refresh the evidence tables. The optional
+`python dad_survey.py --limit 3` checks additional NOIRLab camera fields.
+A field pointing alone does not establish coverage by a working CCD.

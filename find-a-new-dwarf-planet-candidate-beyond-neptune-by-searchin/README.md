@@ -6861,3 +6861,46 @@ Run `python survey_api.py && python four_repeat_report.py`.
 To rebuild from the 8950 search, run `python four_repeat_stars.py`
 after `four_mixed.py`. Run `four_warps.py 8950-016-152 8950-016-74`
 and repeat with `--measure` then run `four_repeat_report.py --freeze`.
+
+### Five earlier nights for 2025 NL192 and a further night for 2025 OK344
+
+The 25 positions for **2025 NL192** span 56 days. Nine Rubin
+detections bring this to 501 days. Seven of the nine appear in
+the alert table of [Cerati (2026)](https://arxiv.org/abs/2611.38833).
+I found no DECam entry for this designation in its archival table.
+
+In eleven NOIRLab Source Catalog measurement queries, 311 rows
+gave nine initial candidates and one consistent set of five dates.
+The 34-point solution predicts the five within 1.68 arcsec.
+Adding just exposure 659982 in 2017 predicts 769488, 771856,
+772230 and 885322 in 2018–2019 within 0.177 arcsec. These dates
+were selected during the search. This tests internal consistency.
+The joint fit has 39 observations over 3,405.83 days, 0.149 arcsec
+RMS, r = 44.45 au and q = 43.52 au. Withholding each entire year
+in turn gives a maximum error of 0.342 arcsec. Giving each night
+equal total weight within its survey gives 0.340 arcsec.
+
+For **2025 OK344**, two 2013 DECam positions passed. Exposure
+197631 is shared with the earlier catalog. Its four archival
+positions and the 23 original measurements predict our other
+exposure 198674 within 0.260 arcsec. Without the three published
+intervening dates the omitted-year errors reach 8.24 arcsec.
+Including them yields 35 unique measurements over 4,961 days,
+0.148 arcsec RMS and worst omitted-year error 0.438 arcsec.
+The extra measurement adds a night within the existing arc.
+
+These are proposed recoveries relative to the frozen comparison
+sets. Both bodies already have designations. Reproduce with
+
+```sh
+python survey_api.py
+python rubin_five_years.py
+python rubin_prior.py --name '2025 OK344'
+python rubin_seasons.py '2025 OK344'
+```
+
+For refreshed queries run `rubin_legacy.py` and then
+`rubin_dig.py '2025 NL192' '2025 OK344'` with the earlier
+DECam exposure metadata present. Repeat the first two analyses
+with `--freeze`. The frozen files include the queried neighborhoods,
+matched exposures, orbit states, covariance and date checks.

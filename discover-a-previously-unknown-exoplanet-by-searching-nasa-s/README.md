@@ -123,3 +123,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Two-mission results for 16 Cygni A](CYGRESULT.md) include a check for duplicate data and a transit sensitivity test.
 
 [Tests of 1,058 circumbinary forecasts](CBRESULT.md) show how two stellar rhythms can mimic a longer orbit.
+
+[Independent velocity checks at other observatories](LEGOTHER.md) include eleven preselected signals.

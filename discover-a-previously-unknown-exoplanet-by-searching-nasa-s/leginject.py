@@ -1,64 +1,58 @@
-"""Sensitivity of the HD 156668 follow-up to injections at supplied circular times."""
+"""End-to-end positive and negative checks with synthetic signals on the actual additional calendar."""
 
-from legcross import batch, durations, forecasts, individual, np, read, streams, write
+from legcheck import base, groups, model, np, points, stats, write
+from legorbit import basis, read
+from legvisit import nights
 
 
-def run():
-    fore = forecasts()
-    library = read("legoptmax.csv")
-    out = []
-    base = streams()
-    pids = np.arange(2, len(fore), 16)
-    for level in [0, 100, 250, 500]:
-        for i in pids:
-            p, e = fore[i]
-            key = (p, e, 0.16, level)
-            data = streams(key) if level else base
-            power, v, n, q = batch(data, fore[i : i + 1], np.zeros((1, len(data))))
-            values = power[0, 0, :, 0]
-            ok = np.isfinite(values).any()
-            b = int(np.argmax(values))
-            if not ok:
-                b = 2
-            s = values[b]
-            ge = sum(float(a["maximum"]) >= s - 1.0e-10 for a in library)
-            rows = [
-                r
-                for r in individual(data, fore[i : i + 1])
-                if r["width"] == durations[b]
-            ]
-            positive = sum(min(r["pdc"], r["sap"]) > 0 for r in rows)
-            straight = min(v[0, 0, b, 2:])
-            out.append(
-                dict(
-                    id=i,
-                    depth=level,
-                    n=n[0, 0, b],
-                    nq=q[0, 0, b],
-                    good=int(ok),
-                    width=durations[b],
-                    score=s if ok else "",
-                    ge=ge,
-                    positive=positive,
-                    line=straight,
-                    passed=int(
-                        ok
-                        and (ge + 1) < 0.01 * (len(library) + 1)
-                        and positive >= 3
-                        and straight >= 2
-                    ),
+def test():
+    prior, apf, keck, pred = [
+        groups(base / p)
+        for p in ("legprior.csv", "legapf.csv", "legj.csv", "legpred.csv")
+    ]
+    table = []
+    for s in read("legcoverage.csv"):
+        if int(s["eligible"]) == 0:
+            continue
+        k = s["name"]
+        skip = {int(r["day"]) + i for r in keck[k] + apf[k] for i in (-1, 0, 1)}
+        obs, _ = nights(k, skip, False)
+        assert len({x["day"] for x in obs}) == int(s["days"])
+        t = np.array([r["t"] for r in obs])
+        channel = np.array([r["channel"] for r in obs])
+        x = basis(t, prior[k])
+        mu = x @ np.arange(x.shape[1]) + 1e4 * (channel + 1)
+        for p in pred[k]:
+            a = 2 * np.pi * t / float(p["period"])
+            g = np.cos(a) * float(p["cos"]) + np.sin(a) * float(p["sin"])
+            checks = []
+            for sign in (1, -1):
+                data = model(
+                    [dict(**r, rv=v) for r, v in zip(obs, mu + sign * g)], prior[k]
                 )
-            )
-        sub = [r for r in out if r["depth"] == level]
-        print(
-            level,
-            len(sub),
-            sum(x["good"] for x in sub),
-            sum(x["passed"] for x in sub),
-            flush=True,
-        )
-        write("leginject.csv", out)
+                if data is None:
+                    break
+                _, y, v = points(data, p)
+                z, _ = stats(t, y, v)
+                checks.append(z)
+                assert abs(z["factor"] - sign) < 2e-4, (k, p["period"], z)
+                assert z["consistent"] == int(sign > 0)
+            if checks:
+                table.append(
+                    dict(
+                        name=k,
+                        rank=p["rank"],
+                        period=p["period"],
+                        n=len(t),
+                        factor=checks[0]["factor"],
+                        reverse=checks[1]["factor"],
+                        clean_stat=checks[0]["stat"],
+                    )
+                )
+    if table:
+        print(len(table), max(abs(v["factor"] - 1) for v in table))
+        write("leginject.csv", table)
 
 
 if __name__ == "__main__":
-    run()
+    test()

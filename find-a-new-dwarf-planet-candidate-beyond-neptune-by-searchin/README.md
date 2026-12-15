@@ -5544,3 +5544,21 @@ python gaia_images.py --live
 python gaia_hold.py --freeze
 python gaia_report.py --freeze
 ```
+
+### R143 · Independent ZTF dates for four more Pan-STARRS paths
+
+I fit all the individual Pan-STARRS positions in four previously selected sets. Their initial group fits spanned three or four seasons at nominal distances of 90–272 au. On each path I used the 15 highest-ranked separate ZTF nights, selected using depth, seeing, filter and prediction uncertainty. The fixed trajectories scored 0.85 to 1.26 in units of robust scatter across 372 displacements. The same processing recovered 144 of 144 injected sources at r = 20.5, 131 of 144 at 21.5 and zero of 144 blank controls above a score of five.
+
+The 142 au group in field 70 scored 3.05 when choosing offsets on alternating nights and testing on the others. For 32 further unused nights I fixed the path selected on the first 15. It scored 2.20 and eight translated tests equaled or exceeded it. Individual images show strong local contamination. On 24 independent nights the next season, the selected path scored 0.35 and the original prediction −0.08. All 36 injected sources at r = 22 were recovered on the latter set. This argues against a bright body following either prediction. The injection tests measure recovery on fixed paths and do not test the selection of initial orbits.
+
+Run `python survey_api.py && python ztf_more_report.py` for saved-data checks. For the 116 nightly IRSA image measurements and pixel injections, use the following sequence.
+
+```sh
+python survey_api.py
+python ztf_paths.py 46 70 22 892
+python -c 'from ztf_paths import *; prepare(70,False); zt.collect(70,47)'
+python ztf_hold.py --pixels
+python ztf_later.py --live
+python ztf_add.py 46 70 22 892 701 --pixels
+python ztf_more_report.py
+```

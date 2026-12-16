@@ -9466,3 +9466,37 @@ visits and orbit fits. Live retrieval and ranking use
 `decam_angularsmall.py`, `decam_angularprior.py` and
 `decam_angularmore.py`. The two weaker pairs require separate
 checks. None of the three named objects is a new candidate.
+
+## Why two apparent 140 au orbits fail
+
+Two separate three-season fits in region 1007 give distances
+140.56 and 140.74 au, approximate H 1.83 and 1.79 and tail
+probabilities 0.738 and 0.669. They share 2014 and 2015 endpoints
+and use different short groups on the same night in 2019. Taken
+together, the 11 positions that night move 6.31 arcsec in 2.08
+hours. Each fit predicts only 2.16 arcsec. The independent MPC
+orbit of 2015 HP198 predicts every one within 0.33 arcsec.
+
+In region 1002 I screened 66 two-night links. The 52 retained
+exposure-level profiles all match the same known object at both
+ends, with four bodies accounting for the set. The three-season
+fits are more susceptible to mixing bodies. Of 32 fits there and
+41 in region 1007, 36 include a group matching a known body
+within 1.5 arcsec on every exposure of that group. Four combine
+two different known objects. An unmatched group may still be
+a known body with an uncertain ephemeris.
+
+Two 11-day pairs in region 1003 and a 28-day pair in region
+1006 admit very bright solutions. Each has at least one measured
+width below 6 percent of the exposure seeing. Searches at seven,
+six and nine other visits respectively returned zero short-lived
+NSC entries in the predicted regions. The queries require
+fewer than 35 detections, use a time window of ±0.035 day and
+expand the orbit family by 4.2 arcsec. I found no independent
+support for these three pairs.
+
+Run `python survey_api.py && python decam_angularstats.py`. This
+recomputes the pair and triple searches for the comparisons above
+and checks the prior orbits and additional visits with data in
+`measurements/angular-pairs`. The known-object matches depend on
+the epoch and contents of the MPC Distant catalog.

@@ -27,3 +27,19 @@ None of the 1,536 forecasts passed. Across all 1,046 files the [audit](review01_
 [Comparison hashes](dawn01_check.csv) · [Short](dawn01_out.csv) and [by quarter](dawn01_quarter.csv) · [Long](ray01_out.csv) and [by quarter](ray01_quarter.csv) · [Cubic](curve01_out.csv) and [by quarter](curve01_quarter.csv)
 
     python dawnreview.py 1 --held
+
+## Group 2
+
+Of 64 targets, 63 have at least nine observing quarters. Only quarter 16 is listed for KIC 7908367, which is excluded. The 683 training files have 2,366,591 samples. The 364 comparison files remain unopened at this forecast.
+
+| Search | Dip predictions meeting training cuts | Brightenings meeting training cuts |
+|---|---:|---:|
+| [Short periods](dawn02_pred.csv) | 13 | 27 |
+| [Longer periods](ray02_pred.csv) | 98 | 146 |
+| [Longer with local cubic](curve02_pred.csv) | 53 | 108 |
+
+[Fields](dawn02_fields.csv) · [File split](dawn02_index.csv) · [Training hashes](dawn02_train.csv) · [All 1,512 catalog comparisons](ray02_cross.csv)
+
+No direct 0.1% period match was found in the catalog comparisons. The forecasts include controls and low-scoring trials.
+
+    python dawnreview.py 2

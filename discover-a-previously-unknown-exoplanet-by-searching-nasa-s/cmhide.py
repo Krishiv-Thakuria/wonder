@@ -67,11 +67,13 @@ def predictions():
     return models, records, t, x, j.astype(int)
 
 
-def sample(models, records, t, x, grp):
+def sample(models, records, t, x, grp, local=None, keep_data=None):
     chunks = np.unique(grp)
     assert np.array_equal(chunks, np.arange(len(chunks)))
     for f in source("cmdra_files.csv"):
         s = int(f["sector"])
+        if local is not None and local != s:
+            continue
         u, y = load(f["name"])
         if not len(u):
             continue
@@ -108,6 +110,8 @@ def sample(models, records, t, x, grp):
                     v = yy[:, c] - rr[:, c] if label[-1] == "6" else yy[:, c]
                     v = v - np.array([np.median(v[g == k]) for k in chunks])[g]
                     sd = np.full(len(ix), sig[c])
+                    if keep_data is not None:
+                        keep_data(n, keep, v, sd)
                     r = compare(t[keep], x[keep], v, sd, g, model[keep])
                     records.append(
                         dict(

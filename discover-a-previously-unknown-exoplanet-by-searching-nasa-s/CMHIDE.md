@@ -42,3 +42,9 @@ Use the two-minute data and [single-visit omissions](CMQUIET.md). Run [cmhide.py
 
 Use the coplanar path from all 17 visits in the aperture series with cycle correction to generate one consistent injected orbit. Draw one observation sequence from the same sector at the matching binary phases for each of the 17 visits. Fit the three parameters again leaving out each visit, using the same two starting periods as the original analysis. Record the worst and second worst gains and their sum as well as the total. Compare to the unrounded observed thresholds above. Run at least 200 complete sequences if practical and report the number. This still conditions on the selected period family and windows.
 
+
+### Refitting details
+
+[cmplayfit.py](cmplayfit.py) uses the 225 same-sector windows from the previous calculation, verifies that they reproduce the single-visit insertion scores, and adds a dimming from one common trajectory instead. It first verifies the observed scores by redoing all 17 omission fits on the real data. Each simulated sequence starts with the original observation times retained in the selected comparison windows. It includes no fitted planet signal from the comparison dates by construction of the exclusion mask, although any unrelated changes to the light remain. In each of 17 fits I optimize on the other 16 visits with three exposure samples, then score the excluded visit with seven. Random seeds depend on the run number. The period family and data segments remain fixed. The script saves each sequence separately for resumption.
+
+    python cmplayfit.py 256

@@ -39,3 +39,9 @@ The search returned the second clock at 70 stars, declared it eligible at 69 and
 I then [removed every catalog transit](rimremove.py) including the known second planets. I tested all 576 original clocks again and ran the entire search again with the new masks. **Zero of the old predictions and zero of 576 freshly selected predictions passed.** This control demonstrates why source identification matters after a statistical pass. These 72 fields are a retrospective sensitivity check with known signals and provide no general estimate of the false discovery rate.
 
 [Control stars](rimcontrol.csv) · [All predictions](rimdetail.csv) · [After masking](rimremove.csv)
+
+## First 32 exterior searches
+
+From 1,067,686 measurements in 322 files I selected 17 eligible dimmings and 31 eligible brightenings. KIC 5946568 gives both the strongest dimming at 7.10395 days and the strongest brightening at 7.13290 days, near twice the catalog period. KIC 5860347 at 8.02750 days and Kepler-93 at 15.87374 days are next in the dip ranking. The archive flags two other dimmings for coverage overlap with reported signal windows. Keep all 256 forecasts for the comparison using 121 and 93 files.
+
+[Training files](rim01_train.csv) · [Split](rim01_index.csv) · [Predictions](rim01_pred.csv) · [Catalog screen](rim01_cross.csv)

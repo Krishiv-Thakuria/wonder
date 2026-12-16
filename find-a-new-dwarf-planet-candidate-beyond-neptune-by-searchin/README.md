@@ -10276,3 +10276,52 @@ and image checks. The initial field search uses `sky_joint.py`
 and `sky_jointtest.py` with locally cached survey samples. The
 live image selection is in `sky_jointpixels.py`. The search counts
 include overlapping trials and are specific to the cached sky coverage.
+
+### A faster possible track in the August 2019 DEEP images
+
+A DECam source in [the DEEP B1 footprint](https://iopscience.iop.org/article/10.3847/1538-3881/ad1528)
+has 11 NOIRLab Source Catalog positions on August 30 over 40 minutes.
+They suggest motion of (−1.70, −0.46) arcseconds per hour in the
+east and north directions. A possible association with two September
+positions suggested about 75 au. Its August 28 and 29 predictions
+gave mean image responses of +0.13 and −0.27 times the local noise.
+
+I used eight other August 30 images to search for a different motion
+independently of that September pair. A faster path near (−2.43, −1.05)
+crosses peaks in all eight. Five images on the preceding nights were
+used to refine this choice. A separate, brighter alternative near
+(−2.58, −1.30) runs close to two sources in the DR10 South models.
+The images helped select the velocity, so these tests are exploratory.
+
+I kept seven possible distances on the faster track and checked
+five additional [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/)
+images acquired for this analysis after the predictions were fixed.
+The statistic is the mean of clipped, individually standardized
+responses. The control paths have the same offsets across exposures
+and use the same maximization over trial distances.
+
+| August test | Exposures | Best mean | Shifted paths as high out of 404 |
+|---|---:|---:|---:|
+| August 28 | 891177–891179 | 3.16 | 12 |
+| August 29 | 891452 and 891561 | 3.25 | 1 |
+| Both nights | 5 | 3.17 | 11 |
+
+The late August 29 image alone gives only about one noise unit.
+The translated paths sample real background sources and the tests
+share observations. These ranks do not give a discovery probability.
+An exploratory fit using the 11 original positions and seven approximate
+centroids from the image groups gives 0.195″ RMS. The profile within
+nine units of minimum chi-square still spans 43–65 au. This is just
+one season, with neither the distance nor the diameter established.
+
+Run `python survey_api.py && python decam_endpointreplay.py`.
+The [August packet](measurements/august-2019) includes 18 losslessly
+compressed cutouts, their archive identifiers, image geometry,
+catalog positions and the seven trial forecasts. The replay checks
+hashes and FITS checksums, repeats the refined grid, measures the
+offset paths and estimates the distance range. It begins with the
+chosen velocity neighborhood. The original archive reader is
+`decam_endpointpixels.py`. It checks the compressed detector extension
+on these frames. It reads only the beginning of the mosaic and
+cannot verify the whole mosaic checksum. Files for subsequent
+September tests are separate from this August replay.

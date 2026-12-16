@@ -19,15 +19,15 @@ def resolve_batch(a,b):
     print('masters',len(ids),'measured',y.id.nunique(),'exposures',len(y),flush=True)
     return pd.concat([b[b.code!=site][keys],y[keys]],ignore_index=True)
 
-def predictions(r,b,ex):
+def predictions(r,b,ex,min_groups=4,max_spread=1.38):
     x=b[b.id.isin(r.ids.split())].sort_values('mjd')
-    if x.id.nunique()<4:return
+    if x.id.nunique()<min_groups:return
     f=Fit(x.mjd,x.code.to_numpy(),x.ra,x.dec,x.sigma,epoch=r.epoch,limits=(55000.,62000.)).solve(r[statecols].to_numpy(float))
     el=elements(f.state)
     c=dict(epoch=f.epoch,**dict(zip(statecols,f.state)),**el,n=len(x),maxerr=max(norm(f.res)),rms=f.rms,
            p=chi2.sf(f.chi2,2*len(x)-6),H=x.V.median()-5*np.log10(el['r']*norm(f.state[:3]-f.obs).mean()),
            spread=np.ptp(x.V.to_numpy()),ids=r.ids)
-    if c['p']<.005 or el['q']<15 or el['e']>=1 or c['spread']>1.38:return c,None
+    if c['p']<.005 or el['q']<15 or el['e']>=1 or c['spread']>max_spread:return c,None
     e=ex[AS*norm(vec(ex.ra,ex.dec)-vec(x.ra.mean(),x.dec.mean()))<19*3600].copy()
     e['mid']=e.mjd+e.exptime/172800.
     dt=np.min(abs(e.mid.to_numpy()[:,None]-x.mjd.to_numpy()),axis=1)

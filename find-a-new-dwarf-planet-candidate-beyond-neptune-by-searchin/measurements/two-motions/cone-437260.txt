@@ -1,0 +1,3 @@
+# Flag: 1
+# Num | Name | RA(h) | DE(deg) | Class | Mv | Err(arcsec) | d(arcsec) | dRA(arcsec/h) | dDEC(arcsec/h) | Dg(ua) | Dh(ua)
+ 523705 | 2014 HE200 | 14 27 32.7021 | -16 39 3.648 | KBO>SDO | 22.1 | 0.132 | 0.044 | -3.1473 | 1.157 | 36.16646289177 | 37.16750131599

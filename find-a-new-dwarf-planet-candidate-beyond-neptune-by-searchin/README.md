@@ -10838,3 +10838,54 @@ image headers and PSF models. Use `--live` with the previously generated
 2016 and 2019 track files for archive retrieval. Internet services and
 image processing versions can change. Only the relevant chips of the
 large mosaics were verified. No full-file digest was computed.
+
+## Two measured velocities across three seasons
+
+I searched for two DECam motions and a SkyMapper position in any
+time order, with one group per observing season. The 33,427 possible
+DECam anchors included 10,682 pairs assembled across catalog IDs.
+In 80 fields, 19,700,467 combinations reached the triple test, 55,564
+passed the geometric cuts and 2,189 passed the motion test. Refinement
+left 1,927 distinct triples.
+
+Searching the available DECam, SkyMapper and ZTF samples for another
+night produced 37 coincidences within 3.6 arcseconds. Moving the
+predictions on a grid with 11 arcsecond spacing gave 36, 73, 30, 26,
+43, 22, 52 and 60 at the eight surrounding positions. The central
+count is unexceptional. All 37 central matches came from DECam. None
+survived a gravitational fit to the individual exposures. The largest
+nominal chi-square tail probability was below 3e-9. One test required
+including a SkyMapper point with a 0.4034 mag error, using that error
+in the positional uncertainty model.
+
+I could reconstruct all three visits for 1,784 triples. The other 143
+remain unresolved. Of the 67 bound solutions with q above 15 au,
+nominal p above 0.01 and approximate H below 6.2, 19 had a magnitude
+range below 1.4 and passed a loose width check. The check counts
+SkyMapper positions as passing and requires more than 75% of the
+measurements to pass overall. Eighteen of those 19 shared at least
+one position within 1.5 arcseconds of a propagated JPL asteroid.
+
+Field 12 trial 20 was the exception. Omitting the 2017 SkyMapper
+position gives a miss of 466 arcseconds with a formal major-axis
+uncertainty of 183 arcseconds. A stronger reason to reject it comes
+from DECam exposures 437260 and 437269. Both belong to (523705)
+2014 HE200. Integrating the MPC orbit gives a maximum offset of
+0.071 arcseconds. [IMCCE SkyBoT](https://ssp.imcce.fr/webservices/skybot/)
+independently gives offsets of 0.044 and 0.025 arcseconds.
+
+After `python survey_api.py`, run `python south_tworeplay.py --full`
+with a C++17 compiler to refit the archived observations and repeat
+the positive catalog matches. Omit `--full` to refit only the
+additional-night tests and read the archived three-visit fits.
+The packet starts at the 1,927 triples and the offset search results.
+It contains the relevant catalog elements for the matches. A complete
+new foreground search needs the full catalogs.
+
+For the live search with the earlier angular-motion, southern
+survey and ZTF caches, run the Python scripts `south_twomotions`,
+`south_twojoin`, `south_twoextra`, `south_twodata`, `south_twoprior`,
+`south_twofit`, `south_twoother` and `south_twocase` in that order
+with the .py suffix. The last script includes optional archive checks.
+Use `south_tworeplay.py --freeze` to prepare the packet for this run.
+New survey coverage or catalog revisions can change the selected rows.

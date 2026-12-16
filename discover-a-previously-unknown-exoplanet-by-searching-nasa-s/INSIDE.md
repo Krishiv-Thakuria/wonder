@@ -73,3 +73,7 @@ To rerun [the recovery](insidecontrol.py) and [masking check](insideremove.py), 
 | Kepler-519 | 14.70087 | 6.28 | 6.21 | 44 |
 
 [Forecasts](inside01_pred.csv) · [Catalog checks](inside01_cross.csv) · [Quarter assignments](inside01_index.csv) · [Source files and checksums](inside01_train.csv)
+
+**First comparison.** I tested the [recorded clocks](https://github.com/Krishiv-Thakuria/wonder/tree/5005b51fe6cdf692c3a9246f931a5f07ccf657a8/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) on 347,311 samples from 117 files. None of the eligible forecasts reached 2.4, the minimum necessary to pass the combined rule. The highest eligible dip score was 2.02 toward Kepler-96. The three training leaders above scored 1.17, 0.02 and −0.36 in that order. The second comparison remains unopened here. Keep every forecast to measure how they behave across the two tests.
+
+[First comparison files](inside01_check.csv) · [Scores](inside01_checkscore.csv) · [By quarter](inside01_checkparts.csv)

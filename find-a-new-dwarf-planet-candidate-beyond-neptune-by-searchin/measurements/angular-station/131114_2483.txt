@@ -1,0 +1,3 @@
+# Flag: 1
+# Num | Name | RA(h) | DE(deg) | Class | Mv | Err(arcsec) | d(arcsec) | dRA(arcsec/h) | dDEC(arcsec/h) | Dg(ua) | Dh(ua)
+ 299364 | 2005 TD83 | 13 59 46.5939 | -19 26 19.203 | MB>Outer | 21.3 | 0.133 | 0.125 | -0.9387 | -0.166 | 2.96266963425 | 3.54441635360

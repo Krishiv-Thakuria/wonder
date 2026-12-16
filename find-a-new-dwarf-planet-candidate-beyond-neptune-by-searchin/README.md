@@ -9626,3 +9626,86 @@ and catalog incompleteness.
 Run `python survey_api.py && python decam_angularoutside.py`.
 The archived inputs are in `measurements/angular-pair-tests`.
 The planning and catalog queries are in `decam_angularsurvey.py`.
+
+## Seventy proposed additional positions of two known objects
+
+Two multi-night groups from 2014 lead to new measurements on
+ten nights each. Starting with each group plus its published
+arc, I tested other DECam exposures. I added positions in the
+same season within one arcsecond, refit and tested the remaining
+years at the same threshold. For 2026 EL144 this step matters.
+The 2019 pair was initially about 7.2 arcsec away, dropping to
+0.09 arcsec or less after the 2014 data were extended.
+
+| Body | Proposed DECam positions | Published positions | Joint RMS | Worst omitted-year error |
+| --- | ---: | ---: | ---: | ---: |
+| 2026 EL144 | 37 | 17 | 0.095″ | 0.221″ |
+| 2015 HD195 | 33 | 15 | 0.085″ | 0.161″ |
+
+The combined arcs span 4,813 and 4,787 days. Added positions
+come from 2013, 2014, 2016 and 2019. As a consistency check,
+I initialized from the 2014 profile, fitted only the proposed
+positions and predicted the published ones. The largest errors
+were 1.798 and 0.321 arcsec respectively, rounded up. Removing
+three flagged EL144 positions increased its maximum to 2.942
+arcsec, with a formal major axis uncertainty up to 4.11 arcsec.
+The published positions helped select the associations.
+
+Run `python survey_api.py && python decam_angularseasons.py`
+to verify the measurements and repeat the fits. Live association
+and follow-up use `decam_angularcompare.py` and
+`decam_angularmore.py`. The archived data include all queried
+positions and the input and published arcs for these two checks.
+
+## Does the May 2013 residual move?
+
+I added the three preceding May 5 exposures, 204183–204185,
+to the analysis of 204186. The sequence spans 315 seconds.
+The predicted displacement is 0.180 arcsec west and 0.009
+arcsec north. I measured 90 common comparison stars, finding a
+median first-to-last shift of 0.015 arcsec west and 0.007 north.
+I then removed the median frame offsets before fitting the
+difference images with independent fluxes and sloping backgrounds.
+
+Holding the predicted rate fixed while allowing a common position
+offset improves the weighted residual sum of squares over a
+stationary model by 6.01 for the 2019 DECam template and 5.87
+for the Pan-STARRS r stack. Letting the speed vary along the
+predicted direction gives 1.65 ± 0.59 and 1.23 ± 0.54 times the
+predicted motion. The errors are local formal estimates. Shared
+templates and crowded-field subtraction produce correlated noise.
+
+Both reductions use the same four science images. The centroids
+differ by 0.185 arcsec, comparable to the expected displacement.
+I treated each reduction separately as one possible May position
+with 0.20 arcsec uncertainty. The resulting fits give 41.11
+and 41.08 au, H near 6.66 and misses of 118.2 and 92.6 arcsec
+on the tentative 2014 identification. The motion remains uncertain.
+
+Run `python survey_api.py && python decam_mayfour.py` to repeat
+the comparison from the image sections in `measurements/may-motion`,
+`may-check` and `may-later`. The cutout extraction code is in
+`decam_maycut.py`.
+
+## A precise slow track belonging to a main-belt asteroid
+
+The 22 z detections of NSC 131114_2483 on 2014 February 22
+span 74 minutes. Their apparent drift is (−0.916, −0.185)
+arcsec per hour with RMS scatter of 0.042 arcsec. Restricting
+the fit to bound distant orbits with the transverse rates
+optimized at fixed distance and radial speed yields 65.6–74.8 au,
+with estimated H from 2.99 to 3.56. This grid is conditional on
+the measured motion. It does not measure a distance interval.
+
+SkyBoT reports (299364) 2005 TD83 within 0.125 arcsec. Horizons
+at the DECam site and the 22 actual midpoints gives a median
+offset of 0.035 arcsec and a maximum of 0.0994 arcsec. This is a
+main-belt asteroid moving slowly on the sky. The null result at
+three March visits is inconclusive in isolation. Even the nearest
+of 819 detections near the predicted paths lies more than
+149 arcsec from its search center, suggesting incomplete coverage.
+
+Run `python survey_api.py && python decam_angularstation.py` to
+verify the rate, conditional profile and identification with the
+saved SkyBoT and Horizons replies. Live prioritization and checks
+are in `decam_angularsingle.py`.

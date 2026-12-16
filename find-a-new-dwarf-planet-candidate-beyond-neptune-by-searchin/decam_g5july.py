@@ -26,13 +26,23 @@ def metadata():
     x,r=data()
     f=solve(x,r)
     return plan(f,v.rename(columns={'EXPNUM':'expnum'})).sort_values('mid')
-def crop(r):
-    path=home/f's30-{r.expnum}.fits'
+def block(stream,size):
+    result=bytearray()
+    while len(result)<size:
+        if stop():raise SystemExit
+        x=stream.read(min(262144,size-len(result)))
+        if not x:raise ValueError(f'truncated extension {len(result)}/{size}')
+        result.extend(x)
+    return bytes(result)
+
+def crop(r,limit=3,prefix='s30'):
+    path=home/f'{prefix}-{r.expnum}.fits'
     if path.exists():return path
     assert re.fullmatch('[0-9a-f]{32}',r.md5sum)
     with requests.get('https://astroarchive.noirlab.edu/api/retrieve/'+r.md5sum,stream=True,
                       headers={'Accept-Encoding':'identity'},timeout=(40,260)) as reply:
         reply.raise_for_status()
+        print('size',reply.headers.get('Content-Length'),flush=True)
         stream=reply.raw
         a,primary,n=header(stream)
         assert n==0 and a['SIMPLE'] and int(a['EXPNUM'])==r.expnum
@@ -40,7 +50,7 @@ def crop(r):
         mid=a['MJD-OBS']+a['EXPTIME']/172800.
         print('time',r.expnum,mid,r.mid,(mid-r.mid)*86400.,flush=True)
         if abs(mid-r.mid)>.00010:raise ValueError('timing')
-        for j in range(4):
+        for j in range(limit+1):
             if stop():raise SystemExit
             b,raw,n=header(stream)
             nx,ny=b['ZNAXIS1'],b['ZNAXIS2']
@@ -50,12 +60,12 @@ def crop(r):
             x,y=w.all_world2pix([[r.pra,r.pdec]],0,quiet=True)[0]
             ccd=b['CCDNUM']
             print('ccd',ccd,'pixel',round(x,2),round(y,2),flush=True)
-            if ccd>3:return
+            if ccd>limit:return
             if not (5.<x<nx-6 and 5.<y<ny-6):
-                if ccd==3:return
-                if len(stream.read(n))!=n:raise ValueError('incomplete extension')
+                if ccd==limit:return
+                block(stream,n)
                 continue
-            payload=raw+stream.read(n)
+            payload=raw+block(stream,n)
             assert len(payload)==len(raw)+n
             total=np.frombuffer(payload,dtype='>u4').sum(dtype=np.uint64).item()
             while total>0xffffffff:total=(total&0xffffffff)+(total>>32)

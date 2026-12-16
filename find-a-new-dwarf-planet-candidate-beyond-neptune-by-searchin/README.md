@@ -11576,3 +11576,43 @@ These limits exclude systematics and association uncertainty.
 Omitting all 14 positions from 2015 leaves three measurements. That
 fit misses the 2015 positions by up to 20.8 arcsec with a formal
 major axis of up to 39 arcsec.
+
+### Three independent image tests of the 17-position orbit
+
+I measured light at fixed sky positions in three i-band exposures
+after publishing their predictions. Each local reference frame uses
+Gaia DR3 stars propagated to the exposure date. Pan-STARRS1 DR2 stars
+supply an approximate i-band zero point. The offsets use separate fits
+to the local pixels. The responses use the original predicted sky
+positions, with only the stellar correction.
+
+![Image tests at fixed predicted positions](measurements/g5-images/forecasts.png)
+
+| W84 exposure | Gaia stars | Response | Offset in arcsec | Equal or stronger controls |
+| --- | ---: | ---: | ---: | ---: |
+| 739512 | 5 | 2.10 | 0.237 | 14/814 |
+| 739853 | 9 | 8.71 | 0.067 | 2/801 |
+| 1019496 | 11 | 3.45 | 0.246 | 5/806 |
+
+**The April 28 source is the strongest independent support.** Dropping
+the flagged 2018 z detection before predicting 739853 gives an offset
+of 0.062 arcsec. In that fit the predicted April 27–28 motion is
+(−60.49, +12.20) arcsec east and north. The measured displacement is
+(−60.65, +12.30) arcsec. The first exposure alone is weak.
+The July 2021 response is also tentative. No new position in this
+table entered the orbit used for prediction.
+
+I divided the filtered values by a robust background scale. I displaced
+all three positions by the same angular offset, kept positions clear of
+catalogued stars brighter than i = 20.5 by 2.5 arcsec, and clipped the
+three responses to ±5 before summing. Zero of 758 common controls
+reached the target sum. These controls are correlated and conditional
+on the selected exposures. The ratios do not estimate a discovery
+false-positive rate. I have not established motion in 2021. Transfers
+of two other July images failed before the detector checksum test.
+
+Run `python decam_g5test.py` for a replay from the [archived cutouts,
+reference stars and controls](measurements/g5-images). The optional
+`--retrieve` mode checks the original compressed extensions against
+the stored SHA-256 digests. With Matplotlib installed, run
+`python decam_g5plot.py` to redraw the figure.

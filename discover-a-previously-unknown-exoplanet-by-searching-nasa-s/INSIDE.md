@@ -183,3 +183,7 @@ I selected 35 dimmings and 73 brightenings from 320 hypotheses in 1,074,211 trai
 **First comparison.** Of the 35 eligible dimmings in the [forecasts](https://github.com/Krishiv-Thakuria/wonder/tree/d5d90863bc80a629b3528d63c8290f629429616b/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), only the 13.71747-day prediction for KIC 8364232 reaches 2.4 in the first 372,284 comparison samples. It scores 2.82. Both brightening predictions at KIC 9019191 recur with scores 5.27 and 4.28. Keep all periods and signs unchanged for the second test.
 
 [Files](inside07_check.csv) · [Scores](inside07_checkscore.csv) · [Quarter contributions](inside07_checkparts.csv)
+
+**Final comparison.** No passes after another 353,581 measurements. The [strongest dip in the first test](https://github.com/Krishiv-Thakuria/wonder/tree/141513142829cddbc983349ba3484a6f9f595784/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) scored only 0.89 in the second. Its combined score of 2.52 still led the eligible dimmings. The strongest brightening at 0.76623 days toward KIC 9019191 reached a combined 4.44 before wave removal, 3.21 after, and failed the phase comparison.
+
+[Files](inside07_confirm.csv) · [Results](inside07_confirmscore.csv) · [Quarter contributions](inside07_confirmparts.csv)

@@ -36,7 +36,7 @@ def replay():
             w=out/p.name
             w.mkdir()
             shutil.copyfile(p/'raw.csv.gz',w/'raw.csv.gz')
-            if i==22:
+            if i in (22,31,34,35,37):
                 process_dense(i,ex,out,r)
             else:
                 process(i,ex,libs,source=(r,pd.read_csv(p/'raw.csv.gz')),dest=out)

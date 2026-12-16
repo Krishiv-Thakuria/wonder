@@ -9185,3 +9185,38 @@ selection, footprint and time coverage. The live steps use
 `decam_colorstrong.py`, `decam_colorarc.py`, `decam_colorcurve.py`,
 `decam_colortri.py`, `decam_colorcomplete.py`,
 `decam_arcprior.py` and `decam_colorfourth.py`.
+
+### How known asteroids generate apparent fourth-night matches
+
+I extended the search to fields 31, 34, 35 and 37. The 260,814
+refined triples gave 124 fourth-night associations. Direct
+four-night searches contributed 16 more. Reordering and overlapping
+observations reduce the total to 86 distinct sets with 430 individual
+measurements.
+
+In field 35 the 35 associations exceed all eight shifted controls
+(5 to 18). Sixteen include 2017 RB82 and four include 2006 UJ386.
+Both bodies move slowly between these particular nights. Field 37
+has 79 associations, 75 involving a group matched to 2012 XB183.
+Four exposures on one night and ten on the next show two objects
+crossing this region at 16.47 and 16.57 arcsec per hour. JPL
+Horizons predictions for 2012 XB183 and 2015 GE81 match two
+exposures apiece. The two fields illustrate how reusing positions
+amplifies the apparent excess.
+
+The four identifications contaminate 49 of the 86 sets. Of the
+remainder only three have estimated H below 5.5 and a fit tail
+probability above 0.01. All are in field 31. I tested these on
+26, 26 and 25 additional dates respectively. No NSC object within
+0.055 days of a test exposure falls within 11.6 arcsec of its
+prediction. For the best omitted-night result, follow-up trial 3,
+all nights predict to within 0.67 arcsec but the three exposures
+on the first night show a net displacement inconsistent with the
+fit by 1.13 arcsec. The fits lack independent support.
+
+Run `python survey_api.py && python decam_pairproof.py` for the
+search and exposure-level fits or add `--stats` to reuse saved
+fits and rerun the prior and additional-date checks. The archive
+is `measurements/chromatic-pairs`. Live checks use
+`decam_nightpair.py`, `decam_nightspeed.py` and the
+`follow()` function in `decam_pairproof.py`.

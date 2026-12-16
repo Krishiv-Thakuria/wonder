@@ -72,3 +72,11 @@ None of the 1,512 saved predictions passed the corrected comparison, in either s
 [Final review](review03_all.csv) · [Comparison files](dawn03_check.csv) · [Short](dawn03_out.csv) and [by quarter](dawn03_quarter.csv) · [Long](ray03_out.csv) and [by quarter](ray03_quarter.csv) · [Cubic](curve03_out.csv) and [by quarter](curve03_quarter.csv)
 
     python dawnreview.py 3 --held
+
+### Group 4 forecasts
+
+The 62 eligible systems supply 2,288,751 usable measurements for the search across 652 training files. The [short](dawn04_pred.csv), [long](ray04_pred.csv) and [cubic](curve04_pred.csv) searches each supply 496 predictions including controls. None of these 1,488 predictions directly matches a catalog period in the [period comparison](ray04_cross.csv). The training cuts retain 22 dimmings and 19 brightenings in the short search, 54 and 136 in the long search, and 43 and 109 in the cubic search. The 353 comparison files for the eligible systems remain unopened.
+
+[Fields](dawn04_fields.csv) · [Quarter assignments](dawn04_index.csv) · [Checksums](dawn04_train.csv)
+
+    python dawnreview.py 4

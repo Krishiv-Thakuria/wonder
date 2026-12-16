@@ -153,3 +153,7 @@ All 19 systems qualify. The training data contain 2,885,505 measurements from 18
 
     python paircheck.py 6
     python pairclock.py 6
+
+**Sixth group result.** None of 500 eligible [dimming predictions](https://github.com/Krishiv-Thakuria/wonder/tree/4d1089c7045abb1836951530f4c25b74443eb13c/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) passed in 1,456,388 measurements from 91 visits. Four of the brightening controls passed. All four are fixed-period signals at TIC 30313682 near 11, 12, 17 and 15 times the same period of 2.3645 days. The two strongest qualifying dimmings are also near multiples of this period, with adjusted upper tails of 0.691 and 1. This is a reason to investigate shorter variations in the same light curve.
+
+[Files](pairtest6.csv) · [Coverage](paircheck6.csv) · [Outcomes](pairheld6.csv) · [Leading shifted scores](pairmax6.csv) · [Events](pairevents6.csv)

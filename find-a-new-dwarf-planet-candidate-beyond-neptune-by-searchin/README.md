@@ -12434,3 +12434,66 @@ This work uses data from the European Space Agency mission Gaia,
 processed by the Gaia Data Processing and Analysis Consortium.
 The code also includes the earlier C9a visit selection and a way
 to retain W84 primary-header calibration values during extraction.
+
+### Full 95-visit search and forecasts for an earlier observing campaign
+
+I searched 4,100 motion templates on channel 31 over 5.824 days
+using the 95 visits. At a score threshold of 5.5, the integer
+search found 468 forward peaks and 412 reversed peaks. After
+subpixel refinement, 21 forward and 23 reversed peaks exceeded
+6. The four reversed peaks above 7 occupy one small region and
+each receives most of its score in a single quarter. Such
+contaminants make score alone unreliable.
+
+Of the 468 forward peaks, 453 admitted bound templates on
+a 25–400 AU grid at zero radial speed with the fitted transverse
+motion. The 15 others are unresolved under this restriction.
+I tested 65 ranges per motion on the four reserved groups E
+through H. I kept only paths with at least seven usable visits
+in each group and at least 42 overall. All four groups must
+use the same range and a common orbit. The translation controls
+receive the same maximization over ranges. The combined ranking
+weights the two scores by the square root of their image counts.
+These are comparisons, not Gaussian significances.
+
+| Earlier score above | Paths | Mean per translated sample |
+| ---: | ---: | ---: |
+| 2.5 | 31 | 23.15 |
+| 3.0 | 6 | 8.15 |
+| 3.5 | 1 | 1.70 |
+| 4.0 | 0 | 0.20 |
+
+Of 301 covered trials, 71 are positive in every quarter of the
+original search and every earlier group at the selected range.
+The top combined result is the same signal as 486, now called
+trial 1 in the 95-visit list. Trial 349 is second, with original
+score 5.42 and earlier score 3.72 at a range of 54.43 AU.
+The illustrative orbit is nearly polar. The control results
+allow an accidental association at this level. There is no
+evidence yet for a particular diameter, multiple seasons or
+novelty.
+
+I froze the [top 25 orbits](measurements/k2-test/hold/long/dense/c9a-models.csv)
+and [C9a positions](measurements/k2-test/hold/long/dense/c9a-sky.csv.gz)
+before testing them on channel 31 in C9a. I also began a second
+field on channel 32. The 95-image list uses a new trial number
+sequence. In the [joint table](measurements/k2-test/hold/long/dense/common.csv)
+`-inf` denotes no qualified earlier path. Model columns in those
+rows are placeholders.
+
+Use `python k2_dense_joint.py` for an offline replay of the
+common-range ranking from the published component sums. For
+the original-image analysis, run the 95-visit search and
+refinement above, then the following commands with the earlier
+images from `k2_extend.py` and `k2_previous.py`.
+
+```sh
+python k2_dense_future.py --freeze --save
+python k2_dense_previous.py --reduce --save
+python -c 'from k2_dense_previous import *; z=pd.read_csv(deep/"range-grid.csv.gz"); [search_block(k,z) for k in "EF"]'
+python k2_dense_joint.py --generate
+```
+
+The first two scripts also give exploratory rankings allowing
+the ranges for EF and GH to differ. Only the common-range test
+feeds the new predictions.

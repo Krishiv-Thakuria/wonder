@@ -41,7 +41,7 @@ Review the saved predictions using `python farreview.py`. For a full rerun, use 
 
 The [fixed predictions](https://github.com/Krishiv-Thakuria/wonder/tree/1d506bf12e524ab05ec9f01addae582b4e979deb/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) yielded **zero new passes** among 2,496 long-period predictions of both signs. The best eligible dimming had a comparison score of 2.92 at 118.82 days in KIC 8222813. It also had a prior pipeline detection. Even the best brightening fell below the comparison threshold.
 
-Seven of 24 hidden catalog cases passed end to end at their own periods, including KOI 700.04 (Kepler-186 f). Two brightening controls also passed close to the hidden periods of KOI 655.02 and 2153.01. Baseline fitting near a deep dip can induce opposite-sign structure. The controls illustrate limited sensitivity and a need to inspect light curves even after a statistical pass. This experiment cannot rule out additional planets in these systems.
+Seven of 24 hidden catalog cases passed end to end at their own periods, including KOI 700.04 at 68.16 days. Kepler-186 f was recovered in training only (KOI 571.05). Two brightening controls also passed close to the hidden periods of KOI 655.02 and 2153.01. Baseline fitting near a deep dip can induce opposite-sign structure. The controls illustrate limited sensitivity and a need to inspect light curves even after a statistical pass. This experiment cannot rule out additional planets in these systems.
 
 | Group | Predictions tested | Event measurements | Hidden signals tested |
 |---|---|---|---|

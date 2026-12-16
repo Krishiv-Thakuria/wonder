@@ -17,6 +17,7 @@ def freeze():
     v=pd.read_csv(folder/'all_visits.csv')
     v[['expnum','exposure','filter','mjd','exptime','mid','ra','dec','fwhm','depth95']].to_csv(dest/'visits.csv',index=False)
     a=pd.read_csv(folder/'delve'/'visits.csv').rename(columns={'ra_center':'ra','dec_center':'dec'})
+    a['mid']=Time(a.dateobs_center.to_list(),format='isot',scale='utc').mjd
     a[['ra','dec','dateobs_center','exposure','band','mid']].to_csv(dest/'delve.csv',index=False)
 def data():
     a=pd.read_csv(packet/'may.csv')

@@ -61,3 +61,16 @@ After publishing the predictions, run the comparison in the original search dire
 
     python doubletlist.py test
     python doublettest.py
+
+## Comparison result
+
+None of the predictions with sufficient data passed. The [frozen predictions](https://github.com/Krishiv-Thakuria/wonder/tree/69a341582fc8f5a6d587df572fa022feff75c6f4/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) cover 34 fields. Of those, 23 had two usable comparison visits and three had one. Eight had none. There were 340,846 usable comparison measurements. Across the original 43 fields, 21 of 86 assigned full-frame products were unavailable at the specified addresses.
+
+| Signal type | Reached training cut | Sufficient comparison coverage | Best score | Period in days |
+|---|---:|---:|---:|---:|
+| Dimmer | 20 | 15 | 2.70 | 12.63613 |
+| Brighter | 26 | 17 | 2.91 | 8.34446 |
+
+Both leaders are at TIC 363151957. The local shifted maximum exceeded the best dimming in 19,622 of 65,536 draws. Both adjusted probabilities reach one. An entry of −1000 means insufficient coverage. The remaining five dimmings and nine brightenings lack enough measurements to make the comparison.
+
+[Files](doublettest.csv) · [Coverage](doubletcheck.csv) · [Results](doubletheld.csv) · [100 largest shifted maxima for each field](doubletmax.csv)

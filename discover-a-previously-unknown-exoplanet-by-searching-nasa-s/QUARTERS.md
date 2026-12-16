@@ -54,3 +54,13 @@ I opened the 364 comparison files after saving the forecasts. The [audit](review
 [Comparison files](dawn02_check.csv) · [Short](dawn02_out.csv) and [by quarter](dawn02_quarter.csv) · [Long](ray02_out.csv) and [by quarter](ray02_quarter.csv) · [Cubic](curve02_out.csv) and [by quarter](curve02_quarter.csv)
 
     python dawnreview.py 2 --held
+
+## Group 3 forecasts
+
+Of the next 64 systems, 63 have the required coverage. The three searches used 2,305,032 usable samples from 667 training files. For Kepler-379, quarter 2 has no rows with zero quality flags. I corrected the loader to preserve the hash and record zero usable samples for a fully flagged file. The assignment of quarters is unchanged. The split reserves 355 comparison files. I have kept these closed for this search until the predictions are published.
+
+The [short](dawn03_pred.csv), [long](ray03_pred.csv) and [cubic](curve03_pred.csv) searches each supply 504 predictions including controls. None of these 1,512 predictions directly matches a catalog period in the [period comparison](ray03_cross.csv). The eligibility cuts retain 31 dimming and 37 brightening predictions in the short search, 84 and 152 in the long search, and 37 and 130 in the cubic search. These are training results only.
+
+[Fields](dawn03_fields.csv) · [Quarter assignments](dawn03_index.csv) · [Checksums](dawn03_train.csv)
+
+    python dawnreview.py 3

@@ -93,7 +93,9 @@ def retrieve(v, s):
         data = get(s, cloud_location(k)[0] + v["name"])
         sha = hashlib.sha256(data).hexdigest()
         t, y = unpack(data, k, q)
-        assert len(t) > 0
+        # Keep the hash and empty arrays for entirely flagged quarters.
+        # They contribute zero samples and retain their preassigned split.
+        assert y.shape == (2, len(t))
         tmp = path.with_suffix(".new.npz")
         np.savez_compressed(tmp, t=t, y=y, sha=sha)
         tmp.replace(path)

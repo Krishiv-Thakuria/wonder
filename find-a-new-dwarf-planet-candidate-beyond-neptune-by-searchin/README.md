@@ -12552,3 +12552,76 @@ by `python k2_motion_test.py 547329 547330 547331 --save`.
 `k2_547328.py` isolates the supplementary chip only for the exact
 file described here. `k2_reference.py` and `k2_parallax.py` cover
 the additional reference-image checks.
+
+## Trial 349 in the 95-frame search
+
+The second-ranked path in the frozen list has a nearly polar
+trial orbit at 54.43 au from Kepler and 55.22 au from the Sun.
+The 95-frame group L gave a fixed-path score of 5.34. The
+nonoverlapping E, F, G and H groups gave 1.08, 2.39, 1.87 and
+2.04. Of 160 usable measurements, 109 were positive and the
+combined score was 6.50. Selection used all five groups.
+The earlier control experiment predicts about 1.7 paths with
+an earlier-group score above 3.5 by chance. Only one passed.
+This is an exploratory lead with a substantial false-alarm risk.
+
+I subtracted synthetic moving sources of 4, 8, 12 and 16
+electrons per second from the original pixels and repeated
+the reduction. The scores crossed zero at 3.11 to 7.03
+electrons per second. Weighting by squared response to a
+12-electron-per-second subtraction gives 5.66 and Kp ≈ 23.27.
+This estimate is subject to selection and PSF errors. If
+zero-phase V equals Kp, H ≈ 5.88. The corresponding diameters
+are 443, 314 and 237 km at geometric albedos of 0.04, 0.08
+and 0.14. Reaching 400 km requires an albedo at or below
+0.049 under these assumptions. Neither distance nor reflectivity
+has been measured independently.
+
+The nearest of 18,428 comparison orbits at the central epoch
+was 2,494 arcsec away. Comparing the 65 original range templates
+to 26,925 catalog endpoint rows gave a minimum of 766 arcsec.
+The nominal gravitational path had no 15 arcsec preliminary
+match in the unlinked observations. Orbit uncertainty and
+catalog coverage prevent an inference of novelty.
+
+Replay the [series, flux tests and comparisons](measurements/k2-test/hold/long/dense/t349)
+with `python k2_349.py EFGHL` and `python k2_scale349.py`.
+Use `--measure` on the former to repeat the pixel tests with
+the cached images. `python k2_349prior.py --save` uses the
+catalog caches and the original range grid. `k2_c9a_test.py`
+scores the frozen models and the 2026 NA6 comparison path
+on the reserved I and J groups. `k2_additional.py` selects
+two disjoint groups K and M of 30 exposures each between G/H
+and E/F for another fixed-path check.
+
+## A second Kepler field and a fixed prediction for 63 new images
+
+I repeated the blind search on the available part of K2 C9b
+channel 32. The first 32 visits span 5.721 days. I compared
+3,993 motion templates per direction on the 888 by 947 pixel
+rectangle. At the 5.5 cutoff the integer search returned
+887 forward and 901 reversed peaks. After subpixel fitting,
+27 forward and 46 reversed scores exceeded 6. None reached
+7 in either direction after refinement. The excess in the
+reverse control argues against treating a single fitted
+peak as strong evidence.
+
+Of the 887 forward tracks, 871 allowed a nominal bound
+solution at zero barycentric line-of-sight speed. For
+each I saved nine range samples. To avoid selecting distance
+on noise I will test only the central template (path 4,
+zero based) on 63 more images interleaved over the same
+week. At the first and last of the 32 visits, separations
+between the extreme templates were under 0.85 pixel.
+The three reserved groups P, Q and R have 21 images each.
+The primary score uses all three, requiring at least 10
+valid samples in each and 36 total. Each path has up to
+48 translated controls. The groups share sky and observing
+conditions, so they only test repeatability within this week.
+
+The [saved peaks, time series, states and split](measurements/k2-test/channel32)
+precede validation. Run `python k2_channel32.py` for images,
+`python k2_second.py 32` for the search, and
+`python k2_second_test.py --plan` then
+`python k2_second_test.py --monitor` to evaluate reserved
+visits as they become available.

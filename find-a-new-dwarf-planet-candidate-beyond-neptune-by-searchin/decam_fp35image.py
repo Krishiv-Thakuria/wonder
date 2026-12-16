@@ -6,7 +6,7 @@ from sky import AS,norm,vec
 from decam_endpointstack import controls,at,mad,gaussian_filter
 folder=work/'1517'/'match-2026-FP35'/'joint'/'images'
 
-def fetch(r,p):
+def fetch(r,p,get=requests.get):
     src=find_archive(p,r)
     if src is None:raise ValueError('missing archive record')
     key=src.md5sum
@@ -27,7 +27,7 @@ def fetch(r,p):
             h.update(block)
             whole.update(block)
             return block
-    with requests.get(url,stream=True,headers={'Accept-Encoding':'identity'},timeout=(35,228)) as reply:
+    with get(url,stream=True,headers={'Accept-Encoding':'identity'},timeout=(35,228)) as reply:
         reply.raise_for_status()
         stream=reply.raw
         f=Reader()

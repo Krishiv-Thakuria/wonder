@@ -125,3 +125,5 @@ The 144 training files provide 2,296,390 measurements. TIC 172171873 lacked suff
 
     python paircheck.py 4
     python pairclock.py 4
+
+**Group four processing note.** The first comparison run stopped after six systems. In sector 77 of TIC 405504882 two consecutive samples separated by about 120 seconds rounded to the same two-minute grid position. Only this one of the group's usable comparison light curves failed the spacing check. For this case [the smoothing code](twinclean.py) reconstructs the grid by rounding successive time differences and accumulating the integer spacings. Actual timestamps still set the masks and transit predictions. No prediction, selection rule or score threshold changed. Rerun the full comparison with this correction.

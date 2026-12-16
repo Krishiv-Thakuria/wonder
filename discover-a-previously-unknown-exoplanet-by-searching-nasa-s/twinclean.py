@@ -124,9 +124,18 @@ def clean(t, y, g):
     quiet = np.searchsorted(hot, t - 42 / 1440) == np.searchsorted(
         hot, t + 8 / 1440, side="right"
     )
+    # Clock drift across a sector can round two adjacent exposures to
+    # one lattice site. Recover the cadence index from successive spacings
+    # for smoothing only. Keep the actual times for masks and transit tests.
+    grid_time = t
+    cad = np.rint((t - t[0]) * 720).astype(int)
+    if np.any(np.diff(cad) <= 0):
+        spacing = np.rint(np.diff(t) * 720).astype(int)
+        assert np.all(spacing >= 1)
+        grid_time = np.r_[0, np.cumsum(spacing)] / 720
     ok = quiet.copy()
     for i in range(3):
-        sky, q = background(t, y, ok, 0.16)
+        sky, q = background(grid_time, y, ok, 0.16)
         z = y - sky
         ok = quiet & q & (abs(z / sd) < 4).all(1)
     ok = quiet & q

@@ -1,0 +1,63 @@
+# Is there a smaller planet inside a Kepler single?
+
+A star with one catalog entry can host other planets. I selected 256 such stars and set up two independent sets of dates to test new predictions. The search asks whether an object crosses the star more often than the known planet or candidate. A dip that repeats at the right time could still be a wave from a different source in the same aperture.
+
+## Target list
+
+The [selection](insideplan.py) uses the [Lissauer et al. Kepler catalog](https://content.cld.iop.org/journals/2632-3338/5/6/152/revision3/psjad0e6et1_mrt.txt). It excludes fields in the timing, chain, earlier short-list, multiple-system and changing-visibility searches. Require a single entry, a pair of positive status flags, a period above 5 and at most 100 days, and no large timing flag under the rule used in [TURN](TURN.md). Require positive duration and a depth below 2,200 ppm. The rough planet radius, calculated directly from depth and stellar radius, must be below four Earth radii.
+
+There are 734 eligible fields after additional stellar density, radius and magnitude cuts. For a fixed projected planet size, rank by inverse squared stellar radius times the square root of apparent flux. [The top 256](insideplan.csv) have median stellar radius 0.78 solar and median catalog period 14.51 days. A single entry here does not rule out other published companions. Compare each result with [cumulative KOIs](insidekois.csv), [nearby planets](insideplanets.csv) and [988 pipeline events](insidetce.csv) from four releases of the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/).
+
+## Predictions and test
+
+1. Require at least 13 Kepler long-cadence quarters. In date order assign the first, third and fourth of each five quarters to training, the second to a first comparison and the fifth to a final comparison. Publish all predictions for each group of 32 before reading either comparison set. Publish the first comparison results before opening the last set. No re-ranking or adjustment between comparisons. Catalogs may use the whole mission.
+2. [Mask the catalog transits and flatten each quarter](sunrise.py) with a robust Gaussian trend. Use both aperture and corrected light. [Search](insidesearch.py) from 0.48 days to the smaller of 16 days or 86% of the catalog period. Estimate a duration of 0.061 days times the cube root of period in days divided by density in solar units. Round to the nearest odd number of samples between 1 and 13. [Accumulate scores](phase109.cpp) for both signs with at least 12 contributing cycles.
+3. Keep five dips and five brightenings per star. Avoid duplicates and near-integer ratios through 12 with the known signal or a stronger choice of the same sign. Refine epoch, period and duration on the training data with [exposure-integrated boxes and local reference intervals](suncheck.py). The statistic is the lower of the two standardized channel scores, capped at 1.6 above the weakest score after dropping one quarter.
+4. In the out-of-event training measurements, find the strongest harmonic through 23.9 cycles per day by summing standardized powers over quarters. Keep that harmonic number fixed. Also score the signal with a wave at that frequency removed. Fit the constant, sine and cosine in each quarter outside an exclusion around every predicted event. This is a veto motivated by Kepler-136 and Kepler-414.
+5. Training requires initial score ≥5.2, refined score ≥4.5, score after wave removal ≥3.5, coverage in at least five quarters and both channels in the predicted direction in at least 65% of covered quarters.
+6. [Combine both comparisons](insidejudge.py) with the smaller of the pooled score and the weaker set's score plus two. Require ≥4.4, ≥3.5 after removing the competing harmonic and at least 65% sign agreement. For each of 131,072 draws, shift phase independently in each quarter, sharing that shift across all ten forecasts. Take the maximum combined score across both signs. Multiply the plus-one upper tail by 256 and require ≤0.05. This is conditional on the phase-shift assumption. The test cannot exclude a signal from a contaminating binary or a known planet.
+
+## Rerun
+
+Use a fresh directory with the published scripts and input catalogs available. Use the same working directory for every stage of a group. Substitute the group number, 1 through 8. The forecast cache is local to this search.
+
+    python insideplan.py plan --fetch
+    python insidecatalog.py --gather
+    c++ -std=c++17 -O3 phase109.cpp -o phase109
+    python insideplan.py 1 train
+    python insidesearch.py 1
+    python insidecatalog.py 1
+
+After recording the training results, run the following.
+
+    python insideplan.py 1 check
+    python insidejudge.py 1
+
+After recording those results, run the final comparison.
+
+    python insideplan.py 1 confirm
+    python insidejudge.py 1 --final
+
+The [catalog comparison](insidecatalog.py) uses BKJD 125–1600 and flags both close periods and approximate overlaps. Its input snapshots may change. Reuse the published filtered tables to repeat the comparisons offline.
+
+## Can the method recover real inner planets?
+
+Use 45 previously studied [Kepler systems](TURN.md) with at least 13 observed quarters. Require the innermost catalog signal to fall within the search range defined by the next object. These systems are outside the new 256. Mask only the second catalog signal, then run the search and both comparisons using the same three-way split and 256-star penalty as above. This treats the inner planet as unknown and leaves some additional planets visible. A recovery requires a dip with less than one catalog duration of drift in 1,400 days and a center error under 0.55 duration at the forecast epoch.
+
+| Catalog depth | Tested | Recovered in training | Passed both comparisons |
+|---|---:|---:|---:|
+| Under 150 ppm | 8 | 7 | 6 |
+| 150 to under 300 ppm | 7 | 7 | 6 |
+| At least 300 ppm | 30 | 30 | 30 |
+| All | 45 | 44 | 42 |
+
+Kepler-444 b did not appear in the five dimming forecasts. Kepler-136 b had a combined score of 16.30, yet its adjusted tail of 0.121 missed the threshold in a field with [large periodic fluctuations](TURN.md). KOI 1574.03 reached 3.12. This sample includes catalog candidates. It was selected for having detectable transits in the first place, so these fractions cannot serve as completeness estimates for new planets.
+
+**One strong signal can produce many passing periods.** In addition to the 42 direct recoveries, 109 other dip periods and 51 brightenings passed. I then masked all catalog signals including the inner one, with the measured timing corrections in [turnsearch.py](turnsearch.py), and rescored the exact same predictions. I retained their original initial scores and harmonic numbers. None of the 202 passes still qualified on the recalculated training measurements. The largest remaining combined comparison score was 2.23. The 42 direct recoveries had insufficient measurements at their predicted times, represented by −1000000. These results support checking individual event overlap with known orbits, even when the trial periods are different.
+
+[Recoveries](insidecontrol.csv) · [All control forecasts](insidecontroldetail.csv) · [Results after masking](insideremove.csv)
+
+To rerun [the recovery](insidecontrol.py) and [masking check](insideremove.py), start in the directory containing the complete [TURN data and executable](TURN.md). The old sample has already been inspected in other analyses. Each control uses a fresh split within this test.
+
+    python insidecontrol.py
+    python insideremove.py

@@ -27,7 +27,7 @@ def get(sql,limit=150000):
                 data.extend(b)
                 if len(data)>40000000:raise ValueError('response too large')
         if not data.endswith(b'\n') or b'<?xml' in data or b'<html' in data:
-            raise ValueError(data[:270])
+            raise ValueError(data[:500])
         n=data.count(b'\n')-1
         if n>=limit or n in [10000,50000,100000]:raise ValueError('check truncation')
         t=p.with_suffix('.tmp')

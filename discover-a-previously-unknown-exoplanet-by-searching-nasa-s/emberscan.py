@@ -22,7 +22,7 @@ steps = [2, 2, 3, 5, 8, 13]
 base = Path(__file__).resolve().parent
 
 
-def retrieve(name):
+def retrieve(name, save=True):
     assert re.fullmatch(
         "tess[0-9]+-s[0-9]{4}-[0-9]{16}-[0-9]{4}-[as]_fast-lc[.]fits", name
     )
@@ -57,6 +57,13 @@ def retrieve(name):
             t, y = t[ok], y[ok]
             assert len(t) > 4000 and np.all(np.diff(t) > 0)
             meta = [h[1].header.get(s, np.nan) for s in ["CROWDSAP", "FLFRCSAP"]]
+        if not save:
+            return (
+                t,
+                y.astype(float),
+                np.array(meta, dtype=float),
+                hashlib.sha256(binary).hexdigest(),
+            )
         tmp = f.with_suffix(".tmp")
         with tmp.open("wb") as g:
             np.savez_compressed(

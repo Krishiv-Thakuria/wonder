@@ -7,9 +7,9 @@ from emberbridge import Path, read, retrieve, write
 from emberscan import refine
 
 
-def fit(r):
+def fit(r, save=True):
     fname = r["search"]
-    t, y, meta, sha = retrieve(fname)
+    t, y, meta, sha = retrieve(fname, save=save)
     out = refine(t, y)
     prediction = []
     for a in out:
@@ -51,7 +51,7 @@ def run(band):
         if not f.exists():
             start = time.monotonic()
             try:
-                rows = fit(v)
+                rows = fit(v, save="--stream" not in sys.argv)
                 assert rows and len(rows) <= 16
             except (KeyboardInterrupt, SystemExit):
                 raise

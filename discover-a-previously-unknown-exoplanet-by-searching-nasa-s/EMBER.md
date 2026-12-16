@@ -50,3 +50,12 @@ python embertest.py bright
 ```
 
 The group scan resumes from derived tables in the working directory. A run from scratch may take hours and transfer several GB per group. The fast products are compressed locally after extraction. File hashes in the output are for the original FITS bytes.
+
+### Working with limited disk space
+
+Add `--stream` to the [training command](emberrun.py) to use each newly fetched file in memory, saving only its derived table and hash. Existing cached files remain usable. The clock-refinement step will retrieve any missing inputs for the selected signals. I compared the two paths on the sector 79 control FITS for WD 1856+534 b. All samples, metadata and all 16 prediction records agreed exactly.
+
+Large derived tables can be split into gzip CSV files with repeated headers. Each part holds up to 5,000 records. The [packing tool](emberpack.py) checks a SHA-256 digest per uncompressed part and for the reconstructed table. For example, for a table called ember_medium.csv, use the first command to create the parts or the second to recover the table from those parts. Existing outputs must match.
+
+    python emberpack.py pack ember_medium
+    python emberpack.py unpack ember_medium

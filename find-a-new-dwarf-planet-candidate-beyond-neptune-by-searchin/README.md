@@ -11337,3 +11337,52 @@ the range profiles, nominations, predictions, season omissions, isolated
 tracklet test and catalog comparison from [the selected measurements](measurements/gct0320).
 The packet contains the three successful other-season objects for the
 proposal test. It does not reproduce the full field search.
+
+### Recovering orbital phase to check prior identifications
+
+The [SkyDex table](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv)
+omits orbital phase. Start with an approximate conic projection, rank
+using sky-plane offset and the displacement over the short track, then
+solve for a Cartesian state at the last listed date. Fit the first W84
+direction and five rounded elements, using barycentric a, e and i and
+heliocentric node and perihelion argument. The scales in the score are
+heuristic. The remaining positions test motion. They also help select
+the shortlist, so the test is conditional on that selection.
+
+Run `python decam_phasetest.py` for the [nine selected examples](measurements/phase-prior)
+or add `--catalog` to reselect matches from the pinned public table.
+The default needs only the usual ephemeris inputs. Six of the nine have
+public W84 positions more than 90 days from the input track in the
+[SkyDex files](measurements/dad-gct-files.json) read by `dad_prior.py`.
+The six combined fits have radial RMS of 0.081–0.117 arcsec. The GCT0054
+test starts from 16 detections in April 2014. The orbit constructed from the
+first direction and catalog row predicts eight May 2016 positions within
+0.181 arcsec. Those positions may have contributed to the published row.
+
+GCT0296 illustrates the limits of rounded elements. Extrapolation misses
+by as much as 31 arcsec. Fitting the 25 distant-in-time W84 measurements
+alone predicts the six short-track positions within 0.296 arcsec. The
+checks support prior identification. A missing match cannot establish
+novelty. These selected examples do not measure completeness.
+
+The new VR search uses repeated W84 imaging in April 2014 and
+April–May 2015. It starts from short-lived NSC DR2 objects without
+a catalog proper-motion cut. With DECam visit logs available, run the
+following stages in order. They use bounded polling windows to support
+processing while the preceding stage continues. Reruns use cached tiles.
+
+```sh
+python decam_vrcampaign.py
+python decam_vrlink.py
+python decam_vrcheck.py
+python decam_vrforecast.py
+python decam_vrextend.py
+python decam_phasescan.py
+```
+
+The stages collect repeated fields, link three nights using topocentric
+parallax, profile the exposure-level observations, nominate extra visits,
+test the extra measurements against the same orbit family, and flag prior
+identifications. Use `python decam_phasescan.py --archive` on the earlier
+angular-search groups. Field numbers in the selected packet refer to
+those groups except field 2, which comes from the VR search.

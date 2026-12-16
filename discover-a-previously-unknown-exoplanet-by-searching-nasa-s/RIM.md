@@ -29,3 +29,13 @@ Use an empty directory, with the scripts on the Python path. Build phase109.cpp 
     python rimjudge.py 1
 
 [The control procedure](rimcontrol.py) reuses the multi-planet data from DAWN in its working directory. Mask only the inner transit and look for the next known one. It uses the same train and test rules and matches forecasts to known timings only after scoring. The catalog lists and these archived measurements have been studied previously.
+
+## Can the method find a real outer planet?
+
+I applied the [control procedure](rimcontrol.py) to 72 earlier multi-object fields in which the inner transit meets the duration cut, the second is in range and at least 13 quarters are available. The known second objects have median depth 364 ppm. The control hides their times and periods during the search. A forecast matches if its drift over 1,400 days is below one catalog duration and its epoch is within 55% of a duration.
+
+The search returned the second clock at 70 stars, declared it eligible at 69 and passed it at **63 of 72**. But among all passing predictions there were 79 dimmings matching any of the remaining catalog clocks, 93 further dimmings and 60 brightenings. Strong transits can give many aliases and can also land in the flanking reference windows. I would not describe any of these as new discoveries.
+
+I then [removed every catalog transit](rimremove.py) including the known second planets. I tested all 576 original clocks again and ran the entire search again with the new masks. **Zero of the old predictions and zero of 576 freshly selected predictions passed.** This control demonstrates why source identification matters after a statistical pass. These 72 fields are a retrospective sensitivity check with known signals and provide no general estimate of the false discovery rate.
+
+[Control stars](rimcontrol.csv) · [All predictions](rimdetail.csv) · [After masking](rimremove.csv)

@@ -18,3 +18,15 @@ To regenerate from the telescope files use the [training instructions](EMBER.md)
     python emberaudit.py medium --held
 
 The two forecast lists came out identical here. Repeating the analysis of those same files under both labels is a consistency check. It provides no additional observations.
+
+## Earlier visits
+
+Of 202 predictions across 31 fields, **75 dimmings and 45 brightenings** passed the timing and strength checks. All 120 are concentrated in 14 fields. The two methods yielded byte-identical results and event tables. I count these once.
+
+* Three fields account for 47 passes. For each visit I excluded all the matching windows and their immediate surroundings. I fit eight sinusoids between 45 and 600 cycles per day using only the remaining data. The dominant periods were 618 seconds in TIC 101014997, 447 seconds in TIC 153708460 and 541 seconds in TIC 58285090. In the earlier data the largest score for each fell from 9.10, 9.96 and 11.31 to 3.12, 3.49 and 3.57. All fell below the 6.4 screen. I kept the original timing choices, without optimizing them again. In the same test the known transiting planet WD 1856 b went from 12.95 to 13.03 in the search visit and 15.91 to 15.94 in the earlier one. This is a useful counterexample, though it only tests one planet.
+* In [four fields with broad variability](EMBERWHERE.md), the largest change in light lies away from the target. [Other large variations](CINDER.md) include a distant eclipse, changes too deep for the white dwarf alone, and V455 And. TIC 86408822 is [WZ Sagittae](EMBEROUTSIDE.md). These fields provide no convincing new planetary signal.
+* TIC 115013365 shows the genuine eclipses of [two white dwarfs](ASHES.md). A separate search for transits across the moving stars yielded no repeatable third body.
+
+[Comparison scores](embertest_medium.csv) · [Sinusoid test](emberpeel.py) · [Scores](emberpeel.csv) · [Fitted frequencies](emberpeelmodes.csv)
+
+The [event index](embertrace_medium_parts.csv) contains checksums for [1](embertrace_medium_part01.csv.gz), [2](embertrace_medium_part02.csv.gz), [3](embertrace_medium_part03.csv.gz) and [4](embertrace_medium_part04.csv.gz). Use `python emberpack.py unpack embertrace_medium` to reassemble all 17,129 event records. If auditing directly from the published files, duplicate the scores and event CSVs as embertest_both_medium.csv and embertrace_both_medium.csv before running the held audit. With the original telescope files available run `python emberpeel.py`.

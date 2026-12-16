@@ -11,10 +11,10 @@ def measurements(w,ex):
     z=pd.read_csv(w/'measure.csv.gz').merge(a[['id','res','track']],left_on='objectid',right_on='id')
     z=z[z.exposure.isin(ex.exposure)]
     return timed(z,ex)
-def profile(x,nr=430,nv=31):
+def profile(x,nr=430,nv=31,site='W84'):
     u=vec(x.ra,x.dec)
     t=tdb(x.mjd.to_numpy())
-    o=observer(x.mjd.to_numpy(),'W84')
+    o=observer(x.mjd.to_numpy(),site)
     axes=basis(unit(u.mean(axis=0)))
     epoch=t.mean()
     v=u@axes.T

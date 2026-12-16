@@ -11192,3 +11192,73 @@ Use `rubin_decafit.py first` and `rubin_decaconfirm.py first` to fit and
 test additional groups. These scripts depend on local coverage and
 changing catalogs. Group numbers in `rubin_nd189.py` refer to this
 snapshot. The compact replay above needs no local survey caches.
+
+## How a third Rubin night can give a misleading orbit
+
+I tested 1,216 pairs of nightly motions after removing direct prior
+matches and overlaps with the earlier inventories. A free gravitational
+fit passed the orbital and residual cuts in five cases. Searching the
+other Rubin nights gave 70 possible extra measurements and another 178
+across four searches displaced by 54 arcseconds. None of those 248
+additions survived a joint gravitational fit.
+
+Short arcs often admit many bound solutions even when the free fit
+diverges. I profiled 65 pairs separated by less than 196 days, varying
+distance and radial speed while fitting the other four coordinates at
+the X05 site. I searched the 33 families that allowed H below 7.25 for
+additional detections in 2,188,246 positive alerts across 114 nights.
+A two-body screen selected 188 associations for a full refit.
+
+| Search | Tested with gravity | Passed |
+| --- | ---: | ---: |
+| Predicted strip | 102 | 50 |
+| Four offset strips combined | 86 | 61 |
+
+These are counts of associations. Many come from the same night or
+the same moving foreground source. The offset searches sampled very
+different source densities. The counts do not estimate a discovery
+probability. A good fit after adding one point can still join unrelated
+objects.
+
+### Independent identification check
+
+I screened provisional names by fitting the two nights together with
+five samples from each catalog orbit near its published arc. Those
+samples only select names to investigate. For ten matches I replaced
+them with the original MPC observations and predicted each new night
+using the earlier observations plus the other new night. Identification
+used the full pair, so omission tests measure consistency after
+selection. The [packet](measurements/rubin-days) includes the positions,
+alert identifiers, starting states, and [fit results](measurements/rubin-days/results.csv).
+
+Nine of the ten passed the held-night and orbit checks, including
+2025 ND189 from the preceding recovery. For 2025 MG348 the largest
+error from the original arc was 48.91″. Including either Rubin night
+brought the prediction for the other within 0.063″. For 2025 NM547
+the largest held-night error was 1.50″, exceeding the 1.05″ cut, so
+I kept it flagged. Searching the joint predictions yielded six
+additional alerts within 0.082″ across 2025 KJ59, 2025 NM547 and
+2025 NN191. They are not included in the two-night orbit fits.
+The estimated absolute magnitudes depend on approximate band
+corrections. No pair here establishes a new dwarf planet candidate.
+
+Run `python rubin_decapacket.py` with the three basic ephemeris and
+catalog inputs to replay the ten fits, including the failed check,
+and verify the nearby alert distances. The replay does not require
+the bulk survey caches or a live query. To repeat the selection on
+the original caches, run these stages after `rubin_decadrift.py`.
+The name search uses the MPC observation service for uncached names.
+
+```sh
+python rubin_decadays.py
+python rubin_decafollow.py
+python rubin_decaverify.py
+python rubin_decaprofile.py
+python rubin_decaprofile.py --centers
+python rubin_decascan.py
+python rubin_decarefine.py
+python rubin_decanames.py --find
+python rubin_decanames.py
+python rubin_decapacket.py --more
+python rubin_decapacket.py --freeze
+```

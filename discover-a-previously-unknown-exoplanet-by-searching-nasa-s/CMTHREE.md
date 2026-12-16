@@ -26,3 +26,24 @@ Use this directory with the Python packages in the [README](README.md).
     c++ -O3 -std=c++17 -shared -fPIC cmthree.cpp -o cmthree.so
     python cmthree.py
     python cmthreecheck.py
+
+## Observed result
+
+**No positive mass signal.** With the [analysis choices above](https://github.com/Krishiv-Thakuria/wonder/blob/2cdc87c8f871e3652e0eec451e616e1f9e173ffa/discover-a-previously-unknown-exoplanet-by-searching-nasa-s/CMTHREE.md), raw timing residuals have 2.21 seconds RMS. The signed projection is −0.92 in units of the one Jupiter mass pattern. Its sector jackknife standard error is 0.82. Eight of 21 sectors give a positive projection. Omitting any one sector gives −1.45 to −0.59. Negative values describe noise or a mismatched waveform.
+
+| Assumed mass in Jupiters | Projected signal in template units | One-sided sector sign tail |
+|---:|---:|---:|
+| 0 | 0 | 0.864 for a positive excess |
+| 1 | 1 | 0.016 for a deficit |
+| 3 | 2.99 | 0.000113 |
+| 6 | 5.94 | 1 / 2,097,152 |
+| 13 | 12.72 | 1 / 2,097,152 |
+| 30 | 28.48 | 1 / 2,097,152 |
+
+Every sector's projection fell below the reference 13 Jupiter mass prediction. I enumerated all sector sign patterns. The smallest possible tail means all sectors agree in sign under the test assumptions. It is not the probability that the object has this mass or the probability that this is a planet.
+
+Across all 17 trajectories the signed amplitude for the main timing reduction ranges from −0.92 to −0.26. A quadratic drift makes the one Jupiter mass deficit much less persuasive (tail 0.168), as does using only secondary eclipses (0.133). Omitting all slope terms gives an artificially precise result because the local initialization holds the stellar orbital period fixed. Disregard that case for mass inference. What survives these tests is tension with a very massive companion along the proposed trajectory. A planet of a few Earth masses would be far below the timing sensitivity.
+
+[Projection tests](cmweigh.csv) · [Contributions by sector](cmweighlocal.csv) · [Code](cmweigh.py)
+
+    python cmweigh.py

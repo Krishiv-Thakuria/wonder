@@ -15,3 +15,17 @@ Two [previous comparison stars](CMCONTROL.md) have an unusual number of lows at 
     python cmclosetest.py
 
 To regenerate the list, first run `python files109.py` and `python cmcloser.py`.
+
+## Results
+
+None of the three [preselected checks](https://github.com/Krishiv-Thakuria/wonder/blob/7fb013273c791ffe08db5aca47b366c70556f675/discover-a-previously-unknown-exoplanet-by-searching-nasa-s/CMCLOSER.md) flagged a shared effect. All 28 short events in CM Dra still show a loss after subtracting the comparison median. Remaining losses range from 662 to 3,401 parts per million with median 1,403. CM Dra has the largest raw loss in 15 of 28 comparisons. The other stars show considerable scatter.
+
+| Field statistic | Observed | Shift mean | Upper tail |
+|---|---:|---:|---:|
+| Mean of comparison medians, ppm | 24.0 | 1.6 | 0.158 |
+| Total deepest losses | 18 | 17.1 | 0.446 |
+| Second highest count | 3 | 2.72 | 0.599 |
+
+In sector 56, the comparison medians were −17 and −48 ppm. In sector 79 both medians were positive (160 and 136 ppm), leaving losses of 1,308 and 2,175 ppm in CM Dra. The closer sample weakens the case for a consistent shared signal but leaves room for contamination in particular visits. These comparisons share the same detector and the same observing times.
+
+[136 input checksums](cmclosefiles.csv) · [All sampled shifts](cmclosescores.csv) · [Crossings](cmcloseevents.csv) · [Star counts](cmcloseranks.csv) · [Three tests](cmcloseresults.csv)

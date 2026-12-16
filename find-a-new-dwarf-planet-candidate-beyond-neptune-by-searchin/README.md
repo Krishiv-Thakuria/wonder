@@ -11512,3 +11512,24 @@ searched. The raw March 2016 strips are still downloading. W84
 near (238.831963, −19.178466) degrees. The predicted motion between
 them is about 9.4 arcsec. The formal major axis is 0.18 arcsec.
 The camera footprint and depth still need to be checked.
+
+### Further predictions from the archive log
+
+The [expanded sky positions](measurements/g5-four/mosaic.csv)
+cover 174 distinct DECam exposures on 35 nights. Some pointings include
+the target only within a bounding circle. Chip gaps are especially
+relevant in March 2016. I added predictions for two more nights in
+May 2016, the April 2018 i band, additional May 2019 images, and
+2021–2025. This table uses the same 17 measurements as before. Run
+`python decam_g5more.py` to recompute and compare the sky positions.
+
+I corrected the timestamps for the DELVE windows. The NOIRLab
+`dateobs_center` field already includes the half-exposure interval.
+For 1019496, its difference from the image start time plus 50 seconds
+is below 0.001 seconds. This changes the July forecast times by 50
+seconds and the sky coordinates by about 0.02 arcsec. It does not
+change any of the 17 fit inputs. To inspect the July exposures in
+the order chosen by date, filter and time, run `python decam_g5july.py 4`
+with the archive available. The script verifies the original detector
+HDU checksum and stores a local crop. The MD5 field identifies the
+archive file, whose other detectors are skipped.

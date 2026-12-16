@@ -10406,3 +10406,43 @@ With the earlier SkyMapper and ZTF survey caches, run
 `python sky_edgefive.py`. The catalog and ephemeris lookups for
 selected controls are in `sky_edgeprior.py`. Subsequent independent
 identification checks can change the remaining four-night count.
+
+### Nine predictions in SkyMapper data from DECam-based motion fits
+
+I took 76,875 bound three-visit states from the earlier mixed motion
+search, each including a DECam pair, with nominal V below 23.05 and H
+below 6.7. I propagated them to [SkyMapper DR4](https://skymapper.anu.edu.au/data-release/)
+times in 80 fields. States can cross several fields. Of 13,372,908
+checks inside the search footprint, nine unshifted associations pass
+the 2.2″ radius and 1.25 mag difference cuts. The same tests on eight
+nearby shifted paths yield 15, 14, 9, 13, 8, 6, 7 and 3 associations.
+The search shows no excess in these data.
+
+I obtained all 11 SkyMapper exposures of the nine sources. I tested
+each association separately with gravitational fits to the original
+measurements and the new positions. Three single-exposure sources fail
+the usual photometric error cut of 0.32 mag. I retained them for a
+sensitivity check with increased astrometric errors. Even the best of
+the nine joint fits has a nominal chi-square tail probability of 0.0069
+under the working uncertainty model.
+
+The closest match illustrates the problem. In trial 74087 a prediction
+made from three nights lands only 0.477″ from a fourth visit. However,
+[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) explains every
+original position with three separate asteroids. The fourth visit is
+unidentified here.
+
+| Epoch | Station | Body | Larger of two residuals |
+|---|---|---|---:|
+| 2013 | W84 | (16882) 1998 BO13 | 0.035″ |
+| 2020 | I41 | (128189) 2003 SR6 | 0.091″ |
+| 2023 | I41 | (230173) 2001 RC27 | 0.295″ |
+
+[Replay data](measurements/southern-forecast) include the measurement
+inputs, field and control counts, reported positions and comparison
+ephemerides. Run `python survey_api.py && python sky_decverify.py`.
+The regeneration scripts are `sky_decforecast.py`,
+`sky_deccombine.py` and `sky_decprior.py`. They use the mixed search
+and SkyMapper caches, and query [SkyBoT](https://ssp.imcce.fr/webservices/skybot/)
+and Horizons for prior identifications. To repeat the export, run
+`python -c "from sky_decverify import export; export()"`.

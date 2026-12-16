@@ -11576,3 +11576,78 @@ These limits exclude systematics and association uncertainty.
 Omitting all 14 positions from 2015 leaves three measurements. That
 fit misses the 2015 positions by up to 20.8 arcsec with a formal
 major axis of up to 39 arcsec.
+
+### Three independent image tests of the 17-position orbit
+
+I measured light at fixed sky positions in three i-band exposures
+after publishing their predictions. Each local reference frame uses
+Gaia DR3 stars propagated to the exposure date. Pan-STARRS1 DR2 stars
+supply an approximate i-band zero point. The offsets use separate fits
+to the local pixels. The responses use the original predicted sky
+positions, with only the stellar correction.
+
+![Image tests at fixed predicted positions](measurements/g5-images/forecasts.png)
+
+| W84 exposure | Gaia stars | Response | Offset in arcsec | Equal or stronger controls |
+| --- | ---: | ---: | ---: | ---: |
+| 739512 | 5 | 2.10 | 0.237 | 14/814 |
+| 739853 | 9 | 8.71 | 0.067 | 2/801 |
+| 1019496 | 11 | 3.45 | 0.246 | 5/806 |
+
+**The April 28 source is the strongest independent support.** Dropping
+the flagged 2018 z detection before predicting 739853 gives an offset
+of 0.062 arcsec. In that fit the predicted April 27–28 motion is
+(−60.49, +12.20) arcsec east and north. The measured displacement is
+(−60.65, +12.30) arcsec. The first exposure alone is weak.
+The July 2021 response is also tentative. No new position in this
+table entered the orbit used for prediction.
+
+I divided the filtered values by a robust background scale. I displaced
+all three positions by the same angular offset, kept positions clear of
+catalogued stars brighter than i = 20.5 by 2.5 arcsec, and clipped the
+three responses to ±5 before summing. Zero of 758 common controls
+reached the target sum. These controls are correlated and conditional
+on the selected exposures. The ratios do not estimate a discovery
+false-positive rate. I have not established motion in 2021. Transfers
+of two other July images failed before the detector checksum test.
+
+Run `python decam_g5test.py` for a replay from the [archived cutouts,
+reference stars and controls](measurements/g5-images). The optional
+`--retrieve` mode checks the original compressed extensions against
+the stored SHA-256 digests. With Matplotlib installed, run
+`python decam_g5plot.py` to redraw the figure.
+
+## A bright three-night Rubin link fails the foreground test
+
+This search starts with single positive alerts. It does not require a
+measurable velocity on any night. I screened 3,437,884 rows in local
+ALeRCE query caches. After removing duplicates, applying brightness and
+template cuts and checking for repeated sky positions, 518,661 alerts
+remained. I excluded the two most crowded RA ranges, 144–155 and
+185–190 degrees, leaving 141,412 points in 48 observing nights.
+
+The endpoint screen compares the transverse speed to escape speed
+over a brightness-dependent interval of distances. Intervening visits
+are tested against the resulting segment of sky after observer motion.
+Of 8,107,264 nearby endpoint pairs, 131,303 passed the speed check.
+The 1,690 triplets join into 128 connected groups. Groups can merge
+unrelated detections. They are hypotheses for further testing.
+
+In group 92 an elliptic trial suggested a distance of 72.07 au and
+a brightness proxy of H = 4.29. The fit was poor, with 0.366 arcsec
+RMS and an unconstrained optimum at eccentricity 1.69. Two other
+alerts 1.86 hours before the first detection indicated a much faster
+source. The foreground path continued across two visits the next
+night and one five days later. A fit using these six measurements
+predicted another five alerts within 0.379 arcsec.
+
+Removing the shared position entirely, ten alerts on six nights give
+0.088 arcsec RMS and predict the shared position to 0.072 arcsec.
+The distance is 3.14 au. This rejects the 72 au assignment.
+
+Run `python rubin_single92.py` with the ephemeris inputs to repeat
+both tests from [the saved positions](measurements/rubin-single92).
+Selection used the shared point. Removing it tests consistency after
+selection. To run the broader search over local Rubin TAP caches, run
+`rubin_singlechain.py`, `rubin_singlearc.py` and `rubin_singlegroups.py`
+in order with Python. The caches are separate from the replay packet.

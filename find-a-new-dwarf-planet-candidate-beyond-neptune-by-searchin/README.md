@@ -12376,3 +12376,61 @@ and `python k2_dense_refine.py forward reverse`. It excludes
 index 1722 from `k2_observe.keys()` because the reference
 direction is missing. The patch test also excludes indices 1618,
 1627, 1635 and 1644.
+
+### K2 486 and the full 173-image follow-up
+
+I tested the fixed 2026 NA6 hypothesis through the earlier part of
+C9b. Together the eight groups cover MJD 57536.704–57569.418.
+A and B supplied the 486 position and motion. C was available before
+choosing the particular catalog association. D through H were
+tested after the joint prediction was saved. The interleaved
+groups have separate exposures and separate temporal filters,
+but nearby paths can pass the same stars or detector defects.
+
+| Visits | Images | Usable | Positive samples | Fixed score | Offsets at least as high |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| D | 18 | 16 | 12 | 2.61 | 4/250 |
+| E | 18 | 13 | 7 | 1.48 | 13/268 |
+| F | 18 | 14 | 6 | 1.27 | 25/262 |
+| G | 21 | 16 | 13 | 2.36 | 3/262 |
+| H | 21 | 19 | 15 | 1.99 | 5/250 |
+| G and H | 42 | 35 | 28 | 3.08 | 1/238 |
+| E through H | 78 | 62 | 41 | 3.58 | 0/239 |
+| D through H | 96 | 78 | 53 | 4.40 | 0/221 |
+| All groups | 173 | 147 | 114 | 8.75 | 0/169 |
+
+Here positive means above zero. The different threshold of 0.45
+in the template score tables is a separate statistic. These scores
+are weighted filter outputs. Neighboring offsets are correlated and
+the number of trials in the larger search is substantial. Do not
+interpret the ranks as discovery probabilities.
+
+I also checked the local K2 astrometric reference against the
+[ESA Gaia archive](https://gea.esac.esa.int/archive/). Of 36,356
+Gaia DR3 records brighter than G = 16.5, 253 passed the brightness,
+isolation and astrometric quality filters. For each visit I estimated
+a translation from up to 60 nearby usable stars after propagating
+their proper motions. Applying those translations to the predicted
+path gives 4.08 for D through H and 8.71 for all groups. The fixed
+prediction still recovers a signal. The identification with 2026 NA6
+is plausible, although the early images individually give modest
+scores and other orbit solutions remain possible. I exclude 486
+from any novelty claim.
+
+Use the [saved measurements](measurements/k2-test/hold/long/trial486/na6)
+and the following commands to replay the tests without downloading
+the original images.
+
+```sh
+python k2_na6test.py D E F G H GH EFGH DEFGH ABCDEFGH
+python k2_epochs.py AB CD E F G H EFGH DEFGH ABCDEFGH
+python k2_register.py ABCDEFGH GH EFGH DEFGH CDEFGH ABCDEFGH
+```
+
+With the source images, use `k2_register.py ABCDEFGH --stars` to
+repeat the Gaia calibration. The original query response had SHA256
+`e456f92680ca23ba484c780756b49b721799dc4b08364f4a733da3474dafff82`.
+This work uses data from the European Space Agency mission Gaia,
+processed by the Gaia Data Processing and Analysis Consortium.
+The code also includes the earlier C9a visit selection and a way
+to retain W84 primary-header calibration values during extraction.

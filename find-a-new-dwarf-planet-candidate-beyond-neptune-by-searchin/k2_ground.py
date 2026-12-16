@@ -37,8 +37,10 @@ def source(r):
     print(r.EXPNUM,len(y),'forecast extent',sky.min(axis=0),sky.max(axis=0),flush=True)
     return sky
 
-def extract_strip(r,m):
-    sky=source(r)
+def extract_strip(r,m,sky=None):
+    if sky is None:sky=source(r)
+    from k2_ground_headers import store
+    store(m.path)
     d=earthdir/str(r.EXPNUM)
     d.mkdir(exist_ok=True)
     rows=[]

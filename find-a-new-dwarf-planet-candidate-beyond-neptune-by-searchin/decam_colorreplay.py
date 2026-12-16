@@ -21,7 +21,7 @@ def freeze(fields):
         dist=AS*norm(vec(ex.ra,ex.dec)-vec(r.ra,r.dec))/3600.
         used.update(ex.index[dist<3.25])
     ex.loc[sorted(used)].to_csv(archive/'visits.csv.gz',index=False)
-def replay(full=True):
+def replay(full=True,extra=None):
     ex=pd.read_csv(archive/'visits.csv.gz')
     a=pd.read_csv(archive/'plan.csv').set_index('field')
     with tempfile.TemporaryDirectory() as directory:
@@ -50,6 +50,7 @@ def replay(full=True):
                 d=select(b,ex)
                 assert len(d)==expected['timed']
                 d.to_csv(w/'positions.csv.gz',index=False)
+            if extra is not None:extra(i,p,w,ex,full)
             if not (p/'measure.csv.gz').exists():continue
             for name in ['four.csv','measure.csv.gz']:shutil.copyfile(p/name,w/name)
             q,m=run(w,ex,False)

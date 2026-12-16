@@ -10084,3 +10084,64 @@ checks, the three orbital fits, 54 predictions and the 30-exposure
 speed test. Live queries are in `decam_angularmodels.py` and
 `decam_modeltests.py`. The original fitted nights are excluded from
 each prediction list. No discovery is claimed.
+
+### Two competing names for a 2014 track and three 2017 tracks
+
+A search of dense DECam sequences recovered **25 possible archival
+positions of 2026 DV69**. Nine positions from the first night alone
+can also be combined with 2026 EJ129. I used the published observations
+for each designation and those same nine positions to predict the
+following night. An initial search around the DV69 forecast found six
+matching positions. A wider search from the first night alone returned
+17 individual measurements on the second night, including those six.
+
+Sixteen lie within 0.332″ of the DV69 prediction. The seventeenth
+misses by 22.91″. The closest EJ129 prediction for any of those 16
+misses by 8.12″. All 16 have zero flags. Three fail the test requiring
+widths between 0.48 and 1.85 times the image seeing, including one
+negative catalog width. The fits below show the effect of removing
+all three. RMS values include the nine original measurements and each
+designation's published arc.
+
+| Second-night data | 2026 DV69, 15 published | 2026 EJ129, 20 published |
+| --- | ---: | ---: |
+| None | 0.102″ | 0.208″ |
+| Initial six | 0.122″ | 0.742″ |
+| All 16 matches | 0.134″ | 0.667″ |
+| 13 passing the width test | 0.137″ | 0.687″ |
+
+This favors DV69. Its 2026 positions alone miss the first night by up
+to 84″ with a formal uncertainty near 2,000″. The second-night
+measurements were selected using the DV69 prediction, so the
+comparison is conditional on that selection. Five entries returned
+at other forecast dates failed a two-dimensional residual check.
+
+In field 13, three disjoint tracks contain **118 distinct NSC DR2
+measurements** across four nights each in March and April 2017.
+
+* The 47-position track fits ten published observations of 2026 FT37
+  at 0.127″ joint RMS over 3,373 days. Omitting each 2017 night
+  in turn gives a worst prediction error of 0.282″. The 2026-only
+  forecast misses by up to 380″ with a 453″ major-axis uncertainty.
+* Combining 39 positions with three 2015 observations filed under
+  S040973 predicts 15 published positions of 2016 FB59 within
+  11.55″, with an 8.12″ maximum major-axis uncertainty. The joint
+  57-position RMS is 0.279″. Attribution is tentative. Fitting just
+  2015 and 2016 misses 2017 by up to 312″ with a 325″ uncertainty.
+* The remaining 32 positions plus the 2015 triplet S041015 give
+  0.160″ RMS at 39.9 au. At median estimated V of 23.86 this
+  gives H near 7.9. The object search at 30 other exposures on nine
+  nights returned 19 measurements. The nearest, 26.1″ away, misses
+  by 10.0″ across the narrow direction of the prediction, whose scale
+  including measurement error is 0.32″. None is within four combined
+  uncertainty units. This leaves two possible seasons for a faint body.
+
+Run `python survey_api.py && python decam_fastreplay.py` with
+`measurements/fast-arcs`. The replay starts with individual catalog
+records, exposure start times, the two MPC isolated-observation
+triplets, and published astrometry and starting states for the named
+objects. The live searches use `decam_longstay.py`,
+`decam_longextend.py`, `decam_angularreverse.py`,
+`decam_angularmore.py`, `decam_fragmentseasons.py`,
+`decam_fragmentthird.py` and `decam_fragmentcov.py`. No observations
+were submitted.

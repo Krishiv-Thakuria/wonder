@@ -78,3 +78,30 @@ None of the eligible predictions lie within 0.17% of a comparison catalog period
 On the 50 injections with forecasts in both ranges, targeting the intended half recovered 29 compared with 20 over all dates. The comparison at 130 ppm was 12 versus 8 of 27, and at 300 ppm it was 17 versus 12 of 23. The half search recovered every whole-span recovery. These are hits among the three dimming proposals before the score and comparison cuts.
 
 **Kepler-136** is an especially strong warning. Its whole-span predictions of both signs cluster at six, seven and ten cycles of a [4.104-hour oscillation](turn136shape.csv). Removing the oscillation using the [same training-only procedure](turn136train.csv) as Kepler-414 changes the dimming scores from 39.09, 35.38 and 30.57 to −7.82, −8.07 and −4.66. The [nearest catalog binary](turn136eb.csv) is 609 arcseconds away. The reversals suggest the one-wave subtraction overcorrects or leaves other structure. Retain these predictions and the original thresholds. Run `python turn414.py --136` before the comparison and add `--check` afterward to apply the trained coefficients.
+
+## What happened on the other dates
+
+**No new candidate survived.** The [published forecasts](https://github.com/Krishiv-Thakuria/wonder/tree/cc225fb979a112748c18ac2703623e2bd3fac1fb/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) yielded three passing dimmings and three passing brightening controls. Every pass is on one of the two stars flagged for rapid variability before the comparison. There were 935,570 measurements in 295 files before cuts. Training and comparison checksums were disjoint. Direct calculations reproduced the scores' correlation terms at the trial timings.
+
+[Comparison files](turncheck.csv) · [All 1,212 outcomes](turnheld.csv) · [Individual quarters](turnparts.csv)
+
+| Star | Sign | Search interval | Days | Adjusted tail | Score | Frozen wave removed | Quarter fit removed |
+|---|---|---|---:|---:|---:|---:|---:|
+| Kepler-136 | Dip | Whole | 1.026034 | 0.000404 | 25.13 | −6.16 | 1.49 |
+| Kepler-136 | Dip | Late | 1.026042 | 0.0142 | 21.90 | 2.00 | 1.29 |
+| Kepler-136 | Dip | Whole | 1.197036 | 0.0485 | 21.20 | −9.62 | −1.67 |
+| Kepler-136 | Brightening | Whole | 1.026034 | 0.00162 | 23.22 | −8.82 | −0.62 |
+| Kepler-136 | Brightening | Whole | 1.197036 | 0.00202 | 23.02 | −7.07 | 0.61 |
+| Kepler-414 | Brightening | Whole | 1.864426 | 0.00930 | 20.03 | 14.89 | −0.44 |
+
+The training wave already explains much of the [Kepler-136 result](turn136check.csv), though it can overcorrect. It does much less for [Kepler-414](turn414check.csv). I then allowed the strength and phase of the same oscillation to differ between quarters. I excluded all measurements within 1.6 transit widths of each center while fitting that wave. All six scores then fell below 1.7 in absolute value. For the first whole-span dimming on Kepler-414 the wave amplitude in corrected light ranges from 18 to 252 ppm. It is at least 210 ppm in quarters 0, 4, 8, 12 and 16. The regular change merits a source check before interpreting the wave itself.
+
+[Diagnostic scores](turnwave.csv) · [Coefficients by quarter](turnwaveparts.csv) · [Recalculation](turnwave.py)
+
+The quarter fit is a post-comparison diagnostic. The quoted tails above are from the unchanged survey. A coherent brightness oscillation can be very unlikely under independent phase randomization in each quarter and still mimic a transit in this test.
+
+**Kepler-221.** The 22.17291-day prediction that had dimming in all nine training quarters gave a score of −1.41, with only one of five comparison quarters positive in both channels. The [local event fits](turn221check.csv) using lines give four of 16 dimmings in both channels. KIC 9963524's different 21.77845-day forecast reached 3.33 but has adjusted tail 1.0.
+
+    python turn414.py --check
+    python turn414.py --136 --check
+    python turnwave.py

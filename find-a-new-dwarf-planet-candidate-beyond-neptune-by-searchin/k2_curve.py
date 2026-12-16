@@ -33,11 +33,11 @@ def freeze_maps():
     np.savez_compressed(arc/'cutouts.npz',maps=maps,xy=xy-anchor+18.,
              origin=anchor+[f.x-18,f.y-18],header=np.array([h.tostring() for h in f.h]),t=f.t)
 
-def init_curve(p,u,t):
+def init_curve(p,u,t,window=None):
     # Search detector offsets and their linear and quadratic terms over the first
     # 2.05 days only. No forced assumption of orbital distance in this step.
-    good=t<1.15
-    assert good.sum()==23
+    good=t<1.15 if window is None else window
+    if window is None:assert good.sum()==23
     t=t[good]
     u=u[good]
     p=p[good]

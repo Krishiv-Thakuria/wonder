@@ -9626,3 +9626,33 @@ and catalog incompleteness.
 Run `python survey_api.py && python decam_angularoutside.py`.
 The archived inputs are in `measurements/angular-pair-tests`.
 The planning and catalog queries are in `decam_angularsurvey.py`.
+
+## Seventy proposed additional positions of two known objects
+
+Two multi-night groups from 2014 lead to new measurements on
+ten nights each. Starting with each group plus its published
+arc, I tested other DECam exposures. I added positions in the
+same season within one arcsecond, refit and tested the remaining
+years at the same threshold. For 2026 EL144 this step matters.
+The 2019 pair was initially about 7.2 arcsec away, dropping to
+0.09 arcsec or less after the 2014 data were extended.
+
+| Body | Proposed DECam positions | Published positions | Joint RMS | Worst omitted-year error |
+| --- | ---: | ---: | ---: | ---: |
+| 2026 EL144 | 37 | 17 | 0.095″ | 0.221″ |
+| 2015 HD195 | 33 | 15 | 0.085″ | 0.161″ |
+
+The combined arcs span 4,813 and 4,787 days. Added positions
+come from 2013, 2014, 2016 and 2019. As a consistency check,
+I initialized from the 2014 profile, fitted only the proposed
+positions and predicted the published ones. The largest errors
+were 1.798 and 0.321 arcsec respectively, rounded up. Removing
+three flagged EL144 positions increased its maximum to 2.942
+arcsec, with a formal major axis uncertainty up to 4.11 arcsec.
+The published positions helped select the associations.
+
+Run `python survey_api.py && python decam_angularseasons.py`
+to verify the measurements and repeat the fits. Live association
+and follow-up use `decam_angularcompare.py` and
+`decam_angularmore.py`. The archived data include all queried
+positions and the input and published arcs for these two checks.

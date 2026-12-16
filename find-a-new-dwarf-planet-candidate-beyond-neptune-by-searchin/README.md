@@ -11706,3 +11706,46 @@ separate pass used the first seven positions over two nights, a grid of
 solutions within 16 in chi squared. The nearest third-night detection
 to this grid was 4.83 arcsec away. All eight are included in the packet
 for the final gravitational test. The packet uses UTC throughout.
+
+### A possible extension of G5sd1ur to 2013
+
+Run `python decam_g5past.py` with the [image and calibration packet](measurements/g5-past).
+It reproduces the published 17-point predictions before considering any new centroids.
+The following numbers use the same local comparison grid and Gaia correction as
+the earlier pixel tests.
+
+| UTC day | W84 image | Band | Fixed response | Miss (arcsec) | Approximate magnitude |
+| --- | --- | --- | ---: | ---: | ---: |
+| 2013 March 1 | 182992 | r | 3.48 | 0.237 | 22.94 |
+| 2013 March 1 | 182993 | r | 5.32 | 0.078 | 22.49 |
+| 2019 May 15 | 858182 | i | 7.52 | 0.242 | 22.19 |
+
+Three of 810 control offsets in the March pair reach at least 3.48 in
+both frames. The frames are 129 seconds apart and have essentially
+the same predicted position. They support one possible earlier night.
+Motion within that pair is too small to establish an identification.
+The [Legacy Surveys DR10 March field](https://www.legacysurvey.org/viewer/?ra=235.11082766&dec=-18.27089024&layer=ls-dr10&zoom=16)
+and the PS1 r stack return 0.24 and −1.12 on the same line of sight.
+In the [May field](https://www.legacysurvey.org/viewer/?ra=241.80731448&dec=-19.86442538&layer=ls-dr10&zoom=16)
+the corresponding DR10 i response is 0.53. These checks weaken the
+case for persistent sources. A coadd can include the exposure under test.
+Responses are scaled by the local robust scatter of a filtered image.
+Correlated noise, source confusion and the number of images examined
+preclude interpreting them as Gaussian discovery significances.
+
+Even excluding the previously selected 2019 May 13 detection, the
+orbit predicts the 2019 May 15 centroid within 0.199 arcsec. Including
+all three new measurements in a conditional five-season gravitational
+fit gives 0.146 arcsec RMS across 20 positions, a = 44.35 au and
+q = 42.54 au. The weights include a 0.125 arcsec term on both March
+positions as an allowance for shared uncertainty. The diagonal weighting
+is approximate. This strengthens the arc without resolving its size.
+
+The archive MD5 identifiers for the DECam images appear in
+[the original forecasts](measurements/g5-four/mosaic.csv). These small
+crops use the compressed CCD checksum and the saved FITS checksums.
+For the reference stacks use the Legacy Surveys viewer `fits-cutout`
+endpoint with layer ls-dr10, griz, size 372, pixel scale 0.262, and
+the predicted coordinates. PS1 uses the STScI fitscut service, size 372
+and the image name in `ps1-r.csv`. The calibration subsets are from Gaia
+DR3 and Pan-STARRS1.

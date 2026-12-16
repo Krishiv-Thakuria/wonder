@@ -4,7 +4,8 @@ from sky import lonlat
 color={'g':-.43,'r':.30,'i':.54,'z':.68,'vr':.10}
 def prepare(base):
     d=pd.read_csv(base/'visits.csv').sort_values('mjd')
-    a=pd.concat([pd.read_csv(f) for f in sorted(base.glob('other-*.csv.gz'))]).drop_duplicates('id')
+    parts=[pd.read_csv(f) for f in sorted(base.glob('other-*.csv.gz'))]
+    a=pd.concat([z for z in parts if len(z)]).drop_duplicates('id')
     dt=abs(a.mjd.to_numpy()[:,None]-d.mjd.to_numpy())
     j=np.argmin(dt,axis=1)
     m=d.iloc[j]

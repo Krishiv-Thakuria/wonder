@@ -9281,3 +9281,41 @@ MPC files can change the matches. The live measurement queries use
 `canfind_prior.py` queries SkyBoT, where an empty response is
 inconclusive. The additional-season search starts with
 `canfind_span.py`, `canfind_other.py` and `canfind_link.py`.
+
+### Thirteen proposed earlier positions of 2026 GH24 in four seasons
+
+CANFind tracklet 216417 has a rate within 0.024 arcsec/h of the
+nominal MPC orbit of 2026 GH24. Integrating that orbit back
+to 2014 gives a 31.56 arcsec positional offset, so a simple
+one-arcsecond veto would miss this possible identification.
+
+I fit 28 MPC observations from Rubin spanning 82.78 days and
+added the three W84 measurements of the 2014 tracklet, which
+overlap MPC isolated tracklet RL00k1q. The original arc by itself
+has a formal one-sigma major axis near 219 arcsec at that epoch.
+The joint solution predicts six other measurements 29–30 days
+later to within 0.35 arcsec. After including those six, the
+orbit predicts one position in 2015, two in 2016 and one in
+2019 within 0.154 arcsec. The two other measurements considered
+in the later years miss by more than 44 arcsec. All 13 proposed
+earlier detections have zero NSC flags.
+
+The final planetary fit spans 4,476.89 days. All 41 observations
+give 0.062 arcsec RMS and a maximum residual of 0.163 arcsec
+rounded up. Barycentric osculating elements at the catalog epoch
+include a = 43.654 au, e = 0.0936 and i = 8.293 degrees. Removing
+each of 2014, 2015, 2016 and 2019 in turn gives maximum prediction
+errors of 0.184, 0.060, 0.045 and 0.146 arcsec respectively.
+Starting from the 2014 data and fitting only the earlier years
+predicts all 28 Rubin positions within 0.392 arcsec. This reverse
+check is conditional on the selected associations, since the
+discovery orbit guided the search.
+
+Run `python survey_api.py && python canfind_gh.py` to reproduce
+the fit and omission tests from `measurements/canfind-gh`.
+The live search uses `canfind_validate.py`, `canfind_windows.py`,
+`canfind_watch.py`, `canfind_nights.py`, `canfind_identify.py`,
+`canfind_extend.py`, `canfind_forecast.py` and `canfind_chain.py`.
+The MPC identification script uses the parser from `python fetch.py`.
+These are proposed archival associations for a known object.
+No external observations have been submitted.

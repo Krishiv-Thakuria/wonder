@@ -10934,3 +10934,55 @@ in `measurements/branch-2019`. The live two-night search uses
 search uses `decam_pathtriples.py` on the pair graphs. The packet
 includes the selected observations and the alternatives tested here.
 It does not reproduce a full-area catalog search.
+
+## Recovering 2026 FP35 in two fields and a long DECam sequence
+
+The short-track search in field 1517 turned up eight measurements in
+April 2013 close to the extrapolated position of 2026 FP35. Field
+1504 supplied another ten from April 2014. I used those 18 positions
+and the 22 published Rubin measurements to predict a DECam sequence
+on February 11, 2019. The NSC group 122411_12818 contains 71 distinct
+exposures over 2.55 hours. Its measured velocity in arcseconds per hour
+is (−0.611, +0.102) east and north. The prediction was (−0.605, +0.098).
+Fitting a stationary point gives 0.494 arcsecond RMS compared with
+0.140 for a linear drift.
+
+The full gravitational fit to 111 positions gives 0.129 arcsecond
+RMS and a nominal barycentric semimajor axis of 44.68 au. The suggested
+89 earlier positions span six DECam nights. The following errors are
+in arcseconds, refitting after removing the entire indicated year.
+
+| Omitted season | Positions | RMS | Maximum | Largest formal major axis |
+|---|---:|---:|---:|---:|
+| 2013 | 8 | 0.109 | 0.166 | 0.062 |
+| 2014 | 10 | 0.108 | 0.220 | 0.049 |
+| 2019 | 71 | 0.144 | 0.333 | 0.273 |
+| 2026 | 22 | 2.071 | 2.371 | 13.737 |
+
+These checks are conditional on the selected association. In particular,
+the 2026 positions helped identify it. The three DECam seasons also
+reproduce the last row starting from a preliminary two-body solution
+without the Rubin measurements or their orbit in the fit. Many
+measurements share a night and their errors can be correlated. I left
+out a persistent group in 2014 and a much brighter isolated source
+in 2015. This is a recovery of a known object.
+
+After `python survey_api.py`, run `python decam_fp35.py` for a local
+replay using [the exposure data](measurements/fp35). The live options
+`--live --freeze` require the earlier angular caches and the motion
+pool. The script uses the MPC observations as retrieved for this run.
+The stored orbit starts the catalog-based fits.
+
+I also started a wider search across pointing boundaries. The initial
+pool covers 153,347 distinct motion groups. I projected 516 short arcs
+to the times of other seasons, screened angular velocity, and retained
+1,948 preliminary associations. These are trials, with many shared
+positions. Run `decam_transfer.py` to build this search from the earlier
+angular and long-stare caches. Use `prepare(True)` in
+`decam_transferfit.py` for additional exposure retrieval and run that
+script to fit the individual observations. `decam_transferoutside.py`
+checks for persistent sources and other nights. These live searches
+depend on cache coverage. The recovery test in `decam_fp35.py` uses
+a wider initial brightness range and denser sampling so that the
+fainter control object can pass. Its reduced input contains only the
+relevant groups and cannot measure the false association rate.

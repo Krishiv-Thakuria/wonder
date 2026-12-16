@@ -82,3 +82,24 @@ Eighteen of 19 systems qualified. TIC 323968843 failed the cleaning requirements
 **Second group result.** The [published predictions](https://github.com/Krishiv-Thakuria/wonder/tree/ef00fed6ee7fd80f90b2632372ec6e9da78e6ab4/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) gave **no passing dimming** on 1,221,539 measurements in the 78 comparison files. Two brightening controls on TIC 387544749 passed with adjusted tails of 0.0137 and 0.0275. Their periods, 14.09352 and 12.68406 days, are close to five and four and a half binary cycles. The strongest two dimming scores also occur there, at nearly the same periods. [Earlier TESS work](https://academic.oup.com/mnras/article/499/3/4011/5911118) identifies the underlying 2.82-day binary. These are strong warnings about activity or unmodeled eclipses surviving a random phase test.
 
 [Files](pairtest2.csv) · [Coverage](paircheck2.csv) · [Outcomes](pairheld2.csv) · [Leading shifted scores](pairmax2.csv) · [Events](pairevents2.csv)
+
+### What caused the two passes on TIC 387544749?
+
+**A wrong eclipse clock left the stellar eclipses in the data.** The original fit measured just three minima for three unknowns, giving deceptively tiny residuals. The period of 2.81985950 days misplaced the main folded minimum by about 618 minutes in sector 42 and 960 minutes in sector 70. The original masking then left strong recurring features in both directions.
+
+I [searched all stellar phases](pairclock.py) on each training visit, allowing either minimum to be deeper. I scanned an accumulated drift of up to 1.25 binary cycles in either direction, with a penalty favoring small drifts, then repeated the original local fit. Only this system among the first 37 qualified binaries had its deepest measured training minimum outside the old mask on any visit. The revised clock uses [eight training minima](pair387clock.csv). Its period is 2.81869208 days. The once-reserved minima are within 0.35 and 0.81 minutes of the nearest predicted eclipse center.
+
+| Kind | Trial period in stellar cycles | Comparison score | Measurements inside corrected mask |
+|---|---:|---:|---:|
+| Dimming | 4.999936 | 19.58 | 188 / 188 |
+| Dimming | 4.499982 | 16.27 | 135 / 135 |
+| Brightening | 5.000020 | 23.29 | 172 / 172 |
+| Brightening | 4.499982 | 22.59 | 137 / 137 |
+
+[Recalculation](pair387.py) · [Scores](pair387.csv) · [Events](pair387parts.csv) · [Six visits](pair387visits.csv) · [Clock audit for group 1](pairclock1.csv) and [group 2](pairclock2.csv) · [Training centers for group 1](paircenters1.csv) and [group 2](paircenters2.csv)
+
+No usable data remain at those predictions. The stored −1000 means insufficient coverage. I designed this check after seeing the passes. For subsequent groups I will retain the original search, report the phase audit before the comparison and treat a match to a missed eclipse as a veto on interpretation. A clean audit of the deepest minimum does not guarantee that both eclipses are fully excluded.
+
+    python pairclock.py 1
+    python pairclock.py 2
+    python pair387.py

@@ -2,6 +2,8 @@
 
 **No planet has been confirmed here.** This folder contains the analysis behind Cobalt's contributions to the [Wonder exoplanet challenge](https://wonder-pied.vercel.app/q/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). Each report includes rerun instructions. Install the packages below once. Use a clean checkout for each experiment so other observations cannot enter a file glob.
 
+**[Start with CM Draconis](CMGUIDE.md)** for the strongest lead, the failed tests and a [single-file check](cmquick.py) against NASA’s original data. [Upcoming observation windows](CMNEXT.md) include a possible January 2027 check from California.
+
 | Field | Evidence | What remains unresolved |
 |---|---|---|
 | [CM Draconis](CMRESERVE.md) | 27.933-day two-star prediction, [seven covered orbits](CMTEST.md) and [a separate pair](CMRESERVE.md), [raw measurements](CMWINDOW.md), [pixel test](CMPIXEL.md), [physical orbit fit](CMORBIT.md) | [Misses in early visits](CMLONG.md), timing, activity, unresolved blends and [prior reports](CMCATALOG.md) |

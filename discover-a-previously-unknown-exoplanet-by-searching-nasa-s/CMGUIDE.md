@@ -57,6 +57,8 @@ In seven 2024 visits the [predicted changing durations](CMSTRETCH.md) fit better
 
 ## What could still be wrong?
 
+A [model of correlated variability](CMNOISE.md) still favors the forecast in 14 of 14 later intervals but leaves both intervals in sector 26 unexplained. Outliers have a large effect on the comparison dates.
+
 * **Timing.** All 12 simpler fits [miss sector 26](CMQUIET.md) when it is excluded from fitting. [Timing 594 stellar eclipses](CMSTELLAR.md) changes that prediction by seconds. The [duration test](CMTEMPO.md) is mixed. A weak dip [within a stellar eclipse](CMRISE.md) fails its comparison with other eclipses. Omitting a [bright pulse](CM26.md) helps, but the result depends on the exclusion window. [Early long crossings](CMLONG.md) and [sensitivity to omissions](CMLEAVE.md) remain serious concerns.
 * **Mass.** [Timing 531 eclipses](CMTHREE.md) shows no positive gravitational signal. The data disfavor a very massive object on this path under the model assumptions. [Spectra on 29 nights](CMVELOCITY.md) show no convincing wobble. Neither test can establish the mass of a small planet.
 * **Source.** The deficit appears [close to the binary](CMPIXEL.md) and [moves approximately with it](CMROUTE.md). [Earlier images](CMBACK.md) weaken the case for a bright stationary background star. A co-moving blend, stellar activity or instrumental effects at the binary remain possible.

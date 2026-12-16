@@ -35,11 +35,11 @@ def block(stream,size):
         result.extend(x)
     return bytes(result)
 
-def crop(r,limit=3,prefix='s30'):
+def crop(r,limit=3,prefix='s30',get=requests.get):
     path=home/f'{prefix}-{r.expnum}.fits'
     if path.exists():return path
     assert re.fullmatch('[0-9a-f]{32}',r.md5sum)
-    with requests.get('https://astroarchive.noirlab.edu/api/retrieve/'+r.md5sum,stream=True,
+    with get('https://astroarchive.noirlab.edu/api/retrieve/'+r.md5sum,stream=True,
                       headers={'Accept-Encoding':'identity'},timeout=(40,260)) as reply:
         reply.raise_for_status()
         print('size',reply.headers.get('Content-Length'),flush=True)

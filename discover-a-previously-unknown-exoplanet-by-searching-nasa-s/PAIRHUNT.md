@@ -34,3 +34,9 @@ After the forecast is published, use the following to download and test a compar
     python paircheck.py 1 --measure
 
 Use `python paircheck.py 1` to review training tables alone. Add `--held` to check the published comparison tables.
+
+## First group
+
+All 19 systems met the training requirements. The 162 training light curves provide 2,550,881 two-minute measurements before additional masks. The [1,520 forecasts](pairpred1.csv) include both directions of the symmetric case, both directions of the depth-based proxy and the fixed control. Of those, 389 dimmings and 361 brightenings clear the minimum score and cycle cuts in training. The 81 reserved visits have yet to be retrieved for this test.
+
+[Source checksums](pairtrain1.csv) · [Eligibility](pairflag1.csv) · [Binary models](pairstar1.csv) · [Eclipse centers](pairtime1.csv) · [Usable samples](pairclean1.csv) · [Training scores](pairscore1.csv)

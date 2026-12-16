@@ -99,3 +99,9 @@ The first 118 comparison files and final 89 files remain reserved.
 **First comparison.** All three leading [predictions](https://github.com/Krishiv-Thakuria/wonder/tree/9acc294ca3bfe7b2e4b6c6843f1fc989b8b4566a/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) weakened in the 356,835 comparison measurements. In table order they scored −1.07, +0.92 and −0.15. No eligible dip reached the necessary 2.4. Two brightenings did, including a score of 6.07 at 3.44896 days toward KIC 11856178. We will still check every clock on the final files, with no new choices.
 
 [Files](inside02_check.csv) · [Scores](inside02_checkscore.csv) · [By quarter](inside02_checkparts.csv)
+
+**Final comparison.** Following [the first test](https://github.com/Krishiv-Thakuria/wonder/tree/97fd5d0290093ae8a8e819042c98e44874dfb24d/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), I measured 339,846 samples in 89 further files. No signal passed. The prominent 3.44896-day brightening scored only 0.34 in this last test.
+
+The most consistent qualifying dip was the first choice toward Kepler-1848 at 2.47768482 days. Its corrected depths in training, first comparison and final comparison were 36.7, 33.8 and 34.1 ppm. Both reductions showed a loss in 15 of 17 quarters. It still scored only 3.46 in the combined comparison, with an adjusted upper tail of 0.400. It is worth checking for contamination, but it fails the original detection test.
+
+[Files](inside02_confirm.csv) · [Outcomes](inside02_confirmscore.csv) · [Quarter contributions](inside02_confirmparts.csv)

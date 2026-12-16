@@ -193,3 +193,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Kepler comparison results](SUNRESULT.md) show why two apparent repeats weaken when known transit timings are allowed to change.
 
 [New search in 317 Kepler systems](DAWN.md) starts with a test of how eleven known planets can generate 27 passing signals.
+
+[Could an eclipse 13.7 arcseconds away explain TOI-1438?](SHADOW1438.md) compares measured losses with predictions at the times of 20 Palomar visits.

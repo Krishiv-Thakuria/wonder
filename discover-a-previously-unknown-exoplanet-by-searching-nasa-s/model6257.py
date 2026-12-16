@@ -20,6 +20,8 @@ def occult(z, k, u, v):
     d = z[ok, None]
     lo = np.abs(k - d)
     hi = np.minimum(1.0, k + d)
+    # No partially covered annuli when a larger disk completely covers the source.
+    lo = np.minimum(lo, hi)
     r = (hi + lo + (hi - lo) * nodes) / 2
     cos = (r * r + d * d - k * k) / (2 * np.maximum(1.0e-18, r * d))
     mu = np.sqrt(np.maximum(0, 1 - r * r))

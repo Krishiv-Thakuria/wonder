@@ -12149,3 +12149,85 @@ negative difference detections. To repeat the wider search with
 the original survey caches, use `sky_jointfour.py`, the `one`
 routine in `sky_jointtest.py` and `sky_edgeaudit.py` with
 the mixed-four output folder.
+
+## June 2015 test of the 2015 KO162 identification
+
+I checked a second location in each of W84 exposures 453597, 453606
+and 453615 on June 24. CCD 24 contains the predicted location
+of the nominal 2015 KO162 solution. The three images span 99 minutes.
+I found no convincing moving source there at the reported brightness.
+
+At each image time I measured both the JPL orbit 3 prediction and the
+independent gravitational fit to the 29 positions grouped by the MPC.
+The fitted prediction in the middle exposure is (236.591764°,
+−18.706292°). The JPL direction differs by 2.38 arcsec. The refit
+has formal one-sigma axes of 0.10 and 3.67 arcsec.
+
+* The difference-image responses at the JPL prediction are 0.25,
+  −1.22 and −1.63. At the refit they are 0.41, 2.12 and 0.68.
+* After adding 0.3 arcsec in quadrature for registration and other
+  common errors, I sampled 2,113 translations within the refit's
+  three-sigma ellipse. No path has a weakest response over 1.15.
+  The search of 68,075 bound example states fit to May alone yields a
+  maximum weakest response of 1.85. This latter grid samples ranges
+  and radial velocities, holding the other coordinates at their best
+  fit for each pair. It does not cover all allowed position errors.
+* I planted point sources on 20 separated test tracks in four batches.
+  At a rough r-equivalent magnitude of 22.6 all 20 have all three
+  responses above 3. The counts are 19/20 at 23.6 and 1/20 at 24.4.
+  The broad VR exposures use local PS1 r standards. These tests reuse
+  the same images and neglect color terms and source photon noise.
+
+An earlier screen searched the first and last frames alone. One
+strong last-frame signal near the May family did not repeat at the
+predicted location in the middle exposure. A weaker pair had plausible
+relative motion, but only 1.52 in the middle image. I retain neither
+as a usable measurement. The predictions are conditional on the
+association and its measurement errors. The original published May
+magnitudes vary considerably, and a substantially fainter or offset
+object could be missed. These negative results leave the actual
+identity of the eight May detections open.
+
+Use `python decam_konominal.py --verify` with the ephemeris inputs and
+the [image and test packet](measurements/g5-july/ko15) to repeat the
+catalog screen, artificial sources and endpoint search. The cropped
+images preserve the original compressed-extension checksum and SHA256
+as well as the local FITS checksum. For a new retrieval,
+`python decam_ko15.py 453597 453606 453615` extracts those extensions
+from [NOIRLab's archive](https://astroarchive.noirlab.edu/).
+
+### Trial 486 brightness and tests reserved in advance
+
+I subtracted pixel-integrated artificial Gaussian sources on the predicted
+track, starting from the original images and repeating the temporal
+filter. Interpolation to zero response with a 0.69 pixel Gaussian
+sigma gives 12.83 electrons/s in A and 13.17 in B on template 0.
+Changing the assumed width to 0.56 or 0.84 pixels moves the estimates
+to roughly 11 or 16 electrons/s. This approximate photometry uses no
+color measurement. The central value gives Kp about 22.37 for an
+assumed zero point of 25.15, midway through the 25–25.3 aperture
+range reported by [Aigrain et al.](https://academic.oup.com/mnras/article/447/3/2880/2892909).
+It is not a local channel calibration.
+
+The [size examples](measurements/k2-test/hold/long/trial486/conditional.csv)
+use the [JPL size relation](https://cneos.jpl.nasa.gov/tools/ast_size_est.html).
+For illustration only, equating Kp to zero-phase apparent V gives
+about 192 km at 35.3 AU or 418 km at 51.8 AU for visual albedo 0.08.
+The latter example is highly retrograde. The measurements do not justify
+choosing it over the smaller solutions. No 400 km lower bound follows.
+
+The 36 remaining visits with a reference direction are divided by
+time into two sets of 18, C (later) and D (earlier). The new interval
+preceding the original six days is split into two interleaved sets of
+18, E and F. Each test uses seven temporal modes, the nine frozen
+templates and translated controls. The quantity of interest is the
+score at each prediction. I also compare the best across all nine
+ranges with the best across those same ranges for each control.
+
+Run `python k2_flux.py` and `python k2_size.py` for the saved
+measurements. Use `python k2_flux.py --measure` to repeat the
+subtractions with the original 59 images. The independent tests are
+implemented in `k2_reserved.py`. The Earth-view cutout program
+`k2_ground.py` targets CCD regions intersecting the full grid of
+Kepler solutions, including the four 300-second g exposures
+547328–547331 in NOIRLab program 2016A-0951.

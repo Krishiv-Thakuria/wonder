@@ -10889,3 +10889,48 @@ survey and ZTF caches, run the Python scripts `south_twomotions`,
 with the .py suffix. The last script includes optional archive checks.
 Use `south_tworeplay.py --freeze` to prepare the packet for this run.
 New survey coverage or catalog revisions can change the selected rows.
+
+## Five nights resolve an ambiguous DECam association
+
+In field 1509 I found two ways to link the five DECam observations in
+NSC group 119346_2161 on April 2, 2019 to observations on May 5.
+One gave an apparent distance of 89.7 au and H near 4. Its second
+group has a median width 1.93 times the seeing, with a Legacy Surveys
+point source 0.40 arcseconds from the average position.
+
+The other path linked 35 observations. Searching the predicted region
+turned up five positions on three additional nights. Each lies within
+0.27 arcseconds of at least one trial path on the 35-position grid.
+The more distant alternative misses all five by at least 26 arcseconds.
+I also recovered 23 more detections from the original two nights.
+
+The joint fit to all **63 distinct exposures** from April 2 through
+May 8 has 0.158 arcsecond RMS, distance 45.49 au and approximate
+H = 7.46. The largest residual when omitting each entire night in turn
+is 0.77 arcseconds. These are internal checks after selecting the
+association. Correlated errors and short coverage limit the orbit.
+A grid of bound states within nine units of the minimum chi square
+gives H from 7.19 to 7.71. At the nominal value a geometric albedo
+of 0.08 gives about 151 km, and a diameter of 400 km would require
+an albedo near 0.011. This one season does not establish a new object
+or support a dwarf planet claim.
+
+A separate three-night link in April 2014 belongs to
+[GCT0309 in the SkyDex archive](https://github.com/macrogrants/skydex/tree/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos).
+Fitting the seven published observations predicts all 16 NSC positions
+within 0.203 arcseconds. Seven times overlap within three seconds.
+The other nine exposures include two on April 24 between the first
+two reported nights.
+
+Another field illustrates the need for deeper background checks.
+Two groups of faint z detections 24 days apart fit a nominal 157 au
+orbit. Both line up with extended DR10-South sources within 0.21
+arcseconds. I reject this association.
+
+After `python survey_api.py`, run `python decam_branchproof.py` to
+replay these three checks from the exposure tables and catalog samples
+in `measurements/branch-2019`. The live two-night search uses
+`decam_branch.py` on the angular field 1509 cache. The three-node
+search uses `decam_pathtriples.py` on the pair graphs. The packet
+includes the selected observations and the alternatives tested here.
+It does not reproduce a full-area catalog search.

@@ -45,3 +45,7 @@ I then [removed every catalog transit](rimremove.py) including the known second 
 From 1,067,686 measurements in 322 files I selected 17 eligible dimmings and 31 eligible brightenings. KIC 5946568 gives both the strongest dimming at 7.10395 days and the strongest brightening at 7.13290 days, near twice the catalog period. KIC 5860347 at 8.02750 days and Kepler-93 at 15.87374 days are next in the dip ranking. The archive flags two other dimmings for coverage overlap with reported signal windows. Keep all 256 forecasts for the comparison using 121 and 93 files.
 
 [Training files](rim01_train.csv) · [Split](rim01_index.csv) · [Predictions](rim01_pred.csv) · [Catalog screen](rim01_cross.csv)
+
+**First comparison.** None of the 17 dip predictions or 31 brightening predictions passed. For the three leading dip periods above the weaker of the two flux scores was −0.30, −0.57 and +0.62, respectively. The same signals did not repeat in the 214 held quarters.
+
+[Comparison files](rim01_test.csv) · [Results](rim01_score.csv) · [Quarter contributions](rim01_parts.csv)

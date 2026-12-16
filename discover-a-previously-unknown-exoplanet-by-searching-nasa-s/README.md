@@ -203,3 +203,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Two flashes near WD 2153−512](GLINT.md) show how extra light in a comparison interval can imitate a transit.
 
 [Longer Kepler orbits](RAY.md) tests the extended search by hiding eighteen shallow known planets.
+
+[Why a steady rise can mimic a transit](CURVE.md) compares two brightness estimates on the same Kepler exposures.

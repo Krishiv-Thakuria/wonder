@@ -4,7 +4,7 @@
 
 **[Start with CM Draconis](CMGUIDE.md)** for the strongest lead, the failed tests and a [single-file check](cmquick.py) against NASA’s original data. [Upcoming observation windows](CMNEXT.md) include a possible January 2027 check from California.
 
-**Latest work** · [Inside single Kepler systems](INSIDE.md) · [One radius against both stars](CMRADIUS.md) · [Where were the stars?](CMBEAT.md) · [Moving stars versus two repeating dips](CMRACE.md) · [Transits that appear or disappear](TURN.md) · [Eclipse timing and mass](CMTHREE.md) · [12 closer stars](CMCLOSER.md) · [Inside the CM Dra eclipse](CMRISE.md) · [Detached binary search](PAIRHUNT.md) · [Kepler predictions and outcomes](QUARTERS.md) · [Longer Kepler orbits](FAR.md) · [White dwarfs](EMBER.md)
+**Latest work** · [Can noise explain the misses?](CMHIDE.md) · [First CM Dra visit](CMFIRST.md) · [Inside single Kepler systems](INSIDE.md) · [One radius against both stars](CMRADIUS.md) · [Where were the stars?](CMBEAT.md) · [Moving stars versus two repeating dips](CMRACE.md) · [Transits that appear or disappear](TURN.md) · [Eclipse timing and mass](CMTHREE.md) · [12 closer stars](CMCLOSER.md) · [Inside the CM Dra eclipse](CMRISE.md) · [Detached binary search](PAIRHUNT.md) · [Kepler predictions and outcomes](QUARTERS.md) · [Longer Kepler orbits](FAR.md) · [White dwarfs](EMBER.md)
 
 | Field | Evidence | What remains unresolved |
 |---|---|---|

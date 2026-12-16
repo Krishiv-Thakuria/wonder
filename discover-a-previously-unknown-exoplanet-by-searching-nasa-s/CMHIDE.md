@@ -48,3 +48,29 @@ Use the coplanar path from all 17 visits in the aperture series with cycle corre
 [cmplayfit.py](cmplayfit.py) uses the 225 same-sector windows from the previous calculation, verifies that they reproduce the single-visit insertion scores, and adds a dimming from one common trajectory instead. It first verifies the observed scores by redoing all 17 omission fits on the real data. Each simulated sequence starts with the original observation times retained in the selected comparison windows. It includes no fitted planet signal from the comparison dates by construction of the exclusion mask, although any unrelated changes to the light remain. In each of 17 fits I optimize on the other 16 visits with three exposure samples, then score the excluded visit with seven. Random seeds depend on the run number. The period family and data segments remain fixed. The script saves each sequence separately for resumption.
 
     python cmplayfit.py 256
+
+## Result after learning the orbit again
+
+**Four of 256 simulated sequences** had a worst gain at or below −41.56 and a second-worst gain at or below −37.46, using the exact values for both comparisons. This result puts pressure on the simple coplanar orbit. The sum over all 17 visits is less unusual.
+
+![Scores of the actual visits and 256 simulated sequences](cmplay.png)
+
+| Comparison | Observed | Median with inserted planet | Simulations at or below observed |
+|---|---:|---:|---:|
+| Lowest gain | −41.56 | −8.16 | 52 |
+| Second lowest | −37.46 | +5.49 | 4 |
+| Sum of the two lowest | −79.02 | −3.27 | 9 |
+| Total gain | +476.93 | +567.44 | 45 |
+| Visits with positive gain | 14 | 16 | 10 |
+
+I ran 4,352 omission fits on these simulations plus 17 on the actual observations, trying two starting periods in each fit. None of the selected optimizations reached the cap of 42 function evaluations. The [calculation was specified before running the simulations](https://github.com/Krishiv-Thakuria/wonder/tree/3eeff9c8c1504d78f32001162be5ca04b1fe3349/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). These experiments were motivated by the observed discrepancies.
+
+### What made those four simulations fail?
+
+The worst two visits in runs 18, 47, 176 and 198 all used combinations of just three dates. They were sector 25 shifted by +11 binary cycles, sector 56 by −17, and sector 82 by +5. There are only 7 to 17 possible noise samples per sector. The real misses are in sectors 16 and 26. In those two sectors and sector 86, every injected score exceeded the respective actual score. This last check was exploratory. Reusing the same few comparisons prevents treating the sequence count as the number of independent observations of those sectors.
+
+The fraction 4/256 (1.6%) describes this particular model and noise experiment. Its exact 95% binomial interval is about 0.4% to 4.0% for further draws from the same fixed pool. It leaves out uncertainty in the pool, variability not represented by the comparison dates, the search for the period and different possible trajectories. It gives no probability that a planet exists.
+
+[Scores for all runs](cmplayfit.csv) · [All 4,369 omitted visits](cmplayparts.csv) · [By sector](cmplayvisits.csv) · [Plot and sector summary](cmplayplot.py)
+
+    python cmplayplot.py

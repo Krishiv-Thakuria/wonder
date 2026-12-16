@@ -42,10 +42,14 @@ def gains(rows, models):
     return costs[0] - costs[1:]
 
 
-def check(r, q):
+def check(r, q, state=None):
     s = int(r["sector"])
     assert len(q) == int(r["n"]) and (q[:, 4] == s).all()
-    v = initial(1, np.array([float(r["dt"]), float(r["dp"]), 0.0, 0.0, 0.0, 0.0]))
+    v = (
+        state
+        if state is not None
+        else initial(1, np.array([float(r["dt"]), float(r["dp"]), 0.0, 0.0, 0.0, 0.0]))
+    )
     row = dict(zip(statekeys, v), earth=float(r["earth"]))
     t = q[:, 0]
     center = e + p * round((np.median(t) - e) / p)

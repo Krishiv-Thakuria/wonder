@@ -31,6 +31,8 @@ The shortcut takes the median brightness in each window and compares it with two
 
 [NEOWISE](CMWISE.md) recorded five exposures during predicted dimmings in two visits. The noise is too large for an independent detection.
 
+[Using one crossing to time the other](CMSHARE.md) improves the prediction more in the real data than in 256 simple-orbit simulations. Almost all the net improvement comes from three visits. The cause remains unresolved.
+
 [Inserting predicted transits on other dates](CMHIDE.md) and refitting the orbit produced two misses as poor as the observed pair in only **4 of 256 simulations**. This challenges the simple orbit. Each sector supplied only 7 to 17 different noise samples.
 
 [Adding the earliest half-hour observations](CMFIRST.md) improves some predictions of sector 26. All five previously failing geometries still miss it.

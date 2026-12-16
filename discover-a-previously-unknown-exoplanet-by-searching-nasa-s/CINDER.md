@@ -35,3 +35,19 @@ The two commands use the published forecast subsets, retrieve only the indicated
 The optional [screening code](emberpeek.py) reads per-target results produced by [the training run](emberrun.py) and checks the highest-scoring eligible dimming for each available star. It does not alter survey selection.
 
     python emberpeek.py medium
+
+## Can the same loss be measured from both sides?
+
+I took two more training signals and split their reference windows. I measured the dimming from before each event and again from after it, using the original windows and scoring procedure. For each side and each channel I estimated its own scatter across all eligible times. Both sides of a real dip should see a reduction, though the individual scores can be lower because the reference has less data. The known planet is a comparison.
+
+| TIC | Period in days | Events | Both sides | Before only | After only |
+|---|---:|---:|---:|---:|---:|
+| 267574918, WD 1856 b | 1.40792 | 13 | 12.95 | 10.83 | 11.54 |
+| 1859153737 | 5.98825 | 5 | 7.86 | 2.35 | 7.95 |
+| 320323992 | 0.24291 | 65 | 36.19 | 8.26 | 8.82 |
+
+For **TIC 1859153737**, the first central measurement averages 2,943.5 electrons per second in the aperture. The references average 2,944.0 before and 3,048.4 after. The last event shows a similar jump. These two events each hit the per-event cap of eight with the combined reference. All five centers are slightly fainter than both references, but the before-only comparison is weak. The two jumps dominate this clock. The cause of the jumps is unknown.
+
+For **TIC 320323992**, the apparent event has a companion half a cycle away. The raw light drops 13.9% and 13.4% from the median around phases 0.25 and 0.75. Both depressions are about 58 minutes wide at half depth in 200 phase bins. This broad double wave looks much more like a stellar signal than a sequence of isolated 18-minute dips. The aperture includes other sources.
+
+These checks used the discovery visits only. Both forecasts stay in the survey with the original decision rules. Run [emberflank.py](emberflank.py) with [three training rows](emberflankinput.csv). [Individual windows](emberflank.csv) · [Phase bins](emberflankbins.csv)

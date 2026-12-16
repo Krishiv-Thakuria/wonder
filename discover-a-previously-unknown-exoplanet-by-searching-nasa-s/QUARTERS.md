@@ -88,3 +88,11 @@ None of the 1,488 predictions passed, including the brightening controls. I retr
 [Final review](review04_all.csv) · [Comparison files](dawn04_check.csv) · [Short](dawn04_out.csv) and [by quarter](dawn04_quarter.csv) · [Long](ray04_out.csv) and [by quarter](ray04_quarter.csv) · [Cubic](curve04_out.csv) and [by quarter](curve04_quarter.csv)
 
     python dawnreview.py 4 --held
+
+### Group 5 forecasts
+
+The final group has 60 eligible systems. The three models each supply 480 predictions from 2,162,240 usable measurements across 609 training files. No prediction directly matches a catalog period under the [comparison rule](RAYCAT.md). The short search retains 24 dimmings and 17 brightenings at the training cut, the long search 54 and 108, and the cubic search 43 and 110. The 328 comparison files for eligible systems remain unopened.
+
+[Short predictions](dawn05_pred.csv) · [Long predictions](ray05_pred.csv) · [Cubic predictions](curve05_pred.csv) · [Period comparison](ray05_cross.csv) · [Fields](dawn05_fields.csv) · [Quarter assignments](dawn05_index.csv) · [Checksums](dawn05_train.csv)
+
+    python dawnreview.py 5

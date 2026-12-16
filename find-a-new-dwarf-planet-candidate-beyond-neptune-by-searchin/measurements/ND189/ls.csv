@@ -1,0 +1,2 @@
+brickname,objid,ra,dec,type,shape_r,flux_g,flux_r,flux_i,flux_z,flux_ivar_g,flux_ivar_r,flux_ivar_i,flux_ivar_z,nobs_g,nobs_r,nobs_i,nobs_z
+2988m222,2524,298.7874177057211,-22.2300145423401,PSF,0,0.048650682,0.26968533,0,0,2919.061,3221.0952,0,0,41,40,0,0

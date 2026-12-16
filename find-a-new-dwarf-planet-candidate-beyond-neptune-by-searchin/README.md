@@ -11111,3 +11111,84 @@ python tess_blockreport.py --freeze -1 0 1 2
 The stored hashes refer to the extracted FITS files. Use a fresh
 cache for a new image reduction. MAST can regenerate file headers
 and the catalog used for the Sedna reference can change.
+
+## Identifying 2025 ND189 across nine years
+
+I found a proposed extension of **a known object** while testing
+whether a velocity measured on a single DECam night could be linked
+to a Rubin night many years later. Some of the tested associations
+predicted another nearby Rubin night but used the wrong DECam
+observations. Comparing the two Rubin nights with 2025 ND189 then
+led to a separate prediction for April 2017.
+
+The [measurement packet](measurements/ND189) includes 27 positions
+from the MPC, six additional [Rubin alerts from ALeRCE](https://science.alerce.online/services/accessing-data-tap/),
+and the original [NSC DR2](https://datalab.noirlab.edu/data/nsc)
+measurement query around the predicted 2017 location. A fit to
+2025 alone misses the six 2026 measurements by 23.82–24.02″. The
+formal major axis reaches 59.35″. Adding either 2026 night predicts
+the other within 0.119″.
+
+I used the 33 Rubin positions to search 12 DECam exposures on
+April 5, 2017. Of 5,796 measurements, 37 passed a magnitude,
+astrometric and flag screen. Six from three source IDs agree within
+0.32″ of a common offset from the moving prediction. Their offsets
+are 14.53–14.68″ along an elongated uncertainty region with major
+axis 38.24″. The positions move 1.49″ over the sequence. Fitting
+a constant offset from the moving path gives χ² of 2.79 versus
+94.11 for a stationary position, with two fitted coordinates in
+each case. The nearest saved DR10 source is 3.58″ away.
+
+Using just the first selected 2017 position with the Rubin fit
+predicts the other five within 0.166″. All six were involved in
+selection. Two have unusually small catalog image widths. The
+measurements share one night and could have correlated errors.
+Omitting entire years is a harder test.
+
+| Omitted year | Measurements | Largest error | Largest formal major axis |
+| --- | ---: | ---: | ---: |
+| 2017 | 6 | 14.68″ | 38.24″ |
+| 2025 | 27 | 35.17″ | 244.70″ |
+| 2026 | 6 | 12.35″ | 30.48″ |
+
+The 39-position gravitational fit spans 3,380 days with 0.152″ RMS.
+The fitted barycentric semimajor axis is 45.95 au, perihelion
+41.47 au and inclination 1.43°. This is a proposed identification.
+The year omissions show that two seasons alone leave considerable
+prediction uncertainty.
+
+Run `python survey_api.py` followed by `python rubin_ndproof.py` to
+repeat the fits, the DECam search and the stationary comparison.
+Alert identifiers are stored as decimal integers. Read them as
+strings when importing CSV files.
+
+### Screening two widely separated angular velocities
+
+The local [ALeRCE](https://science.alerce.online/services/accessing-data-tap/)
+cache yielded 2,188,246 distinct positive detections after cuts.
+I considered pairs even across different object identifiers. Of
+5,702,977 pairs tested on the range grid, 1,652,772 passed the
+loose velocity screen. Many share detections from densely sampled
+fields. Rejecting recurring positions and imposing quality cuts
+left 218,682 edges on 8,602 detections in 1,829 connected groups.
+
+For two measured angular rates I solved four tangent-plane equations
+for the two distances, updating two-body propagation coefficients and
+applying a weak radial velocity constraint. On 3,000 simulated orbits
+with independent Gaussian rate errors of 0.18″/h per component,
+2,905 passed that step. The median initial position error among those
+retained was 4.16 au. This tests the equations alone, before cadence
+and detection cuts. Use `python rubin_decatest.py` to repeat it.
+
+For a live search with the earlier survey caches, run
+`rubin_decadrift.py`, `rubin_decaquiet.py`, `rubin_decagroups.py` and
+`rubin_decacross.py` in that order. The first pass compared 2,459
+DECam groups and 744 Rubin groups. It retained 2,321 combinations.
+`rubin_decaprior.py first --live` retrieves the individual measurements.
+`rubin_decaveto.py first` tests for overlaps with the cached GCT data
+from `dad_prior.py` and [Cerati's alert list](https://arxiv.org/abs/2611.38833).
+The latter flags 562 combinations missed by nominal-position checks.
+Use `rubin_decafit.py first` and `rubin_decaconfirm.py first` to fit and
+test additional groups. These scripts depend on local coverage and
+changing catalogs. Group numbers in `rubin_nd189.py` refer to this
+snapshot. The compact replay above needs no local survey caches.

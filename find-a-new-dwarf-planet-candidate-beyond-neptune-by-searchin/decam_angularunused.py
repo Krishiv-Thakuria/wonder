@@ -2,9 +2,9 @@
 from decam_angulargravity import *
 from sky import basis
 key='117812_12300'
-def forecasts(w,ex):
-    p=w/'long'
-    dest=p/'three'
+def forecasts(w,ex,subdir='long',name='three'):
+    p=w/subdir
+    dest=p/name
     q=pd.read_csv(dest/'orbits.csv')
     x=pd.read_csv(p/'motion.csv')
     s=pd.read_csv(p/'family.csv')

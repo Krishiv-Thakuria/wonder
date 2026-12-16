@@ -6,12 +6,18 @@ def models():
     a=pd.read_csv(archive95/'c9a-models.csv')
     z=fixed_path().assign(trial=0)
     return pd.concat([a,z],ignore_index=True)
+# No RA_OBJ or DEC_OBJ in C9b index 1242 (QUALITY=32800).
+gaps={'K':{1242},'M':set()}
 def names(group):
+    if group in ('K','M'):
+        from k2_additional import additional,window
+        a=window()[:30] if group=='K' else window()[30:]
+        return [additional/f'{k}.npz' for k in a if k not in gaps[group]]
     plan=pd.read_csv(archive95/'c9a-plan.csv')
     return [left/f'{j}.npz' for j in plan[plan.batch==group]['index']]
 def calculate_group(group):
     paths=names(group)
-    assert len(paths)==27 and all(p.is_file() for p in paths)
+    assert len(paths)==(30-len(gaps[group]) if group in "KM" else 27) and all(p.is_file() for p in paths)
     f=Field(paths=paths,curve=spline())
     assert len(f.t)==len(paths)
     print('data',group,len(f.t),min(f.t),max(f.t),time.ctime(),flush=True)
@@ -57,16 +63,16 @@ def evaluate(groups,folder=archive95,save=False):
     print(d[ok].sort_values('score',ascending=False).round(3).to_string(index=False),flush=True)
     if save:d.to_csv(folder/('scores-'+groups+'.csv'),index=False)
     return d
-def monitor(minutes=120):
+def monitor(minutes=120,batches="IJ"):
     end=time.monotonic()+minutes*60
-    for group in 'IJ':
+    for group in batches:
         paths=names(group)
         while not stop() and time.monotonic()<end and not all(p.exists() for p in paths):time.sleep(47)
         if stop() or not all(p.exists() for p in paths):return
         if not (deep/('sample-'+group+'.npz')).exists():calculate_group(group)
         evaluate(group,deep,True)
-    evaluate('IJ',deep,True)
+    evaluate(batches,deep,True)
 if __name__=='__main__':
-    if '--monitor' in sys.argv:monitor()
+    if '--monitor' in sys.argv:monitor(batches='KM' if '--middle' in sys.argv else 'IJ')
     else:
         for g in sys.argv[1:]:evaluate(g)

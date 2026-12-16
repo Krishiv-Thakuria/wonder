@@ -76,6 +76,11 @@ def stack(f,data,grid,reverse=False,side=276,workers=2):
     proc=compiled()
     n,h,w,_=data.shape
     assert data.flags.c_contiguous and data.dtype==np.int16 and len(f.t)==n
+    scale=np.sqrt(3200.)/204.
+    if n>99:
+        assert n==173
+        assert data.min()>=-162 and data.max()<=177
+        scale=np.sqrt(1720.)/112.
     best=np.zeros((h,w),'f4')
     ix=np.full((h,w),-1,'i4')
     need=int(np.ceil(.61*n))
@@ -85,7 +90,7 @@ def stack(f,data,grid,reverse=False,side=276,workers=2):
         rc=proc(data.ctypes.data,n,h,w,len(grid),d.ctypes.data,x,x1,y,y1,need,
                 best.ctypes.data,ix.ctypes.data)
         if rc:raise ValueError(rc)
-        print('tile',reverse,x,y,round(float(best[y:y1,x:x1].max()**.5*np.sqrt(3200)/204),3),time.ctime(),flush=True)
+        print('tile',reverse,x,y,round(float(best[y:y1,x:x1].max()**.5*scale),3),time.ctime(),flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         tasks=[]
         for y in range(0,h,side):
@@ -96,7 +101,7 @@ def stack(f,data,grid,reverse=False,side=276,workers=2):
                 d=offsets(f,grid,*bounds,reverse)
                 tasks.append(pool.submit(work,bounds,d))
         for task in tasks:task.result()
-    return np.sqrt(best)*np.sqrt(3200.)/204.,ix
+    return np.sqrt(best)*scale,ix
 def verify():
     from k2_search import search
     f=Field(paths=[p for p in visits() if p.exists()][:14],rect=np.s_[148:276,268:524],curve=spline())

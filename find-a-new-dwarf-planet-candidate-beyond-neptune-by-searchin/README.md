@@ -10187,3 +10187,44 @@ Run `python survey_api.py && python decam_kittreplay.py` with
 refits. The search uses `decam_fragmentprior.py`, `decam_longthird.py`
 and `decam_kitt.py`. The replay starts from the stored hypothesis
 and uses the actual midpoint of each individual exposure.
+
+### Five slow main-belt objects in SkyMapper
+
+The [SkyMapper DR4](https://skymapper.anu.edu.au/table-browser-standalone/dr4/)
+master table combines exposures. To recover short arcs, I took
+the first 224 entries in a ranking by detection count, flags, image
+width and stellar appearance. These were drawn from 25,756 short-lived
+entries in 86 fields. I joined the individual measurements to image
+start times, using the exposure midpoints at Siding Spring (Q55).
+
+Of 2,046 individual rows, 1,860 passed the measurement cuts. Fifty
+time series span 15 minutes to 11 hours. Of these, 48 pass the
+motion and consistency cuts. Five have a velocity within 2.6
+estimated errors of a bound orbit between 28 and 880 au. Four
+would pass with the velocity reversed. The cuts also recover a
+three-position series of Neptune's moon Nereid over 53 minutes.
+
+I looked for known objects with [SkyBoT](https://ssp.imcce.fr/webservices/skybot/)
+and compared every retained position against the corresponding
+[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) prediction.
+The following residuals are angular separations in arcseconds.
+
+| Minor planet | SkyMapper ID | Positions | Median | Largest |
+|---|---|---:|---:|---:|
+| 11195 Woomera | 2008844207 | 12 | 0.134 | 0.310 |
+| 4785 Petrov | 2008867087 | 17 | 0.093 | 0.181 |
+| 99476 (2002 CU133) | 2013992367 | 11 | 0.184 | 0.416 |
+| 3513 Quqinyue | 2013999151 | 13 | 0.061 | 0.133 |
+| 139796 (2001 RN8) | 2014181259 | 15 | 0.213 | 0.392 |
+
+All five have convincing foreground identifications. Petrov would
+have admitted a nominal distance of 68–117 au in this velocity
+test alone. The selection favors well sampled objects, so the
+foreground fraction here need not hold across the survey.
+
+Run `python survey_api.py && python sky_driftreplay.py` to repeat
+the test from [the measurements and ephemerides](measurements/sky-drift).
+The query and fitting code is in `sky_drift.py` and `sky_driftfit.py`.
+The live counterpart checks are in `sky_driftprior.py` and
+`sky_drifthorizons.py`. Running `sky_driftreplay.run(live=True)`
+also requests the numbered ephemerides again.

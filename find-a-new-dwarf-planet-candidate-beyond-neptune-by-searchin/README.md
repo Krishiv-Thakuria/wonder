@@ -9808,3 +9808,57 @@ The original three-night track remains unresolved.
 Run `python survey_api.py && python decam_angularverify44.py`.
 The replay uses the initial field inputs from `angular-stitch`
 and the additional observations in `angular-april`.
+
+#### Coverage correction for the 44-position search
+
+The first exposure list was restricted by distance from one nominal
+path. None of its 141 pointings came within 2.10 degrees of any
+of the 236 sampled solutions with H below 5.8. The preceding
+tests therefore say little about the brighter part of the family.
+
+I removed that restriction and projected all 236 solutions onto
+the full 236,633 eligible DECam visits more than 125 days from
+the reference epoch. All 236 pass within 1.08 degrees of a pointing
+center. A looser 1.20 degree cut returns 178 exposures on 17 nights.
+These are geometric opportunities. Chip gaps, limiting magnitude
+and catalog selection still matter. Run `python decam_brightpaths.py`
+after the survey setup for this log comparison. Add `--retrieve`
+to request the candidate catalog strips.
+
+### Two five-night arcs from separate catalog entries
+
+I searched DECam sequences with at least 15 good exposures over
+1.18 hours or more. The search pairs short groups and individual
+detections by position, time, brightness and consistency with
+the projected motion of a bound body. It then tests every available
+individual position in each selected group. For field 0, centered at
+214.65244°, −12.26982°, 13,739 entries yielded six proposed trails.
+Reversing the predicted reflex direction yielded ten proposals.
+Raw pair counts alone give little evidence of real motion.
+
+Four trails survived tests on the individual positions. I requested
+236 additional measurements in 136 groups near the predicted paths.
+Two of the trials could be extended to five nights, each covering
+about 36 days in April and May 2019.
+
+| Trial | Positions | Distance | Approx. H | RMS | Largest miss with a night omitted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 63 | 45.49 au | 7.42 | 0.158″ | 0.766″ |
+| 3 | 35 | 45.10 au | 7.34 | 0.142″ | 0.386″ |
+
+For every omission I regenerated a bound grid from the remaining
+nights, then fit the state under planetary perturbations without
+imposing an energy constraint. Both full fits are bound. Trial 2
+became unbound when I omitted its last night, illustrating how
+little this arc constrains radial velocity. Night omissions test
+internal consistency conditional on selection. They do not provide
+independent discovery evidence. Both tracks remain single-season
+and neither supports a 400 km diameter.
+
+Run `python survey_api.py && python decam_fragmentreplay.py` to
+rebuild both arcs and repeat the omitted-night tests from the
+archived catalog and individual measurements, including the
+positions in `measurements/fragment-stare/arc-2.csv` and
+`arc-3.csv`. The live search starts in `decam_fragments.py`,
+followed by `decam_fragmentlink.py`, `decam_fragmentfollow.py`,
+`decam_fragmentextend.py` and `decam_fragmentomit.py`.

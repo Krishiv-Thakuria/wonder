@@ -12497,3 +12497,58 @@ python k2_dense_joint.py --generate
 The first two scripts also give exploratory rankings allowing
 the ranges for EF and GH to differ. Only the common-range test
 feeds the new predictions.
+
+### Ground-based test of the 2026 NA6 hypothesis in June 2016
+
+The independent ground check is inconclusive. Three 300-second
+DECam g images (547329–547331) from [NOIRLab](https://astroarchive.noirlab.edu/)
+program 2016A-0951 passed the archive MD5 and relevant raw FITS
+checks. The predicted displacement from the first to last of
+these is only 2.48 pixels compared with a point-source width
+around 4.5 pixels FWHM. Subtraction against the much later
+547513 exposure cannot test the center because of a CCD gap.
+Subtraction against 645441 shows large residuals near a masked
+bright star. I did not count those as detections.
+
+The primary test uses the three deep exposures alone. After
+matching the images I compared the positive and negative sides
+of the expected motion in each pair. The exact forecast scored
+1.12. The largest scores inside the formal three-sigma ellipse
+overlap bright sources. Of 1,949 trial pixels in the ellipse,
+1,570 had enough overlapping coverage and 1,116 also passed a
+diagnostic cut on the local background. This cut excludes
+locations where the smoothed intensity exceeds the field's
+20th percentile by at least 350 counts in any image. I chose
+it after seeing the bright-star residuals. No retained location
+scored above 5. Correlated pixels and the reuse of exposures
+within pairs preclude simple significance estimates.
+
+Scaling the July 13, 2026 X05 g point by the two modeled
+distances gives g = 23.34 for June 2016 if phase and rotation
+are ignored. I inserted Gaussian sources trailed across each
+exposure on a 9 by 9 grid and repeated the subtractions. At
+78 usable positions the number scoring above 5 was 4 at
+g = 23.84, 27 at g = 23.34 and 48 at g = 22.84. The median
+score gain at the predicted brightness was 4.76. The exact
+center reached 5.87 with the source added.
+
+**Supplementary test only.** The full 547328 archive failed
+the expected MD5 on two transfers. Both gave
+`0c0732f340569c11b0960719a7c6a7e4`. I found an extension
+starting off the FITS block boundary elsewhere in the file.
+The original primary header and CCD 35 passed raw checksums,
+including reconstruction of the stored checksum strings and
+independent DATASUM checks. Astropy's checksum on reserialized
+headers differed. The provenance table records the failure of
+the full archive check. Adding CCD 35 gave 0.78 at the exact
+position, no score above 5 in the retained ellipse and 47/78
+injection recoveries at the predicted brightness.
+
+Run `python k2_motion_replay.py` with the [registered image
+patches and test results](measurements/k2-test/hold/long/trial486/na6/earth)
+to verify both experiments. To build the primary test from the
+archive, run `python k2_ground.py 547329 547330 547331` followed
+by `python k2_motion_test.py 547329 547330 547331 --save`.
+`k2_547328.py` isolates the supplementary chip only for the exact
+file described here. `k2_reference.py` and `k2_parallax.py` cover
+the additional reference-image checks.

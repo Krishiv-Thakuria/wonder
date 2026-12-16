@@ -9281,3 +9281,81 @@ MPC files can change the matches. The live measurement queries use
 `canfind_prior.py` queries SkyBoT, where an empty response is
 inconclusive. The additional-season search starts with
 `canfind_span.py`, `canfind_other.py` and `canfind_link.py`.
+
+### Thirteen proposed earlier positions of 2026 GH24 in four seasons
+
+CANFind tracklet 216417 has a rate within 0.024 arcsec/h of the
+nominal MPC orbit of 2026 GH24. Integrating that orbit back
+to 2014 gives a 31.56 arcsec positional offset, so a simple
+one-arcsecond veto would miss this possible identification.
+
+I fit 28 MPC observations from Rubin spanning 82.78 days and
+added the three W84 measurements of the 2014 tracklet, which
+overlap MPC isolated tracklet RL00k1q. The original arc by itself
+has a formal one-sigma major axis near 219 arcsec at that epoch.
+The joint solution predicts six other measurements 29–30 days
+later to within 0.35 arcsec. After including those six, the
+orbit predicts one position in 2015, two in 2016 and one in
+2019 within 0.154 arcsec. The two other measurements considered
+in the later years miss by more than 44 arcsec. All 13 proposed
+earlier detections have zero NSC flags.
+
+The final planetary fit spans 4,476.89 days. All 41 observations
+give 0.062 arcsec RMS and a maximum residual of 0.163 arcsec
+rounded up. Barycentric osculating elements at the catalog epoch
+include a = 43.654 au, e = 0.0936 and i = 8.293 degrees. Removing
+each of 2014, 2015, 2016 and 2019 in turn gives maximum prediction
+errors of 0.184, 0.060, 0.045 and 0.146 arcsec respectively.
+Starting from the 2014 data and fitting only the earlier years
+predicts all 28 Rubin positions within 0.392 arcsec. This reverse
+check is conditional on the selected associations, since the
+discovery orbit guided the search.
+
+Run `python survey_api.py && python canfind_gh.py` to reproduce
+the fit and omission tests from `measurements/canfind-gh`.
+The live search uses `canfind_validate.py`, `canfind_windows.py`,
+`canfind_watch.py`, `canfind_nights.py`, `canfind_identify.py`,
+`canfind_extend.py`, `canfind_forecast.py` and `canfind_chain.py`.
+The MPC identification script uses the parser from `python fetch.py`.
+These are proposed archival associations for a known object.
+No external observations have been submitted.
+
+### From S014003 to a three-season recovery of GCT0263
+
+The 12 measurements from 2014 in the CANFind search now link
+to 17 positions in 2017 and one in 2018. The orbital elements
+and dates strongly identify this as **GCT0263**, already listed
+by [Gioele Cerati](https://cerati.org/astronomy.html). I used
+[the pinned catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv)
+for the numerical comparison after recovering the 2017 track
+and finding the March 2018 entry. I have no individual GCT0263
+positions for a direct residual check.
+
+I propagated 408 allowed states to identify regions to search.
+The seven archived regions give 2,960 test entries. Adding one
+entry at a time to the 2014 positions yields 2,764 attempted fits,
+of which 2,490 pass the screening cuts. Testing these on other
+nights gives 18 directed matches within one arcsec, all involving
+the same five 2017 entries. In particular, the orbit through
+the 2014 data and 105975_17711 predicts the four other entries
+within 0.29 arcsec. These matches selected the second season.
+
+Fitting all 29 measurements in those two seasons gives RMS 0.148
+arcsec. I tested predictions on 22 exposures across 12 further
+nights. The only matching entry is c4d.730204.47.724 on March 14,
+2018. The measured separation is 0.184 arcsec and the formal major
+axis is 0.545 arcsec. Across all 30 positions on 11 dates the
+RMS is 0.149 arcsec over 1,474 days. Median approximate H is 7.13.
+Cerati lists 14 observations on nine nights with the same first
+and last dates. At MJD 58191 the fitted barycentric semimajor axis
+and inclination differ from the listing by 0.00085 au and 0.00037
+degrees. The heliocentric node and argument of perihelion differ by
+0.00017 and 0.00250 degrees, consistent with the earlier convention
+test. The [catalog](https://cerati.org/astronomy.html) estimates
+a diameter around 140–240 km.
+
+Run `python survey_api.py && python canfind_gct.py` to replay the
+prediction search with the saved fits and refit the recovered
+object. Use `--fit-only` for the selected track, or `--full` to
+recompute all 2,764 fits. Live steps include `canfind_second.py`
+and `canfind_third.py`. The data are in `measurements/canfind-263`.

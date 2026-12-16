@@ -112,3 +112,7 @@ Eighteen systems qualified. TIC 278861826 did not meet the original stellar ecli
 
     python paircheck.py 3
     python pairclock.py 3
+
+**Third group result.** None of the eligible [periods](https://github.com/Krishiv-Thakuria/wonder/tree/3783e8594ed8eba103e6f68b92f5852ef0a1b59d/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) passed in the 1,333,048 measurements from 85 comparison files. The highest comparison scores of either sign came from TIC 329248002, a dimming at 13.80198 days scoring 6.18 and a brightening at 30.56976 days scoring 9.69. Every adjusted tail reached the cap of one among the forecasts that met the training cuts.
+
+[Files](pairtest3.csv) · [Coverage](paircheck3.csv) · [Outcomes](pairheld3.csv) · [Leading shifted scores](pairmax3.csv) · [Events](pairevents3.csv)

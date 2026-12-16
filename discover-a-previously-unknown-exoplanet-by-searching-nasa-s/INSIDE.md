@@ -61,3 +61,15 @@ To rerun [the recovery](insidecontrol.py) and [masking check](insideremove.py), 
 
     python insidecontrol.py
     python insideremove.py
+
+## First group
+
+31 of 32 stars meet the coverage cut. There are 986,301 samples in 323 training files. Of 310 predictions, 40 dips and 56 brightenings meet the training criteria. None of the forecasts matched a catalog period within 0.17% or overlapped more than half its predicted centers with a single comparison entry by the initial screen. The 117 check files and 88 final comparison files remain unopened for this search.
+
+| Field | Period, days | Training score | Score after wave removal | Depth, ppm |
+|---|---:|---:|---:|---:|
+| Kepler-1783 | 6.92114 | 6.85 | 6.84 | 65 |
+| Kepler-1088 | 7.73384 | 6.49 | 5.97 | 25 |
+| Kepler-519 | 14.70087 | 6.28 | 6.21 | 44 |
+
+[Forecasts](inside01_pred.csv) · [Catalog checks](inside01_cross.csv) · [Quarter assignments](inside01_index.csv) · [Source files and checksums](inside01_train.csv)

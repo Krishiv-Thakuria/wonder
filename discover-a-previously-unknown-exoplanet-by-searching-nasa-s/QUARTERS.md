@@ -43,3 +43,14 @@ Of 64 targets, 63 have at least nine observing quarters. Only quarter 16 is list
 No direct 0.1% period match was found in the catalog comparisons. The forecasts include controls and low-scoring trials.
 
     python dawnreview.py 2
+
+### Group 2 comparison
+
+I opened the 364 comparison files after saving the forecasts. The [audit](review02_all.csv) counts 3,551,610 total training and comparison samples. **No dip passed the three-search correction. One brightening did.** Two results deserve a closer look.
+
+* The cubic-fit dip at 22.916192 days on KIC 6587002 (Kepler-196) has positive contrasts in all four contributing held quarters. It scores 4.16 with depth about 125 ppm. Eight phase-shift maxima reached its score. It passes the individual search criterion, then misses the combined threshold with an adjusted tail of 0.0653. This is exploratory.
+* The longer-period brightening at 41.029471 days on KIC 7609553 (Kepler-1387) scores 5.30, positive in all five contributing quarters. Two trial maxima reach it. Its combined tail is 0.0218. The [cross-check](ray02_cross.csv) shows every predicted window overlaps the schedule of Kepler-1387 b in the time-overlap comparison. The period is about 18 times that planet's period. A sign reversal near known masked transits warrants checking.
+
+[Comparison files](dawn02_check.csv) · [Short](dawn02_out.csv) and [by quarter](dawn02_quarter.csv) · [Long](ray02_out.csv) and [by quarter](ray02_quarter.csv) · [Cubic](curve02_out.csv) and [by quarter](curve02_quarter.csv)
+
+    python dawnreview.py 2 --held

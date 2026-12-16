@@ -23,3 +23,18 @@ Keep the original trajectory at Sleuth as the main comparison. Report all four. 
     python cmhistory.py
 
 After saving the forecasts run `python cmoldtest.py`. The two FCAPT filters occur in successive stretches of the machine-readable table, with the start dates resetting at row 5,706. Stellar luminosities, colors and sky motion are approximated. The dynamical projection neglects changes to the stellar orbit over decades.
+
+## Result of the frozen test
+
+**None of the four comparisons passed.** The mean loss for the original Palomar prediction is close to the expected value, but the estimated uncertainty is more than twice that value. An absence of dimming would also be consistent with these data.
+
+| Model and band | Expected | Linear baseline | Quadratic baseline |
+|---|---:|---:|---:|
+| Original, Sleuth r | 1.81 | 1.88 ± 4.24 | 2.06 ± 4.30 |
+| Radial SAP, Sleuth r | 1.37 | 2.79 ± 3.75 | 2.19 ± 3.88 |
+| Radial PDC, Arizona R | 1.46 | −5.67 ± 6.45 | 12.27 ± 25.04 |
+| Radial PDC, Arizona I | 1.46 | 0.05 ± 3.14 | 8.00 ± 12.43 |
+
+Values are millimagnitudes of dimming. No measurement reaches even one estimated error from zero. The two Palomar comparisons improve slightly when the fixed transit model is added. The Arizona results change substantially with the local baseline. These nights provide no useful independent confirmation.
+
+[All fit statistics](cmoldtest.csv) · [Original forecasts and decision rule](https://github.com/Krishiv-Thakuria/wonder/blob/a1001edc7c779db7c080ef96be364a2a1c653e33/discover-a-previously-unknown-exoplanet-by-searching-nasa-s/CMHISTORY.md)

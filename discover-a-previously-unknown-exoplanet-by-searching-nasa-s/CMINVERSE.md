@@ -1,0 +1,11 @@
+# Can the small dips recover the stars' orbital period?
+
+The periods and depths of the stellar eclipses tell us a great deal about the binary. In this test I will put them aside. I will give a search the dates of 13 conjunctions in [the short-pair sample](CMGEOMETRY.md) and the light within about half a day of each. Can it infer the period of the stars from the two small events at each visit? I keep the [sector 56 pair](CMRESERVE.md) as a separate timing comparison. These are all previously studied visits. The five-hour prediction in [sector 26](CM26.md) is outside this sample and remains a problem.
+
+## Plan before fitting
+
+1. Start with the original 27.9332-day recurrence and reference time BTJD 2318.69. In each visit find one small dimming between one and eight hours early, and another between one and eight hours late. Discard large changes in flux and their immediate surroundings. Do not use the times of the binary eclipses, star labels, measured stellar period, or a predicted transit duration. Use two-minute raw aperture data first and repeat on the corrected data. Keep the strongest pair in every visit, even if a dip looks implausible.
+2. Approximate the stars as two equal masses in a circular orbit. Assume a common speed across the sky for the small object. At each crossing the object's displacement from a linearly repeating central time must follow one of two opposite sinusoids at the stellar frequency. Allow the two stars to exchange order in each visit. Fit the orbital frequency over periods of 0.4 to 6 days. Fit a common time, recurrence, phase and amplitude without requiring a gravitational relation between the two periods.
+3. Report the best alternatives, including incorrect aliases. Compare with the period measured from eclipses and with the amplitude predicted for a circular orbit. As a diagnostic repeat the inversion using the [earlier timing table](cmtimes.csv), which drew on predicted windows. That table carries more information about the binary into the fit.
+
+This cannot be a blind discovery test. The original search used the binary period to select the overall recurrence and the sample. Flux cuts around deep eclipses may imprint stellar timing information. Success here would show how well a two-star geometry explains the structure within the selected visits.

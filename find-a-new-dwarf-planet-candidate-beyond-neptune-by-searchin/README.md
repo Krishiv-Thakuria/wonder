@@ -9500,3 +9500,42 @@ recomputes the pair and triple searches for the comparisons above
 and checks the prior orbits and additional visits with data in
 `measurements/angular-pairs`. The known-object matches depend on
 the epoch and contents of the MPC Distant catalog.
+
+## Alternative extensions of a nine-position CANFind arc
+
+I recovered nine DECam positions on four nights spanning 31.90
+days in 2013, beginning with CANFind track 99232. The best
+bound profile has RMS 0.090 arcsec at 46.30 au and estimated H
+6.93. I retained 818 states within nine chi-square units of
+the minimum to search for later seasons.
+
+Across nine regions I found 4,541 entries to test. Fitting
+one entry at a time gave 4,001 successful fits, with 2,130
+passing the orbit and residual screens. Four directed predictions
+reached another night within one arcsec. I examined those four
+and two wider alternatives using individual exposures. Here are
+the reasons I would leave the object as a one-season lead.
+
+* The closest 2017–2019 match has RMS 0.120 arcsec over eleven
+  positions, but the two later sources have widths only 9 and
+  34 percent of the image seeing. Neither this solution nor a
+  second 2017–2019 alternative got a time-matched entry at any
+  additional exposure in 187 and 188 tests respectively.
+* Two 2015–2019 alternatives include a fast object in 2019.
+  For one of them, two of the positions are part of a clear
+  18-position sequence moving 13.52 ± 0.15 arcsec per hour.
+  A separate four-position sequence includes the other false
+  match and moves 15.95 ± 0.30 arcsec per hour. A conservative
+  speed limit for a bound body beyond 30 au at those times is
+  about 6.55 arcsec per hour, allowing the full escape speed.
+* The two remaining solutions each had 188 further exposures
+  checked. The nearest time-matched entries were 7.18 and 7.35
+  arcsec away. The original 2013 arc has no secure attribution
+  from these tests and appears too faint intrinsically.
+
+Run `python survey_api.py && python canfind_nine.py` to
+reconstruct the profile, use the saved fits, check predictions
+and refit the individual associations. Add `--full` to recompute
+the 4,001 fits. The archive is `measurements/canfind-99232`.
+The search for other exposures uses short-lived catalog objects
+and does not establish an image-level nondetection.

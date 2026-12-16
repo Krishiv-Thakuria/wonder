@@ -9073,3 +9073,48 @@ Omit `--full` for two orbit checks and the same full pixel test.
 The archived data include the cutouts, transformations, control
 sources and predictions. With the working survey cache use
 `python decam_more.py 454911 761877` to extract the cutouts again.
+
+### The May residual near the R212 prediction
+
+I used the 2019 May 2 r exposure 853840 as a reference for 204186
+(NOIRLab checksum `24ad4653a450db314cfe6ad42e7592c6` for the new
+reference). The R212 peak was selected from Pan-STARRS data before
+looking at these May pixels. Its compact difference score is 3.471.
+Of 3,996 valid displaced controls, 235 are at least this high.
+
+The scores are sensitive to very bright stars. In an exploratory
+second analysis I compared controls with a similar maximum template
+brightness above sky in a 21-pixel square, within a factor of two
+after flooring the brightness at six robust scatter units. None
+of 1,173 such controls scored as high as this forecast. A Gaussian
+addition at r = 22.5 passed their 99th percentile at 1,165 of 1,173
+positions. This assumes a fixed linear subtraction and filter,
+without additional shot noise. It measures sensitivity conditional
+on this image and background selection. The controls overlap.
+The selection was devised after seeing the images, so the rank
+is not a discovery significance.
+
+There is also a source, 143487_12105, seen at nearly the same location
+in June 2013. Its mean June position is 0.912 arcsec from the prediction.
+A local Gaussian fit with free center and sloping background gives a
+centroid 0.53–0.55 arcsec from the R212 peak and 0.50–0.54 arcsec
+from the June source, depending on fitting aperture. At radius
+10 pixels the estimated r magnitude is 22.34. The brightening could
+be a blend or variable stationary light. Motion is unconfirmed.
+
+Conditionally assigning this centroid to the short track with a
+0.20 arcsec error, I refit May through July with gravity. The fit
+gives 41.10 au and H near 6.66. Two choices of weights miss the
+proposed 2014 position by 109.6 and 107.7 arcsec. For the equal-error
+case I queried two June 2014 prediction regions, with 8,011 and
+9,090 catalog entries. On June 23 twelve groups spanning less than
+half a day gave thirteen individual positions. The old identification
+is closest in the uncertainty ellipse, 4.86 formal deviations away.
+No short group matched the visit times on June 6. These tests can
+miss blends or faint sources near the camera boundary. I retain
+the original arc and make no new seasonal association.
+
+Run `python survey_api.py && python decam_maytest.py` to replay
+the subtraction, brightness-matched comparison, conditional fits
+and next-season checks. The live data steps are `decam_maycut.py`
+with exposure 853840, `decam_mayfuture.py` and `decam_mayfind.py`.

@@ -81,3 +81,17 @@ To rerun [the recovery](insidecontrol.py) and [masking check](insideremove.py), 
 **Final comparison.** After [recording the first comparison](https://github.com/Krishiv-Thakuria/wonder/tree/dfb574cad302d919f0284239b7b65a459e020466/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), I tested all 310 predictions on 320,296 more samples in 88 separate files. None of the 40 eligible dimmings reached 2.4 in the second comparison. The strongest combined dip, at 7.44787 days toward Kepler-96, scored 2.62 against a minimum of 4.4. The strongest eligible brightening scored 2.74 combined. No signals pass.
 
 [Final files](inside01_confirm.csv) · [Both comparisons](inside01_confirmscore.csv) · [Quarter contributions](inside01_confirmparts.csv)
+
+## Second group
+
+31 of 32 stars qualify. KIC 9674789 has only five quarters. After retrying interrupted transfers I checked the quarter counts for all 31 stars. The 315 training files provide 1,017,056 measurements and 310 forecasts. Of these, 21 dimmings and 68 brightenings pass the training cuts. Both catalog overlaps are on KIC 2715135 and both fail the training cuts. The 0.96831-day dimming repeats an earlier Kepler trigger. Of the eligible dimmings, these rank highest.
+
+| Field | Period, days | Training score | Score after wave removal | Depth, ppm |
+|---|---:|---:|---:|---:|
+| KIC 8905246 | 5.09971 | 5.85 | 5.61 | 57 |
+| Kepler-1507 | 10.80057 | 5.62 | 5.61 | 44 |
+| Kepler-1945 | 3.16388 | 5.59 | 5.30 | 60 |
+
+The first 118 comparison files and final 89 files remain reserved.
+
+[Forecasts](inside02_pred.csv) · [Catalog checks](inside02_cross.csv) · [Quarter assignments](inside02_index.csv) · [Source checksums](inside02_train.csv)

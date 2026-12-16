@@ -19,3 +19,11 @@ All 64 fields qualify. There are 2,248,960 training timestamps in 687 files. The
 None has a direct period match within 0.1% among the checked records. Some are already known to be [sensitive to gaps](CURVE.md) or near [ratios with known periods](RAYCAT.md). The large number of brightenings reinforces the need for out-of-sample testing.
 
     python dawnreview.py 1
+
+### Group 1 comparison
+
+None of the 1,536 forecasts passed. Across all 1,046 files the [audit](review01_all.csv) counts 3,386,727 samples. Of the predictions for dimming that met the training cuts, the largest comparison scores were 3.80 for KIC 5688683 at short periods, 6.49 for KIC 7202957 at longer periods and 3.72 for KIC 5688683 with local cubic fits. Each gives a corrected tail estimate of 1 after accounting for the search. No brightening passed either.
+
+[Comparison hashes](dawn01_check.csv) · [Short](dawn01_out.csv) and [by quarter](dawn01_quarter.csv) · [Long](ray01_out.csv) and [by quarter](ray01_quarter.csv) · [Cubic](curve01_out.csv) and [by quarter](curve01_quarter.csv)
+
+    python dawnreview.py 1 --held

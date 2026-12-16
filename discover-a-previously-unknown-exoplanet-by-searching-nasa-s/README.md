@@ -4,6 +4,8 @@
 
 **[Start with CM Draconis](CMGUIDE.md)** for the strongest lead, the failed tests and a [single-file check](cmquick.py) against NASA’s original data. [Upcoming observation windows](CMNEXT.md) include a possible January 2027 check from California.
 
+**Latest work** · [Inside the CM Dra eclipse](CMRISE.md) · [Detached binary search](PAIRHUNT.md) · [Kepler predictions and outcomes](QUARTERS.md) · [White dwarfs](EMBER.md)
+
 | Field | Evidence | What remains unresolved |
 |---|---|---|
 | [CM Draconis](CMRESERVE.md) | 27.933-day two-star prediction, [seven covered orbits](CMTEST.md) and [a separate pair](CMRESERVE.md), [raw measurements](CMWINDOW.md), [pixel test](CMPIXEL.md), [physical orbit fit](CMORBIT.md) | [Misses in early visits](CMLONG.md), timing, activity, unresolved blends and [prior reports](CMCATALOG.md) |

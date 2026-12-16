@@ -35,7 +35,7 @@ The original model estimates roughly 58% of Earth's incident energy and an equil
 
 ## What could still be wrong?
 
-* **Timing.** All 12 simpler fits [miss sector 26](CMQUIET.md) when it is excluded from fitting. The [duration test](CMTEMPO.md) is mixed. Omitting a [bright pulse](CM26.md) helps, but the result depends on the exclusion window. [Early long crossings](CMLONG.md) and [sensitivity to omissions](CMLEAVE.md) remain serious concerns.
+* **Timing.** All 12 simpler fits [miss sector 26](CMQUIET.md) when it is excluded from fitting. The [duration test](CMTEMPO.md) is mixed. A weak dip [within a stellar eclipse](CMRISE.md) fails its comparison with other eclipses. Omitting a [bright pulse](CM26.md) helps, but the result depends on the exclusion window. [Early long crossings](CMLONG.md) and [sensitivity to omissions](CMLEAVE.md) remain serious concerns.
 * **Source.** The deficit appears [close to the binary](CMPIXEL.md) and [moves approximately with it](CMROUTE.md). [Earlier images](CMBACK.md) weaken the case for a bright stationary background star. A co-moving blend, stellar activity or instrumental effects at the binary remain possible.
 * **Variability.** The interval is close to 22 binary orbits. The dips persist after [removing repeating waves](CMECHO.md) and stand out on [other days at matching binary phases](CMPHASE.md). These checks do not cover every form of activity or instrumental correlation.
 * **Selection.** The comparison against 32,768 shifted maxima concerns the specified trial bank. It is not a project-wide false-alarm probability. The [catalog check](CMCATALOG.md) did not reveal this period but cannot prove priority.

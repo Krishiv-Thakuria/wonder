@@ -18,7 +18,7 @@ from functools import lru_cache
 
 @lru_cache(maxsize=8)
 def stellar_table(b, h):
-    lim = int(1500 / h) + 10
+    lim = int(2200 / h) + 10
     return lim, np.column_stack(b.pair(t0 + np.arange(-2 * lim, 2 * lim + 1) * h * 0.5))
 
 

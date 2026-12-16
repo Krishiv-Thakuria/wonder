@@ -4,6 +4,8 @@ An independent observer could help distinguish several possible trajectories. Th
 
 ![Competing predictions for the morning of January 8 in California](cmjan.png)
 
+**Update from the stellar geometry check** · [Six additional paths](#sensitivity-to-the-stellar-geometry) predict a wider range of possibilities. One that fits the past dips well predicts no future crossings in the interval tested. Keep the original comparison fixed.
+
 ## January 8 in California
 
 * Try to cover **2 to 6 a.m. Pacific Standard Time**, or 10:00 to 14:00 UTC. All twelve [simpler fits](CMQUIET.md) predict a dip from roughly **3:40 to 4:02 a.m.** At 3:51 their estimated losses span 1,110 to 1,417 ppm. Two [flexible fits](CMJOINT.md) predict no dimming here. Two more predict a dip, as does the [original path](CMORBIT.md).
@@ -42,3 +44,22 @@ To recompute the trajectories and visibility, also install the pointing package.
     python cmjanplot.py
 
 Time predictions use a one-minute grid. BTJD is barycentric TDB minus 2,457,000 days. UTC estimates include the Earth’s displacement from the solar system barycenter using the built-in Astropy ephemeris. Decimal places in the tables preserve the computation only. Modelling errors can shift an event by hours or remove it entirely.
+
+## Sensitivity to the stellar geometry
+
+I projected the six [eclipse-calibrated fits](CMRADIUS.md) to all 17 past visits forward for 19 conjunctions, from January 2027 into May 2028. The table gives the model loss of light at one instant in January, the end of the January event at 100 ppm, and both June peaks in **UTC**. All losses are in ppm. The time of the peaks depends on the assumed orbit. The observations have yet to happen.
+
+| Stellar geometry and path | Jan 8 at 11:51 UTC (03:51 PST) | Jan 8 end UTC | June 24 peak UTC | June 25 peak UTC |
+|---|---:|---|---|---|
+| KY in plane | 1,244 | 12:13 | 16:31 | 00:51 |
+| KY tilted | 0 | 11:37 | 16:28 | 00:48 |
+| Martin in plane | 0 | 11:46 | 16:33 | 00:54 |
+| Martin tilted | 1,184 | 12:00 | 16:27 | 00:46 |
+| Morales in plane | 1,062 | 11:59 | 16:27 | 00:46 |
+| Morales tilted | 0 | None | None | None |
+
+The tilted Morales solution has **zero predicted loss throughout all 19 visits**. A tilted track can miss the projected stellar disks as the orbital plane changes. The other five still predict a pair in June, with the individual peaks separated by about eight hours and twenty minutes. Keep the prior January time series broad enough to record an earlier return to normal light. A single non-detection would challenge specific trajectories. Agreement counts across these related fits are not probabilities.
+
+[Timing of each projected crossing](cmfuture.csv) · [All cycles including zero predictions](cmfuturecycles.csv) · [Original shared windows evaluated at their midpoints](cmfuturesamples.csv)
+
+Run [cmfuture.py](cmfuture.py) after the earlier calculations and [the six fits](CMRADIUS.md). I use the stored six-component states and integrate with steps of 0.0125 and 0.025 days. Peak pointwise disagreement on the one-minute grid is under 0.23 ppm. This only checks numerical integration. Event boundaries, stellar activity and trajectory uncertainty are much larger concerns. Masking near stellar eclipses is essential. The four paths labeled consistent are the four geometries that gave close radii on the two stars in the earlier-path comparison. This is a descriptive subset and does not replace the original forecast.

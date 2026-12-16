@@ -8995,3 +8995,45 @@ working data, then `python decam_colorlink.py 0 1` and
 `python decam_colorlink.py 4` before acquiring additional IDs
 with `python decam_colorvotes.py --live`. The original search used
 field 1 only for extra nights, before its motion measurements arrived.
+
+### Testing the last 24 dates of R217 and the four remaining bright R218 triples
+
+All 60 independent DECam measurement queries for the 53.3 au fit
+have now returned. Ten rows are near the forecasts. Every one
+belongs to an NSC object spanning more than a year. The closest
+position is 0.537 arcsec away on exposure 494697. Group 98620_110744
+has 717 observations over 2,438 days. Its r magnitude on this date
+is 20.37. The data supply no convincing new point on the orbit.
+A moving body blended with a persistent source could still be missed.
+
+For the four R218 fits I used the same cuts on brightness, error
+probability, eccentricity and perihelion as in the initial check
+(H below 5.5, p above 0.01, e below 1, q above 10 au). I tested
+17 other dates for each fit. I also checked SkyBoT names at the
+start of each group against [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+astrometric positions from W84 at the individual mid-exposure times.
+
+| Trial | Nominal matches | Largest miss for each group |
+|---|---|---|
+| 286 | 2015 XO172 | 0.082 arcsec |
+| 41 | 2017 SD63 and 2011 GB68 | 0.070 and 0.133 arcsec |
+| 244 | 2016 SK127 | 0.142 arcsec |
+| 14 | No secure identification | Unresolved |
+
+Each match accounts for all three measurements in that group.
+Only two entries in the independent object cones were within
+10 arcsec and 0.055 days of an intended point. The nearest for
+trial 244 misses by 6.02 arcsec at its own exposure time. For
+trial 14, the 73.8 au fit, the additional source misses by 1.44
+arcsec or 6.82 times the combined formal uncertainty. Four of
+its six original positions have widths below 0.27 or above 2.47
+times the seeing. Those widths raise doubts about the astrometry.
+I have no independent confirmation of this orbit.
+
+Use `python survey_api.py && python decam_coloraudit.py` to check
+the stored forecasts, measurements and JPL positions. The replay
+verifies the positions on selected dates. For live queries see
+`decam_colorextra.py`, `decam_colorlate.py`, `decam_colorblind.py`,
+`decam_coloradd.py` and `decam_coloridentify.py`. SkyBoT nonreturns
+are inconclusive. The four trials were selected before testing
+the additional dates.

@@ -10762,3 +10762,40 @@ remaining regions use saved search results. The acquisition and
 full search are in `decam_hybrid.py`, `decam_hybridlink.py` and
 `decam_hybridverify.py`. The next observing windows are chosen
 by `decam_hybridplan.py`.
+
+### A prediction test for all 54 residual SkyMapper and ZTF links
+
+I returned to the exposure tables for the 54 paths without an identified
+foreground body or a close multiband background coincidence in the
+middle-season search. Using individual times and positions, I refitted
+the orbits and predicted other nights at DECam. I required a formally
+bound fit with perihelion above 15 au, fit probability at least 0.005
+and approximate V range at most 1.38 mag. I used at most 16 test nights
+per orbit and searched small cones in the NSC DR2 object table.
+
+| SkyMapper selection | Orbits | With test dates | Predictions | Closest positional match |
+|---|---:|---:|---:|---:|
+| Usual magnitude error limit of 0.32 | 40 | 24 | 319 | 9.446″ |
+| Additional noisy photometry through 0.57 | 14 | 8 | 126 | 2.885″ |
+
+These are 445 predictions on 76 distinct exposures. The two batches
+share some exposures. The second uses the actual photometric errors to
+inflate the positional uncertainty. The first screen accepts sources
+within 0.09 day, so an entry may come from another image.
+
+For trial 2832, the closest apparent match came from exposure 233496
+in z instead of the selected i exposure 233494. Recomputing the
+prediction at the source's actual midpoint gives a 3.002″ miss with
+a 0.635″ major-axis standard error. Its V proxy is 1.75 mag fainter
+than the median. The six-position gravitational fit gives chi-square
+183.89 for six degrees of freedom. I reject this addition. Nothing in
+the two searches confirms an extra night. Camera gaps, depth and
+catalog selection preclude treating all the absent matches as exclusions.
+
+Run `python survey_api.py && python sky_middleforecast.py` to repeat
+the two fits and searches from the saved inputs. The replay uses
+metadata for the selected test images plus the actual image for
+2832. To repeat exposure selection and queries, populate the DECam
+logs as above and run `python sky_middleforecast.py --live` in a fresh
+survey workspace. The inputs combine SkyMapper DR4, the ALeRCE ZTF
+archive and the NOIRLab Source Catalog.

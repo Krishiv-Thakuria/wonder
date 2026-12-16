@@ -149,3 +149,8 @@ Twenty-nine fields provided enough visits for a comparison. The 282 training fil
 
 [Forecasts](inside05_pred.csv) · [Catalog checks](inside05_cross.csv) · [Quarter assignments](inside05_index.csv) · [Source checksums](inside05_train.csv)
 
+
+**First comparison.** None of the 27 eligible dimmings reached 2.4 in the first 330,059 comparison measurements. The leader was Kepler-1789 at 12.49661 days with 2.09. Only one brightening exceeded 2.4. It scored 2.81 at 3.56807 days toward Kepler-1966. The full [prediction list](https://github.com/Krishiv-Thakuria/wonder/tree/d44237090631a3ebeed897066d5da4128c8ef3a1/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) remains in the second comparison.
+
+[Files](inside05_check.csv) · [Scores](inside05_checkscore.csv) · [By quarter](inside05_checkparts.csv)
+

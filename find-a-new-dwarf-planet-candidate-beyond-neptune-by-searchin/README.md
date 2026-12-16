@@ -10145,3 +10145,45 @@ objects. The live searches use `decam_longstay.py`,
 `decam_angularmore.py`, `decam_fragmentseasons.py`,
 `decam_fragmentthird.py` and `decam_fragmentcov.py`. No observations
 were submitted.
+
+### Testing a possible retrograde orbit against unused dates
+
+Three June 2013 nights in field 1074 have 19 DECam detections. A
+two-position track from Kitt Peak in 2001 (MPC isolated observations
+MB39020) appeared consistent. Fitting those 21 positions gave 0.127″
+RMS, inclination 98.3°, distance 62.94 au and perihelion 55.47 au.
+I reject this linkage after two tests.
+
+**A fourth June night.** I searched 29 DECam exposures, recovering
+six catalog entries in five images. Two g-band detections of
+149201_19430 fit the June motion. The original Kitt Peak solution
+misses them by 1.88″ and 1.81″, about six combined uncertainty units
+each. Adding them raises the common fit's chi-square from 18.48 to
+98.74. A separate bound grid on the 21 June measurements alone gives
+0.095″ RMS and 44.1–51.6 au within nine chi-square units of its
+minimum. The corresponding approximate H is 6.69–7.38. A five-day
+arc gives little information on radial velocity.
+
+**Three nights in 2017.** I kept the fourth June night out of the
+fit. The predicted major-axis uncertainties in 2017 reach 97″.
+Of 2,243 individual measurements in four search cones, 85 were
+within four units using the full two-axis prediction covariance
+plus catalog errors and a 0.20″ floor. I refit with each measurement
+separately and searched for a different object ID on another night.
+The same two entries qualified in both directions. Their estimated
+V magnitudes, 20.97 and 20.65, are much brighter than the 23.83
+median of the original June positions. The joint model misses the
+two withheld June measurements by 2.34″ and 2.26″.
+
+NSC DR2 source 155345_4547 accounts for one of the two 2017 entries.
+Its five independent exposures span 112.8 days with maximum pairwise
+separation 0.10″. At one of those exposures the proposed orbit puts
+the moving object 3,848″ away. A positional overlap with a real
+moving object is still possible, but these data provide no persuasive
+third season. The other 2017 detection is flagged.
+
+Run `python survey_api.py && python decam_kittreplay.py` with
+`measurements/kitt-link` to repeat both tests, including all 85
+refits. The search uses `decam_fragmentprior.py`, `decam_longthird.py`
+and `decam_kitt.py`. The replay starts from the stored hypothesis
+and uses the actual midpoint of each individual exposure.

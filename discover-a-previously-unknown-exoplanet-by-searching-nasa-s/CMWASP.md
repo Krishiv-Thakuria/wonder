@@ -19,3 +19,20 @@ Check first that primary stellar eclipses dim each extraction by over 10%. Fit F
 Flag a lead only if the primary extraction and original model give a joint depth above four estimated errors, positive depths in at least two windows and a positive total gain at the unscaled prediction, in both columns under both baselines. Report alternatives descriptively. Systematic noise, blending, different colors and the long extrapolation make this a difficult test. A pass would merit follow-up. A miss alone would tell us little.
 
 Run `c++ -O3 -std=c++17 -shared -fPIC cmforce.cpp -o cmforce.so` then `python cmwasp.py` to reproduce the predictions, and `python cmwasptest.py` to compare them with the photometry.
+
+## What the telescope recorded
+
+The primary extraction drops by 42.9% in the raw column and 42.6% after correction during stellar eclipses. All three apertures see these deep eclipses. Typical scatter outside them in the primary extraction is 45,535 and 22,040 ppm respectively, much larger than our target signal.
+
+| Flux and baseline | Positive nights | Fitted depth relative to original prediction |
+|---|---:|---:|
+| Raw linear | 1 of 3 | −0.89 ± 3.13 |
+| Raw quadratic | 1 of 3 | −2.03 ± 2.04 |
+| Corrected linear | 1 of 3 | −6.53 ± 4.23 |
+| Corrected quadratic | 1 of 3 | −8.14 ± 4.89 |
+
+A multiplier of one is the TESS depth at precisely the predicted times. This test fails. Neither zero nor one is more than two estimated errors away under any of the four reductions.
+
+A particularly instructive false lead is radial_pdc6. Its raw linear fit measures 7.55 ± 1.46 times the prediction, with similar results in both shared extractions. Changing to a quadratic gives −5.38 ± 1.49. The corrected linear and quadratic fits give −1.37 ± 1.07 and 0.41 ± 1.53. No alternative passes all four comparisons. Counting catalog entries as separate confirmations would have been misleading.
+
+[Stellar eclipse checks](cmwaspid.csv) · [Individual nights](cmwaspdepth.csv) · [Combined tests](cmwaspfit.csv) · [Frozen design](https://github.com/Krishiv-Thakuria/wonder/blob/8e43a94bf818205059b48cec336b9be4451d6d87/discover-a-previously-unknown-exoplanet-by-searching-nasa-s/CMWASP.md)

@@ -137,3 +137,8 @@ The 32 fields have 1,029,139 training measurements in 315 files. There are 320 t
 
 [Files](inside04_check.csv) · [Scores](inside04_checkscore.csv) · [By quarter](inside04_checkparts.csv)
 
+
+**Final comparison.** No dip passed in another 334,328 samples [after the first comparison](https://github.com/Krishiv-Thakuria/wonder/tree/1681557b6a6c809aac91ddf690a7012096217d7a/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). The single passing **brightening** is KIC 11811382 at 0.53065 days, already flagged as a catalog match. Its combined score is 49.88, dropping to 4.62 with the strongest wave removed. The three leading dimmings at Kepler-1229 have combined scores from 4.53 to 5.36. All three fall below 3.5 after removing the competing wave. The adjusted tails are all one.
+
+[Files](inside04_confirm.csv) · [Results](inside04_confirmscore.csv) · [Quarter contributions](inside04_confirmparts.csv)
+

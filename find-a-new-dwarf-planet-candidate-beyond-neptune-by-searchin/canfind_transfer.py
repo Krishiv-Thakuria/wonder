@@ -26,9 +26,9 @@ def generate(k):
     prior(s).to_csv(w/'itf.csv',index=False)
 if __name__=='__main__':generate(99232)
 
-def probe(k,regions):
+def probe(k,regions,w=None):
     from canfind_other import query
-    w=folder/f'window-{k}'
+    if w is None:w=folder/f'window-{k}'
     d=pd.read_csv(w/'visits.csv')
     s=pd.read_csv(w/'family.csv')
     for i,j in regions:

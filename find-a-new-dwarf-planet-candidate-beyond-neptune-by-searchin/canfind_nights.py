@@ -5,7 +5,16 @@ def data(p,ex):
     t=pd.read_csv(folder/'measured.csv').set_index('id').loc[k]
     m=pd.read_csv(folder/'points.csv.gz')
     x=m[(m.track==k)&m.expnum.isin(list(map(int,t.expnums.split())))].copy().drop_duplicates('measid')
-    assert len(x)==int(t.n)
+    if not x.expnum.is_unique:
+        # Apply the identical closest-to-track selection used by canfind_validate.
+        seed=pd.read_csv(folder/t.source/'targets.csv').set_index('id').loc[k]
+        v=vec(seed.ra,seed.dec)
+        xy=AS*(vec(x.ra,x.dec)-v)@basis(v)[:2].T
+        gap=norm(xy-24*(x.start.to_numpy()-seed.mjd)[:,None]*np.array([seed.vx,seed.vy]))
+        x=x.assign(gap=gap).sort_values('gap').drop_duplicates('exposure')
+        assert x.gap.max()<.82
+        x=x.sort_values('mjd').drop(columns='gap')
+    assert len(x)==int(t.n) and x.expnum.is_unique
     obs=pd.read_csv(p/'measure.csv.gz')
     obs=obs[obs.exposure.isin(ex.exposure)]
     y=timed(obs,ex).drop_duplicates('measid')

@@ -9747,3 +9747,35 @@ HN198 alone predicts all 18 of its published positions within
 Run `python survey_api.py && python decam_angularmatches.py`
 for the real-astrometry fits and held-out checks. The live
 one-opposition ranking code is `decam_angularreverse.py`.
+
+### An ambiguous set of three-season fits from a one-day DECam arc
+
+I combined 40 individual DECam positions around NSC DR2
+119349_8474 with two from the preceding night. The 42 positions
+span 0.991 day. As a control on timing and centroids, 46 positions
+from a separate group around 100082_8289 agree with the JPL
+prediction for 2007 TC116 to within 0.237 arcsec.
+
+I projected a sample of the allowed bound orbits to earlier
+observations. Of 12,655 catalog entries, 9,675 were near enough
+for a two-body refinement. 7,048 gave RMS below 0.32 arcsec, with
+2,531 directed matches within 12 arcsec on another night. I ranked
+pairs separated by over 290 days with an initial miss below 2.7
+arcsec using position and brightness, then retrieved the individual
+measurements for 55 distinct pairs.
+
+All 55 gravitational fits were bound at 42.73–46.67 au. Only 23
+had source widths between 0.52 and 1.58 times the frame seeing.
+Sixteen of those also stayed within 0.7 mag of the May median.
+Approximate H ranged from 7.13 to 7.51 across the full set.
+
+The nearest of 47 short-duration catalog entries in unused exposure
+828210 was 3.10 arcsec from any prediction, or 4.93 arcsec for the
+16 passing both checks. Catalog incompleteness and orbit uncertainty
+limit this test. No association is established and the brightness
+does not substantiate a 400 km diameter.
+
+Run `python survey_api.py && python decam_angularverify.py` to
+rebuild the shortlist from archived search inputs, refit the
+individual positions and check the unused exposure. The saved
+trials also let the fit test run if rounding changes the ranking.

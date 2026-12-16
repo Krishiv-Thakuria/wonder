@@ -11,7 +11,7 @@ def measurements(w,ex):
     z=pd.read_csv(w/'measure.csv.gz').merge(a[['id','res','track']],left_on='objectid',right_on='id')
     z=z[z.exposure.isin(ex.exposure)]
     return timed(z,ex)
-def profile(x,nr=430,nv=31,site='W84'):
+def profile(x,nr=430,nv=31,site='W84',bounds=(27.,245.)):
     u=vec(x.ra,x.dec)
     t=tdb(x.mjd.to_numpy())
     o=observer(x.mjd.to_numpy(),site)
@@ -20,7 +20,7 @@ def profile(x,nr=430,nv=31,site='W84'):
     v=u@axes.T
     p=o@axes.T
     w=x.sig.to_numpy()**-2
-    z=1./np.linspace(1./27.,1./245.,nr)
+    z=1./np.linspace(1./bounds[0],1./bounds[1],nr)
     vs=np.linspace(-.987,.987,nv)
     speed=np.sqrt(2.*SYSTEM/z)[:,None]*vs
     zz=np.repeat(z,nv)

@@ -31,6 +31,8 @@ The shortcut takes the median brightness in each window and compares it with two
 
 [Inserting predicted transits on other dates](CMHIDE.md) shows how unusual the misses in sectors 16 and 26 are under the simplest model.
 
+[Adding the earliest half-hour observations](CMFIRST.md) improves some predictions of sector 26. All five previously failing geometries still miss it.
+
 [Checking the size against each star](CMRADIUS.md) gives compatible radii for four of six paths, including both tilted paths based on smaller published stellar radii. Two paths disagree. The original stellar geometry fits the mutual eclipses poorly under the simple brightness model used for that check.
 
 [Sliding the two stars around their orbit](CMBEAT.md) puts the 2024 dips near the positions predicted from stellar eclipses. Exchanging the two similar stars can give nearly the same result.

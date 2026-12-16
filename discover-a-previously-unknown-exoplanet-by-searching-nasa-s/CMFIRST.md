@@ -25,3 +25,22 @@ Run [cmfirst.py](cmfirst.py) with [the full-frame files](CMFULL.md), stellar mod
 
 Next, add the sector 15 raw exposures to the other 16 visits and leave out sector 26. Keep the two stellar-plane options per geometry and starting points from [cmcrossing.py](cmcrossing.py). Compare the predicted gain in sector 26 before and after adding sector 15. Report all six, using the raw series with subtraction of nearby cycles as the primary comparison, and without it as a cross-check. This uses data we have seen. A good retrospective fit cannot replace a new prediction.
 
+
+### Result of reversing the test
+
+I followed [the comparison above](https://github.com/Krishiv-Thakuria/wonder/tree/b7eb831eba5f83f5139bcc3fc55adf44986ecd8b/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) and repeated all the trajectory fits without sector 26. These are the gains in sector 26 with the new orbits fixed. The first two columns use cycle subtraction. The last two use local lines alone.
+
+| Model | Without 15 | With 15 | Without 15, line | With 15, line |
+|---|---:|---:|---:|---:|
+| KY in plane | −34.45 | −32.20 | −36.87 | −35.75 |
+| KY tilted | −41.79 | −29.56 | −35.53 | −30.55 |
+| Martin in plane | 24.42 | 24.59 | 26.24 | 26.19 |
+| Martin tilted | −42.90 | −19.14 | −47.52 | −45.24 |
+| Morales in plane | −38.55 | −36.63 | −39.91 | −38.55 |
+| Morales tilted | −42.06 | −29.68 | −42.21 | −36.06 |
+
+**None of the five failing predictions becomes a success.** The Martin tilted fit shows the biggest improvement on the primary comparison, but its two sector 26 intervals still score −12.23 and −6.92. The improvement costs 9.6 units on the 16 two-minute visits. In this case different starting points may have converged to different local maxima. The Martin in-plane fit already favored sector 26, but gives only 257 units of improvement on the 16 two-minute visits, compared with 625 to 636 for the other five. None of this accounts for correlated noise or establishes that the sector 26 disagreement is fatal.
+
+Run [cmbridge.py](cmbridge.py) after the calculation above and the [two-minute analysis](CMRADIUS.md). I divide the full-frame flux deviations and their estimated scatter by the same dilution factor and integrate their model with 41 steps per exposure. The other observations keep their original integration. The script checks that all six original sector 26 scores agree to within 0.03 without sector 15.
+
+[Parameters and comparison](cmbridge.csv) · [Per visit](cmbridgeparts.csv)

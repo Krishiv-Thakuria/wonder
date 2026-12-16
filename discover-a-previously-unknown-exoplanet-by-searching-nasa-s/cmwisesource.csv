@@ -1,0 +1,2 @@
+n,sha256,adql
+921,74b1243e1b1ebfbc4e026df5ad935a0ef8601ffb2839500931d9636f0916808f,"SELECT TOP 30000 ra,dec,mjd,source_id,w1sigmpro,w1rchi2,w2sigmpro,w2rchi2,cc_flags,ph_qual,qi_fact,qual_frame,saa_sep,moon_masked,w1sat,w2sat FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',248.57558060807455,57.16757381763237,0.006))=1"

@@ -193,3 +193,7 @@ I selected 35 dimmings and 73 brightenings from 320 hypotheses in 1,074,211 trai
 I retained 31 fields with 1,004,155 measurements. KIC 9047416 has just one quarter. The strongest of 31 eligible dimmings is at 2.73158 days near KIC 6859546, with score 6.23. The strongest of 84 eligible brightenings is at 2.76598 days near KIC 11350118 with 5.85. The catalog check identified a different dip near KIC 9881660 at 3.25411 days matching the nearby Kepler-140 b both in time and period. Count it as known. Retain all 310 hypotheses for the comparisons in 112 and 83 files.
 
 [Predictions](inside08_pred.csv) · [Training files](inside08_train.csv) · [Catalog screen](inside08_cross.csv) · [Split](inside08_index.csv)
+
+**First comparison.** The [forecast list](https://github.com/Krishiv-Thakuria/wonder/tree/40b6186b7d05ba7e0b4cf00f8c883b7ef9f6d689/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) contained 115 eligible hypotheses. None reached 2.4 in the next 351,576 measurements. The leading eligible dip was 1.00 at 10.56076 days in the Kepler-600 field. The leading eligible brightening scored 2.34 at 14.12973 days at Kepler-1466.
+
+[Files](inside08_check.csv) · [Scores](inside08_checkscore.csv) · [Contributions](inside08_checkparts.csv)

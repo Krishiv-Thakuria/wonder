@@ -11953,3 +11953,52 @@ is the actual path. To repeat from images, use the export ephemerides
 and `python decam_g5pan.py --download --images`. This uses the saved
 MAST file list, 208-pixel cutouts and the original predicted centers,
 then checks the remeasured values against the stored samples.
+
+## K2 C9 follow-up finds fast curvature in three repeat signals
+
+Two of the eight frozen paths repeat on interleaved images. The other six
+score between −1.02 and +1.09. A search across 1,126,400 detector pixels
+and 482 velocity templates on the original 11 frames also finds a third
+signal. Three full-field peaks exceed 7 in the forward search and one
+in the reversed control. The full-field and small-patch rankings use
+different tile centers. Wide 2 and 3 overlap patch 1 and 2 respectively.
+
+| Wide rank | Initial score | Interleaved score | Translated controls at least as high | Measured positions |
+|---|---:|---:|---:|---:|
+| 1 | 9.22 | 7.69 | 0/280 | 32 |
+| 2 | 8.42 | 5.07 | 0/279 | 34 |
+| 3 | 7.12 | 4.37 | 0/278 | 29 |
+
+These interleaved exposures share the same star field and span.
+I examined subsequent pixels after the interleaved test. The peaks
+systematically leave the predicted tracks. I followed that curvature
+using quadratic offsets and local weighted centers in 36 frames across
+4.41 days. The following fits are exploratory. Centroids selected
+around a fitted curve are correlated.
+
+| Wide rank | Near fit, heliocentric AU | Near RMS, arcsec | Distant RMS, arcsec |
+|---|---:|---:|---:|
+| 1 | 2.74 | 1.27 | 13.34 |
+| 2 | 2.28 | 1.53 | 18.74 |
+| 3 | 2.16 | 1.32 | 14.12 |
+
+I sampled spacecraft ranges of 0.4–10 and 25–300 AU, profiling 23 radial
+velocities and adjusting both transverse positions and velocities.
+Propagation uses bound heliocentric two-body dynamics, solar barycentric
+displacement, light time and Kepler's own trajectory. All three distant
+fits hit the lower range boundary. The short arc and grid leave large
+uncertainty in individual elements. I reject all three as searches for
+a distant object based on this curvature. I have not established asteroid
+identities. The [later predictions](measurements/k2-test/hold/curve/future.csv)
+compare the six fitted paths before testing the next seven cadences.
+
+* Run `python k2_holdout.py` for the [interleaved sample](measurements/k2-test/hold).
+  Use `python k2_curve.py` with DE440s for the
+  [matched-filter maps, centroids and range fits](measurements/k2-test/hold/curve).
+  The response maps include negative and weak visits. The program verifies
+  the residuals by propagating the saved state columns.
+* From the full MAST frames, use `python k2_blind.py 11 5` in a fresh
+  cache after retrieval, then `python k2_holdout.py --freeze` and
+  `python k2_curve.py --freeze`. Rebuild forecasts with
+  `python k2_future.py --plan`. The three wide paths were ranked before
+  the interleaved test. Only the eight patch paths were public at that time.

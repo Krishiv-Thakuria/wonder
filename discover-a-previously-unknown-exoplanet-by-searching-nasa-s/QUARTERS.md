@@ -80,3 +80,11 @@ The 62 eligible systems supply 2,288,751 usable measurements for the search acro
 [Fields](dawn04_fields.csv) · [Quarter assignments](dawn04_index.csv) · [Checksums](dawn04_train.csv)
 
     python dawnreview.py 4
+
+### Group 4 comparison
+
+None of the 1,488 predictions passed, including the brightening controls. I retrieved the 353 comparison files after [publishing the predictions](https://github.com/Krishiv-Thakuria/wonder/tree/8828a0806f4bc39ec06f0e012df6cffc6c89cdaf/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). Across both sets the 62 systems have 3,438,766 usable measurements. The smallest adjusted tail among the 119 eligible dimmings was 0.849. These data give no compelling new lead under this test.
+
+[Final review](review04_all.csv) · [Comparison files](dawn04_check.csv) · [Short](dawn04_out.csv) and [by quarter](dawn04_quarter.csv) · [Long](ray04_out.csv) and [by quarter](ray04_quarter.csv) · [Cubic](curve04_out.csv) and [by quarter](curve04_quarter.csv)
+
+    python dawnreview.py 4 --held

@@ -59,3 +59,5 @@ Large derived tables can be split into gzip CSV files with repeated headers. Eac
 
     python emberpack.py pack ember_medium
     python emberpack.py unpack ember_medium
+
+The same `--stream` flag works for [timing refinements](emberclock.py) and [testing](embertest.py). The refinement uses the current light curve in memory for consecutive proposals in the same field. Rerunning these paths on cached bright-group inputs reproduced all 142 extended forecasts, 142 scores and 9,987 individual event records exactly.

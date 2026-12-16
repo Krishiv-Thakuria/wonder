@@ -8,10 +8,13 @@ from embertime import read, recentre, retrieve, write
 
 def forecasts(rows):
     out = []
+    last = None
     for r in rows:
         if not selected(r):
             continue
-        t, y, _, sha = retrieve(r["file"])
+        if last != r["file"]:
+            t, y, _, sha = retrieve(r["file"], save="--stream" not in sys.argv)
+            last = r["file"]
         assert r["sha"] == sha
         out.append(dict(**r, method="original", centers=0, scatter=-1.0))
         q = recentre(t, y, r)

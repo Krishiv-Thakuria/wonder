@@ -127,7 +127,7 @@ def run(band, extended=False):
     for k in sorted(set(x["tic"] for x in pred), key=int):
         f = plan[k]["hold"]
         try:
-            t, y, meta, sha = retrieve(f)
+            t, y, meta, sha = retrieve(f, save="--stream" not in sys.argv)
             failures = 0
         except Exception as ex:
             print("retry", k, str(ex)[:135], flush=True)

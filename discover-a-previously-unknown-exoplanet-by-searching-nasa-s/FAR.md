@@ -36,3 +36,17 @@ Review the saved predictions using `python farreview.py`. For a full rerun, use 
     python farjudge.py 1 2 3 4 5 --controls
     python farjudge.py 1 2 3 4 5
     python farreview.py --held
+
+## Outcomes across all five groups
+
+The [fixed predictions](https://github.com/Krishiv-Thakuria/wonder/tree/1d506bf12e524ab05ec9f01addae582b4e979deb/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) yielded **zero new passes** among 2,496 long-period predictions of both signs. The best eligible dimming had a comparison score of 2.92 at 118.82 days in KIC 8222813. It also had a prior pipeline detection. Even the best brightening fell below the comparison threshold.
+
+Seven of 24 hidden catalog cases passed end to end at their own periods, including KOI 700.04 (Kepler-186 f). Two brightening controls also passed close to the hidden periods of KOI 655.02 and 2153.01. Baseline fitting near a deep dip can induce opposite-sign structure. The controls illustrate limited sensitivity and a need to inspect light curves even after a statistical pass. This experiment cannot rule out additional planets in these systems.
+
+| Group | Predictions tested | Event measurements | Hidden signals tested |
+|---|---|---|---|
+| 1 | [Results](farheld1.csv) | [Dates](fardates1.csv) | [Controls](farctest1.csv) |
+| 2 | [Results](farheld2.csv) | [Dates](fardates2.csv) | [Controls](farctest2.csv) |
+| 3 | [Results](farheld3.csv) | [Dates](fardates3.csv) | [Controls](farctest3.csv) |
+| 4 | [Results](farheld4.csv) | [Dates](fardates4.csv) | [Controls](farctest4.csv) |
+| 5 | [Results](farheld5.csv) | [Dates](fardates5.csv) | [Controls](farctest5.csv) |

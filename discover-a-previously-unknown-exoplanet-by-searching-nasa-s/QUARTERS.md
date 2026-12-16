@@ -96,3 +96,13 @@ The final group has 60 eligible systems. The three models each supply 480 predic
 [Short predictions](dawn05_pred.csv) · [Long predictions](ray05_pred.csv) · [Cubic predictions](curve05_pred.csv) · [Period comparison](ray05_cross.csv) · [Fields](dawn05_fields.csv) · [Quarter assignments](dawn05_index.csv) · [Checksums](dawn05_train.csv)
 
     python dawnreview.py 5
+
+### Group 5 comparison and final tally
+
+After [publishing the last forecasts](https://github.com/Krishiv-Thakuria/wonder/tree/0f578f548d8da6e2bc7b90cd4d0d864128c6a3ff/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), I retrieved 328 comparison files. Across both sets there were 3,259,128 usable measurements for 60 systems. All 121 eligible dimmings had an adjusted tail of one. No prediction in either direction passed.
+
+[Final review](review05_all.csv) · [Comparison files](dawn05_check.csv) · [Short](dawn05_out.csv) and [by quarter](dawn05_quarter.csv) · [Long](ray05_out.csv) and [by quarter](ray05_quarter.csv) · [Cubic](curve05_out.csv) and [by quarter](curve05_quarter.csv)
+
+    python dawnreview.py 5 --held
+
+Across all five groups, 312 systems yielded 7,488 predictions across three related models. Among 787 dimmings that passed training, zero cleared the full comparison rule. The only pass came from a brightening on KIC 7609553 in group 2. The [search out to 350 days](FAR.md) uses these same systems.

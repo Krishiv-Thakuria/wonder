@@ -103,3 +103,12 @@ No usable data remain at those predictions. The stored −1000 means insufficien
     python pairclock.py 1
     python pairclock.py 2
     python pair387.py
+
+## Third group
+
+Eighteen systems qualified. TIC 278861826 did not meet the original stellar eclipse criteria. The training set has 2,522,677 samples from 161 files. The 1,440 forecasts include 427 dimmings and 455 brightening controls that meet the training cuts. All 145 folded training minima examined by the new check fall within the original masks. Keep the forecasts and compare all 85 assigned visits after publishing these files.
+
+[Forecasts](pairpred3.csv) · [Training scores](pairscore3.csv) · [File checksums](pairtrain3.csv) · [Eligibility](pairflag3.csv) · [Binary models](pairstar3.csv) · [Eclipse centers](pairtime3.csv) · [Usable samples](pairclean3.csv) · [Audit](pairclock3.csv) · [Minima](paircenters3.csv)
+
+    python paircheck.py 3
+    python pairclock.py 3

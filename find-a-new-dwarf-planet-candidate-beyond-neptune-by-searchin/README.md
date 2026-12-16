@@ -11616,3 +11616,38 @@ reference stars and controls](measurements/g5-images). The optional
 `--retrieve` mode checks the original compressed extensions against
 the stored SHA-256 digests. With Matplotlib installed, run
 `python decam_g5plot.py` to redraw the figure.
+
+## A bright three-night Rubin link fails the foreground test
+
+This search starts with single positive alerts. It does not require a
+measurable velocity on any night. I screened 3,437,884 rows in local
+ALeRCE query caches. After removing duplicates, applying brightness and
+template cuts and checking for repeated sky positions, 518,661 alerts
+remained. I excluded the two most crowded RA ranges, 144–155 and
+185–190 degrees, leaving 141,412 points in 48 observing nights.
+
+The endpoint screen compares the transverse speed to escape speed
+over a brightness-dependent interval of distances. Intervening visits
+are tested against the resulting segment of sky after observer motion.
+Of 8,107,264 nearby endpoint pairs, 131,303 passed the speed check.
+The 1,690 triplets join into 128 connected groups. Groups can merge
+unrelated detections. They are hypotheses for further testing.
+
+In group 92 an elliptic trial suggested a distance of 72.07 au and
+a brightness proxy of H = 4.29. The fit was poor, with 0.366 arcsec
+RMS and an unconstrained optimum at eccentricity 1.69. Two other
+alerts 1.86 hours before the first detection indicated a much faster
+source. The foreground path continued across two visits the next
+night and one five days later. A fit using these six measurements
+predicted another five alerts within 0.379 arcsec.
+
+Removing the shared position entirely, ten alerts on six nights give
+0.088 arcsec RMS and predict the shared position to 0.072 arcsec.
+The distance is 3.14 au. This rejects the 72 au assignment.
+
+Run `python rubin_single92.py` with the ephemeris inputs to repeat
+both tests from [the saved positions](measurements/rubin-single92).
+Selection used the shared point. Removing it tests consistency after
+selection. To run the broader search over local Rubin TAP caches, run
+`rubin_singlechain.py`, `rubin_singlearc.py` and `rubin_singlegroups.py`
+in order with Python. The caches are separate from the replay packet.

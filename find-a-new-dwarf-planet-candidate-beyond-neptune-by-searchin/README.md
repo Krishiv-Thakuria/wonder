@@ -10228,3 +10228,51 @@ The query and fitting code is in `sky_drift.py` and `sky_driftfit.py`.
 The live counterpart checks are in `sky_driftprior.py` and
 `sky_drifthorizons.py`. Running `sky_driftreplay.run(live=True)`
 also requests the numbered ephemerides again.
+
+### A false six-year link between SkyMapper and ZTF
+
+In 77 regions I combined [SkyMapper DR4](https://skymapper.anu.edu.au/table-browser-standalone/dr4/)
+positions at Q55 with groups of positive or undetermined
+[ZTF alerts from ALeRCE](https://alerce.online/) at I41. The initial
+search required two pairs of dates in two seasons, with both surveys
+represented. Each observation uses the corresponding observatory.
+The 102,517,572 initial pair tests led to 236 preliminary orbit
+hypotheses and 146 refined two-season fits. Many share observations.
+The gravitational fits started from 290 distinct SkyMapper sources
+and just 25 ZTF groups.
+
+* Of 664,677 comparisons to unused positions, one was within 2.5″.
+  The eight 11″ component shifts gave seven matches combined. The
+  central match belonged to field 50, row 5. Replacing its nightly
+  averages with the individual ZTF detections raised the fit RMS
+  from 0.238″ to 0.725″.
+* I made that replacement across all 146 fits using 53 distinct
+  individual alerts. Only field 3 passed the bound orbit, perihelion
+  above 10 au, RMS below 0.36″ and maximum below 0.8″ cuts. Using
+  both original SkyMapper midpoints gives a seven-position fit with
+  RMS 0.215″, distance 39.92 au and approximate H of 3.58.
+* All five 2023 detections match (25652) Maddieball within 0.37″.
+  The two SkyMapper observations in January and April 2017 lie
+  0.630″ and 0.058″ from (15849) Billharper and (449588) 2014 JD39,
+  respectively. These are [Horizons](https://ssd.jpl.nasa.gov/horizons/)
+  predictions checked after [SkyBoT](https://ssp.imcce.fr/webservices/skybot/)
+  field searches. The Billharper identification rests on one noisier
+  measurement.
+* I ranked independent [ZTF images at IRSA](https://irsa.ipac.caltech.edu/Missions/ztf.html)
+  by depth, seeing, band and prediction uncertainty. The largest
+  response at the predicted center in eight r-band images on
+  separate nights was 0.94 times the local noise. The two best
+  ranked images give 0.21 and 0.28. Prediction uncertainty matters
+  on the more distant nights. Together with the foreground matches
+  these checks rule out the proposed association.
+
+The [replay files](measurements/mixed-south) include the seeds,
+coordinates, state estimates, alert measurements, field counts,
+ephemerides and eight original compressed cutouts. Run
+`python survey_api.py`, `python sky_jointverify.py` and
+`python sky_jointreplay.py`. The last two work offline after the
+basic inputs are in place. They repeat the individual-alert fits
+and image checks. The initial field search uses `sky_joint.py`
+and `sky_jointtest.py` with locally cached survey samples. The
+live image selection is in `sky_jointpixels.py`. The search counts
+include overlapping trials and are specific to the cached sky coverage.

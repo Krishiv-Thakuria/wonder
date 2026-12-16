@@ -4,8 +4,8 @@ from sky import basis
 from scipy.ndimage import map_coordinates,gaussian_filter,spline_filter
 
 
-def profile(r):
-    raw=cut(r,r.lon,r.lat)
+def profile(r,raw=None):
+    if raw is None:raw=cut(r,r.lon,r.lat)
     with fits.open(io.BytesIO(raw)) as hd:
         h=hd[0].header
         w=WCS(h,naxis=2)

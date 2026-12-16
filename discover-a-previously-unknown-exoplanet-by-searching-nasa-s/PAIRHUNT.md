@@ -19,3 +19,18 @@ Try two approximations for the motion of the stars. The first assumes equal mass
     python pairscan.py 1
 
 The first two commands reconstruct the selection and may be skipped when using the committed list. Replace 1 with another group number from 1 through 8 to run a different group. Observations come from [MAST](https://archive.stsci.edu/tess/).
+
+## Decision fixed before opening reserved visits
+
+We use the [same comparison statistic as in the initial binary survey](TWINS.md). The weaker of the two standardized brightness scores is capped at 1.8 above the weakest leave-one-visit-out score and, on moving tracks, at 1.8 above the weaker projected star's score. Require at least 32 samples, eight samples in each of two or more visits and ten samples on each star for moving tracks. Equal masses and equal projected chords mean the two directions exchange the labels of the stars. Their duplicate sums are intentional controls.
+
+For each binary make 32,768 sets of random phase shifts, independent by visit but shared across all 80 predictions within the visit. Compare each actual score against the maximum of all 80 in each set, including the fixed paths and brightenings. This uses the noise of that particular system. Correct the resulting plus-one tail for all 150 systems, including any excluded for quality. At most nine maxima may meet or exceed the score for the adjusted tail to stay below 0.05. Save the 64 largest maxima per star to permit checking the threshold.
+
+Flag a lead only with that tail, a training score of at least 3, a comparison score of at least 4.5, two distinct covered planetary cycles in both sets, and a positive contribution in both fluxes in at least 65% of comparison visits with eight samples. A brightening that passes is an adverse control. Persistent stellar rhythms, aliases and correlated systematics can fool this test. A pass would need independent astrophysical scrutiny.
+
+After the forecast is published, use the following to download and test a comparison group.
+
+    python pairlist.py test 1
+    python paircheck.py 1 --measure
+
+Use `python paircheck.py 1` to review training tables alone. Add `--held` to check the published comparison tables.

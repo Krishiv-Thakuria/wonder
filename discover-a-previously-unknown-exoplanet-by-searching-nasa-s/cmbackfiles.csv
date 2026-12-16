@@ -1,0 +1,8 @@
+name,url,sha
+cmcheck_ps1.txt,https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=248.5715&dec=57.1700&filters=izry&type=stack,1e3a6a952e6166179cde3b218cbd40e9c6ec02f6304c554672040bf551de0cfb
+cmcheck_ps1cat.txt,"https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra=248.5715&dec=57.1700&radius=0.026&nDetections.gt=1&columns=[objID,raMean,decMean,gMeanPSFMag,rMeanPSFMag,iMeanPSFMag,zMeanPSFMag,yMeanPSFMag]",9bd31aa3cd99881773fefe78d5710f081ec153095a290d7eb62dacea461c7d2f
+cmcheck_dss.fits,https://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=248.5715&d=%2B57.1700&e=J2000&h=6.0&w=6.0&f=fits&c=none,410c68967d97a89ad6eb41dd93fb1236113bd0c3db0235375bc551b4cf0bc9aa
+cmcheck_r.fits,https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=248.5715&dec=57.1700&size=520&format=fits&red=/rings.v3.skycell/2439/039/rings.v3.skycell.2439.039.stk.r.unconv.fits,5eca9a0634b427a36d23dad698111f21088011e7b59e007cb46065e49305f911
+cmcheck_i.fits,https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=248.5715&dec=57.1700&size=520&format=fits&red=/rings.v3.skycell/2439/039/rings.v3.skycell.2439.039.stk.i.unconv.fits,a212cd8a1f699e9dbd0b5c39e740643f1647c8e4a8a79ae093f36e99e11a6927
+cmcheck_z.fits,https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=248.5715&dec=57.1700&size=520&format=fits&red=/rings.v3.skycell/2439/039/rings.v3.skycell.2439.039.stk.z.unconv.fits,7bd428e4edf52e94288005737357886ff8a26e259b2742ddfa261f356141be7b
+cmcheck_y.fits,https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=248.5715&dec=57.1700&size=520&format=fits&red=/rings.v3.skycell/2439/039/rings.v3.skycell.2439.039.stk.y.unconv.fits,bed829bedb744df48b0fbee710a4e9040c279c96604a1afa6871f25f60670946

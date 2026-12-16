@@ -63,3 +63,33 @@ The tilted Morales solution has **zero predicted loss throughout all 19 visits**
 [Timing of each projected crossing](cmfuture.csv) · [All cycles including zero predictions](cmfuturecycles.csv) · [Original shared windows evaluated at their midpoints](cmfuturesamples.csv)
 
 Run [cmfuture.py](cmfuture.py) after the earlier calculations and [the six fits](CMRADIUS.md). I use the stored six-component states and integrate with steps of 0.0125 and 0.025 days. Peak pointwise disagreement on the one-minute grid is under 0.23 ppm. This only checks numerical integration. Event boundaries, stellar activity and trajectory uncertainty are much larger concerns. Masking near stellar eclipses is essential. The four paths labeled consistent are the four geometries that gave close radii on the two stars in the earlier-path comparison. This is a descriptive subset and does not replace the original forecast.
+
+## What happens if sector 26 is left out?
+
+The [new orbit comparison](CMELLIPTIC.md) gives markedly different future predictions depending on the treatment of a single visit. Keep the original tests above. The following forecast is a way to distinguish the two sets of models using an observation of the same star on the same night.
+
+![Forecasts from six fits with and six without the disputed sector](cmoptions.png)
+
+On **January 8, 2027 from 03:19 to 03:57 PST** in California, all six paths fitted without sector 26 give a loss of at least 1,100 ppm on the two-minute prediction grid. For the six paths fitted to all visits, four give no drop and the other two stay below 960 ppm. The interval is a useful part of a longer observation. Measuring the return to normal light and a baseline is important. A target-only dip near the prediction in an independent light curve would be informative. There are many other plausible trajectories.
+
+| Around 03:51 PST | All 17 visits, ppm | Without sector 26, ppm |
+|---|---:|---:|
+| KY, restricted shape | 0 | 1,280 |
+| KY, flexible shape | 938 | 1,274 |
+| Martin, restricted shape | 0 | 1,421 |
+| Martin, flexible shape | 0 | 1,715 |
+| Morales, restricted shape | 0 | 1,394 |
+| Morales, flexible shape | 0 | 1,658 |
+
+The orbit can tilt relative to the binary in **both** shape families. The four zero predictions result from missing the stellar disks. The TESS pass planned for June could be especially valuable. Without sector 26 the six updated solutions all predict a first peak June 24 between 16:31 and 16:47 UTC and a second June 25 between 00:52 and 01:14 UTC, rounded outward. With sector 26, the Martin and Morales paths again predict no dips at this conjunction. The two KY paths predict dips of different depths. The original dates in the earlier comparison above remain fixed.
+
+I propagated all 36 selected states, including those with other visits left out, at steps of 0.025 and 0.0125 days. The largest discrepancy was under 0.25 ppm. The values shown are instantaneous on a one-minute grid, with every second point saved in the detailed table. I rejected times within 0.051 days of either nominal stellar eclipse. Times are approximate geocentric arrival times. No weather or observing availability is assumed.
+
+[January and June curves for the twelve paths](cmoptionsgrid.csv) · [All paths and cycles](cmoptions.csv) · [Additional windows](cmoptionsdates.csv)
+
+The additional windows favor agreement among all 36 correlated forecasts. Keep stretches of at least five samples with at least twelve models and within one of the maximum count above 700 ppm for that conjunction, outside the stellar mask. A missing date in that table can have a shorter useful interval. Counts are not probabilities.
+
+    python cmoptions.py
+    python cmoptionsplot.py
+
+[Projection code](cmoptions.py) · [Figure code](cmoptionsplot.py)

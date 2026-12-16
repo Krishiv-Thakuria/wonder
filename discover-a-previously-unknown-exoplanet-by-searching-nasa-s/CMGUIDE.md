@@ -31,6 +31,8 @@ The shortcut takes the median brightness in each window and compares it with two
 
 [NEOWISE](CMWISE.md) recorded five exposures during predicted dimmings in two visits. The noise is too large for an independent detection.
 
+The [updated January and June forecasts](CMNEXT.md#what-happens-if-sector-26-is-left-out) diverge when sector 26 is excluded. [Compare the two sets of predictions](cmoptions.png).
+
 [Omitting three difficult visits together](CMELLIPTIC.md), the six updated orbits all predict sector 86 successfully and five predict sector 16. All six miss sector 26, even when allowing for a noncircular orbit and light travel time.
 
 [Using one crossing to time the other](CMSHARE.md) improves the prediction more in the real data than in 256 simple-orbit simulations. Almost all the net improvement comes from three visits. The cause remains unresolved.

@@ -9656,3 +9656,33 @@ to verify the measurements and repeat the fits. Live association
 and follow-up use `decam_angularcompare.py` and
 `decam_angularmore.py`. The archived data include all queried
 positions and the input and published arcs for these two checks.
+
+## Does the May 2013 residual move?
+
+I added the three preceding May 5 exposures, 204183–204185,
+to the analysis of 204186. The sequence spans 315 seconds.
+The predicted displacement is 0.180 arcsec west and 0.009
+arcsec north. I measured 90 common comparison stars, finding a
+median first-to-last shift of 0.015 arcsec west and 0.007 north.
+I then removed the median frame offsets before fitting the
+difference images with independent fluxes and sloping backgrounds.
+
+Holding the predicted rate fixed while allowing a common position
+offset improves the weighted residual sum of squares over a
+stationary model by 6.01 for the 2019 DECam template and 5.87
+for the Pan-STARRS r stack. Letting the speed vary along the
+predicted direction gives 1.65 ± 0.59 and 1.23 ± 0.54 times the
+predicted motion. The errors are local formal estimates. Shared
+templates and crowded-field subtraction produce correlated noise.
+
+Both reductions use the same four science images. The centroids
+differ by 0.185 arcsec, comparable to the expected displacement.
+I treated each reduction separately as one possible May position
+with 0.20 arcsec uncertainty. The resulting fits give 41.11
+and 41.08 au, H near 6.66 and misses of 118.2 and 92.6 arcsec
+on the tentative 2014 identification. The motion remains uncertain.
+
+Run `python survey_api.py && python decam_mayfour.py` to repeat
+the comparison from the image sections in `measurements/may-motion`,
+`may-check` and `may-later`. The cutout extraction code is in
+`decam_maycut.py`.

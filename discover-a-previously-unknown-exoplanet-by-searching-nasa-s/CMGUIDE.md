@@ -27,6 +27,8 @@ The shortcut takes the median brightness in each window and compares it with two
 
 ## What the physics suggests
 
+[Checking the size against each star](CMRADIUS.md) gives compatible radii for four of six paths, including both tilted paths based on smaller published stellar radii. Two paths disagree. The original stellar geometry fits the mutual eclipses poorly under the simple brightness model used for that check.
+
 [Sliding the two stars around their orbit](CMBEAT.md) puts the 2024 dips near the positions predicted from stellar eclipses. Exchanging the two similar stars can give nearly the same result.
 
 Using just eight earlier visits for fitting, [one forward orbit predicts the shifts in both dips](CMRACE.md) better than two regular clocks in all seven covered visits in the later comparison. I designed this check after seeing the data.

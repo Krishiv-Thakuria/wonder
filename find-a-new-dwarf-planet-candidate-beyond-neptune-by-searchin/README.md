@@ -10446,3 +10446,155 @@ The regeneration scripts are `sky_decforecast.py`,
 and SkyMapper caches, and query [SkyBoT](https://ssp.imcce.fr/webservices/skybot/)
 and Horizons for prior identifications. To repeat the export, run
 `python -c "from sky_decverify import export; export()"`.
+
+### Why the 67 au path fails, and an audit of all 131 mixed shortlists
+
+In a new cross-match I used the 108 cached DECam fields and the
+86 available SkyMapper samples. I searched for sets of four nights
+over three observing seasons with both instruments represented,
+allowing the pair of nearby dates in the first, middle or last
+season. The search uses the measured brightness of all four inputs.
+I first processed the smaller lists after cuts on image quality and
+source shape. Wider searches are still in progress.
+
+In DECam field 16 the edge search produced a striking example. Three
+positions from DECam and one from SkyMapper predicted the missing
+March 2017 visit within 0.306″. With the SkyMapper exposure midpoint
+restored, all five measurements over three seasons fit at 0.130″
+RMS, with chi-square 4.99 for four degrees of freedom. At face value
+the distance is 67.47 au, perihelion 38.25 au and nominal H is 2.72.
+There are warning signs. The estimated V values span 1.60 mag.
+Omitting the southern 2020 exposure gives a prediction error of 6.68″
+with a formal major-axis uncertainty of 8.88″.
+
+A search through the unnumbered asteroids identifies the April 2017
+measurement `110621_16248` with **2019 SP191**, an asteroid with
+semimajor axis 3.066 au. [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+places it 0.079″ from the observed position. This compromises one of
+the four inputs to the prediction. I reject this five-night orbit as
+evidence for a distant body.
+
+The same procedure resolves a limitation of the previous SkyMapper
+and ZTF search. **All 131 selected links include at least one visit
+within one arcsecond of a known asteroid.** For a ZTF visit to count,
+at least two distinct detections had to agree with the same body and
+every available detection assigned to that visit had to pass. A single
+southern position is a weaker check. Superpositions remain possible.
+
+| Number of visits with a match in each four-night fit | Fits |
+|---:|---:|
+| 0 | 0 |
+| 1 | 48 |
+| 2 | 59 |
+| 3 | 15 |
+| 4 | 9 |
+
+At 0.5″ the corresponding test still finds a match in 129 of the
+131 links. Several fits share the same detections. There is no basis
+for multiplying individual match probabilities across those fits.
+
+I started with the [JPL Small-Body Element Tables](https://ssd.jpl.nasa.gov/sb/elem_tables.html).
+I used elliptic asteroid states with epoch MJD 61200 TDB, perihelion
+above 1.53 au and semimajor axis below 15 au. This gives 888,860
+numbered and 568,314 unnumbered bodies. It deliberately leaves out
+many possible contaminants. The downloaded gzip SHA-256 digests
+were `bf5e2a9d8664fa2f6bd89c859fbbc43b9355cd3ee6680c53ae0d7793a808a0fa`
+and `cf78b1015df238643f5f01cf291a3d98bd75b87e7a67cbb766a3e726fe4a06b0`
+respectively.
+
+A fourth-order symplectic composition propagates batches in the
+solar system barycentric frame. The force evaluations use the Sun,
+the planets with the Earth-Moon barycenter, and Pluto from DE440s.
+I used a four-day step for the first pass, an angular prefilter,
+cubic Hermite interpolation between steps and iterated light time
+at each observatory. The second pass at 1.2 days finds 3,240 of
+9,387 input positions within 1.5″ of a catalog body. These are
+selected positions from several searches and include both individual
+and averaged astrometry. A miss has no special significance.
+I checked the 175 selected comparisons in the replay by independent
+adaptive integration. The largest change in separation was 0.028″
+or less. Both methods start from the same rounded element tables.
+
+The [compact packet](measurements/local-foreground) has the relevant
+elements, all comparison targets, the selected measurements and the
+five-night tests. Run `python survey_api.py && python south_replay.py --full`
+with a C++17 compiler. This repeats the matching calculations on the
+selected bodies and checks every leave-one-out prediction. To repeat
+the much larger foreground search with the current JPL files and
+a clean output directory, use the following commands.
+
+```sh
+python south_elements.py
+python - <<'PY'
+from south_priorbatch import base, batch
+import shutil
+base.mkdir(exist_ok=True)
+shutil.copyfile('measurements/local-foreground/all-targets.csv.gz', base/'targets.csv.gz')
+for name in ['NUMBR','UNNUM']:
+    batch(base,name)
+PY
+python south_matches.py
+```
+
+The DECam and SkyMapper search itself uses `south_crossfields.py`,
+`south_crosssearch.py` with `run()` and `run(middle=True)`, then
+`south_crossreview.py`. These require the original survey caches.
+The specific five-night fit and additional lookup are in `south_case.py`.
+
+### September images support the faster August track
+
+I followed the August DECam source into September using 14 new
+[NOIRLab archive](https://astroarchive.noirlab.edu/) cutouts. The
+initial seven forecasts missed the signal. I searched the broader
+August family of 605 states with common displacements up to 4″
+on a 0.25″ grid. The strongest maxima in the first night were next
+to persistent [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/)
+sources. Four exposures on September 28 and one on September 29
+also supported a fainter moving peak. These five frames entered
+the selection. The selected starting point is trial 45 with east
+and north offsets +1.50″ and +1.25″.
+
+After centroiding these two groups and combining them with the
+August data, I fixed the predicted coordinates for nine further
+images. Seven of those nine share the September 28 observing
+sequence. One falls on September 29 and the other on September
+27. All nine give positive matched-filter responses, with a clipped
+mean of 3.33 in units of local scatter. Eight of 404 translated
+paths score at least as high. Correlated background sources and
+the exploratory path selection preclude a calibrated significance.
+
+There is a second test within September 28. Across 1.077 hours,
+the forecast moves 2.67″ west and 1.10″ south. I scaled that
+displacement from −1 to +2 in steps of 0.125 and allowed each
+trial to recenter within 1.6″. The best multiplier was +1 for
+both the full sequence and the seven reserved exposures.
+
+| September 28 sample | Reversed | Stationary | Forecast motion |
+|---|---:|---:|---:|
+| All 11 exposures | 1.55 | 2.03 | 3.28 |
+| Seven reserved exposures | 1.78 | 1.58 | 3.36 |
+
+The entries are maximum mean filter responses. A gravitational fit
+to the original 18 August measurements and four September group
+centroids gives 0.209″ RMS at a nominal 45.84 au. The earliest
+September image has only a weak response of 2.26 and its centroid
+misses by about 0.47″. The bound short-arc grid within nine units
+of minimum chi-square spans 43.41 to 51.95 au and H about 7.00
+to 7.79. This is still one season.
+
+Using the August brightness as a proxy for V gives H about 7.55
+at the best constrained fit. The usual reflected-light calculation
+gives 205, 145 and 118 km at geometric albedos 0.04, 0.08 and 0.12
+respectively. Reaching 400 km would require albedo near 0.011 at
+that H. I have no evidence for such a dark surface. The data support
+a moving-source interpretation but establish neither a new
+identification nor a dwarf planet candidate.
+
+The [September packet](measurements/september-2019) contains all
+14 losslessly compressed cutouts, their hashes and archive
+identifiers, the August state family and the forecasts. Run
+`python survey_api.py && python decam_endpointproof.py`.
+The replay loads only the five selection cutouts until the
+predictions have been reproduced. It then opens the nine reserved
+frames, compares rates, measures the group centroids and repeats
+the orbit fit.

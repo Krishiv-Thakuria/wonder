@@ -16,13 +16,16 @@ def freeze():
         if 'measure.csv' in name or 'plan.csv' in name:ids.update(pd.read_csv(w/name).exposure)
     ex=all_visits()
     ex[ex.exposure.isin(ids)].to_csv(frozen/'visits.csv',index=False)
-def replay(w):
+def initial():
     ex=pd.concat([pd.read_csv(g/'visits.csv') for g in (archive,frozen)]).drop_duplicates('exposure')
     x=next(x for t,x,r in combine(archive,ex) if t.id==key)
     a=timed(pd.read_csv(frozen/'measure.csv.gz'),ex)
     z=pd.concat([x,a[abs(a.mjd-x.mjd.mean())<10]]).sort_values('mjd')
     assert len(z)==44 and z.expnum.is_unique
     print('positions',len(z),'span',np.ptp(z.mjd.to_numpy()))
+    return z,ex
+def replay(w):
+    z,ex=initial()
     shutil.copytree(frozen,w,dirs_exist_ok=True)
     p=w/'long'
     u=p/'three'

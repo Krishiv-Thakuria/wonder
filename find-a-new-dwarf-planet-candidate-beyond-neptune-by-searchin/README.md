@@ -9600,3 +9600,29 @@ the gravitational fits, verification of predictions and search
 of archived NSC responses. The live query is in
 `decam_angularpredict.py`. The alternate ranking in
 `decam_angularbest.py` excludes input nights before querying.
+
+## Two-night fits in two deep fields
+
+I selected 26 pairs of short-duration entries more than five
+days apart in fields 1011 and 1012. Each passed the two-night
+astrometric screen, allowed H below 5.4 in the coarse distance
+profile, and lay more than 20 arcsec from the nearest nominal
+catalog orbit at the initial screen. I profiled each pair on
+a finer grid of distances and radial velocities. For each pair
+I used up to six separate nights within 75 days of the mean
+date and a forecast radius below 120 arcsec.
+
+25 pairs had such visits, giving 106 predictions. Of those,
+77 had estimated depth at least 0.3 mag fainter than the
+median V inferred from the input observations. I compared
+separate short-duration NSC entries to the set of predicted
+positions for each exposure. The closest was 2.79 arcsec
+from the grid, for a pair with a persistent source near one
+input position. In all, five tested pairs had a persistent
+source within 1.3 arcsec of an endpoint. This is evidence
+against promotion of these fits, subject to the finite grid
+and catalog incompleteness.
+
+Run `python survey_api.py && python decam_angularoutside.py`.
+The archived inputs are in `measurements/angular-pair-tests`.
+The planning and catalog queries are in `decam_angularsurvey.py`.

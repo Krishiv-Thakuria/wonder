@@ -9709,3 +9709,41 @@ Run `python survey_api.py && python decam_angularstation.py` to
 verify the rate, conditional profile and identification with the
 saved SkyBoT and Horizons replies. Live prioritization and checks
 are in `decam_angularsingle.py`.
+
+## Continuing the search after Wonder R238
+
+The following results continue the same search in this repository.
+The last result accepted on Wonder was R238. No previously
+uncatalogued object has passed all of the discovery checks.
+
+### 84 proposed additional positions for known objects
+
+I screened candidate identifications by computing directions
+from catalog elements at five dates within the reported span
+of a one-opposition orbit. I used these synthetic directions
+only for ranking. All measurements in the table below are actual
+astrometry. The long-arc 2015 HN198 match came from the separate
+nominal-position screen. A one-opposition screen alone would
+miss that association.
+
+For each match I combined the multi-night seed with published
+astrometry, accepted additional same-season positions within
+0.40 arcsec, refit, then used the same cutoff in other seasons.
+I chose this stricter threshold after inspecting some larger
+residuals under the previous one-arcsecond rule.
+
+| Body | Proposed | Published | Joint RMS | Worst omitted W84 year |
+| --- | ---: | ---: | ---: | ---: |
+| 2026 EW145 | 20 | 14 | 0.075″ | 0.387″ |
+| 2026 EL146 | 14 | 14 | 0.080″ | 0.398″ |
+| 2026 GR22 | 15 | 23 | 0.081″ | 2.364″ |
+| 2015 HN198 | 35 | 18 | 0.122″ | 0.347″ |
+
+The GR22 identification is less constrained. EW145 includes
+one flagged measurement. Fitting the 35 proposed positions of
+HN198 alone predicts all 18 of its published positions within
+0.715 arcsec, conditional on how the observations were selected.
+
+Run `python survey_api.py && python decam_angularmatches.py`
+for the real-astrometry fits and held-out checks. The live
+one-opposition ranking code is `decam_angularreverse.py`.

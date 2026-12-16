@@ -3,7 +3,7 @@ from decam_angulargraph import groups,points,work
 from canfind_chain import *
 archive=Path('measurements')/'angular-seasons'
 targets=[(1016,2,'2026-EL144'),(1004,1,'2015-HD195')]
-def freeze():
+def freeze(archive=archive,targets=targets):
     ex=all_visits()
     used=set()
     for i,k,name in targets:
@@ -19,14 +19,14 @@ def freeze():
                 shutil.copyfile(d/filename,dest)
                 if dest.name in ('measure.csv.gz','plan.csv'):used.update(pd.read_csv(dest).exposure)
     ex[ex.exposure.isin(used)].to_csv(archive/'visits.csv',index=False)
-def verify(w,k,ex):
+def verify(w,k,ex,step=1.):
     seed=groups(pd.read_csv(w/'checks.csv'))[k]
     m=points(w,ex)
     q=m[m.objectid.isin(seed)].sort_values('mjd')
     a=pd.read_csv(w/'new.csv').sort_values('mjd')
     assert list(a.measid)==list(q.measid)
     np.testing.assert_allclose(a[['ra','dec','mjd','sig']],q[['ra','dec','mjd','sig']],rtol=0,atol=1.e-8)
-    f,z,y=join(w,ex)
+    f,z,y=join(w,ex,step)
     new=z[z.measid.notna()].copy()
     pub=z[z.measid.isna()].copy()
     assert negative(f.state[None])[0] and new.measid.is_unique and new.expnum.is_unique
@@ -40,7 +40,7 @@ def verify(w,k,ex):
     print('new on separate nights',(new.mjd-.6).astype(int).nunique(),'flags',new['flags'].value_counts().to_dict())
     plan=pd.read_csv(w/'forecast'/'plan.csv')
     print('predictions',len(plan),'nights',plan.night.nunique(),'first-stage offsets of accepted measurements',y[y.use].stage1.max())
-    # Conditional on selection. Initialize with the 2014 multi-night profile.
+    # Conditional on selection. Initialize with the multi-night profile.
     if new.year.nunique()>=3:
         initial=profile(q,nr=485,nv=25).iloc[0]
         g=Fit(new.mjd,new.code,new.ra,new.dec,new.sig,epoch=initial.epoch,limits=(55000.,62000.)).solve(initial[statecols].to_numpy(float))

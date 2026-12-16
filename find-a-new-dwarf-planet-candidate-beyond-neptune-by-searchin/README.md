@@ -12231,3 +12231,59 @@ implemented in `k2_reserved.py`. The Earth-view cutout program
 `k2_ground.py` targets CCD regions intersecting the full grid of
 Kepler solutions, including the four 300-second g exposures
 547328–547331 in NOIRLab program 2016A-0951.
+
+### Trial 486, a specific prior-object hypothesis
+
+Set C, 18 previously unused visits, scores 2.75–2.94 along the
+nine fixed paths. None of 245 common control offsets scored as
+high when maximizing over those same paths. That local rank has
+no correction for the original all-channel selection. For the
+middle template, 11/16 usable samples have positive sign and 10/16
+exceed 0.45. The score is 2.27 to 3.06 when omitting one frame.
+Reproduce with `python k2_reserved.py C ABC`.
+
+The closest nominal orbit at the middle K2 epoch missed by 4,408
+arcseconds in 18,428 comparisons, counting records in both catalogs.
+A different test suggests a possible identification with
+[2026 NA6](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2026%20NA6).
+The [MPC measurements](measurements/k2-test/hold/long/trial486/na6/x05.csv)
+at X05 span only July 6–13, 2026. The nominal orbit misses the
+K2 sky position by about two degrees. Using the K2 motion to search
+at the observed dates instead finds a nearby family member.
+A gravitational fit adjusting all six parameters can accommodate
+both data sets approximately.
+
+The two spacecraft constraints are directions on the 41 AU
+template at the first and last A epochs, assigned 1.5 arcseconds
+each. They summarize a fitted image path and are correlated.
+For the six MPC points I tried five assumed uncertainties.
+At 0.10 arcseconds per coordinate, the maximum residuals are
+2.51 arcseconds for K2 and 0.16 arcseconds for X05. The fitted
+barycentric distance in 2016 is 34.26 AU. With that orbit fixed,
+the K2 scores are 5.39, 5.02 and 2.49 on A, B and C respectively.
+A and B informed the fit. C is a check inside the same time span.
+
+I am treating this as a possible prior identification. It does
+not support a new object claim. The [predictions](measurements/k2-test/hold/long/trial486/na6)
+for earlier K2 images and W84 in June 2016 use the 0.10 arcsecond
+fit. Ellipse axes are formal one-sigma values in arcseconds.
+The time span and image systematics make independent tests essential.
+
+* Run `python k2_na6.py A B C ABC` for a local replay with DE440s,
+  observatory codes, the saved K2 patches and the six X05 points.
+  `--freeze` re-creates predictions using the original inputs.
+  The MPC OBS80 response for 2026 NA6 had SHA256
+  `2591feb532d6915f6a9fac7c5c3363529c9ec9e07f2c301ff3cd6f3010fe0ff1`.
+* Run `k2_identify.py` in an empty identification cache with
+  Distant.txt and the SBDB selection in `decam_g5jpl.py` for the
+  nominal comparison. This integrates 9,557 MPC and 8,871 JPL
+  entries. 2002 PD153 lacked a JPL mean anomaly. Pluto uses the
+  DE440s system barycenter. Catalog snapshots change over time.
+* Run `k2_epochprior.py` for the approximate two-body reverse
+  screen at 26,925 date endpoints. Dates lacking month or day
+  are omitted. `k2_trackprior.py --compare` narrows JPL matches
+  with approximate endpoint constraints before testing selected
+  objects using actual measurements. A failed fit or a wide nominal
+  miss alone cannot establish novelty.
+* `k2_previous.py` collects the earlier interleaved G and H visits
+  listed in `na6/previous.csv` for a wider time baseline.

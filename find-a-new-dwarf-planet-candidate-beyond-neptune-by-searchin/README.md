@@ -9220,3 +9220,64 @@ fits and rerun the prior and additional-date checks. The archive
 is `measurements/chromatic-pairs`. Live checks use
 `decam_nightpair.py`, `decam_nightspeed.py` and the
 `follow()` function in `decam_pairproof.py`.
+
+### Linking CANFind DR1 tracklets and testing additional DECam dates
+
+I used the [tracklets2 file](https://katiefasbender.wixsite.com/physics/research)
+from [Fasbender and Nidever](https://arxiv.org/abs/2109.00088).
+The downloaded FITS table contains 442,830 rows. This count applies
+only to that file. Use the measurement ID and MJD together. The
+listed position can be in the middle or at the end of a group. The
+velocity columns in this file are in degrees per day. Multiply the
+RA component by cos(dec) for an on-sky rate. In a check near
+declination −51.6 degrees, the raw RA rate of −3.18 arcsec/h
+becomes −1.97 arcsec/h, agreeing with a known object's ephemeris.
+
+The initial bound-motion and approximate brightness screen kept
+1,349 rows, including 50 positions within one arcsec of 39 known
+objects integrated from MPC Distant orbits. The range of allowed
+distances is deliberately generous. Motion at high declination
+often has low significance. I looked for repeat visits and compared
+against the MPC isolated-tracklet archive. Independent NSC DR2
+reductions of the same exposures can recover individual measurements.
+They do not by themselves add independent nights.
+
+The compact replay begins with the selected tracklets and the
+associated NSC DR2 cones. Run
+`python survey_api.py && python canfind_proof.py`. It reconstructs
+six pairs from the first retrieval batch, profiles a grid of
+line-of-sight distance and velocity with bound two-body dynamics,
+checks predictions with a planetary integrator, and refits with
+individual measurements from additional dates. The grid range
+with change in chi-square under nine is descriptive and depends
+on measurement errors and orbit restrictions.
+
+* Rows 47561 and 49810 (zero-based) span 27 days. A search of 18
+  other exposures on four intervening nights adds six positions
+  within 0.92 arcsec of the nominal two-night prediction. The
+  12-position gravitational fit gives RMS 0.181 arcsec, chi-square
+  17.17 for 18 degrees of freedom and barycentric distance 43.69 au.
+  The profiled range is 41.84–45.65 au. On removing the last night
+  the unconstrained fit becomes unbound and misses it by 33.24 arcsec.
+  The last three measurements overlap MPC tracklet S014003 to
+  within 0.11 arcsec. The identification remains open.
+* The estimated V-band H of 7.19 uses approximate color offsets,
+  without a phase correction. Using the standard reflected-light
+  diameter relation gives 242 km at albedo 0.04, 171 km at 0.08
+  or 125 km at 0.15. A diameter of 400 km would require an albedo
+  near 0.015 at this H. There is no supporting albedo measurement.
+* Rows 152374 and 152376 have one further detection 0.086 arcsec
+  from the nominal prediction in a search of 22 exposures on five
+  other nights. The seven positions span four days, the free fit
+  is unbound and the bound grid spans 53–76 au. Neither link
+  establishes a new dwarf planet candidate.
+
+To repeat the large initial search, run `python fetch.py` then
+`python canfind_rate.py && python canfind_known.py && python canfind_history.py`.
+The CANFind archive is checked against its SHA-256 digest. Current
+MPC files can change the matches. The live measurement queries use
+`canfind_cones.py`, `canfind_profile.py`, `canfind_extra.py` and
+`canfind_solve.py` with the DECam inventory from `north_fields.py`.
+`canfind_prior.py` queries SkyBoT, where an empty response is
+inconclusive. The additional-season search starts with
+`canfind_span.py`, `canfind_other.py` and `canfind_link.py`.

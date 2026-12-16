@@ -201,3 +201,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Injecting an eclipse into the Palomar images](ZFAKE.md) checks how much light the TOI-1438 neighbor would appear to lose.
 
 [Two flashes near WD 2153−512](GLINT.md) show how extra light in a comparison interval can imitate a transit.
+
+[Longer Kepler orbits](RAY.md) tests the extended search by hiding eighteen shallow known planets.

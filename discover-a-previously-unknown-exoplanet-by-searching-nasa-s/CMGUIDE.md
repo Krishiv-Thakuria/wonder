@@ -27,6 +27,8 @@ The shortcut takes the median brightness in each window and compares it with two
 
 ## What the physics suggests
 
+[NEOWISE](CMWISE.md) recorded five exposures during predicted dimmings in two visits. The noise is too large for an independent detection.
+
 [Inserting predicted transits on other dates](CMHIDE.md) shows how unusual the misses in sectors 16 and 26 are under the simplest model.
 
 [Checking the size against each star](CMRADIUS.md) gives compatible radii for four of six paths, including both tilted paths based on smaller published stellar radii. Two paths disagree. The original stellar geometry fits the mutual eclipses poorly under the simple brightness model used for that check.

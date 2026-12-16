@@ -51,3 +51,24 @@ For **TIC 1859153737**, the first central measurement averages 2,943.5 electrons
 For **TIC 320323992**, the apparent event has a companion half a cycle away. The raw light drops 13.9% and 13.4% from the median around phases 0.25 and 0.75. Both depressions are about 58 minutes wide at half depth in 200 phase bins. This broad double wave looks much more like a stellar signal than a sequence of isolated 18-minute dips. The aperture includes other sources.
 
 These checks used the discovery visits only. Both forecasts stay in the survey with the original decision rules. Run [emberflank.py](emberflank.py) with [three training rows](emberflankinput.csv). [Individual windows](emberflank.csv) · [Phase bins](emberflankbins.csv)
+
+## Which star dims every 4.29 hours?
+
+The training light curve of **TIC 402365398** has a score of 39.42 at 0.178935 days. All 117 events score positively against each side. In 240 phase bins, the trough is about 86 minutes wide at half depth. Even the widest template in this survey spans only 18 minutes.
+
+For each cycle I subtracted the central sector 71 image from the average of images taken on the two shoulders near half a cycle away. I located the missing light by taking a signed, flux-weighted center around the midpoint of the two bright stars. Across three aperture sizes, the missing light lies **1.08 to 1.17 pixels from the white dwarf** and only **0.09 to 0.22 pixels from TIC 402365399**, a brighter star 25 arcseconds away. The difference in location persists on both odd and even cycles. The two median losses are 34.6 and 31.5 electrons per second in the standard aperture. A blended variable star with alternating minima is a good explanation. Bootstrap scatter in the table measures repeatability only. The aperture dependence is larger.
+
+[Pixel analysis](emberwhich.py) · [Per-pixel differences](emberwhichpix.csv) · [Centers from six subsets and three combined measurements](emberwhich.csv) · [Catalog identification of the white dwarf](https://simbad.idia.ac.za/simbad/sim-id?Ident=PG+0317%2B196)
+
+### Four other training signals
+
+* **TIC 333323257** is [V455 And](https://simbad.harvard.edu/simbad/sim-id?Ident=V%2A+V455+And). The search locked onto a 243.257-minute cycle. Dividing by six gives 40.543 minutes, matching the [known double wave of the cataclysmic binary](https://academic.oup.com/mnras/article/432/3/2596/1749957).
+* **TIC 194436160** shows two broad troughs about half a cycle apart. The first has a half-depth width of 97 minutes. **TIC 203054851** has a 114-minute trough and the before-only score is negative. Both used the widest template.
+* **TIC 1989330796** has four apparent events. The typical loss of 106 electrons per second exceeds the roughly 32 attributed to the target by the archive's crowding estimate. Local changes and contamination are severe. The phase bins are too wide to resolve a four-minute event here.
+
+The half-depth measurements use the 95th percentile of the binned curve as the high reference and the median of the three central bins as the low reference. These inspections use only the discovery visits. Keep the same predictions in the earlier-visit test even when a competing explanation is known.
+
+    python emberwhich.py
+    python emberblend.py
+
+[Fast light curve analysis](emberblend.py) · [Input](emberblendinput.csv) · [Measurements](emberblend.csv) · [240 phase bins](emberblendbins.csv) · [Individual events](emberblendwindows.csv)

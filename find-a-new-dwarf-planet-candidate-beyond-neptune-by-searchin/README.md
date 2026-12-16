@@ -11675,3 +11675,34 @@ takes exposure numbers and prior local search products including the
 constrained sample. It checks full mosaics before extraction. For 524204
 on March 7, 2016, the predicted position is outside CCD 20 by 3.54 pixels.
 Do not count this as a non-detection.
+
+### Testing bright distant solutions against shorter orbits
+
+Run `python rubin_fastcheck.py` with the ephemeris inputs and
+[the saved X05 positions](measurements/rubin-fast). The three distant
+assignments lose at least one observation to a much better supported
+foreground track. Each new fit omits **every** detection shared with
+the corresponding distant proposal.
+
+| Trial | Original distance (au) | Other positions / nights | Foreground distance (au) | Fit RMS (arcsec) | Omitted residuals (arcsec) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 824 | 64.34 | 7 / 3 | 2.259 | 0.040 | 0.065 |
+| 776 | 68.25 | 7 / 3 | 2.407 | 0.068 | 0.054 |
+| 635 | 48.40 | 12 / 7 | 2.689 | 0.089 | 0.032, 0.012 |
+
+Trial 776 has only three positions and six orbital parameters. Even an
+RMS of 0.0043 arcsec on its distant solution offers little protection
+against this error. The shared points guided selection, so these are
+post-selection checks. The short arcs suffice to challenge the links.
+Precise asteroid elements would require further work.
+
+`rubin_singlefine.py` profiles individual distance and radial speed
+families from the earlier single-alert search. `rubin_foreground.py`
+looks for alternative, faster motions over three nights and searches for
+further support in a local XMM field table. In that table UTC is in
+`utc` and the timestamp as delivered by TAP is in `mjd`. For 776 a
+separate pass used the first seven positions over two nights, a grid of
+450 inverse distances from 1.35 to 4.6 au and 39 speeds, retaining
+solutions within 16 in chi squared. The nearest third-night detection
+to this grid was 4.83 arcsec away. All eight are included in the packet
+for the final gravitational test. The packet uses UTC throughout.

@@ -11262,3 +11262,43 @@ python rubin_decanames.py
 python rubin_decapacket.py --more
 python rubin_decapacket.py --freeze
 ```
+
+## A fifth season for 2026 FP35 from two DECam images
+
+I predicted positions in exposures 432572 and 432593 on 2015 April 14
+from the 111-position solution above. Neither exposure entered that fit.
+The [image measurements](measurements/fp35/independent) use the archive WCS
+and a circular Moffat profile with a sloping local sky. The two centers
+are 0.175″ and 0.132″ from the forecasts. Over 3.696 hours the measured
+displacement was −9.743″ east and +3.584″ north. The predicted vector
+was −9.647″ east and +3.603″ north, a vector difference of 0.098″.
+
+As a check against stationary sources I sampled the predicted location
+and the other exposure's predicted location on each image. The filtered
+contrasts at the correct times were 23.69 and 24.49 in units of robust
+local scatter. The swapped locations gave 0.47 and −0.06. None of 404
+offsets from 5 to 18 arcseconds reached the observed minimum of the
+two correct-minus-swapped contrasts. The offsets share pixels and this
+comparison is not a formal false-alarm probability.
+
+Adding both centroids at an assumed 0.20″ per coordinate yields a
+113-position gravitational fit with 0.129″ positional RMS. Refitting
+just the 91 DECam positions predicts the 22 Rubin positions within 0.994″,
+with a maximum formal major axis of 4.515″. This is a retrospective
+test because the image selection used the Rubin measurements.
+The result supports the identity of a known object.
+
+For each original InstCal mosaic I streamed the whole response from
+[NOIRLab](https://astroarchive.noirlab.edu/) and verified its MD5
+against the archive record. Both compressed CCD 16 extensions summed
+to 0xffffffff under FITS one's-complement arithmetic. Astropy's
+separate extension checksum check returned 0 for both. The conflict
+remains unresolved. The packet records that flag, the digest of each
+mosaic and the SHA-256 of each raw extension.
+
+Run `python decam_fp35centroid.py` to replay the predictions, controls
+and refits using the packet and basic ephemeris inputs. For a pixel
+reduction from scratch, run `python decam_fp35centroid.py --fetch --freeze`
+with a fresh survey data directory and the same ephemeris inputs. The
+two mosaic streams total 637,603,200 bytes. Only small cutouts are
+retained locally.

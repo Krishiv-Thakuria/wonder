@@ -1,4 +1,4 @@
-"""Check for aliases of rapid variability in Kepler-414. All fits use training dates."""
+"""Check for aliases of rapid variability in Kepler-414 and Kepler-136. All fits use training dates."""
 
 from turnsearch import np, light, source, fields, portion, write, Path, sys
 from suncheck import parts, summarize
@@ -6,7 +6,8 @@ from cblist import gzip, csv, coords, find, SkyCoord
 from astropy.timeseries import LombScargle
 from scipy.optimize import minimize_scalar
 
-kic = "10878263"
+tagname = "turn136" if "--136" in sys.argv else "turn414"
+kic = "7050989" if tagname == "turn136" else "10878263"
 
 
 def catalog(f):
@@ -23,7 +24,12 @@ def catalog(f):
     ix = np.argsort(delta)
     pool = []
     for i in ix:
-        if delta[i] < 600 or abs(ratio[i] - 1) < 0.0005 or abs(ratio[i] - 2) < 0.001:
+        if (
+            i == ix[0]
+            or delta[i] < 600
+            or abs(ratio[i] - 1) < 0.0005
+            or abs(ratio[i] - 2) < 0.001
+        ):
             pool.append(
                 dict(
                     kic=rows[i]["#KIC"],
@@ -32,7 +38,7 @@ def catalog(f):
                     ratio=ratio[i],
                 )
             )
-    write("turn414eb.csv", pool)
+    write(tagname + "eb.csv", pool)
     print("binary neighbors", pool[:3])
 
 
@@ -50,7 +56,7 @@ def summary(a, r):
 
 def run(test):
     if test:
-        table = source("turn414train.csv")
+        table = source(tagname + "train.csv")
         a = light(kic, fields("check")[kic])
     else:
         forecasts = (
@@ -80,7 +86,7 @@ def run(test):
         catalog(f)
         phase = np.rint((t - 800) * f * 48).astype(int) % 48
         write(
-            "turn414shape.csv",
+            tagname + "shape.csv",
             [
                 dict(
                     phase=i / 48,
@@ -141,7 +147,7 @@ def run(test):
             }
         )
         out.append(rec)
-    write("turn414" + ("check" if test else "train") + ".csv", out)
+    write(tagname + ("check" if test else "train") + ".csv", out)
 
 
 if __name__ == "__main__":

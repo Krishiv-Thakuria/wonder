@@ -78,3 +78,7 @@ Eighteen of 19 systems qualified. TIC 323968843 failed the cleaning requirements
 [Forecasts](pairpred2.csv) · [Source checksums](pairtrain2.csv) · [Eligibility](pairflag2.csv) · [Binary models](pairstar2.csv) · [Eclipse centers](pairtime2.csv) · [Usable samples](pairclean2.csv) · [Training scores](pairscore2.csv)
 
     python paircheck.py 2
+
+**Second group result.** The [published predictions](https://github.com/Krishiv-Thakuria/wonder/tree/ef00fed6ee7fd80f90b2632372ec6e9da78e6ab4/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) gave **no passing dimming** on 1,221,539 measurements in the 78 comparison files. Two brightening controls on TIC 387544749 passed with adjusted tails of 0.0137 and 0.0275. Their periods, 14.09352 and 12.68406 days, are close to five and four and a half binary cycles. The strongest two dimming scores also occur there, at nearly the same periods. [Earlier TESS work](https://academic.oup.com/mnras/article/499/3/4011/5911118) identifies the underlying 2.82-day binary. These are strong warnings about activity or unmodeled eclipses surviving a random phase test.
+
+[Files](pairtest2.csv) · [Coverage](paircheck2.csv) · [Outcomes](pairheld2.csv) · [Leading shifted scores](pairmax2.csv) · [Events](pairevents2.csv)

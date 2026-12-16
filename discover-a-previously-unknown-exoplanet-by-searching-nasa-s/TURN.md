@@ -58,3 +58,23 @@ The first ten stars have [240 forecasts](turnfirst.csv). On the [artificial sign
 | 6 | 10.53 | 2.65 |
 
 The nearest of 2,894 entries with positions in the [Kepler binary catalog](https://keplerebs.villanova.edu/) is [334 arcseconds away](turn414eb.csv) and has a different period. The origin of the wave is unresolved. Keep all original forecasts in the survey and apply these stored sine and cosine coefficients separately as a diagnostic. Run [turn414.py](turn414.py) before inspecting comparison dates, then repeat with `--check` after the comparison measurements.
+
+## Complete forecasts before retrieving the comparison data
+
+Of 53 systems, 51 have enough quarters. I used 548 training files with 1,871,730 measurements before additional cuts. The other 295 eligible files remain separate. The first ten sets of forecasts and their injection rows reproduce the [earlier release](https://github.com/Krishiv-Thakuria/wonder/tree/483cc1ad70f87c269d0180c17d30d95f5cfdef62/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) byte for byte. KIC 6462863 and 4851530 lack twelve quarters. Two more lack an early range.
+
+| Time range | Forecasts | Dips meeting training cuts | Brightenings meeting training cuts |
+|---|---:|---:|---:|
+| Early | 294 | 56 | 89 |
+| Middle | 306 | 81 | 111 |
+| Late | 306 | 64 | 109 |
+| Whole | 306 | 97 | 115 |
+| Total | 1,212 | 298 | 424 |
+
+[All forecasts](turnpred.csv) · [Training measurements index](turntrain.csv) · [Quarter assignments](turnindex.csv) · [Catalog comparisons](turncross.csv) · [Injected signals](turnplant.csv)
+
+None of the eligible predictions lie within 0.17% of a comparison catalog period or match more than half the forecast centers by the approximate overlap rule. This initial screen includes 563 pipeline entries across four releases and does not establish novelty.
+
+On the 50 injections with forecasts in both ranges, targeting the intended half recovered 29 compared with 20 over all dates. The comparison at 130 ppm was 12 versus 8 of 27, and at 300 ppm it was 17 versus 12 of 23. The half search recovered every whole-span recovery. These are hits among the three dimming proposals before the score and comparison cuts.
+
+**Kepler-136** is an especially strong warning. Its whole-span predictions of both signs cluster at six, seven and ten cycles of a [4.104-hour oscillation](turn136shape.csv). Removing the oscillation using the [same training-only procedure](turn136train.csv) as Kepler-414 changes the dimming scores from 39.09, 35.38 and 30.57 to −7.82, −8.07 and −4.66. The [nearest catalog binary](turn136eb.csv) is 609 arcseconds away. The reversals suggest the one-wave subtraction overcorrects or leaves other structure. Retain these predictions and the original thresholds. Run `python turn414.py --136` before the comparison and add `--check` afterward to apply the trained coefficients.

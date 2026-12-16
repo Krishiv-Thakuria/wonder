@@ -22,3 +22,14 @@ That recomputes the timing comparison from the shared detections. To update the 
 
     python cmcatalog.py
     python cmoverlap.py
+
+## Do the early TEP dips coincide with any of these paths?
+
+No. I compared all seven entries in [Deeg et al. (1998), Table 5](https://arxiv.org/pdf/astro-ph/9806371#page=10), including the two measurements of one possible event, with all [17 TESS-based paths](CMNEXT.md). These are earlier candidate features, not verified transits. The calculation uses the listed dates as approximate heliocentric UTC centers, converts to barycentric TDB, and allows half the reported duration plus two minutes on each side. I sampled every two minutes and checked the integrations at two step sizes.
+
+For the first event at HJD 2449485.395, the nearest projected loss over 100 ppm is 168 minutes after the reported center. The original fit puts its nearest such sample 222 minutes before it. The other six entries have no projected dimming over 100 ppm within two days. None of the 119 comparisons predicts any loss inside the reported windows. The timing convention, long extrapolation and unknown perturbations limit the conclusion. This tests the published features only. It says nothing about other nights of that campaign.
+
+[Comparison table](cmtep.csv) · [Earlier TEP plots](https://research.iac.es/proyecto/tep/dipsall.html)
+
+    c++ -O3 -std=c++17 -shared -fPIC cmforce.cpp -o cmforce.so
+    python cmtep.py

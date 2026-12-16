@@ -8956,3 +8956,42 @@ For live collection see `decam_async.py`, `decam_chromatic.py`,
 `decam_colorfour.py`, `decam_colorid.py`, `decam_colortest.py`,
 `decam_colorhits.py` and `decam_colorextra.py 4 5`. These use the
 local DECam exposure inventory. No new candidate passes.
+
+### Predicting additional DECam nights from measured multicolor motion
+
+The first 312 selected groups in each of fields 0 and 4 give 1,916
+individual positions. I computed a weighted mean direction and fitted
+two components of angular velocity within each group. I propagated
+the observer position over each visit and screened against the range
+of speeds possible for a bound body. I used measured rates again
+when linking three different seasons. This enables a fainter search
+through approximately H = 6.5 and an empirical check on known objects.
+
+In field 0 the search refined 26 triples. It searched the 4,065
+groups across fields 0 and 1 for another night. None matched.
+In field 4 it refined 612 triples and found 2,575 associations within
+1.5 arcsec and 1.05 mag on another night, compared with 0 to 2 in
+each of eight displaced grids.
+
+Those 2,575 matches are 2,095 distinct four-group sets built from
+just 42 groups. I retrieved all 161 individual positions in the
+42 groups. Integrating the MPC nominal orbit of (674546) 2015 PF312
+to the individual W84 times predicts 132 detections on 31 nights
+over 864 days within 0.258 arcsec. All four groups match that body
+in 2,571 associations. Three more contain one or two of those groups.
+The last association, trial 460, includes group 100156_7826, where
+(534073) 2014 QL441 predicts all measurements within 0.095 arcsec.
+Every centered match contains a known body. Four bright three-night
+fits without a close nominal identification need further checks.
+A catalog miss alone does not establish novelty.
+
+Run `python survey_api.py && python decam_colorproof.py`. The
+replay reconstructs the groups, recomputes motions, reruns both
+triple searches and makes nominal predictions. The MPC catalog
+can change. The original labels and separations are archived in
+`measurements/chromatic-rates`. For fresh measurements use
+`python decam_colorbulk.py 0 4 --batches 2` on the R215 and R217
+working data, then `python decam_colorlink.py 0 1` and
+`python decam_colorlink.py 4` before acquiring additional IDs
+with `python decam_colorvotes.py --live`. The original search used
+field 1 only for extra nights, before its motion measurements arrived.

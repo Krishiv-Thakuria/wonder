@@ -132,3 +132,8 @@ The 32 fields have 1,029,139 training measurements in 315 files. There are 320 t
 
 [Forecasts](inside04_pred.csv) · [Catalog checks](inside04_cross.csv) · [Quarter assignments](inside04_index.csv) · [Source checksums](inside04_train.csv)
 
+
+**First comparison.** In 364,600 measurements from 119 files, only three eligible dips and two eligible brightenings reached 2.4. All three dips are at Kepler-1229. The 1.17747-day prediction scored 4.72, the 7.65335-day one 4.58 and the 2.94371-day one 3.35. The brightening at nearly the same period as the first dip scored 4.36. The KIC 11811382 brightening scored 49.12 but shares the previously flagged 0.53065-day period. Keep all the [predictions](https://github.com/Krishiv-Thakuria/wonder/tree/9bf23999783a3b1dbbdf4e17e2178356b1135449/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) for the final comparison.
+
+[Files](inside04_check.csv) · [Scores](inside04_checkscore.csv) · [By quarter](inside04_checkparts.csv)
+

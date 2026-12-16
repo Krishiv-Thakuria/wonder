@@ -116,3 +116,12 @@ Eighteen systems qualified. TIC 278861826 did not meet the original stellar ecli
 **Third group result.** None of the eligible [periods](https://github.com/Krishiv-Thakuria/wonder/tree/3783e8594ed8eba103e6f68b92f5852ef0a1b59d/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) passed in the 1,333,048 measurements from 85 comparison files. The highest comparison scores of either sign came from TIC 329248002, a dimming at 13.80198 days scoring 6.18 and a brightening at 30.56976 days scoring 9.69. Every adjusted tail reached the cap of one among the forecasts that met the training cuts.
 
 [Files](pairtest3.csv) · [Coverage](paircheck3.csv) · [Outcomes](pairheld3.csv) · [Leading shifted scores](pairmax3.csv) · [Events](pairevents3.csv)
+
+## Fourth group
+
+The 144 training files provide 2,296,390 measurements. TIC 172171873 lacked sufficient clean coverage. The other 18 systems give 1,440 forecasts. Of these, 483 dimmings and 445 brightenings qualify for comparison. The separate audit found all 139 folded minima inside the original eclipse masks. Keep all forecasts fixed for the 74 assigned comparison visits.
+
+[Forecasts](pairpred4.csv) · [Training scores](pairscore4.csv) · [File checksums](pairtrain4.csv) · [Eligibility](pairflag4.csv) · [Binary models](pairstar4.csv) · [Eclipse centers](pairtime4.csv) · [Usable samples](pairclean4.csv) · [Audit](pairclock4.csv) · [Minima](paircenters4.csv)
+
+    python paircheck.py 4
+    python pairclock.py 4

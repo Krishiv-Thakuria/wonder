@@ -5,9 +5,9 @@ from astropy.wcs import WCS
 import sys
 
 
-def extract(f, degree, beta):
+def extract(f, degree, beta, *, image=None):
     h = fits.getheader(f)
-    y = fits.getdata(f).astype(float)
+    y = fits.getdata(f).astype(float) if image is None else image
     x0, y0 = WCS(h).all_world2pix(ra, dec, 0)
     width = h["SEEING"] / 3600 / np.sqrt(abs(np.linalg.det(WCS(h).pixel_scale_matrix)))
     a = width / 2 / np.sqrt(2 ** (1 / beta) - 1)

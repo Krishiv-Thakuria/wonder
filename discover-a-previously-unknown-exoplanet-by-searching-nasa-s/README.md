@@ -197,3 +197,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Could an eclipse 13.7 arcseconds away explain TOI-1438?](SHADOW1438.md) compares measured losses with predictions at the times of 20 Palomar visits.
 
 [Palomar difference image coverage](ZMASK.md) shows why blank pixels give no evidence about the neighbor of TOI-6257.
+
+[Injecting an eclipse into the Palomar images](ZFAKE.md) checks how much light the TOI-1438 neighbor would appear to lose.

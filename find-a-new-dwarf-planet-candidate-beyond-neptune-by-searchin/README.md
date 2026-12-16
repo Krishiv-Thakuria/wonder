@@ -9425,3 +9425,44 @@ Run `python survey_api.py && python decam_sparsewest.py --full`
 to rebuild and refit from the saved catalog rows. Omit `--full`
 for counts and the 23-date check. Data are under
 `measurements/chromatic-next`.
+
+## Using catalog motion over fractions of a day
+
+The NSC DR2 object table sometimes groups several detections of
+a moving body and stores the inferred proper motion. I converted
+both components from milliarcsec per year to arcsec per hour,
+projected the observatory velocity onto the sky and tested a grid
+of bound solutions. This works with observations in a single band.
+A short baseline gives weak distance constraints. I used individual
+exposure times and positions for gravitational fits.
+
+A 1.38 degree radius query near RA 150.0104, Dec +5.3178 returned
+1,279 entries. I measured 32 groups selected by motion significance,
+number of detections and photometric consistency. Pairing the broader
+set of compatible rates over up to 52 days produced six links. The
+four strongest by weaker endpoint belong to two known bodies.
+
+* Three links connect three nights with 14 measurements consistent
+  with the ten published positions of 2026 BP17. Testing the joint
+  orbit at 17 more visits on ten dates recovers five measurements
+  in June 2019, 116 days from the mean of the seed. Individual
+  offsets before refitting are 0.254–0.447 arcsec. The joint fit
+  spans 2,624 days. RMS is 0.1315 arcsec and every omitted DECam
+  night is predicted within 0.447 arcsec. Estimated H is 6.12.
+* Six i-band detections of 2026 EN138 led to a separate search of
+  47 exposures on 18 dates. Fifteen further positions in 2019
+  predict a 2016 detection within 0.194 arcsec when combined with
+  the 12 published positions. The 34-point fit gives 0.124 arcsec
+  RMS. Omitting 2019 gives maximum error 3.35 arcsec or less.
+  This association relies on a single 2016 detection.
+* Fourteen measurements over two nights in 2017 fall within 0.384
+  arcsec of the published orbit fit for 2005 GH228. These are
+  within its existing observational interval.
+
+Run `python survey_api.py && python decam_angularproof.py` with
+the saved data in `measurements/angular-1003`. This replays the
+motion selection, pairs, forecast positions for the selected
+visits and orbit fits. Live retrieval and ranking use
+`decam_angularsmall.py`, `decam_angularprior.py` and
+`decam_angularmore.py`. The two weaker pairs require separate
+checks. None of the three named objects is a new candidate.

@@ -9319,3 +9319,43 @@ The live search uses `canfind_validate.py`, `canfind_windows.py`,
 The MPC identification script uses the parser from `python fetch.py`.
 These are proposed archival associations for a known object.
 No external observations have been submitted.
+
+### From S014003 to a three-season recovery of GCT0263
+
+The 12 measurements from 2014 in the CANFind search now link
+to 17 positions in 2017 and one in 2018. The orbital elements
+and dates strongly identify this as **GCT0263**, already listed
+by [Gioele Cerati](https://cerati.org/astronomy.html). I used
+[the pinned catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv)
+for the numerical comparison after recovering the 2017 track
+and finding the March 2018 entry. I have no individual GCT0263
+positions for a direct residual check.
+
+I propagated 408 allowed states to identify regions to search.
+The seven archived regions give 2,960 test entries. Adding one
+entry at a time to the 2014 positions yields 2,764 attempted fits,
+of which 2,490 pass the screening cuts. Testing these on other
+nights gives 18 directed matches within one arcsec, all involving
+the same five 2017 entries. In particular, the orbit through
+the 2014 data and 105975_17711 predicts the four other entries
+within 0.29 arcsec. These matches selected the second season.
+
+Fitting all 29 measurements in those two seasons gives RMS 0.148
+arcsec. I tested predictions on 22 exposures across 12 further
+nights. The only matching entry is c4d.730204.47.724 on March 14,
+2018. The measured separation is 0.184 arcsec and the formal major
+axis is 0.545 arcsec. Across all 30 positions on 11 dates the
+RMS is 0.149 arcsec over 1,474 days. Median approximate H is 7.13.
+Cerati lists 14 observations on nine nights with the same first
+and last dates. At MJD 58191 the fitted barycentric semimajor axis
+and inclination differ from the listing by 0.00085 au and 0.00037
+degrees. The heliocentric node and argument of perihelion differ by
+0.00017 and 0.00250 degrees, consistent with the earlier convention
+test. The [catalog](https://cerati.org/astronomy.html) estimates
+a diameter around 140–240 km.
+
+Run `python survey_api.py && python canfind_gct.py` to replay the
+prediction search with the saved fits and refit the recovered
+object. Use `--fit-only` for the selected track, or `--full` to
+recompute all 2,764 fits. Live steps include `canfind_second.py`
+and `canfind_third.py`. The data are in `measurements/canfind-263`.

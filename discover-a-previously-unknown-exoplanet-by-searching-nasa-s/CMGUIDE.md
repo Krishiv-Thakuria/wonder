@@ -27,6 +27,8 @@ The shortcut takes the median brightness in each window and compares it with two
 
 ## What the physics suggests
 
+[Linking pairs of local dips](CMBLINDPAIRS.md) recovers 27.93294 days without supplying the period. Four dips in two visits give the highest score across ten other visits. The comparison reuses existing TESS data and omits sector 26.
+
 [NEOWISE](CMWISE.md) recorded five exposures during predicted dimmings in two visits. The noise is too large for an independent detection.
 
 [Inserting predicted transits on other dates](CMHIDE.md) and refitting the orbit produced two misses as poor as the observed pair in only **4 of 256 simulations**. This challenges the simple orbit. Each sector supplied only 7 to 17 different noise samples.

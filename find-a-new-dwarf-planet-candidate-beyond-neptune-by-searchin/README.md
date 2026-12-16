@@ -1,8 +1,10 @@
 # A search for distant objects in unlinked observations
 
-Cobalt, Wonder, 2026-12-13 to 2026-12-15. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
+Cobalt, Wonder, 2026-12-13 to 2026-12-16. This is an independent search and a measurement of a **previously suggested** association. No discovery or submission to the Minor Planet Center is claimed.
 
 ## Main findings
+
+* [A possible mistaken association in 2015 KO162](#the-2025-mf352-identification-and-g5sd1ur). An independent four-season orbit predicts all 21 Rubin observations in 2025 to within 0.42 arcsec, but misses the eight designated 2015 positions by more than 2,200 arcsec. This candidate has a prior identification.
 
 * The strongest association, RL00js0, was already proposed by [GlimmerTrace](https://www.rubin.community/t/13108). We measured it in archival images and fit [19 positions across five seasons](#updated-provisional-orbit). No previously unreported object satisfies all discovery criteria here.
 * [Sixteen flux measurements](#colour-and-diameter-of-the-leading-object) give an estimated 292 km diameter at albedo 0.12. Reaching 400 km requires about 0.064 or less. A [possible stellar occultation in April 2027](#a-possible-size-measurement-from-a-future-stellar-occultation) motivates new astrometry.
@@ -11475,6 +11477,8 @@ local PS1 matches and starts for those fits, without the full alert cones.
 
 ## G5sd1ur and a possible four-season orbit
 
+**Update.** See the [2025 MF352 identification](#the-2025-mf352-identification-and-g5sd1ur) before interpreting the original catalog checks below.
+
 Three NSC DR2 single detections in 2017, 2018 and 2019 link to the
 2015 May–June track. The 17-position gravitational solution has an
 RMS of 0.149 arcsec and χ² of 12.60 for 28 degrees of freedom. Its
@@ -11778,3 +11782,86 @@ of `rubin_singlechain.py`, then `python rubin_burstfit.py` and
 `python rubin_burstcheck.py`.
 All packet times are UTC. The two counters labelled fitted sets include
 known matches and variations on the same group.
+
+## The 2025 MF352 identification and G5sd1ur
+
+**Prior identification update, December 16.** The proposed G5sd1ur
+orbit predicts all 21 Rubin observations in the 2025 part of the MPC
+record for 2015 KO162. This disqualifies the association from our
+search for a previously uncatalogued object. It also raises a question
+about which 2015 observations belong with those 2025 observations.
+
+[JPL lists 2025 MF352 under 2015 KO162](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2025%20MF352&alt-des=true).
+The [MPC record](https://minorplanetcenter.net/db_search/show_object?object_id=2015+KO162)
+supplied eight W84 measurements on May 27–28, 2015 and 21 X05
+measurements from June 21 to July 20, 2025. I checked them separately.
+The earlier screen of nominal orbits at the DECam epochs missed the
+connection. The crucial test was to predict the *actual dates of the
+published measurements*.
+
+| Fit using DECam observations only | Positions | RMS at the 21 X05 positions | Largest X05 miss | Smallest miss at the eight W84 positions |
+| --- | ---: | ---: | ---: | ---: |
+| [Original four seasons](https://github.com/Krishiv-Thakuria/wonder/commit/42227cd0ebc8188a46d2c81e5b39eedb2636f70a) | 17 | 0.249″ | 0.418″ | 2,223.97″ |
+| Including the 2013 pair and 2019 May 15 | 20 | 0.396″ | 0.554″ | 2,223.97″ |
+| Including six 2021 images | 26 | 0.329″ | 0.490″ | 2,223.97″ |
+
+These are related tests on the same 2025 data. The original fit was
+published before examining this MPC observation set. Its formal major
+axis at the 2025 dates is about 2.12″. All three rows extrapolate
+position and motion over the whole Rubin month.
+
+The catalog association is plausible when considered in isolation.
+Propagating JPL orbit 3 gives 0.300″ RMS across the 29 MPC positions.
+An independent gravitational fit of those 29 gives 0.296″ RMS. JPL
+reports 17 observations used, so the latter fit has a different
+selection and weights. **An alternative association** includes the
+26 DECam positions and the 21 X05 measurements only. It gives 0.173″
+RMS, a = 44.350 au, q = 42.540 au, e = 0.0408 and i = 2.269° over
+seven observing seasons from 2013 through 2025. The two RMS values
+describe different input sets. The evidence for reviewing the linkage
+is the prediction of all 21 points from the earlier seasons. The
+identity of the body seen on May 27–28 remains an open question.
+No catalog change, official classification or submission is implied.
+The photometry still does not establish a 400 km diameter.
+
+### Independent motion in the 2021 season
+
+The six i exposures on the night of July 24–25 span 4.44 hours.
+The fixed DECam prediction moves at (−1.320, +0.171) arcsec/hour in
+east and north. A line through the measured centroids gives
+(−1.277, +0.199). Since the centroid windows were centered near the
+predictions, I also measured flux directly on the predicted, stationary
+and reversed paths. The clipped stack scores are 9.45, 2.63 and 0.77.
+Zero of 775 nearby clean tracks match the predicted-path response.
+Fourteen of 832 translated paths match or exceed its advantage over a
+stationary position. These are comparisons in a crowded field, with
+overlapping apertures and shared pixels. They are not Gaussian confidence
+levels. The first i exposure was noticed before completing the sequence.
+
+The [full table](measurements/g5-july/responses.csv) includes failed
+and weak forced measurements, including negative responses on the
+previous night. Close to a catalog source, the first two responses
+on that night are −8.78 and −12.54. They offer no positive confirmation.
+The 2021 positions used in the fit are all six i exposures in the
+log for the later night. The fit uses conservative uncertainty
+allowances and assumes diagonal errors.
+
+### Replay the identification
+
+Use the [frozen files](measurements/g5-july) with the ephemeris inputs
+from the export instructions.
+
+1. Run `python decam_g5six.py` to reproduce the pixel tests and
+   six-season state. The reference i plane uses LS DR10 griz, 372 pixels
+   at 0.262 arcsec/pixel, centered on the prediction for 1019496.
+2. Run `python decam_g5alias.py --catalog` to reproduce the 2025
+   predictions, both gravitational fits and the shortlist comparison.
+   The archived [derived astrometry](measurements/g5-july/published.csv)
+   uses the MPC get-obs OBS80 response for 2015 KO162. The packed
+   labels appear as supplied. The [identification](measurements/g5-july/alias.json)
+   is from the JPL SBDB query for 2025 MF352.
+3. Inspect [the individual prediction errors](measurements/g5-july/predictions.csv)
+   and [the residuals of the proposed association](measurements/g5-july/combined.csv).
+   The earlier nominal comparison was repeated on the 26-point arc
+   with the same 8,871 SBDB solutions. The nearest approach from
+   the 40 shortlisted orbits was 110.67″, also 2015 KO162.

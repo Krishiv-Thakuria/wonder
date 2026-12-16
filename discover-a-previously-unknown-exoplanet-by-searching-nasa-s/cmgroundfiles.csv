@@ -1,0 +1,7 @@
+instrument,url,sha,rows,close,selected,nearest
+MEarth,https://lweb.cfa.harvard.edu/MEarth/DR2/2008-2010/index.html,793a628046bb07630fb959173d9e4765ae6ce5abdc6acfb35a7535b5780a274e,1134,0,0,10158.780505691007
+MEarth,https://lweb.cfa.harvard.edu/MEarth/DR2/2010-2011/index.html,7bd54a2f5644d2391a32e8a5ef93c41c018e656880a636c6f7285cf5081eda21,586,0,0,23409.80164473252
+MEarth,https://lweb.cfa.harvard.edu/MEarth/DR11/north2011-2022/index.html,4130c08f3994600c3a022a7b2bbe9ead5484c19451c0483d4371aeb5f2025415,2704,0,0,10158.780505691007
+ZTF g,https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+248.573+57.169+0.005&BANDNAME=g&FORMAT=csv,1f2786b5361c0641ff2036fa23672c181b5b15b54a326cb605e2e75708ec3a6f,2373,443,411,0.06110808843274863
+ZTF r,https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+248.573+57.169+0.005&BANDNAME=r&FORMAT=csv,291e308c65dcb3060eb5be5ff52984d64d4e468b76de59f512ff9d4248af70bf,3191,0,0,5.1414194710230445
+ZTF i,https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+248.573+57.169+0.005&BANDNAME=i&FORMAT=csv,b97bc58347449bdaeeb7cf31908bc228edcf155951c1c2683a25d0f913d21971,748,56,3,0.03756305701863545

@@ -11865,3 +11865,50 @@ from the export instructions.
    The earlier nominal comparison was repeated on the 26-point arc
    with the same 8,871 SBDB solutions. The nearest approach from
    the 40 shortlisted orbits was 110.67″, also 2015 KO162.
+
+## Searching the Galactic bulge from Kepler
+
+This experiment uses [K2SUPERSTAMP from Cody et al.](https://archive.stsci.edu/prepds/k2superstamp/)
+and [MAST channel 31, C92](https://archive.stsci.edu/hlsps/k2superstamp/c9/ch31-c92/).
+Run `python k2_validation.py` with a C++17 compiler and the
+[packet](measurements/k2-test) to repeat the second-patch test offline.
+It includes 384 × 384 detector cutouts from eleven 2016 cadences over
+1.839 days. The manifest includes the source filenames and SHA-256
+digests through the end of the image HDU. The retrieval script checks
+the FITS checksums before square-root encoding unsaturated pixels.
+
+The telescope's changing pointing produces large variations in this
+dense field. Five local temporal components, chosen on a different
+patch, remove much of the variation. I filtered residuals on the detector
+and tested 477 motion hypotheses with the individual image WCS solutions.
+The trajectories use [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+barycentric ICRF vectors for [Kepler, target −227](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/IDL/req/naif_ids.html)
+every four hours. The code approximately removes the barycentric timing
+correction at the field center and includes object light time. The
+first screen uses two-body orbits, integer shifts in tiles and a
+clipped weighted sum. The score is a ranking statistic.
+
+| Injected electrons per second | Recovered | Planted |
+| ---: | ---: | ---: |
+| 0 | 0 | 34 |
+| 4 | 0 | 37 |
+| 8 | 0 | 36 |
+| 16 | 1 | 39 |
+| 32 | 23 | 36 |
+| 64 | 39 | 40 |
+
+The artificial signal was added to real images before removing the
+star field. It uses a pixel-integrated Gaussian with 0.69 pixel width,
+without additional shot noise. Recovery requires a peak above 6,
+within 1.65 pixels at the central epoch and a path RMS under 1.45 pixels.
+The real image search had eight peaks above 6 and the reversed-motion
+control had six. None is yet an identification. These counts illustrate
+why even a high score needs confirmation.
+
+`k2_predict.py` records [the eight paths](measurements/k2-test/hypotheses.csv)
+and their [predicted directions](measurements/k2-test/predicted.csv)
+before measuring the [eleven interleaved holdout cadences](measurements/k2-test/holdout.csv).
+Use the states to evaluate exact observation times. For public data
+retrieval, `k2_bulge.py` inspects five channels and `k2_observe.py`
+samples 96 cadences in channel 31 with a local copy of the included
+`kepler.csv` under `$SKY_DATA/epoch/k2c9`.

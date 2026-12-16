@@ -186,3 +186,14 @@ The [independent ground pulse](paircepsources.csv) correlates at 0.996 with the 
     python pair303.py
     python paircep.py
     python paircepplot.py
+
+## Seventh group
+
+I trained on 3,300,754 samples in 210 visits. Sixteen of 18 fields qualify. TIC 456905229 and TIC 229975095 fail the stellar eclipse checks. There are 1,280 forecasts with 362 eligible dimmings and 355 eligible brightenings. All 178 measured stellar minima fall inside the masks before and after the clock audit. Compare the forecasts in the 105 reserved visits.
+
+A strong fixed-position series in TIC 293954660 has periods near 14.715, 19.619 and 29.431 days. These are close to multiples of 4.905 days, distinct from the 2.814-day eclipses. Look for contamination or another stellar clock even if they repeat.
+
+[Forecasts](pairpred7.csv) · [Training scores](pairscore7.csv) · [File checksums](pairtrain7.csv) · [Eligibility](pairflag7.csv) · [Binary models](pairstar7.csv) · [Eclipse centers](pairtime7.csv) · [Usable samples](pairclean7.csv) · [Audit](pairclock7.csv) · [Minima](paircenters7.csv)
+
+    python paircheck.py 7
+    python pairclock.py 7

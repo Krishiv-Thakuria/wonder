@@ -8917,3 +8917,42 @@ the earlier R209 states. Live retrieval uses `decam_bulgeobs.py`,
 with the full local DECam inventory. The optional `decam_bulge14.py`
 tries direct measurement cones. The successful 2014 replay uses
 the smaller object-ID queries.
+
+### Four-night and four-season predictions in three additional DECam fields
+
+I searched 8,272 multicolor NSC DR2 groups in fields 4, 1 and 8, of
+which 7,980 could be timed. The direct four-season search returned
+13, 0 and 3 fits. Predicting a separate night from triples gave
+17, 0 and 2 centered matches within 1.65 arcsec and 1.1 mag.
+In field 4, the eight displaced counts were 13, 8, 8, 5, 9, 14, 14
+and 11. A centered match can use the same detections as another
+association in a different order.
+
+I refit the 28 distinct sets using the 241 original measurements.
+For each set I omitted one group at a time, refit with gravity and
+predicted each individual position in the missing group. Nineteen
+sets had at least one initial H estimate below 5.5. Their largest
+omitted-position errors were all at least 3.74 arcsec and their
+largest full-fit chi-square tail probability was 0.0083 under the
+adopted errors. The 124.6 au fit, initially H = 1.64, missed by
+4.06 arcsec. The cuts and repeated use of the data matter when
+interpreting the probabilities.
+
+The best worst error was 0.698 arcsec for field 4 trial 5. Its
+eight points give r = 53.32 au and preliminary H = 5.97. Two pairs
+have displacement opposite the prediction. I ranked exposures on
+60 other nights by limiting magnitude, image quality, field radius
+and prediction uncertainty. The first 36 measurement cones yielded
+seven rows. The closest was 2.427 arcsec away, and all seven missed by
+over ten times the combined formal major-axis error and a 0.2 arcsec
+floor. No independent match so far. Chip gaps, blending and exposure
+depth prevent interpreting empty cones as exclusions.
+
+Run `python survey_api.py && python decam_colormore.py` from this
+directory. The archived plan includes all 60 predictions and the
+first three batches of 12 cone results. The replay checks the ranked
+forecasts, reruns both searches and compares the individual fits.
+For live collection see `decam_async.py`, `decam_chromatic.py`,
+`decam_colorfour.py`, `decam_colorid.py`, `decam_colortest.py`,
+`decam_colorhits.py` and `decam_colorextra.py 4 5`. These use the
+local DECam exposure inventory. No new candidate passes.

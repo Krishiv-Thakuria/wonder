@@ -11533,3 +11533,46 @@ the order chosen by date, filter and time, run `python decam_g5july.py 4`
 with the archive available. The script verifies the original detector
 HDU checksum and stores a local crop. The MD5 field identifies the
 archive file, whose other detectors are skipped.
+
+### Size and prior-orbit checks on G5sd1ur
+
+The four-season object is a plausible trans-Neptunian association.
+**It does not yet pass the 400 km test.** I used the median of four
+nightly VR medians after distance corrections, an illustrative V−VR
+offset of +0.10 and a linear phase slope of 0.14 mag/degree. The
+resulting H proxy is 6.32. The slope is a [literature reference
+value](https://ntrs.nasa.gov/api/citations/20210019255/downloads/Ferna%CC%81ndez-Valenzuela_2021_Planet._Sci._J._2_10.pdf).
+These four nights span only 0.03 to 0.46 degrees of phase. No rotation
+model or calibrated conversion to Johnson V is available.
+
+With the [standard diameter relation](https://cneos.jpl.nasa.gov/tools/ast_size_est.html)
+the proxy gives 193 km at albedo 0.14, the [reported median for cold classical
+objects](https://real.mtak.hu/188796/), or 362 km at 0.04. It would take
+albedo 0.033 or lower for 400 km at this brightness. Assuming an additional
+0.35 mag of brightness and 0.04 albedo gives 425 km. Neither assumption
+has independent support for this object. The [sensitivity table](measurements/g5-four/diameter.csv)
+is a set of scenarios. The albedo is unmeasured.
+
+For the [JPL SBDB query](https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html)
+I selected asteroids with a > 18 au and e < 1. Of 8,872 returned
+solutions, 2002 PD153 lacks a mean anomaly. All other solutions were
+compared with this object's direction both at their osculating epochs
+and at the 17 observation times. I used a two-body screen with numerical
+integration for 100 cases outside the screen and a full gravitational
+check on the 40 nearest by either criterion. The closest of those 40
+at any of our 17 times was 2015 KO162, at 445.75 arcsec. This test of
+nominal orbits cannot rule out all short-arc identifications, unpublished
+discoveries or objects outside the query.
+
+Run `python decam_g5size.py` and `python decam_g5jpl.py` to repeat the
+photometric and orbital checks from the saved inputs. The second command
+uses the [40 selected solutions](measurements/g5-four/jpl-close.csv).
+Add `--live` to run the full comparison using the cached or current
+SBDB query. The original JSON SHA-256 was
+`f13e04b8fcccf63d42d25f12ad38d2d3f719258bad8d363207075fe64a30909b`.
+Under the assumed independent astrometric errors, the middle 95% of
+4,000 normal covariance draws have a between 44.329 and 44.364 au.
+These limits exclude systematics and association uncertainty.
+Omitting all 14 positions from 2015 leaves three measurements. That
+fit misses the 2015 positions by up to 20.8 arcsec with a formal
+major axis of up to 39 arcsec.

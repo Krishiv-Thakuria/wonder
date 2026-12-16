@@ -95,3 +95,7 @@ To rerun [the recovery](insidecontrol.py) and [masking check](insideremove.py), 
 The first 118 comparison files and final 89 files remain reserved.
 
 [Forecasts](inside02_pred.csv) · [Catalog checks](inside02_cross.csv) · [Quarter assignments](inside02_index.csv) · [Source checksums](inside02_train.csv)
+
+**First comparison.** All three leading [predictions](https://github.com/Krishiv-Thakuria/wonder/tree/9acc294ca3bfe7b2e4b6c6843f1fc989b8b4566a/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) weakened in the 356,835 comparison measurements. In table order they scored −1.07, +0.92 and −0.15. No eligible dip reached the necessary 2.4. Two brightenings did, including a score of 6.07 at 3.44896 days toward KIC 11856178. We will still check every clock on the final files, with no new choices.
+
+[Files](inside02_check.csv) · [Scores](inside02_checkscore.csv) · [By quarter](inside02_checkparts.csv)

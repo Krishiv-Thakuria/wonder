@@ -9686,3 +9686,26 @@ Run `python survey_api.py && python decam_mayfour.py` to repeat
 the comparison from the image sections in `measurements/may-motion`,
 `may-check` and `may-later`. The cutout extraction code is in
 `decam_maycut.py`.
+
+## A precise slow track belonging to a main-belt asteroid
+
+The 22 z detections of NSC 131114_2483 on 2014 February 22
+span 74 minutes. Their apparent drift is (−0.916, −0.185)
+arcsec per hour with RMS scatter of 0.042 arcsec. Restricting
+the fit to bound distant orbits with the transverse rates
+optimized at fixed distance and radial speed yields 65.6–74.8 au,
+with estimated H from 2.99 to 3.56. This grid is conditional on
+the measured motion. It does not measure a distance interval.
+
+SkyBoT reports (299364) 2005 TD83 within 0.125 arcsec. Horizons
+at the DECam site and the 22 actual midpoints gives a median
+offset of 0.035 arcsec and a maximum of 0.0994 arcsec. This is a
+main-belt asteroid moving slowly on the sky. The null result at
+three March visits is inconclusive in isolation. Even the nearest
+of 819 detections near the predicted paths lies more than
+149 arcsec from its search center, suggesting incomplete coverage.
+
+Run `python survey_api.py && python decam_angularstation.py` to
+verify the rate, conditional profile and identification with the
+saved SkyBoT and Horizons replies. Live prioritization and checks
+are in `decam_angularsingle.py`.

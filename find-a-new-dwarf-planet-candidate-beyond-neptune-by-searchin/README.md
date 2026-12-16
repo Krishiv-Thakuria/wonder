@@ -9979,3 +9979,59 @@ and measurement identities, and repeats the predictions. Live inputs
 come from NSC DR2 and the MPC observations via
 `decam_angularcompare.py` and `decam_angularmore.py`, using field
 1048 groups 1, 2 and 0 respectively. No measurements were submitted.
+
+### When a 44.7-day arc predicts the wrong sky
+
+In field 1053, five low-residual links between two nights in 2017
+reuse just two first-night sources. All five fail to establish
+a third night. For each link I refit the individual DECam measurements,
+sampled the bound solutions within nine chi-square units of the
+minimum and searched the NSC DR2 object table on nine additional
+nights within 75 days of the mean date. Distances below are ranges
+on this grid. The last column gives the nearest time-compatible
+catalog centroid to any sampled prediction.
+
+| Link | Positions | Grid RMS | Distance (au) | Other visits | Closest |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 13 | 0.164″ | 152–189 | 18 | 25.34″ |
+| 1 | 6 | 0.142″ | 144–180 | 18 | 6.85″ |
+| 2 | 8 | 0.160″ | 65–87 | 17 | 1.05″ |
+| 3 | 7 | 0.135″ | 83–111 | 17 | 27.52″ |
+| 4 | 5 | 0.170″ | 66–88 | 16 | 10.71″ |
+
+The NSC query selects entries with fewer than 48 detections spanning
+less than 0.38 days. Centroids can hide motion, and geometric coverage
+does not establish sensitivity or even that a source fell on a chip.
+The stronger evidence comes from testing for light at fixed locations.
+Seven of eight distinct endpoints, including those of a sixth poorer
+fit used for comparison, have [Legacy Surveys DR10 South](https://datalab.noirlab.edu/data/legacy-surveys)
+source models within 0.20″. The remaining offset is 0.72″.
+I used the [Tractor catalog fields](https://www.legacysurvey.org/dr10/files/)
+for morphology and band significance. The surveys share images, so
+these coincidences alone cannot establish persistence.
+
+Of four requested image sets, three returned usable individual
+exposures. At each endpoint I measured a point-source amplitude and
+compared it with identical measurements at nearby sky offsets. After
+excluding **both** discovery nights, I took medians within nights,
+then across nights. Controls had to be measurable on every night.
+
+| Fixed NSC position | Links | Images / nights | Median S/N | Controls as high | Minimum predicted displacement |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 154630_16172 | 0 | 22 / 9 | 2.19 | 8 / 244 | 221″ |
+| 154120_15332 | 2, 3, 4 | 10 / 5 | 4.53 | 0 / 244 | 308″ |
+| 154119_15285 | 3 | 13 / 8 | 1.36 | 0 / 91 | 319″ |
+
+For 154120_15332, five exposures have S/N above five, including
+detections 990 days before and 85 days after the original night.
+The controls are spatially correlated. Their ranks are diagnostic
+and have no calibrated false-positive probability. Persistent light
+can also coincide with a moving source. Link 1 has only the catalog
+and prediction checks. I retain none as a dwarf-planet candidate.
+
+Run `python survey_api.py && python decam_pairreplay.py` from this
+directory. The replay uses `measurements/angular-pairs/1053`, including
+the per-exposure scores at every control location. The live search
+and image extraction are in `decam_pairwindows.py`,
+`decam_pairfollow.py`, `decam_pairtractor.py`, `decam_pairpixels.py`
+and `decam_pairstack.py`.

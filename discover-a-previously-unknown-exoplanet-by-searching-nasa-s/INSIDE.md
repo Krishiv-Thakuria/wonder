@@ -159,3 +159,9 @@ Twenty-nine fields provided enough visits for a comparison. The 282 training fil
 
 [Files](inside05_confirm.csv) · [Results](inside05_confirmscore.csv) · [Quarter contributions](inside05_confirmparts.csv)
 
+
+## Sixth group
+
+The first 1,049,185 measurements across 32 targets produced 31 eligible dimmings and 62 eligible brightenings. The strongest dip is at 2.43151 days toward Kepler-801 with score 6.27. The strongest brightening is at 2.77528 days toward KIC 5087223 with score 6.09. The catalog screen flagged none of the 320 periods. Compare all of them first on the 121 files tagged check and then on the 90 tagged confirm.
+
+[Predictions](inside06_pred.csv) · [Training files](inside06_train.csv) · [Catalog screen](inside06_cross.csv) · [Split](inside06_index.csv)

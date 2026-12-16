@@ -179,3 +179,7 @@ The first 1,049,185 measurements across 32 targets produced 31 eligible dimmings
 I selected 35 dimmings and 73 brightenings from 320 hypotheses in 1,074,211 training samples. The leading eligible dip is in the Kepler-582 field at 12.32039 days with score 6.21. The strongest brightening is in the KIC 9019191 field at 0.76623 days with score 9.78. Another brightening there repeats about 15 times more slowly. The catalog test flagged none. Compare all predictions against the 122 and 91 additional files in turn.
 
 [Predictions](inside07_pred.csv) · [Training files](inside07_train.csv) · [Catalog screen](inside07_cross.csv) · [Split](inside07_index.csv)
+
+**First comparison.** Of the 35 eligible dimmings in the [forecasts](https://github.com/Krishiv-Thakuria/wonder/tree/d5d90863bc80a629b3528d63c8290f629429616b/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), only the 13.71747-day prediction for KIC 8364232 reaches 2.4 in the first 372,284 comparison samples. It scores 2.82. Both brightening predictions at KIC 9019191 recur with scores 5.27 and 4.28. Keep all periods and signs unchanged for the second test.
+
+[Files](inside07_check.csv) · [Scores](inside07_checkscore.csv) · [Quarter contributions](inside07_checkparts.csv)

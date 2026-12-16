@@ -12195,3 +12195,39 @@ images preserve the original compressed-extension checksum and SHA256
 as well as the local FITS checksum. For a new retrieval,
 `python decam_ko15.py 453597 453606 453615` extracts those extensions
 from [NOIRLab's archive](https://astroarchive.noirlab.edu/).
+
+### Trial 486 brightness and tests reserved in advance
+
+I subtracted pixel-integrated artificial Gaussian sources on the predicted
+track, starting from the original images and repeating the temporal
+filter. Interpolation to zero response with a 0.69 pixel Gaussian
+sigma gives 12.83 electrons/s in A and 13.17 in B on template 0.
+Changing the assumed width to 0.56 or 0.84 pixels moves the estimates
+to roughly 11 or 16 electrons/s. This approximate photometry uses no
+color measurement. The central value gives Kp about 22.37 for an
+assumed zero point of 25.15, midway through the 25–25.3 aperture
+range reported by [Aigrain et al.](https://academic.oup.com/mnras/article/447/3/2880/2892909).
+It is not a local channel calibration.
+
+The [size examples](measurements/k2-test/hold/long/trial486/conditional.csv)
+use the [JPL size relation](https://cneos.jpl.nasa.gov/tools/ast_size_est.html).
+For illustration only, equating Kp to zero-phase apparent V gives
+about 192 km at 35.3 AU or 418 km at 51.8 AU for visual albedo 0.08.
+The latter example is highly retrograde. The measurements do not justify
+choosing it over the smaller solutions. No 400 km lower bound follows.
+
+The 36 remaining visits with a reference direction are divided by
+time into two sets of 18, C (later) and D (earlier). The new interval
+preceding the original six days is split into two interleaved sets of
+18, E and F. Each test uses seven temporal modes, the nine frozen
+templates and translated controls. The quantity of interest is the
+score at each prediction. I also compare the best across all nine
+ranges with the best across those same ranges for each control.
+
+Run `python k2_flux.py` and `python k2_size.py` for the saved
+measurements. Use `python k2_flux.py --measure` to repeat the
+subtractions with the original 59 images. The independent tests are
+implemented in `k2_reserved.py`. The Earth-view cutout program
+`k2_ground.py` targets CCD regions intersecting the full grid of
+Kepler solutions, including the four 300-second g exposures
+547328–547331 in NOIRLab program 2016A-0951.

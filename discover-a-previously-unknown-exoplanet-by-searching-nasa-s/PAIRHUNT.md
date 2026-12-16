@@ -70,3 +70,11 @@ The strongest oscillation alone accounts for most of this result. I would drop t
     python pairphase.py 1 377190161 1 7
     python pairwaves.py
     python pairsubtract.py
+
+## Second group
+
+Eighteen of 19 systems qualified. TIC 323968843 failed the cleaning requirements. There are 2,551,152 samples in 160 training files before further masks. The 1,440 forecasts include 440 dimmings and 439 brightenings that meet the training score and cycle cuts. The 78 assigned comparison visits remain unopened for this experiment.
+
+[Forecasts](pairpred2.csv) · [Source checksums](pairtrain2.csv) · [Eligibility](pairflag2.csv) · [Binary models](pairstar2.csv) · [Eclipse centers](pairtime2.csv) · [Usable samples](pairclean2.csv) · [Training scores](pairscore2.csv)
+
+    python paircheck.py 2

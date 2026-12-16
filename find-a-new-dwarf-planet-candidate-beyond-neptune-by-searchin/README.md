@@ -9037,3 +9037,39 @@ verifies the positions on selected dates. For live queries see
 `decam_coloradd.py` and `decam_coloridentify.py`. SkyBoT nonreturns
 are inconclusive. The four trials were selected before testing
 the additional dates.
+
+### Testing the R205 orbits on two more DECam images
+
+I applied the existing position, uncertainty, depth and brightness
+cuts to exposure 454911 (2015 July 8, r, 250 s) and 761877
+(2018 August 4, i, 330 s). The NOIRLab file checksums are
+`7bb051e1c96221504ac8d575ed35bc7a` and
+`b9348bf6bb9848e390a3e602395b8d77`. I refit all 323 paths
+and rescored the pixels on these images and the 2016 R205 image.
+None of the three exposures was used to fit the orbits.
+
+| Trial | 2015 center / peak | 2016 center / peak | 2018 center / peak |
+|---|---|---|---|
+| 57844 | −1.031 / −0.136 | 0.840 / 1.087 | 2.682 / 3.267 |
+| 57845 | −0.402 / 0.950 | −1.520 / −1.257 | −0.053 / 1.005 |
+
+The values use the R205 local scatter and aperture definition.
+There were 120, 179 and 178 usable predictions respectively, covering
+236 distinct trials. Among the 170 paths covered at least twice,
+none scored above 3 at the center twice. The only trial with two
+local peaks above 3 was 57835. Its positions are 0.696 and 1.045
+arcsec from catalog sources recorded 688 and 256 times. Its fit
+has p about 0.00001 and its 2018 center score is −13.87. Among
+the 31 with p above 0.01 the largest second-best peak was 1.767.
+For 71 paths measured in all three frames the best minimum peak
+was 1.365, compared with 0.885 to 3.163 for the eight offset grids.
+No orbit has convincing repeated support. Scores are correlated
+and subject to crowding. An individual low score cannot exclude
+an object without an efficiency estimate.
+
+Run `python survey_api.py && python decam_southern_check.py --full`
+to refit all paths and recompute the scores and control grids.
+Omit `--full` for two orbit checks and the same full pixel test.
+The archived data include the cutouts, transformations, control
+sources and predictions. With the working survey cache use
+`python decam_more.py 454911 761877` to extract the cutouts again.

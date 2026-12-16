@@ -2,7 +2,7 @@
 from canfind_other import *
 from sky import lonlat
 color={'g':-.43,'r':.30,'i':.54,'z':.68,'vr':.10}
-def prepare(base):
+def prepare(base,vrange=(22.4,24.9)):
     d=pd.read_csv(base/'visits.csv').sort_values('mjd')
     parts=[pd.read_csv(f) for f in sorted(base.glob('other-*.csv.gz'))]
     a=pd.concat([z for z in parts if len(z)]).drop_duplicates('id')
@@ -14,7 +14,7 @@ def prepare(base):
     bands=np.array([a[k+'mag']+v for k,v in color.items()])
     a['V']=pd.DataFrame(np.where(bands<30,bands,np.nan)).median(axis=0).to_numpy()
     a['expnum']=m.expnum.to_numpy()
-    ok=(np.min(dt,axis=1)<.006+a.deltamjd*.65)&a.V.between(22.4,24.9)
+    ok=(np.min(dt,axis=1)<.006+a.deltamjd*.65)&a.V.between(*vrange)
     return a[ok].sort_values('mjd').reset_index(drop=True)
 def link(base=base):
     d=prepare(base)

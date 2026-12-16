@@ -9574,3 +9574,29 @@ to rebuild both associations from `measurements/angular-recover`.
 The saved tests cover 45 and 35 forecast visits respectively.
 Live grouping and prior identification are in
 `decam_angulargraph.py` and `decam_angularcompare.py`.
+
+## Testing 35 apparent three-season orbits on unused nights
+
+In fields 1002, 1005 and 1007, I selected bound fits to three
+separate groups of detections with approximate H below 5.8,
+perihelion above 15 au and nominal fit probability above 0.01.
+The groups are separated by at least 260 days. Fitting all their
+individual positions gives 0.090–0.337 arcsec RMS and nominal
+distances of 47–141 au. Many alternatives share observations.
+
+The next test was to look for an independent detection. I dropped
+seven tests that landed on an input night across midnight UTC.
+Of the remaining 636 orbit and night combinations, 551 had an
+estimated limiting magnitude at least 0.3 mag fainter than the
+median estimated V. The closest separate short-duration NSC entry
+at the expected time was 2.24 arcsec away. Even the smallest offset
+relative to the predicted major axis uncertainty combined in
+quadrature with 0.26 arcsec was 5.80 times that scale. These fits
+lack corroboration. Magnitude estimates, catalog grouping, gaps
+between detectors and the time cut can all cause missed matches.
+
+Run `python survey_api.py && python decam_angularhold.py` for
+the gravitational fits, verification of predictions and search
+of archived NSC responses. The live query is in
+`decam_angularpredict.py`. The alternate ranking in
+`decam_angularbest.py` excludes input nights before querying.

@@ -18,3 +18,11 @@ For the solution omitting sector 16, use the [fixed test](cmgrank.py) on the fou
 After saving the predictions, run the comparison.
 
     python cmgrank.py
+
+## Gaia comparison after saving the predictions
+
+The [four designated measurements](cmgrank.csv) do **not** support the solution that omitted sector 16. The binary's brightness ranks were 21, 55, 29 and 48 among the 60 finite G-band measurements outside the stellar eclipse mask, with 1 the faintest. The lower-tail fraction for that sum is 0.818, or 1 after adjustment. Two of the four were brighter than the comparison median. Scatter among the other visits is about 4,240 ppm using a scaled median absolute deviation, larger than the expected individual dips.
+
+The white dwarf happened to be below its comparison median at all four times, by 0.07% to 0.37% of its own light. Its lower-tail fraction is 0.047 before adjustment and 0.662 after. Neither this control nor the other neighbor passes. The small number of visits and stellar variability limit this test. The full forward fits still have no Gaia measurements in their predicted crossings.
+
+    python cmgrank.py --saved

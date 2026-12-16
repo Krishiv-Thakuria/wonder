@@ -9118,3 +9118,38 @@ Run `python survey_api.py && python decam_maytest.py` to replay
 the subtraction, brightness-matched comparison, conditional fits
 and next-season checks. The live data steps are `decam_maycut.py`
 with exposure 853840, `decam_mayfuture.py` and `decam_mayfind.py`.
+
+### Six more DECam fields and an independent test at 123 au
+
+Fields 9 and 10 used the SkyMapper mirror. Four additional fields
+used NSC DR2 at NOIRLab directly. The two sources have the same
+input selection. Of 18,415 entries, 17,629 could be assigned to
+exposures and 7,003 passed the strict cuts. The three-season search
+refined 91,674 triples. Field 22 was partitioned by the first
+observation with all other dates available to each block. In the
+direct four-season pass I used its 2,477 strict groups because
+the broader cuts selected 5,263.
+
+There were 18 fourth-night associations and seven direct fits.
+After grouping duplicates this gave 20 sets with 193 distinct
+measurements. Five sets have a full-fit chi-square tail probability
+above 0.01. Each of these five has at least two pairs with negative
+displacement dot products and a worst omitted-night error above
+5 arcsec. A negative dot product alone carries little weight when
+the expected displacement is very small.
+
+The brightest initial fit is field 22 follow-up trial 10, with
+approximate H = 2.67 and r = 123.28 au. Eight detections on four
+nights give RMS 0.185 arcsec, but a fit omitting the 2014 night
+misses it by 33.1 arcsec, compared with a 14.2 arcsec formal major
+axis. I tested predictions on 33 additional dates using NSC object
+cones. The nearest entry within 0.055 days of a test exposure
+is 7.87 arcsec from the forecast. This search can miss objects
+merged with longer-lived sources. There is no independent recovery.
+
+Run `python survey_api.py && python decam_sparseproof.py && python decam_sparsereview.py`
+for the complete search and the independent positions, or
+`python decam_sparseproof.py --stats` for a summary. The live
+steps use `decam_colorsparse.py`, `decam_colordense.py`,
+`decam_sparsetest.py` and `decam_sparsepredict.py` with the
+existing DECam working inventory.

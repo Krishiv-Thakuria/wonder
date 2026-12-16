@@ -3,7 +3,9 @@ from decam_fragmentextend import *
 def packet(p,ex,j=0):
     x=pd.read_csv(p/'motion.csv')
     a=pd.read_csv(p/'options.csv').iloc[j]
-    y=pd.read_csv(p.parent/'nearby'/'measure.csv.gz')
+    file=p/'nearby'/'measure.csv.gz'
+    if not file.exists():file=p.parent/'nearby'/'measure.csv.gz'
+    y=pd.read_csv(file)
     z=timed(y[y.measid.isin(a.extras.split())],ex)
     d=pd.concat([x,z]).sort_values('mjd').reset_index(drop=True)
     assert d.expnum.is_unique and len(d)==a.n

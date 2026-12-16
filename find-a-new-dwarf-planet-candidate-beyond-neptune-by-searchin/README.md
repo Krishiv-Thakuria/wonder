@@ -9862,3 +9862,73 @@ positions in `measurements/fragment-stare/arc-2.csv` and
 `arc-3.csv`. The live search starts in `decam_fragments.py`,
 followed by `decam_fragmentlink.py`, `decam_fragmentfollow.py`,
 `decam_fragmentextend.py` and `decam_fragmentomit.py`.
+
+### Three unusually slow four-position tracks
+
+In the long-stare search I checked three groups where an
+unconstrained angular motion missed the range of bound velocities.
+For each sampled distance and line-of-sight speed I projected the
+transverse velocity onto the allowed disk when needed, adjusted
+the position at the mean emission time and iterated with light
+time and two-body acceleration. All three minima land on the speed
+limit with eccentricity about 0.99996. Distances in this table
+describe the constrained fits and are unreliable as estimates of
+a physical object's distance.
+
+| Field and group | Hours | Grid distance | RMS | Other positions within ±9 h | Nearest miss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 11 / 2 | 7.87 | 144 au | 0.351″ | 51 | 0.713″ |
+| 9 / 33 | 3.70 | 223 au | 0.278″ | 137 | 1.084″ |
+| 9 / 36 | 2.66 | 248 au | 0.329″ | 114 | 0.689″ |
+
+The final column compares additional detections in the nearby
+catalog groups with the linear motion fit. The 302 positions
+all missed by over 0.6 arcsec. In 11 / 2 the middle two positions
+also fell within 0.53 arcsec of detections of 150140_84945 on a
+different night. One position of 9 / 36 has an invalid negative
+width. I excluded all three groups. This does not measure survey
+completeness.
+
+Run `python survey_api.py && python decam_slowreplay.py` to
+check the neighborhood and speed fits from the raw positions.
+
+### Third-night predictions for the brighter 44-position solutions
+
+I queried the bright-orbit strips in ten windows covering the
+17 nights from the revised footprint search. Of 27,077 unique
+NSC DR2 entries, 17,915 passed the timing and magnitude filters.
+The coarse orbit screen selected 10,312 for refinement, 6,031
+passed the 0.32 arcsec RMS cut and 2,833 directed pairs lay within
+12 arcsec on a different night.
+
+Two tests used these data.
+
+* For the first three query windows I froze 22 pairs and retrieved
+  56 individual measurements. All 22 fits were bound, but only three
+  passed the position, source-width and brightness cuts. No
+  prediction came within 11.72 arcsec of a timed singleton on the
+  four unused nights in 2019. In the older catalog strips, excluding
+  each orbit's fitted nights, the closest entry was 3.64 arcsec away
+  and the closest for those three fits was 12.64 arcsec away.
+* From all ten windows I chose distinct pairs separated by more
+  than 173 days with a miss below 10 arcsec. Of 996 such pairs,
+  321 passed a second two-body fit and photometric screen. I tested
+  each on the remaining nights. Sixty directed predictions came
+  within 9 arcsec and only one within 1 arcsec. The third positions
+  were selected after searching the sample, so these are checks on
+  the proposed associations and have no assigned detection significance.
+
+I retrieved 58 individual measurements for the 18 predictions
+within 4.5 arcsec. None had both a training error below 0.8 arcsec
+at every added point and a maximum third-group prediction error
+below 1 arcsec under the gravitational model. The closest prediction
+in the catalog search, 0.827 arcsec, came from an association that
+requires motion of 2.34 arcsec per hour in the 2014 exposures.
+The five positions of 116791_9104 show only 0.054 arcsec per hour
+with a formal component uncertainty of 0.098. That association fails
+even before considering the third night.
+
+Run `python survey_api.py && python decam_brightreplay.py` to
+regenerate both shortlists and test the individual positions.
+The 44-position arc remains unresolved. Catalog filters, missing
+detections and incomplete sky coverage limit these negative results.

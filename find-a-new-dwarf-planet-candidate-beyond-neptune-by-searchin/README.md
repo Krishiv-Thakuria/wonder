@@ -11450,3 +11450,25 @@ after selection. This recovery belongs with the known-object results.
 
 Run `python decam_bp17.py` with the ephemeris inputs for a replay using
 [the NSC measurements, visit log rows and discovery observations](measurements/bp17).
+
+### Four spurious Rubin returns of the May–June 2015 track
+
+Using the 11 May W84 positions, two June image centroids and the last
+G5sd1ur position, I searched two 0.84 degree cones centered at
+(248.4, −21.2078) and (249.72, −21.38864) degrees via ALeRCE using
+`rubin_patch.request` at MJD 61198 ± 80 days. The initial search had
+5,392 distinct positive alerts after cuts. Of 103 candidate pairs,
+four survived the bound gravitational fit with q > 13 au and χ² < 60.
+The best fit has an RMS of 0.155 arcsec across 16 positions.
+
+I rejected all four associations. Each of the eight positions is within
+0.37 arcsec of a different Pan-STARRS DR2 source with 22 to 84 detections.
+Each Rubin template flux is at least 4.7 times the difference flux.
+Variability and image subtraction residuals are plausible explanations.
+These positions supply no reliable second season. The fitted H column is
+a brightness proxy using the heliocentric distance twice.
+
+Run `python decam_juneveto.py` with the ephemeris inputs and the previous
+[2015 packet](measurements/june-dipole) to refit and check the
+[four selected pairs](measurements/june-veto). This replay includes the
+local PS1 matches and starts for those fits, without the full alert cones.

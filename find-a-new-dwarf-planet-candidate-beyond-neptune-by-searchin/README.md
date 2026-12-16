@@ -11749,3 +11749,32 @@ endpoint with layer ls-dr10, griz, size 372, pixel scale 0.262, and
 the predicted coordinates. PS1 uses the STScI fitscut service, size 372
 and the image name in `ps1-r.csv`. The calibration subsets are from Gaia
 DR3 and Pan-STARRS1.
+
+### Recovering the rapid motion hidden inside a burst of Rubin alerts
+
+The high-cadence fields are a useful test of chance alignments. In the COSMOS
+region I screened 31,052,345 endpoint pairs after the angular cut, requiring
+at least two detections per six-minute bin in the earlier, crowded data
+through night 61100. The [counts](measurements/rubin-bursts/counts.csv) include
+overlapping combinations. For three exceptionally bright apparent solutions,
+the individual alerts show much faster motion in one of the proposed nights.
+
+| Trial | Distant screen (au) | Alerts used for fast fit | Hours | Speed (arcsec/h) | Two withheld errors (arcsec) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 989 | 113.16 | 201 | 4.95 | 32.57 | 0.116, 0.105 |
+| 965 | 95.02 | 100 | 1.58 | 33.57 | 0.208, 0.268 |
+| 1333 | 99.51 | 106 | 1.59 | 31.95 | 0.018, 0.041 |
+
+Run `python rubin_burstreplay.py` with the ephemeris inputs and the
+[alert subsets](measurements/rubin-bursts). It fits the distant hypothesis
+to individual alerts and a local quadratic in the tangent plane to the
+other fast detections from that night. The two points shared between
+hypotheses guided selection and are entirely omitted from the quadratic
+fit. This is a check on the assignment of those detections. It does not
+determine orbital elements for the faster object.
+
+For the wider search run `python rubin_shortbins.py --search` on the output
+of `rubin_singlechain.py`, then `python rubin_burstfit.py` and
+`python rubin_burstcheck.py`.
+All packet times are UTC. The two counters labelled fitted sets include
+known matches and variations on the same group.

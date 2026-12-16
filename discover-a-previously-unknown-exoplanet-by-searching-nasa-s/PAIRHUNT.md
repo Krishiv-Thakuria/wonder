@@ -40,3 +40,33 @@ Use `python paircheck.py 1` to review training tables alone. Add `--held` to che
 All 19 systems met the training requirements. The 162 training light curves provide 2,550,881 two-minute measurements before additional masks. The [1,520 forecasts](pairpred1.csv) include both directions of the symmetric case, both directions of the depth-based proxy and the fixed control. Of those, 389 dimmings and 361 brightenings clear the minimum score and cycle cuts in training. The 81 reserved visits have yet to be retrieved for this test.
 
 [Source checksums](pairtrain1.csv) · [Eligibility](pairflag1.csv) · [Binary models](pairstar1.csv) · [Eclipse centers](pairtime1.csv) · [Usable samples](pairclean1.csv) · [Training scores](pairscore1.csv)
+
+### Group 1 comparison
+
+No passes. After [freezing predictions](https://github.com/Krishiv-Thakuria/wonder/tree/875850bf378acd274e8de39fb5174edd07518dde/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), the 81 comparison visits supplied 1,298,627 measurements before additional masks. A fixed-source trial on TIC 377190161 gave a striking score of 16.64, with a dip in all eight covered visits. The survey-adjusted tail was 0.174. The strongest brightening was on that same binary, with adjusted tail 0.682.
+
+[Files](pairtest1.csv) · [Coverage](paircheck1.csv) · [Outcomes](pairheld1.csv) · [Leading shifted scores](pairmax1.csv) · [Individual events for stronger scores](pairevents1.csv)
+
+### Why 8 of 8 can still be a false alarm
+
+TIC 377190161 is [RX Draconis](https://simbad.idia.ac.za/simbad/sim-id?Ident=V%2A+RX+Dra), an [eclipsing binary with pulsations](https://www.sciencedirect.com/science/article/abs/pii/S1384107624000484). The fixed-source trial at 41.64370 days is 10.9982 binary periods. I compared its 6.4-hour windows to others exactly one or more stellar periods away, within half the trial period, with at least 70% coverage and two other windows available. The trial is fainter than the comparison median in both reductions in all 17 qualifying training and all seven qualifying comparison visits. This check alone would have been misleading.
+
+I fitted sinusoids using only the training visits and excluded 0.4 days either side of every predicted event. In ten-minute bins outside stellar eclipses I removed a piecewise linear trend with two-day knots and five binary harmonics separately in each sector. I projected each sinusoid through the same nuisance fit. The dominant frequency, **1.176686 cycles per day**, completes **49.00157 cycles** between successive predictions. A 41.64-day search can repeatedly sample the same pulsation minimum.
+
+I subtracted the estimated waves from the original two-minute comparison light curves before the same binary cleaning and scoring. This is a diagnosis prompted by seeing the test outcome.
+
+| Waves estimated on training visits | Comparison score | Visits showing a loss in both reductions | Median raw-aperture loss in ppm |
+|---:|---:|---:|---:|
+| 0 | 16.64 | 8 | 643 |
+| 1 | 1.88 | 5 | 110 |
+| 4 | 1.12 | 5 | 139 |
+| 16 | 1.36 | 5 | 37 |
+| 32 | 2.48 | 6 | 93 |
+
+The strongest oscillation alone accounts for most of this result. I would drop this clock. The initial exploratory fit using all visits and two exclusion widths also found this frequency. Its extrapolation over gaps is unreliable, especially for corrected brightness in sector 57.
+
+[Matched phases](phase377190161_1_7.csv) · [Exploratory frequencies](rxfreq.csv) · [Residuals](rxwave.csv) · [Shape](rxshape.csv) · [Training waves](rxtrained.csv) · [Original scoring after subtraction](rxresidual.csv)
+
+    python pairphase.py 1 377190161 1 7
+    python pairwaves.py
+    python pairsubtract.py

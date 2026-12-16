@@ -10986,3 +10986,56 @@ depend on cache coverage. The recovery test in `decam_fp35.py` uses
 a wider initial brightness range and denser sampling so that the
 fainter control object can pass. Its reduced input contains only the
 relevant groups and cannot measure the false association rate.
+
+## Four nights can agree with a false cross-field orbit
+
+I screened 1,948 initial associations for previously identified groups
+and obtained 992 exposure-level fits. Of those, 296 pass the initial
+dynamical cuts (bound, perihelion above 15 au and nominal fit p above
+0.005). For a more inclusive second test I used 330 bound fits with
+perihelion above 12 au, p above 0.001, estimated H below 6.85 and
+photometric range below 2.1 mag. I projected each trajectory into the
+153,347-group pool, excluding the fitted groups and times within 0.65
+days of the input positions. I also displaced predictions by 180″ in
+each of four tangent-plane directions.
+
+| Test | Groups within 72″ after preselection | Passed position, rate and magnitude cuts |
+| --- | ---: | ---: |
+| Predicted | 97 | 8 |
+| Shift east | 94 | 0 |
+| Shift west | 99 | 0 |
+| Shift north | 72 | 0 |
+| Shift south | 75 | 1 |
+
+The cuts use a covariance-scaled position error below 5 with a 0.20″
+floor, a rate error below 4 with a 0.055″/h floor, and a magnitude
+difference below 1.15. The predictions share measurements. The control
+counts alone give no calibrated significance.
+
+I refit 11 earlier recoveries and compared the predicted position with
+**every** exposure in a group, accepting a match only if the largest
+error was below 1.5″. This identified 22 groups affecting 54 of the
+992 trials. All eight unshifted passes contained three or more groups
+of known objects. They give five distinct four-night sets.
+
+| Known track | Sets | Result |
+| --- | ---: | --- |
+| 2026 BP17 | 2 | One consistent set. The other adds a 2017 group about 7,046″ from the recovered orbit. |
+| 2015 HD195 | 2 | The competing 2017 groups miss by about 23,624″ and 23,949″. |
+| 2026 EW145 | 1 | The 2016 group misses by about 19,604″. |
+
+The false EW145 link fits all 17 positions with 0.069″ RMS. The
+withheld group was only a day from the rest of the 2014 track.
+Predicting a nearby night can therefore succeed even with a spurious
+link to another year. None qualifies as a new body.
+
+Run `python survey_api.py` and `python decam_transferids.py` here.
+The [compact inputs and passes](measurements/transfer) contain the
+992 initial solutions, 2,321 measurements and the 437 preselected
+comparisons. The replay checks the cuts, recomputes the predictions for
+every passing case and refits each unshifted association. It uses the
+earlier recovery packets in this directory. To regenerate the full
+search from live caches, run `decam_transfernext.py` after the transfer
+fits, then `decam_transferids.py --freeze`. The supplementary
+`decam_transferdes.py initial` checks DES DR2 coadds after the DR10
+background search. A coadd coincidence alone cannot prove persistence.

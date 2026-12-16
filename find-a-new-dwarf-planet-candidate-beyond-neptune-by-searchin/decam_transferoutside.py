@@ -63,23 +63,35 @@ def predict_out(p,t,x):
         a.to_csv(f,index=False)
         print('test dates',len(a),'separate season',sum(a.other),flush=True)
         return a
+def query_window(b,p,j):
+    # The live service may cap a group of cones before all positions
+    # are covered. Retry those windows as smaller, independent calls.
+    f=p/f'hold-{j}.csv.gz'
+    fresh=not f.exists()
+    if stop():raise SystemExit
+    try:v=local(b.assign(ra=b.pra,dec=b.pdec),f,.0067)
+    except ValueError as err:
+        if len(b)<2 or not str(err).startswith("b'id,ra,dec"):raise
+        time.sleep(105)
+        n=len(b)//2
+        u=query_window(b.iloc[:n],p,str(j)+'a')
+        v=query_window(b.iloc[n:],p,str(j)+'b')
+        return pd.concat([u,v],ignore_index=True)
+    if fresh:time.sleep(97)
+    return compare(b,v)
 def check(which):
     p,t,x=sample(which)
     a=background(p,t,x)
     y=predict_out(p,a,x)
     if y is None:return
     rows=[]
-    for j in range(0,len(y),46):
-        b=y.iloc[j:j+46]
-        f=p/f'hold-{j}.csv.gz'
-        fresh=not f.exists()
+    for j in [0,*range(46,len(y),19)]:
+        b=y.iloc[j:j+(46 if j==0 else 19)]
         if stop():return
-        v=local(b.assign(ra=b.pra,dec=b.pdec),f,.0067)
-        u=compare(b,v)
+        u=query_window(b,p,j)
         if len(u):
             rows.append(u)
             d=pd.concat(rows,ignore_index=True).sort_values('sig')
             d.to_csv(p/'near.csv',index=False)
             print(j,'min',d.sig.min(),d.err.min(),flush=True)
-        if fresh:time.sleep(97)
 if __name__=='__main__':check('initial')

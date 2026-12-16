@@ -209,3 +209,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Additional known Kepler periods](RAYCAT.md) checks four releases of automated signals, the cumulative list and nearby confirmed planets.
 
 [Kepler quarter predictions and results](QUARTERS.md) keeps the original predictions for all three searches together.
+
+[Removing deep binary eclipses](BINARY404.md) tests whether a faint transit can still be recovered in a crowded white dwarf field.

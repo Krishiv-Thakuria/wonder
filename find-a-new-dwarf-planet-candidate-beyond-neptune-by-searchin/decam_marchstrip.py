@@ -64,7 +64,13 @@ def process(r,grid,get=requests.get):
         f=Reader(reply.raw)
         a,primary,n=header(f)
         assert n==0 and a['SIMPLE'] and int(a['EXPNUM'])==r.expnum
+        length=int(reply.headers['Content-Length'])
+        assert 0<length<510000000 and length%2880==0
+        track=[]
+        targets=pd.read_csv('measurements/g5-four/mosaic.csv').set_index('expnum')
+        target=targets.loc[r.expnum]
         for j in range(62):
+            if f.count==length:break
             b,raw,n=header(f)
             buf=f.read(n)
             if not b['ZIMAGE'] or len(buf)!=n:raise ValueError('short compressed image')
@@ -72,6 +78,8 @@ def process(r,grid,get=requests.get):
             w=wcs(b)
             nx,ny=b['ZNAXIS1'],b['ZNAXIS2']
             assert nx<=4500 and ny<=4500
+            x0,y0=w.all_world2pix([[target.pra,target.pdec]],0,quiet=True)[0]
+            track.append((int(b['CCDNUM']),x0,y0,min(x0,y0,nx-1-x0,ny-1-y0)))
             sample=np.arange(left,right+96,96)
             x,y=project(w,sky(q,sample,np.zeros(len(sample)))).T
             ok=(x>-h-130)&(x<nx+h+130)&(y>-h-130)&(y<ny+h+130)
@@ -98,13 +106,14 @@ def process(r,grid,get=requests.get):
             chip[section][take]=b['CCDNUM']
             meta.append((b['CCDNUM'],digest,hex(total),start,end,take.sum()))
             print('sampled',b['CCDNUM'],start,end,take.sum(),flush=True)
-        while f.read(1048576):pass
+        assert f.count==length and len(track)>=58 and not f.read(1)
+        print('target detector',max(track,key=lambda a:a[3]),flush=True)
     assert f.md5.hexdigest()==key and len(meta)>0
     print('verified',r.expnum,f.count,'covered',(chip>0).mean(),flush=True)
     tmp=path.with_suffix('.part')
     with tmp.open('wb') as u:
-        np.savez_compressed(u,q=q,scale=scale,left=left,h=h,mid=r.mid,expnum=r.expnum,fwhm=r.fwhm,
-            im=im,chip=chip,edge=np.clip(edge,0,255).astype(np.uint8),meta=np.asarray(meta),
+        np.savez_compressed(u,q=q,scale=scale,left=left,h=h,mid=r.mid,expnum=r.expnum,fwhm=r.fwhm if np.isfinite(r.fwhm) else 1.15,
+            im=im,chip=chip,track=np.asarray(track),edge=np.clip(edge,0,255).astype(np.uint8),meta=np.asarray(meta),
             md5=key,sha256=f.sha.hexdigest(),count=f.count)
     with np.load(tmp,allow_pickle=False) as a:assert np.array_equal(a['im'],im,equal_nan=True)
     tmp.replace(path)

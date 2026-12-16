@@ -11651,3 +11651,27 @@ Selection used the shared point. Removing it tests consistency after
 selection. To run the broader search over local Rubin TAP caches, run
 `rubin_singlechain.py`, `rubin_singlearc.py` and `rubin_singlegroups.py`
 in order with Python. The caches are separate from the replay packet.
+
+### A held-out image between two June observations
+
+Run `python decam_junemiddle.py` on the
+[three DECam cutouts](measurements/june-dipole). W84 452584, CCD 16,
+is the first prediction in the [previously published test table](https://github.com/Krishiv-Thakuria/wonder/blob/bf4ce5c3556daa72669369d3651cf34e3f9f3a6d/find-a-new-dwarf-planet-candidate-beyond-neptune-by-searchin/measurements/june-dipole/test.csv).
+Its positive image lies 0.084 and 0.065 arcsec from that position after
+subtraction of 452575 and 452593 respectively. Both fits allow a negative
+image near the position in the corresponding reference. The mean position
+misses by 0.065 arcsec. Both subtractions use the same target pixels.
+13 of 1,282 grid locations meet the same weaker signal threshold. These
+are empirical controls in a field with residuals, not independent draws.
+This is one more check on the motion within June 21, 2015. It adds no
+new season and leaves the separate four-season fit unchanged.
+
+The [archive file](https://astroarchive.noirlab.edu/api/retrieve/f68d8bb5d460154f1d300354b0ad3ad3)
+passed the archive MD5 and the original compressed HDU checksum
+(0xffffffff). Astropy's extension check on the reconstructed image
+returned 0, a discrepancy retained in EXTCHECK. The saved crop passes
+both FITS checks. The optional `decam_marchqueue.py` download helper
+takes exposure numbers and prior local search products including the
+constrained sample. It checks full mosaics before extraction. For 524204
+on March 7, 2016, the predicted position is outside CCD 20 by 3.54 pixels.
+Do not count this as a non-detection.

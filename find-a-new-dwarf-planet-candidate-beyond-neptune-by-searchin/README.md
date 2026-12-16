@@ -10325,3 +10325,84 @@ chosen velocity neighborhood. The original archive reader is
 on these frames. It reads only the beginning of the mosaic and
 cannot verify the whole mosaic checksum. Files for subsequent
 September tests are separate from this August replay.
+
+### Three seasons using SkyMapper and ZTF
+
+I searched the 77 overlapping regions from the earlier two-survey
+experiment with a new time pattern. One end of a four-night arc must
+have two visits 0.69 to 71 days apart. The other two nights must come
+from separate observing seasons. I required both [SkyMapper DR4](https://skymapper.anu.edu.au/data-release/)
+and [ZTF alerts via ALeRCE](https://science.alerce.online/services/accessing-data-tap/)
+in every proposed arc. The optical magnitudes of the southern entries
+must span less than 1.35 mag. ZTF nightly positions enter without
+photometric constraints until the individual alerts are restored.
+
+Across 177,412 field memberships the search returned 11,802 preliminary
+combinations and 7,286 refined states. Of these, 5,929 came from field
+50 alone. The gravitational fits yielded 36,935,907 comparisons with
+visits more than half a day from any fitted time. I measured separation
+from each prediction and eight offsets on an 11 arcsecond grid. The
+unshifted positions have a large excess inside 2.5 arcseconds.
+
+| Group | Within 2.5″ | Interpretation |
+|---|---:|---|
+| Field 0 | 44 | All 42 initial links include ZTF positions consistent with Eris. |
+| Field 42 | 439 | 437 of these predictions pick up Nereid in ZTF. |
+| Field 50 | 29 | Two proposed sets of five nights survive the first check on individual measurements. |
+| Other regions | 0 | No unshifted match at this radius. |
+| Eight control positions, all fields | 43, 72, 22, 23, 24, 20, 23, 17 | The underlying visits recur across different trials. |
+
+The Eris matches explain the ZTF side of the arcs. They do not establish
+the southern identifications. For Nereid I compared all 42 distinct
+detections from 19 groups with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+at Palomar. Median separation over 27 days was 0.180″ and maximum
+separation was 0.558″. This is an example of how a genuine moving
+source on a short arc generates many incorrect links across years.
+
+I retained individual alert associations with the pair of keys
+`(oid, candid)`. There are 3,183 associations for 3,140 distinct
+detections. One of 1,408 seed groups had no individual measurements
+in the cache. Of 1,861 preliminary fits passing the distance, residual
+and prior filters, ten reuse an exposure and one lacks data. Restoring
+the individual positions, checking displacement and brightness and
+requiring positive flux left 410 fits to repeat under gravity. Of
+these, 131 have perihelion above 10 au, eccentricity below one, RMS
+below 0.34″ and maximum error below 0.73″. Only two retain an
+unshifted extra visit. One includes Nereid. The other is the first
+of the two field 50 sets below.
+
+In field 50 I restored six SkyMapper exposure midpoints and the
+individual ZTF measurements for all three preliminary links with an
+additional visit. Two of the links use the same five nights. Each
+set has seven positions and eight nominal degrees of freedom.
+
+| Trial | Nominal distance (au) | RMS | Chi-square | ZTF misses on leaving out each ZTF night |
+|---|---:|---:|---:|---|
+| 3780 | 56.17 | 0.559″ | 50.42 | 24.6″ and 49.4″ |
+| 5111 and 5115 | 88.36 | 0.650″ | 71.00 | 13.4″ and 33.6″ |
+
+The fits fail on the available exposure astrometry. The leave-one-night-out
+distances are descriptive because some extrapolations have large
+formal uncertainties. In a separate field, all six ZTF measurements
+used across 28 links agree with (16882) 1998 BO13 to within 0.227″.
+Other four-night fits without a fifth night remain unconfirmed.
+No new dwarf planet follows from the apparent excess.
+
+The [measurement packet](measurements/three-season-mixed) includes all
+7,286 gravitational states, the nightly inputs, individual ZTF
+associations, control matches, the six southern measurements and a
+subset of the independent ephemeris checks. Run the following from
+this directory to rebuild the summaries and repeat all 410 refits.
+
+```sh
+python survey_api.py
+python sky_edgereplay.py --full
+```
+
+With the earlier SkyMapper and ZTF survey caches, run
+`python sky_jointedges.py`, then
+`python -c "from sky_jointedges import folder; from sky_jointtest import run; run(folder)"`,
+`python sky_edgeaudit.py`, `python sky_edgeextra.py` and
+`python sky_edgefive.py`. The catalog and ephemeris lookups for
+selected controls are in `sky_edgeprior.py`. Subsequent independent
+identification checks can change the remaining four-night count.

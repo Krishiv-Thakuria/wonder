@@ -205,3 +205,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Longer Kepler orbits](RAY.md) tests the extended search by hiding eighteen shallow known planets.
 
 [Why a steady rise can mimic a transit](CURVE.md) compares two brightness estimates on the same Kepler exposures.
+
+[Additional known Kepler periods](RAYCAT.md) checks four releases of automated signals, the cumulative list and nearby confirmed planets.

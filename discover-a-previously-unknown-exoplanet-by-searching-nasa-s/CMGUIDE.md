@@ -27,6 +27,8 @@ The shortcut takes the median brightness in each window and compares it with two
 
 ## What the physics suggests
 
+Using just eight earlier visits for fitting, [one forward orbit predicts the shifts in both dips](CMRACE.md) better than two regular clocks in all seven covered visits in the later comparison. I designed this check after seeing the data.
+
 The crossed stars are unresolved. Their projected separation and the timing between dips imply a [speed close to the expected orbital speed](CMGEOMETRY.md). A [forward trajectory](CMORBIT.md) fits the short pairs better than a reverse one. The stars are similar, and the data do not establish the direction. The fitted orbital scale is roughly 0.138 AU. [Simpler fits](CMQUIET.md) give a radius of 1.34–1.50 Earth radii. The original short-pair fit gives about 1.55 Earth radii. These numbers assume the dimming comes from a small opaque object at the binary.
 
 The original model estimates roughly 58% of Earth's incident energy and an equilibrium temperature around 223 K at an assumed albedo of 0.3, or 243 K at zero albedo. This does not establish a surface temperature, atmosphere or habitability.

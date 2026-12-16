@@ -11,8 +11,8 @@ held = [76, 78, 79, 82, 83, 84, 85]
 targets = [1431176943768690816, 1431176943768691328, 1431176943768690560]
 
 
-def stamp(s):
-    file = pixels(s)
+def stamp(s, include_reserve=False):
+    file = pixels(s, include_reserve)
     with fits.open(file) as h:
         wcs = WCS(h[2].header)
         a = h[1].data

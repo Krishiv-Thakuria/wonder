@@ -19,8 +19,16 @@ def qlp():
     print(f, hashlib.sha256(Path(f).read_bytes()).hexdigest())
 
 
-def pixels(s):
-    name = filename(s).replace("s_lc.fits", "s_tp.fits")
+def pixels(s, include_reserve=False):
+    if include_reserve and s == 56:
+        # Only after the sector 56 test is complete and committed.
+        assert (base / "CMRESERVE.md").is_file()
+        lc = next(
+            r["name"] for r in read(base / "cmdra_files.csv") if int(r["sector"]) == s
+        )
+    else:
+        lc = filename(s)
+    name = lc.replace("s_lc.fits", "s_tp.fits")
     file = Path(name)
     if not file.exists():
         url = f"https://stpubdata.s3.amazonaws.com/tess/public/tid/s{s:04}/0000/0001/9957/4208/{name}"

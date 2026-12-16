@@ -11039,3 +11039,75 @@ search from live caches, run `decam_transfernext.py` after the transfer
 fits, then `decam_transferids.py --freeze`. The supplementary
 `decam_transferdes.py initial` checks DES DR2 coadds after the DR10
 background search. A coadd coincidence alone cannot prove persistence.
+
+## Testing moving TESS peaks in withheld blocks
+
+I searched three 92 by 86 pixel [TESSCut](https://mast.stsci.edu/tesscut/docs/getting_started.html)
+fields near the Galactic plane in sector 7. I reserved one out of
+every three consecutive 0.83-day blocks before subtracting the static
+sky or estimating correlated variations. I reduced each split
+separately. The known Sedna field from sector 5 served as a control.
+
+For each field I searched paths for ranges from 30 to 360 au with a
+grid spacing of one pixel in total displacement. The model includes
+Earth and TESS motion. I also reversed every displacement. I ranked
+the peaks using the training blocks only, downweighting pixels with
+high temporal scatter. I adjusted endpoints using that same split and
+tested consistency by leaving out successive fifths. That consistency
+check still depends on the initial ranking. The withheld blocks provide
+a separate check on the fixed path.
+
+| Field | Training frames | Withheld frames | Forward evaluations | Forward passes | Reversed passes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sedna | 747 | 369 | 1,156,965 | 8 | 0 |
+| 0 | 690 | 369 | 5,784,968 | 0 | 0 |
+| 1 | 690 | 365 | 5,712,929 | 0 | 0 |
+| 2 | 665 | 360 | 5,766,666 | 4 | 2 |
+
+I tested up to 30 ranked paths per direction. Both checks require
+positive scores in at least four of five time segments, total score
+above three and relative weight above 0.4. Scores use the scatter of
+translated tracks. The evaluations are correlated, the thresholds are
+exploratory and multiple peaks can represent the same source. Sedna
+ranked first with 0.077 pixel RMS on withheld times.
+
+Field 2 warrants caution. After subtracting row, column and local sky
+variations from the same withheld frames, one forward and both
+reversed paths remained positive across all five segments. For that
+forward track, 22 of 5,095 translations scored at least as highly.
+There is no persuasive new detection in this test.
+
+I added eight synthetic sources in each field before reduction, with
+ranges from 53 to 240 au and a Gaussian profile of width 0.76 pixel.
+I reran the blind search separately at each flux. I associated a
+simulated object with a selected track only if the three sampled
+positions agreed to within one pixel RMS.
+
+| Added electrons per second | Selected out of 24 | Passed both checks |
+| ---: | ---: | ---: |
+| 0 | 0 | 0 |
+| 0.18 | 0 | 0 |
+| 0.30 | 3 | 2 |
+| 0.48 | 13 | 10 |
+| 0.72 | 22 | 20 |
+
+These are small, correlated tests on the same backgrounds. They
+cannot establish a sky-wide completeness limit or a size constraint.
+
+Run `python survey_api.py` and `python tess_blockreport.py` for the
+[stored field positions, rankings and checks](measurements/tess-blocks).
+The replay recomputes the cuts and checks three sky positions against
+Sedna. A new image search needs a C++17 compiler and archive access.
+Use the following commands in order.
+
+```sh
+python tess_blocks.py -1 0 1 2
+python tess_quiet.py -1 0 1 2
+python tess_blockshape.py -1 2
+python tess_blocktest.py 0 1 2
+python tess_blockreport.py --freeze -1 0 1 2
+```
+
+The stored hashes refer to the extracted FITS files. Use a fresh
+cache for a new image reduction. MAST can regenerate file headers
+and the catalog used for the Sedna reference can change.

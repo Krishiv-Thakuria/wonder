@@ -26,3 +26,12 @@ The [four designated measurements](cmgrank.csv) do **not** support the solution 
 The white dwarf happened to be below its comparison median at all four times, by 0.07% to 0.37% of its own light. Its lower-tail fraction is 0.047 before adjustment and 0.662 after. Neither this control nor the other neighbor passes. The small number of visits and stellar variability limit this test. The full forward fits still have no Gaia measurements in their predicted crossings.
 
     python cmgrank.py --saved
+
+## Later trajectories and the same Gaia observations
+
+I checked the [17 later trajectories](CMNEXT.md) against the same 60 retained G-band measurements of the binary. All eight plane and tilt fits predict dimming at BTJD 754.2234 and 754.2974. The nine other trajectories including the original predict none. The eight models imply losses of 1,302 to 1,563 ppm in the TESS band. The two measured G-band losses relative to the earlier reference median are +41 and −17 ppm, ranks 29 and 32 of 60. This is weak contrary evidence. The two measurements fall on the same day, the G-band scatter is about 4,240 ppm, and the two passbands can respond differently. I had already seen the Gaia brightnesses. These comparisons do not constitute a new holdout.
+
+[Sampled predictions](cmoldgaia.csv) · [Code](cmoldgaia.py)
+
+    c++ -O3 -std=c++17 -shared -fPIC cmforce.cpp -o cmforce.so
+    python cmoldgaia.py

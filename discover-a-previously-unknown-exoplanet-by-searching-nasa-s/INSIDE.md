@@ -77,3 +77,7 @@ To rerun [the recovery](insidecontrol.py) and [masking check](insideremove.py), 
 **First comparison.** I tested the [recorded clocks](https://github.com/Krishiv-Thakuria/wonder/tree/5005b51fe6cdf692c3a9246f931a5f07ccf657a8/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) on 347,311 samples from 117 files. None of the eligible forecasts reached 2.4, the minimum necessary to pass the combined rule. The highest eligible dip score was 2.02 toward Kepler-96. The three training leaders above scored 1.17, 0.02 and −0.36 in that order. The second comparison remains unopened here. Keep every forecast to measure how they behave across the two tests.
 
 [First comparison files](inside01_check.csv) · [Scores](inside01_checkscore.csv) · [By quarter](inside01_checkparts.csv)
+
+**Final comparison.** After [recording the first comparison](https://github.com/Krishiv-Thakuria/wonder/tree/dfb574cad302d919f0284239b7b65a459e020466/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), I tested all 310 predictions on 320,296 more samples in 88 separate files. None of the 40 eligible dimmings reached 2.4 in the second comparison. The strongest combined dip, at 7.44787 days toward Kepler-96, scored 2.62 against a minimum of 4.4. The strongest eligible brightening scored 2.74 combined. No signals pass.
+
+[Final files](inside01_confirm.csv) · [Both comparisons](inside01_confirmscore.csv) · [Quarter contributions](inside01_confirmparts.csv)

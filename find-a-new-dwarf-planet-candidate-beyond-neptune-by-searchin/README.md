@@ -9862,3 +9862,32 @@ positions in `measurements/fragment-stare/arc-2.csv` and
 `arc-3.csv`. The live search starts in `decam_fragments.py`,
 followed by `decam_fragmentlink.py`, `decam_fragmentfollow.py`,
 `decam_fragmentextend.py` and `decam_fragmentomit.py`.
+
+### Three unusually slow four-position tracks
+
+In the long-stare search I checked three groups where an
+unconstrained angular motion missed the range of bound velocities.
+For each sampled distance and line-of-sight speed I projected the
+transverse velocity onto the allowed disk when needed, adjusted
+the position at the mean emission time and iterated with light
+time and two-body acceleration. All three minima land on the speed
+limit with eccentricity about 0.99996. Distances in this table
+describe the constrained fits and are unreliable as estimates of
+a physical object's distance.
+
+| Field and group | Hours | Grid distance | RMS | Other positions within ±9 h | Nearest miss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 11 / 2 | 7.87 | 144 au | 0.351″ | 51 | 0.713″ |
+| 9 / 33 | 3.70 | 223 au | 0.278″ | 137 | 1.084″ |
+| 9 / 36 | 2.66 | 248 au | 0.329″ | 114 | 0.689″ |
+
+The final column compares additional detections in the nearby
+catalog groups with the linear motion fit. The 302 positions
+all missed by over 0.6 arcsec. In 11 / 2 the middle two positions
+also fell within 0.53 arcsec of detections of 150140_84945 on a
+different night. One position of 9 / 36 has an invalid negative
+width. I excluded all three groups. This does not measure survey
+completeness.
+
+Run `python survey_api.py && python decam_slowreplay.py` to
+check the neighborhood and speed fits from the raw positions.

@@ -64,14 +64,14 @@ def solve(p,y):
 def fit(w,ex):
     m=pd.read_csv(w/'nearby'/'measure.csv.gz')
     y=timed(m[m.exposure.isin(ex.exposure)],ex)
-    for p in sorted(w.glob('track-*')):
+    for p in ([w] if w.name.startswith('track-') else sorted(w.glob('track-*'))):
         if (p/'family.csv').exists() and (p/'plan.csv').exists():solve(p,y)
 def watch(minutes):
     ex=all_visits()
     end=time.monotonic()+60*minutes
     while True:
         if (ROOT/'halt').exists() or (store/'stop').exists():return
-        for f in sorted(store.glob('*/nearby/measure.csv.gz')):
+        for f in sorted(store.glob('**/nearby/measure.csv.gz')):
             w=f.parent.parent
             if (w/'extended').exists():continue
             fit(w,ex)

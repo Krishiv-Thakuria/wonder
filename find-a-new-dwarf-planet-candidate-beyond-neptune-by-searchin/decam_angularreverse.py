@@ -16,9 +16,9 @@ def epochs():
             dates.append([(t-dt.date(1858,11,17)).days+.4,float(arc[0])])
         except ValueError:dates.append([np.nan,np.nan])
     return np.asarray(dates).T
-def rank(y,c,last,span,radius=3.8):
+def rank(y,c,last,span,radius=3.8,site='W84'):
     t=y.mjd.to_numpy()
-    v=c.approx(float(tdb(t[0])),observer(t[:1],'W84')[0])
+    v=c.approx(float(tdb(t[0])),observer(t[:1],site)[0])
     d=AS*norm(v-vec(y.ra.iloc[0],y.dec.iloc[0]))
     good=(span>1)&(span<370)&(last>54000)&(c.a>18)&(d<radius*3600)
     rows=[]
@@ -29,7 +29,7 @@ def rank(y,c,last,span,radius=3.8):
         loc=Fit(b,'500',np.zeros(5),np.zeros(5),.15,epoch=c.t[j])
         u=loc.evaluate(z,loc.t,loc.obs)[0]
         ra,dec=lonlat(u)
-        code=np.array(['500']*5+['W84']*len(t))
+        code=np.array(['500']*5+[site]*len(t))
         a=Fit(np.r_[b,t],code,np.r_[ra,y.ra],np.r_[dec,y.dec],np.r_[np.full(5,.18),y.sig],epoch=c.t[j])
         try:
             f=a.solve(z)

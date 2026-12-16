@@ -140,3 +140,7 @@ All 19 systems qualify for comparison. There are 2,010,394 measurements across 1
 
     python paircheck.py 5
     python pairclock.py 5
+
+**Fifth group result.** No eligible [forecast](https://github.com/Krishiv-Thakuria/wonder/tree/1d9e83ec572f8eae78267a16ed3bf4d6b5219c37/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) passed in 994,327 measurements from 62 files. The best qualifying dimming was at 33.09213 days toward TIC 263635510, scoring 2.58. The best brightening scored 3.14. Both adjusted tails reached the cap of one.
+
+[Files](pairtest5.csv) · [Coverage](paircheck5.csv) · [Outcomes](pairheld5.csv) · [Leading shifted scores](pairmax5.csv) · [Events](pairevents5.csv)

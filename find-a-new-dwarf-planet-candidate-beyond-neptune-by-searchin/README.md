@@ -9779,3 +9779,32 @@ Run `python survey_api.py && python decam_angularverify.py` to
 rebuild the shortlist from archived search inputs, refit the
 individual positions and check the unused exposure. The saved
 trials also let the fit test run if rounding changes the ranking.
+
+### Four unused nights for a second split track
+
+The group around 117812_12300 supplies 39 positions in one
+night. Two additional positions on one night and three on
+another give an arc of 3.003 days. The last three have flag 3.
+A bound profile of 6,558 states spans 49.07–71.12 au and
+approximate H of 5.22–6.85. I sampled 720 states in order of
+fit quality to search six date windows in 2014–2016.
+
+Of 8,541 entries, 6,811 entered the two-body refinement, 4,298
+passed the RMS cut and 1,347 directed pairs passed the positional
+screen. As in the preceding test, I refit the 55 highest ranked
+distinct pairs with planetary perturbations. The additional
+entries contributed 119 unique measurements across all trials.
+All 55 solutions were bound, 51 had extra-position errors under
+0.7 arcsec, 20 also passed the width cut and 18 passed all three
+checks. The new fits span 49.20–56.45 au and H of 6.19–6.79.
+
+I compared predictions with every single detection in the
+retrieved short-duration catalog sample timed to within 8.64 s
+of an exposure start on four unused nights. Of 48 such entries
+in five exposures, the closest was 9.81 arcsec from any of the
+55 predictions. This sparse sample provides no confirmation.
+The original three-night track remains unresolved.
+
+Run `python survey_api.py && python decam_angularverify44.py`.
+The replay uses the initial field inputs from `angular-stitch`
+and the additional observations in `angular-april`.

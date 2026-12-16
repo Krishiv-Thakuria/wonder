@@ -10540,3 +10540,61 @@ The DECam and SkyMapper search itself uses `south_crossfields.py`,
 `south_crosssearch.py` with `run()` and `run(middle=True)`, then
 `south_crossreview.py`. These require the original survey caches.
 The specific five-night fit and additional lookup are in `south_case.py`.
+
+### September images support the faster August track
+
+I followed the August DECam source into September using 14 new
+[NOIRLab archive](https://astroarchive.noirlab.edu/) cutouts. The
+initial seven forecasts missed the signal. I searched the broader
+August family of 605 states with common displacements up to 4″
+on a 0.25″ grid. The strongest maxima in the first night were next
+to persistent [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/)
+sources. Four exposures on September 28 and one on September 29
+also supported a fainter moving peak. These five frames entered
+the selection. The selected starting point is trial 45 with east
+and north offsets +1.50″ and +1.25″.
+
+After centroiding these two groups and combining them with the
+August data, I fixed the predicted coordinates for nine further
+images. Seven of those nine share the September 28 observing
+sequence. One falls on September 29 and the other on September
+27. All nine give positive matched-filter responses, with a clipped
+mean of 3.33 in units of local scatter. Eight of 404 translated
+paths score at least as high. Correlated background sources and
+the exploratory path selection preclude a calibrated significance.
+
+There is a second test within September 28. Across 1.077 hours,
+the forecast moves 2.67″ west and 1.10″ south. I scaled that
+displacement from −1 to +2 in steps of 0.125 and allowed each
+trial to recenter within 1.6″. The best multiplier was +1 for
+both the full sequence and the seven reserved exposures.
+
+| September 28 sample | Reversed | Stationary | Forecast motion |
+|---|---:|---:|---:|
+| All 11 exposures | 1.55 | 2.03 | 3.28 |
+| Seven reserved exposures | 1.78 | 1.58 | 3.36 |
+
+The entries are maximum mean filter responses. A gravitational fit
+to the original 18 August measurements and four September group
+centroids gives 0.209″ RMS at a nominal 45.84 au. The earliest
+September image has only a weak response of 2.26 and its centroid
+misses by about 0.47″. The bound short-arc grid within nine units
+of minimum chi-square spans 43.41 to 51.95 au and H about 7.00
+to 7.79. This is still one season.
+
+Using the August brightness as a proxy for V gives H about 7.55
+at the best constrained fit. The usual reflected-light calculation
+gives 205, 145 and 118 km at geometric albedos 0.04, 0.08 and 0.12
+respectively. Reaching 400 km would require albedo near 0.011 at
+that H. I have no evidence for such a dark surface. The data support
+a moving-source interpretation but establish neither a new
+identification nor a dwarf planet candidate.
+
+The [September packet](measurements/september-2019) contains all
+14 losslessly compressed cutouts, their hashes and archive
+identifiers, the August state family and the forecasts. Run
+`python survey_api.py && python decam_endpointproof.py`.
+The replay loads only the five selection cutouts until the
+predictions have been reproduced. It then opens the nine reserved
+frames, compares rates, measures the group centroids and repeats
+the orbit fit.

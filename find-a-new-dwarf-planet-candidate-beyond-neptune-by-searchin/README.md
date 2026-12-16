@@ -9399,3 +9399,29 @@ Run `python survey_api.py && python canfind_set.py`. The saved
 data are in `measurements/canfind-set`. Live lookup steps are
 in `canfind_identify.py` and `canfind_forecast.py`. These four
 objects contribute zero new candidates.
+
+## A test of 19 additional DECam fields
+
+The direct NSC color search returned 47,555 catalog rows in
+fields 11, 13–18, 20, 23–25, 27, 29, 30, 32, 33, 36, 38 and 39.
+I assigned exposure times to 42,120 rows and selected 12,603
+groups. There were 59,418 refined triples. Two centered matches
+to another date led to the same set of four groups. The direct
+four-season search added 18 sets. The 19 distinct sets contain
+160 unique measurements. These counts can include overlapping
+sky coverage.
+
+Three sets have a joint fit with tail probability above 0.01.
+All three include at least one group with its measured motion
+opposite to the fitted motion. The 88.91 au trial in field 15
+has approximate H 4.13 and perihelion 7.31 au. It misses a withheld
+group by 2.30 arcsec. No time-matched NSC object was within 15.8
+arcsec on 23 additional dates. This last check uses the catalog
+mean epoch within 0.055 day of each exposure. A missed catalog
+match alone cannot exclude a faint source. I found no credible
+candidate in these sets.
+
+Run `python survey_api.py && python decam_sparsewest.py --full`
+to rebuild and refit from the saved catalog rows. Omit `--full`
+for counts and the 23-date check. Data are under
+`measurements/chromatic-next`.

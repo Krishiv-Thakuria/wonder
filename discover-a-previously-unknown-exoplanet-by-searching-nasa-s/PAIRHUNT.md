@@ -131,3 +131,12 @@ The 144 training files provide 2,296,390 measurements. TIC 172171873 lacked suff
 **Fourth group result.** The [unchanged forecasts](https://github.com/Krishiv-Thakuria/wonder/tree/400da5f47d439228d087b26f6dcb4e9e34c2dd43/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) produced no passes on 1,171,157 measurements from 74 files. The strongest qualifying dip was toward TIC 420757505 at 26.12254 days. Its score was 5.96. Three visits showed net dimming and four cycles were sampled. In 39 of 32,768 shifts the strongest comparison score for this binary reached at least that value. The resulting adjusted tail of 0.183 exceeds the 0.05 threshold. The sector 25 first-star window has opposite signs in the two reductions. The sector 73 signal drops from 659 ppm in corrected light to 90 ppm in aperture light. The strongest eligible brightening scored 2.62.
 
 [Files](pairtest4.csv) · [Coverage](paircheck4.csv) · [Outcomes](pairheld4.csv) · [Leading shifted scores](pairmax4.csv) · [Events](pairevents4.csv)
+
+## Fifth group
+
+All 19 systems qualify for comparison. There are 2,010,394 measurements across 125 training visits. Of the 1,520 fixed forecasts, 335 dimmings and 343 brightenings meet the training criteria. All 125 folded stellar minima in the audit fall inside the eclipse masks. The remaining 62 visits will be used for comparison after these files are published.
+
+[Forecasts](pairpred5.csv) · [Training scores](pairscore5.csv) · [File checksums](pairtrain5.csv) · [Eligibility](pairflag5.csv) · [Binary models](pairstar5.csv) · [Eclipse centers](pairtime5.csv) · [Usable samples](pairclean5.csv) · [Audit](pairclock5.csv) · [Minima](paircenters5.csv)
+
+    python paircheck.py 5
+    python pairclock.py 5

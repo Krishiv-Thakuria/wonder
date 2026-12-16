@@ -207,3 +207,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Why a steady rise can mimic a transit](CURVE.md) compares two brightness estimates on the same Kepler exposures.
 
 [Additional known Kepler periods](RAYCAT.md) checks four releases of automated signals, the cumulative list and nearby confirmed planets.
+
+[Kepler quarter predictions and results](QUARTERS.md) keeps the original predictions for all three searches together.

@@ -197,3 +197,7 @@ A strong fixed-position series in TIC 293954660 has periods near 14.715, 19.619 
 
     python paircheck.py 7
     python pairclock.py 7
+
+**Seventh group result.** I measured 362 eligible dip and 355 eligible brightening predictions across 105 reserved visits. Eight dip predictions passed in the same field and zero brightenings passed. [Removing the second eclipse sequence](PAIR293.md) in TIC 293954660 eliminates support for all eight, including the score of 37.34 at 14.71478 days.
+
+[Files](pairtest7.csv) · [Coverage](paircheck7.csv) · [Outcomes](pairheld7.csv) · [Leading shifted scores](pairmax7.csv) · [Events](pairevents7.csv)

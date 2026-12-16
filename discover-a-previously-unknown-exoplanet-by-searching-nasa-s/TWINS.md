@@ -42,3 +42,13 @@ Use a fresh working directory to avoid reusing earlier partial scans. Only after
     python twinsummary.py --held
 
 Based on NASA TESS observations at MAST.
+
+## Result after retrieving the comparison data
+
+**No dimming passed.** The [frozen forecasts](https://github.com/Krishiv-Thakuria/wonder/tree/c600741cda1f6774501bd75d9dae47ec7e1fd08d/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) faced 850,087 usable two-minute samples in 54 new visits. Of 504 dimming forecasts, 315 had enough coverage to compute the comparison score. Across all dimmings the strongest eligible coverage score was just 2.20, below the required 4.5. The highlighted 33.26029-day trial at TIC 146712645 had one observed comparison cycle in one visit. It did not have enough coverage.
+
+**One brightening passed.** A 24.50278-day moving-track control on TIC 146712645 scored 4.65 against the 95th percentile of 4.49. In 1,162 of 32,768 shifted trials a survey maximum met or exceeded its score. The plus-one tail is 0.0355. The two dates in sectors 30 and 106 contributed 41 and 49 samples. Aperture brightness rose by about 4,198 and 4,383 ppm respectively. Only one modeled stellar path contributed on each date. This does not have the sign of a planetary transit. A passing control underlines the importance of checking artifacts, correlated activity and false alarms.
+
+[Files and checksums](twin_test.csv) · [Cleaning](twintestclean.csv) · [All comparison scores](twinheld.csv) · [Individual crossings](twinheld_events.csv) · [Trial maxima](twinmax.csv)
+
+    python twinsummary.py --held

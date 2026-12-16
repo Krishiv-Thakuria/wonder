@@ -11429,3 +11429,24 @@ adding measurement error. The first is an interpolation to exposure
 June 24 return. The predictions precede inspection of the pixels in
 these four images. Some catalog entries in these regions have already
 been examined.
+
+### A likely 2019 recovery of 2026 BP17
+
+Three W84 groups on three nights in February and June 2019 gave a
+16-position trial. It predicted four more detections on a fourth night,
+February 16 UTC, within 0.296 arcsec each. The 20 measurements span
+117.8 days. Extrapolation to Rubin in 2026 misses by 191–219 arcsec,
+inside the large formal major axes of 765–882 arcsec. This extrapolation
+alone is weak evidence.
+
+I tested the association with all ten X05 measurements of 2026 BP17
+from the MPC archive. A gravitational fit to the W84 set and the first
+six X05 measurements predicts the remaining four within 0.434 arcsec.
+The full 30-position fit has radial RMS 0.129 arcsec. Omitting each
+entire W84 night and refitting from the published nominal orbit gives
+worst errors of 0.181, 0.186, 0.068 and 0.421 arcsec. The identification
+was selected on orbital compatibility. The omissions test consistency
+after selection. This recovery belongs with the known-object results.
+
+Run `python decam_bp17.py` with the ephemeris inputs for a replay using
+[the NSC measurements, visit log rows and discovery observations](measurements/bp17).

@@ -10650,3 +10650,55 @@ to check the numbers and refits. The full option repeats all
 `sky_jointmiddle.py` with the shared geometry in `sky_joint.py`.
 The additional asteroid screening uses `south_expandedpriors.py`
 and the integration code described above.
+
+### A ten-year identification of 2026 DO69 from three observing seasons
+
+Seven [NOIRLab Source Catalog DR2](https://datalab.noirlab.edu/data/nsc)
+positions in DECam field 1111 made a coherent moving track in March
+2016. I searched 17 unused exposures along the range of allowed
+orbits. All seven further detections lay within 0.183 arcsec of the
+mean predicted position. The 14 measurements span four nights.
+
+A nearby catalog orbit deserved a test despite an apparent offset of
+almost one arcminute. The [MPC](https://data.minorplanetcenter.net/api/get-obs)
+record used here has 17 observations of 2026 DO69 from Rubin between
+February 25 and June 8, 2026. I assigned those measurements 0.16
+arcsec per coordinate and used the survey errors with the DECam
+floor from `decam_colortest.py`. The 2026-only orbit misses the older
+source by about 52 arcsec. The formal major-axis uncertainty at those
+dates is 127 arcsec. A common gravitational orbit fits the 31
+measurements with 0.100 arcsec RMS.
+
+I used that fit to predict nine other exposures in 2014 and 2019.
+A broad exploratory request for a different night in 2014 had
+reached its row limit and was discarded. The targeted requests
+returned three nearby measurements, all from 2019. The residuals
+are 3.91–4.13 arcsec, directed along the long axes of the prediction
+ellipses. Each is within one standard deviation including measurement
+errors. I then added one 2019 position at a time to the 31-point fit.
+
+| 2019 exposure added | Errors on the other two exposures in arcsec |
+| --- | --- |
+| 820939 | 0.044, 0.080 |
+| 822865 | 0.031, 0.099 |
+| 827419 | 0.092, 0.120 |
+
+The source in 820939 has a suspiciously narrow reported width of
+0.29 arcsec. The test adding 822865 predicts 827419 without using
+that measurement. These are catalog checks, with no independent
+pixel confirmation yet.
+
+The combined 34 measurements span 3,722.90 days with 0.099 arcsec
+RMS and a maximum residual of 0.297 arcsec. The fitted semimajor
+axis is 40.49 au, perihelion 37.90 au and inclination 15.74 degrees.
+The 2016 heliocentric range is 40.78 au. The approximate visual H
+from the broad VR band is 6.49 without phase correction, corresponding
+to about 334 km at a geometric albedo of 0.04. Albedo is unmeasured.
+
+**I count this as a recovery of 2026 DO69.** The 17 archival
+positions support that identification. No observations have been
+submitted. The [replay packet](measurements/march-DO69) includes
+the dated MPC observations, DECam source rows, exposure metadata
+and catalog initializer. Run `python survey_api.py` and then
+`python decam_marchproof.py`. The script reads the 2019 measurements
+only after refitting the 2016 and 2026 positions.

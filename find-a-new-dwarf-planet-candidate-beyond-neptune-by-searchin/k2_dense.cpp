@@ -8,7 +8,8 @@
 extern "C" int stack_dense(const int16_t *data, int n, int h, int w,
              int nv, const int32_t *offset, int x0,int x1,int y0,int y1,
              int need, float *top,int32_t *id) {
-    if(n<1 || n>99 || h<1 || w<1 || nv<1 || need<1 || x0<0 || x1>w ||
+    // The 173-frame path has its own 16-bit bounds checked by the caller.
+    if(n<1 || (n>99 && n!=173) || h<1 || w<1 || nv<1 || need<1 || x0<0 || x1>w ||
        y0<0 || y1>h || x0>=x1 || y0>=y1) return 1;
     const int len=x1-x0, plane=h*w;
     std::vector<int16_t> s(len),q(len),hits(len);

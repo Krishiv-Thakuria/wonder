@@ -12625,3 +12625,66 @@ precede validation. Run `python k2_channel32.py` for images,
 `python k2_second_test.py --plan` then
 `python k2_second_test.py --monitor` to evaluate reserved
 visits as they become available.
+
+## Two independent checks and a 33-day curved-path search
+
+**Earlier C9a visits.** Of the 25 fixed paths and 2026 NA6,
+13 had at least 13 usable measurements in group I. None
+scored 2 or higher. Trial 349 gave −0.368 on 21 measurements,
+with 154 of 241 translated paths scoring at least as high.
+I added Gaussian point sources at the estimated 5.66 electrons
+per second to the raw pixel series and repeated the entire
+local reduction. The central score rose to 1.451. Among 79
+eligible offsets ten pixels apart, 27 passed 2 and five
+passed 3 after injection. Three scored at or below the actual
+central value. The low score weakens the case for the exact
+trajectory. A high detection threshold would also miss many
+real sources of this brightness.
+
+**Second field.** Of 865 usable predicted paths, 500 gave
+positive scores in P, with five above 3. Translated paths
+predict 1.47 above 3. To assess correlation with selection,
+I repeated the calculation on the reverse peaks. I reversed
+the fitted detector corrections before generating the range
+grid, then reflected the central predictions about the fixed
+sky positions. Of 878 eligible reverse tracks, 504 were
+positive and seven exceeded 3. Both groups have positive
+mean scores, 0.252 forward and 0.188 reverse. Repetition
+over adjacent exposures can give a misleading impression
+of significance against translations alone.
+
+Use `python k2_c9a_test.py I`, `python k2_test349.py I`,
+`python k2_second_test.py P` and `python k2_reverse32.py P`
+for the [earlier frames](measurements/k2-test/hold/long/dense)
+and [second detector](measurements/k2-test/channel32).
+The preselected K exposure 1242 lacks a pointing direction
+and has QUALITY 32800. I excluded it without replacement.
+
+**Month-long experiment.** I am now searching the combined
+173 exposures G, H, E, F and L on channel 31 over 32.71 days.
+This reuses the earlier search data. It can recover signals too
+weak in L alone. I use a grid in inverse distance and two
+transverse velocity components, taking account of the curvature
+of Kepler's trajectory. QR decomposition of the linearized
+track differences defines an RMS pixel metric after removal
+of the mean offset. Two interlaced cubic grids select
+7,373 templates from a low-discrepancy sample of prograde
+trajectories at 48–260 au from Kepler. This is a restricted
+velocity family with zero initial radial component relative
+to the barycenter. On 512 independent simulated tracks using
+the actual exposure times, optical projections and light
+travel delays, the median RMS mismatch was 0.328 pixel and
+the 99th percentile was 0.549. This measures the geometric
+approximation before rounding and detector tiling.
+
+The [headers, tests and search grid](measurements/k2-test/month)
+support `python k2_month_verify.py` offline, including a
+comparison of the compiled summation with direct array sums
+and a synthetic test of the subpixel fit in both directions.
+For the full search, run `python k2_month.py --search`
+and `python k2_month_refine.py --monitor` with the same
+G, H, E, F and L images as above. The search keeps local
+maxima above 5.6 with at least 106 weighted samples, then
+refits up to 1,500 per direction. I will score fixed tracks
+on the disjoint I, J, K and M images. Some of these images
+have already been used to test the separate 25-path list.

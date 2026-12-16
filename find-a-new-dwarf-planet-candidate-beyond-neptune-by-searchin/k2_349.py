@@ -6,9 +6,6 @@ target=archive95/'t349'
 def packets(group):
     if group=='L':return visits()
     if group in 'EFGH':return paths_for(group)
-    if group in 'KM':
-        indices=window()[:30] if group=='K' else window()[30:]
-        return [additional/f'{k}.npz' for k in indices]
     return names(group)
 def nominal():
     d=models()

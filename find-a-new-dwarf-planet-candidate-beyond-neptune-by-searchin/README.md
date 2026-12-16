@@ -10035,3 +10035,52 @@ the per-exposure scores at every control location. The live search
 and image extraction are in `decam_pairwindows.py`,
 `decam_pairfollow.py`, `decam_pairtractor.py`, `decam_pairpixels.py`
 and `decam_pairstack.py`.
+
+### A background check on 152 apparent three-season orbits
+
+I screened 152 fits in 18 fields from the angular-motion search. Each
+joined three groups separated by at least 180 days, with 6–14 measured
+positions per fit. The selection in `decam_angularbest.choose` requires
+no direct catalog match, orbital fit p above 0.01, eccentricity below
+one, perihelion above 15 au, approximate H below 5.8 and V spread
+under 1.05 mag. I also required the measured widths to pass the
+`canfind_validate.rate` check. These fits share data.
+
+Of 309 distinct group centers, 258 have a nearest
+[DR10 South Tractor](https://www.legacysurvey.org/dr10/files/) source
+within 0.7″ with flux times square root of inverse variance above five
+in at least two of g, r, i and z. Of these, 204 have an extended model.
+The number of coincident centers per fit was three for 95 fits, two
+for 38, one for 16 and zero for three. This is a prioritization test.
+Shared DECam images, blends and incompleteness preclude identifying
+every coincidence as an unrelated source.
+
+For the remaining three I recalculated the gravitational predictions
+from the individual positions. I queried the NSC DR2 measurement
+table at a selected exposure on each additional night, using a
+radius of 5″ plus four formal major-axis uncertainties. For the
+last column I divided each offset by the quadrature sum of the
+predicted major-axis uncertainty and 0.20″, then took the minimum.
+
+| Field / trial | Positions | RMS | Range (au) | Other nights | Entries | Closest | Minimum ratio |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1011 / 42 | 6 | 0.260″ | 93.4 | 23 | 7 | 1.87″ | 8.01 |
+| 1011 / 81 | 6 | 0.264″ | 88.5 | 23 | 6 | 3.37″ | 5.41 |
+| 1040 / 3 | 9 | 0.213″ | 82.2 | 8 | 1 | 3.22″ | 11.72 |
+
+The two field 1011 fits share their final two groups, each just two
+positions with nonzero flags. Neither gained a supporting detection.
+These catalog checks cannot rule out a faint source on the images.
+Field 1040 gave a stronger rejection. Four of its 2014 positions lie
+on a 30-exposure track spanning 1.39 hours. The measured east and north
+rates are −7.24 and +2.49 arcsec per hour. A straight line fits at
+0.137″ RMS. Even allowing a best-fit speed on the escape-speed
+boundary, a bound 29–1,100 au grid gives 1.426″ RMS and a maximum
+error of 2.37″.
+
+Run `python survey_api.py && python decam_modelreplay.py` with
+`measurements/angular-models`. This repeats all 309 counterpart
+checks, the three orbital fits, 54 predictions and the 30-exposure
+speed test. Live queries are in `decam_angularmodels.py` and
+`decam_modeltests.py`. The original fitted nights are excluded from
+each prediction list. No discovery is claimed.

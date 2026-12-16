@@ -12095,3 +12095,57 @@ For an exact rerun with a larger archive pass the saved B indices to
 `python k2_lead.py --freeze` to regenerate the local maps and
 `python k2_486.py --save` to write new forecasts. The additional
 earlier window is collected separately by `python k2_extend.py`.
+
+## Four seasons combining SkyMapper DR4 and ZTF
+
+I searched 77 mixed fields with 177,412 input rows counting field
+overlaps. Each trial needs four distinct seasons. The native search
+evaluated 582,336,113,859 combinations at its last preliminary geometry
+cut. These share observations. It returned 785 coarse solutions.
+Refinement and photometric cuts yielded 319 fits. The gravitational
+prediction screen compared 1,194,012 other rows more than half a day
+from the seeds. There were no unshifted matches within 2.5 arcsec,
+and four across eight shifted controls.
+
+The individual exposure audit obtained 1,737 measurements for 1,069
+of the 1,114 distinct seed identifiers. Of 319 trial sets, 44 lack a
+usable group, two reuse an exposure and 273 admit numerical fits. Five
+pass the additional cuts on bound motion, perihelion over 10 AU, RMS
+below 0.34 arcsec, maximum residual below 0.73 arcsec and magnitude
+range under 1.5. All five fail further checks.
+
+| Field and row | Individual RMS | Evidence against a distant moving body |
+|---|---:|---|
+| 14 / 22 | 0.224″ | Both ZTF23abtuibx difference detections are negative |
+| 16 / 3 | 0.339″ | Four separate known bodies explain the four groups |
+| 17 / 1 | 0.302″ | 9395 and 18092, including both ZTF detections of Reinhold |
+| 50 / 5 | 0.320″ | Asteroid 441516 at the shared 2015 SkyMapper position |
+| 50 / 6 | 0.197″ | Same 441516 observation and no expected PS1 signal |
+
+For 16 / 3, SkyMapper positions match 312369 and 46726 within 0.37″.
+The ZTF pairs match 206785 and 268907 within 0.67″. Field 50 row 2
+was promising using group coordinates but loses a SkyMapper source
+at the exposure quality cut. Two other exposures there match 73114.
+These checks use [SkyBoT](https://ssp.imcce.fr/webservices/skybot/)
+for identification and [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+for predictions at Q55 or I41 at the measurement times.
+
+I also tested 20 [Pan-STARRS1 warps](https://ps1images.stsci.edu/)
+on the two apparent four-season solutions with good predicted
+coverage. Nine images for 50 / 6 and five for 16 / 3 have usable
+central pixels. No predicted center exceeds 2.12 in local noise units.
+No peak in the search radii exceeds 3.45. The simple photometric
+model predicts responses of at least 14 and 23 respectively, subject
+to color and brightness uncertainty.
+
+The [replay files](measurements/mixed-four) include the full list of
+refined states, raw exposure queries for those groups, background
+checks and the individual fits. With the ephemeris inputs, run
+`python sky_fourfit.py`, `python sky_fourid.py` and
+`python sky_fourwarp.py` to repeat these tests offline. The fit
+status column records incomplete groups. Use the sign of
+`isdiffpos` in the associations table to distinguish positive and
+negative difference detections. To repeat the wider search with
+the original survey caches, use `sky_jointfour.py`, the `one`
+routine in `sky_jointtest.py` and `sky_edgeaudit.py` with
+the mixed-four output folder.

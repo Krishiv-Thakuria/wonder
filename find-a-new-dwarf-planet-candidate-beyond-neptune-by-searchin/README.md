@@ -9359,3 +9359,43 @@ prediction search with the saved fits and refit the recovered
 object. Use `--fit-only` for the selected track, or `--full` to
 recompute all 2,764 fits. Live steps include `canfind_second.py`
 and `canfind_third.py`. The data are in `measurements/canfind-263`.
+
+## Proposed DECam recoveries of four short Rubin arcs
+
+I matched CANFind motions to previously designated objects and
+checked the complete 2026 MPC astrometry in each saved arc. The
+table gives the number of observations in that arc, proposed
+DECam positions, distinct earlier nights, joint angular RMS and
+worst residual for any omitted DECam year. Angles are in arcsec.
+The years were omitted one at a time and the orbits refitted.
+The measurements are candidate associations for review.
+
+| Object | Rubin | DECam | Nights | Earlier years | RMS | Omitted max |
+|---|---:|---:|---:|---|---:|---:|
+| 2026 GE24 | 23 | 14 | 6 | 2014–17, 2019 | 0.094 | 0.207 |
+| 2026 EM127 | 41 | 6 | 3 | 2014, 2015, 2017 | 0.067 | 0.080 |
+| 2026 EE141 | 27 | 6 | 2 | 2015, 2019 | 0.115 | 1.537 |
+| 2026 EH146 | 16 | 28 | 8 | 2013–16, 2019 | 0.102 | 0.237 |
+
+I fit the unflagged initial night and Rubin positions, tested
+additional nights within one arcsec and 1.2 mag, refit, then
+tested the remaining positions within 0.5 arcsec. The latter
+step adds three measurements of GE24 within 0.115 arcsec. The
+first two orbits match the isolated tracklets RL00jxg and
+S010560 within 0.094 and 0.147 arcsec respectively. I excluded
+two flagged positions for EE141. This linkage is less certain,
+with a single 2019 detection and 7.74 arcsec formal uncertainty
+when omitting 2015.
+
+For the three objects with at least three DECam seasons I also
+initialized an orbit from the first night alone, fitted all
+associated DECam measurements and predicted the 2026 positions.
+The maxima for GE24, EM127 and EH146 are 1.294, 3.142 and 0.359
+arcsec or less. The maximum formal major axes are 1.372, 16.550
+and 0.878 arcsec or less. Selection used the published arcs, so
+these checks measure consistency conditional on the associations.
+
+Run `python survey_api.py && python canfind_set.py`. The saved
+data are in `measurements/canfind-set`. Live lookup steps are
+in `canfind_identify.py` and `canfind_forecast.py`. These four
+objects contribute zero new candidates.

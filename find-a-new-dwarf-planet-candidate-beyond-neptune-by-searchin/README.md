@@ -12287,3 +12287,47 @@ The time span and image systematics make independent tests essential.
   miss alone cannot establish novelty.
 * `k2_previous.py` collects the earlier interleaved G and H visits
   listed in `na6/previous.csv` for a wider time baseline.
+
+### Independent earlier K2 images and the leading identification
+
+The 18 E visits extend the test to MJD 57557–57563. At the
+nine fixed paths derived from A and B alone, 36 of 241 common
+control shifts scored at least as high as the best unshifted
+path. All seven paths with ranges of 34.5 AU and above had
+negative scores. These particular paths assumed zero radial
+velocity. Their failure does not reject every object at those
+distances.
+
+The frozen 2026 NA6 orbit scored 1.48 on E with 13 of 268
+nearby controls as high. On C it scored 2.49 with 3 of 256 as
+high. The combined CE score is 2.89, with 1 of 262 as high.
+C was already available at the time of the prior-object test.
+Treat this as local consistency information. The E signal on its
+own is weak.
+
+For a sensitivity check I inserted 13-electron/s sources at
+nearby offsets in the original frames and repeated the temporal
+and spatial filters. The 10th, 50th and 90th percentiles were
+1.39, 2.96 and 4.18 for the 76 E injections with enough
+usable samples. The corresponding C values were 1.79, 2.99 and
+4.40 for 74 injections. Source profiles and response vary across
+the field.
+
+[Endpoint tests](measurements/k2-test/hold/long/trial486/na6/endpoint-fits.csv)
+included 163 JPL objects after the proximity screen and exclusion
+of Pluto. 2026 NA6 was the closest joint fit. For the
+[ten comparisons using individual MPC observations](measurements/k2-test/hold/long/trial486/na6/individual-fits.csv)
+I assigned 0.6 arcseconds to ground measurements and 1.5
+arcseconds to the two K2 trial positions. Fitting 2025 ML398,
+the next closest by endpoints, gave 5.27 arcseconds RMS at K2
+and 1.80 on the ground. Some poor fits are unbound. The energy
+column is the ratio of squared speed to squared escape speed.
+
+Run `python k2_reserved.py E` and
+`python k2_na6test.py C E CE ABCE` on the published patches.
+Use `python k2_na6test.py C E --inject` with the original visits
+for the sensitivity tests. `k2_trackprior.py --raw` requires the
+MPC OBS80 parser and original MPC inputs, with a read-only
+lookup on cache misses. The individual-measurement and
+endpoint screens use different weights and numbers of data
+points. Compare fits within each table.

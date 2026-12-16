@@ -15,10 +15,10 @@ def sample_sets():
     return A.to_list(),B.to_list(),remaining
 def hypotheses():
     return pd.read_csv(tag/'models.csv').iloc[[trial-1]]
-def keep_maps(paths,label,rank,rect=cut):
+def keep_maps(paths,label,rank,rect=cut,center_model=None):
     f=Field(paths=paths,rect=rect,curve=spline())
     p,q,stats=process(f.a,rank)
-    z=hypotheses()
+    z=hypotheses() if center_model is None else center_model
     xy=coords(f,z,spline())[:,0]
     print(label,len(f.t),xy.min(axis=0),xy.max(axis=0),flush=True)
     anchor=np.rint(xy).astype(int)

@@ -4,7 +4,7 @@ from duplicate import archive
 from orbit import Fit
 from sky import observer,stations
 from scipy.optimize import least_squares
-targets=['2026 NA6','2022 LZ15','2022 LV13','2025 MM399','2026 NZ5','2025 MP394','2025 NY550','119068','2015 HV378']
+targets=['2026 NA6','2022 LZ15','2022 LV13','2025 MM399','2026 NZ5','2025 MP394','2025 NY550','119068','2015 HV378','2025 ML398']
 
 def fetch():
     for j,name in enumerate(targets):
@@ -92,7 +92,7 @@ def compare():
     p=pd.DataFrame(out).sort_values('chi2')
     p.to_csv(prior/'joint.csv',index=False)
     print(p.head(12).round(2).to_string(index=False),flush=True)
-def inspect_raw(names):
+def inspect_raw(names,save=False):
     out=[]
     for name in names:
         if stop():return
@@ -100,6 +100,10 @@ def inspect_raw(names):
         print(name,{k:round(v,3) for k,v in a.items() if k!='designation'},flush=True)
         out.append(a)
     pd.DataFrame(out).to_csv(prior/'raw.csv',index=False)
+    if save:
+        dest=lead/'na6'
+        pd.DataFrame(out).to_csv(dest/'individual-fits.csv',index=False)
+        pd.read_csv(prior/'joint.csv',dtype={'designation':str}).to_csv(dest/'endpoint-fits.csv',index=False)
 if __name__=='__main__':
     if '--compare' in sys.argv:compare()
-    if '--raw' in sys.argv:inspect_raw(targets)
+    if '--raw' in sys.argv:inspect_raw(targets,'--save' in sys.argv)

@@ -17,3 +17,47 @@ Use the scripts and input lists in this directory with NumPy, SciPy, Astropy, re
 
 Initial work uses only the listed training sectors. Predictions and comparison criteria will be recorded before retrieving the reserved observations.
 
+
+## From individual dips to a period
+
+Five of the expected files were unavailable. I checked 1,035,303 measurements in the other 153 files. After requiring at least two clean sectors and measurable stellar eclipses, 36 binaries contribute 670,212 samples. [Files and hashes](doublettrain.csv) · [Eligibility](doubletstatus.csv) · [Eclipse measurements](doubletclock.csv) · [Stellar model](doubletstars.csv) · [Retained samples](doubletclean.csv)
+
+1. [Remove the mutual eclipses](doubletclean.py), estimate repeating stellar variation by binary phase and fit the slower trends locally. Find individual dips in windows of 16 to 230 minutes using both QLP channels. Repeat for brightenings.
+2. [Try each ordering of two peaks](doubletseed.py) as crossings of the primary and secondary. Assume a circular binary and forward motion. Use the projected distance divided by the delay to estimate a trial velocity. Check the implied crossing durations against the relative velocities of the planet and stars. Keep up to 32 pairs per sector and sign.
+3. Connect pairs in different visits. For each plausible integer count of cycles between them, solve for one period that puts the planet near both stars in both visits. Use the circular projected position, including the curvature of the path. Search from the larger of five days and 4.1 binary periods through 85 days. No unknown planet period is needed as input.
+4. [Score each proposed orbit](doubletscore.py) on all the training data at the observed times. Each projected crossing has a half-width of 80% of that star's radius. Sum the clipped, noise-weighted losses with both reductions. Keep the weaker score, limited to 1.6 above the weaker star and 1.8 above the least favorable omission of a visit. Require three exposures on each star, twelve total and two sectors with at least five. Verify each selected orbit using the inverse phase projection in Python as well as the [direct calculation](doublet.cpp).
+
+There were 42,945 ways to link the dip pairs and 42,797 to link the brightening pairs. Retaining at most six distinct periods per sign and star gave **203 dimming forecasts and 204 controls** in 34 fields. Of these, 20 dimmings on seven stars and 26 brightenings on nine stars reach the training cut of 4.5. The strongest dimming at 9.32 days toward TIC 363151957 scores 5.92. A brightening in the same field scores 5.95. [Counts](doubletcounts.csv) · [All fixed predictions and their starting pairs](doubletpred.csv)
+
+## What does it recover?
+
+[Artificial signals](doubletinject.csv) were placed at a single randomly chosen orbit per binary with adequate nominal coverage of both stars in at least two visits. I varied only depth and repeated the whole training search, including the stellar variability correction. An orbit had to agree within 0.2% in period and within 0.055 days at both ends of the time span. The planted paths use the same circular orbit assumptions as the search, with limb darkening and an average over seven samples per exposure.
+
+| Maximum loss at each star | Training score ≥4.5 at planted orbit | Recovered among top six | Ranked first |
+|---|---:|---:|---:|
+| 0.5% | 18/36 | 5/36 | 5/36 |
+| 1.0% | 31/36 | 20/36 | 19/36 |
+
+The requirement for four individual peaks misses many faint signals. This is a selected sensitivity experiment with simplified geometry.
+
+I also tried the approach on [the CM Draconis field](CMGUIDE.md). With 12 full-frame visits from sectors 52 to 86, a period of **27.93294 days ranked first among 2,117 links**. In just the eight full-frame visits from 2024 the best period was 27.93015 days. The original period is used to check recovery only. This field helped motivate the method. The observations overlap earlier work and cannot count as new confirmation. The column named at_truth in [these results](doubletcm.csv) refers to the earlier trial orbit, whose planetary interpretation remains uncertain.
+
+## Rule before comparing the last two visits
+
+Use [doublettest.py](doublettest.py) with the fixed periods, epochs and stellar clocks. Retain the same score, without the sector omission limit, and require at least three samples on both stars and twelve in total. One usable comparison sector can suffice if both stars are covered. Treat missing data as inconclusive. Record every eligible and ineligible trial in the available fields. Both the training and comparison scores must reach 4.5.
+
+Draw 65,536 shifts, moving the planet phase independently per sector, sharing the fractional shift across all proposals per star. Use the maximum score over all saved periods and both signs for that star. Require the plus-one upper tail multiplied by 43 to be at most 0.05. This conditional test assumes exchangeable phases. Any pass still requires a direct examination of the events, stellar eclipse timing, contaminants and published signals.
+
+    c++ -O3 -std=c++17 -fPIC -shared doublet.cpp -o doublet.so
+    python doubletclean.py
+    python doubletscore.py
+    python doubletcontrol.py
+
+The optional CM Dra comparison runs with the [existing CM Dra full-frame files](CMFULL.md) and the compiled library in that working directory.
+
+    python doubletcontrol.py --cm
+
+After publishing the predictions, run the comparison in the original search directory.
+
+    python doubletlist.py test
+    python doublettest.py

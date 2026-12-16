@@ -9153,3 +9153,35 @@ for the complete search and the independent positions, or
 steps use `decam_colorsparse.py`, `decam_colordense.py`,
 `decam_sparsetest.py` and `decam_sparsepredict.py` with the
 existing DECam working inventory.
+
+### Searching both sides of a measured motion
+
+A nearby object near its apparent turning point can mimic a slow
+distant body. I measured motion within 1,385 reconstructed groups
+in fields 0, 1, 4, 8, 9 and 12. Of 88 groups with at least three
+measurements passing the rate and smoothness cuts, 58 matched
+integrated distant-object ephemerides and five already had JPL
+matches. I searched around the first 12 remaining anchors using
+NSC DR2 entries within 17 days, including single observations.
+
+Run `python survey_api.py && python decam_arcproof.py`. The replay
+starts with those anchors and their fixed search regions in
+`measurements/local-arcs`. The 118,488 entries across overlapping
+regions give 447 proposed three-group paths. Fitting the individual
+positions at exposure midpoints gives 151 short-arc solutions
+within 0.45 arcsec RMS. These are approximate fits with a very
+short baseline and poorly determined distances. Six anchors match
+JPL predictions within 0.19 arcsec at every measured position.
+They contribute to 32 fits, including three of the six with
+estimated H below 6. The other three share one anchor and have
+H above 5.83.
+
+No fit predicts an additional entry within 1.65 arcsec and
+1.25 mag more than half a day from each fitted group. Eight
+offsets of 9 arcsec on either or both axes give 1, 0, 2, 0, 0, 0,
+0 and 0 matches. This last test uses catalog mean times plus a
+fixed exposure correction. Its scope is limited by the catalog
+selection, footprint and time coverage. The live steps use
+`decam_colorstrong.py`, `decam_colorarc.py`, `decam_colorcurve.py`,
+`decam_colortri.py`, `decam_colorcomplete.py`,
+`decam_arcprior.py` and `decam_colorfourth.py`.

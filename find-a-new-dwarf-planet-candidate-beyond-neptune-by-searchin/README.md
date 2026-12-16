@@ -11912,3 +11912,44 @@ Use the states to evaluate exact observation times. For public data
 retrieval, `k2_bulge.py` inspects five channels and `k2_observe.py`
 samples 96 cadences in channel 31 with a local copy of the included
 `kepler.csv` under `$SKY_DATA/epoch/k2c9`.
+
+### An independent Pan-STARRS test of the 2025 identification
+
+The G5sd1ur fit with the 21 Rubin positions predicts a stronger signal in
+2010–2014 [Pan-STARRS1 warps](https://ps1images.stsci.edu/) than either
+DECam-only solution. I used no PS1 warp measurements to adjust any of
+the three orbits. The 47-position test was added after inspecting the
+first two stack scores.
+
+| Positions used for the prediction | Robust contrast | Translated paths equal or higher |
+|---|---:|---:|
+| First 17 DECam | 3.13 | 1/268 |
+| Extended 26 DECam | 3.72 | 0/268 |
+| Extended DECam + 21 Rubin | 4.86 | 0/268 |
+
+From 105 unique times, 64 exposures pass the image and weight checks.
+57 have usable pixels on the 26-position prediction over 29 UTC dates.
+The filter estimates stellar flux relative to local background. Weights
+use seeing, image noise, exposure, zero point and an assumed color.
+Responses are clipped to ±4 before stacking. Each path is normalized for
+available weight. Contrast is relative to the median and scaled median
+absolute deviation of shifted paths. These controls can overlap and
+share foreground structure. The scores are not Gaussian significances.
+
+2013 contributes most. Omitting the entire year lowers the 26-point
+contrast to 2.15 (2/268) and the joint contrast to 2.95 (0/268).
+Removing any other single year keeps the joint contrast above 4.2.
+An exploratory scan over the leading projected uncertainty of the
+17-position fit peaked at +0.50 nominal standard deviations (5.23).
+It uses these same pixels. No PS1 centroids have been promoted to
+observations. This supports the link to the already designated Rubin
+arc and does not settle the identity of the May 2015 W84 positions.
+
+Run `python decam_g5pan.py` to replay all stacks, including year omissions,
+from the [frozen samples](measurements/g5-july/ps1). The first three
+columns of the last array axis are the fixed predictions in table order.
+The rest follow the saved uncertainty grid. Row zero of the offset axis
+is the actual path. To repeat from images, use the export ephemerides
+and `python decam_g5pan.py --download --images`. This uses the saved
+MAST file list, 208-pixel cutouts and the original predicted centers,
+then checks the remeasured values against the stored samples.

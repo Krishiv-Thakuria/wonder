@@ -11391,3 +11391,41 @@ test the extra measurements against the same orbit family, and flag prior
 identifications. Use `python decam_phasescan.py --archive` on the earlier
 angular-search groups. Field numbers in the selected packet refer to
 those groups except field 2, which comes from the VR search.
+
+### Testing a May 2015 DECam track on June images
+
+This is a one-season association with the ITF tracklet G5sd1ur. It
+remains too short for a discovery or size claim. The
+[replay packet](measurements/june-dipole) contains 11 NSC centroids
+from May 20–22 and DECam InstCal subimages from June 21. Both complete
+mosaic streams matched the NOIRLab archive MD5 and both extracted
+compressed extensions summed to 0xffffffff. Astropy returned 0 on the
+extension checksum test in both cases. That discrepancy remains
+unresolved. The stored cutouts carry their own checksums.
+
+I sampled 1,500 orbits from the May track and projected both June
+epochs. I registered the images, cross-smoothed them and fit a flux
+scale, spatial derivatives and a background plane. A test requiring
+separate high-pass peaks in both images failed. A bright star makes
+the local background negative in the late image. Inspecting the
+difference instead revealed two opposite peaks with the expected
+motion. This change of statistic was exploratory. Some bright-star
+residuals away from the path also score highly. The image centroids
+agree within 0.224 arcsec with the two G5sd1ur positions recorded for
+the same exposures. I did not count these twice.
+
+The 13-position gravitational fit has 0.146 arcsec radial RMS and
+predicts the June 22 ITF position within 0.401 arcsec. Radial velocity
+is poorly constrained and the unconstrained optimum is unbound. A
+separate grid of bound states within nine units of the minimum chi
+square predicts the same position within 0.574 arcsec. Approximate H
+spans 5.89–6.46 with uncertain colors and phase correction.
+
+Run `python decam_juneforecast.py` with basic ephemeris inputs. The
+[four frozen predictions](measurements/june-dipole/test.csv) use the
+13 measurements only. Radii give the spread of the bound grid before
+adding measurement error. The first is an interpolation to exposure
+452584 at RA 235.980773°, Dec −18.540322°. The other three predict the
+June 24 return. The predictions precede inspection of the pixels in
+these four images. Some catalog entries in these regions have already
+been examined.

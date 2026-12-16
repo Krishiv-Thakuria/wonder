@@ -9932,3 +9932,50 @@ Run `python survey_api.py && python decam_brightreplay.py` to
 regenerate both shortlists and test the individual positions.
 The 44-position arc remains unresolved. Catalog filters, missing
 detections and incomplete sky coverage limit these negative results.
+
+### Three 2014 motions predict positions across a decade
+
+A search for new distant bodies recovered three motions in the same
+DECam pointing in April 2014. Each is consistent with a short published
+2026 orbit. The proposed associations add 64 DECam positions to those
+reported earlier here. All 78 archival positions have distinct
+measurement identifiers. Fourteen for 2026 EL146 were in the earlier
+report. None of these three objects qualifies as a new discovery.
+
+| Designation | Archival years | DECam positions / nights | Published positions | Joint RMS | Largest season omission error | Largest 2026 prediction error |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2026 GY26 | 2013–16 | 27 / 10 | 17 | 0.106″ | 0.211″ | 0.814″ |
+| 2026 GU23 | 2013–15, 2019 | 17 / 8 | 15 | 0.105″ | 0.202″ | 0.369″ |
+| 2026 EL146 | 2013–16, 2019 | 34 / 16 | 14 | 0.119″ | 0.305″ | 0.656″ |
+
+The 2026 measurements alone predict the first two 2014 nights poorly.
+Maximum offsets for the three bodies in table order are 815, 63 and
+254 arcsec. Formal major-axis uncertainties reach 1,219, 258 and
+913 arcsec. I used a gravitational fit to the published measurements
+and the 2014 pair of nights to search other dates. The initial 0.40″
+radial cut missed a coherent set of 2013 positions for GY26. After
+inspecting these offsets I allowed 2013 entries within the larger of
+1.15″ or one formal major-axis uncertainty. Refitting with those
+provisional entries predicted five 2015–16 GY26 positions within
+0.192″ and both 2019 GU23 positions within 0.066″. I kept individual
+follow-up positions within 0.45″ at this stage. Selection was exploratory.
+
+For the omission column I excluded each archival calendar year in turn
+and refit, initialized with the joint solution. For the last column I
+initialized from an admissible grid on the 2014 seed and fit only the
+archival positions. The 2026 records and catalog state are absent from
+that numerical fit, although the earlier selection used them. Maximum
+formal major-axis uncertainties for those predictions are 3.16″,
+1.16″ and 1.29″. Removing one flag-1 GY26 measurement increases its
+maximum error to 1.13″. All other retained measurements have zero
+flags. Independently, the earlier EL146 fit predicted the eight
+April 2014 seed measurements within 0.282″.
+
+Run `python survey_api.py && python decam_angular2014.py` with
+`measurements/angular-2014` and the earlier
+`measurements/angular-matches/2026-EL146` and associated visit table.
+The replay reconstructs the seed associations, checks exposure times
+and measurement identities, and repeats the predictions. Live inputs
+come from NSC DR2 and the MPC observations via
+`decam_angularcompare.py` and `decam_angularmore.py`, using field
+1048 groups 1, 2 and 0 respectively. No measurements were submitted.

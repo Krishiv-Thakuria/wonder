@@ -12331,3 +12331,48 @@ MPC OBS80 parser and original MPC inputs, with a read-only
 lookup on cache misses. The individual-measurement and
 endpoint screens use different weights and numbers of data
 points. Compare fits within each table.
+
+### Blind recovery in a 91-image K2 patch
+
+The next search uses 16 local temporal modes, masks 3.1 pixels
+around four tracked foreground objects and accumulates compact
+integer-valued filter responses. In a patch comparison against the
+floating-point search the median absolute score difference above
+2.5 was under 0.01. The refinement returns to floating-point
+samples and fits both position and angular velocity. The peaks
+remain subject to selection effects.
+
+For a test around trial 486 I used 91 available images, a
+256 by 256 pixel region and 4,086 orbits. The highest peak was
+0.63 pixels from the predicted location with integer score 9.83.
+Among the 170 highest peaks retested, this was the only one to
+exceed 6 after refinement. Its interpolated score was 9.41, with
+quarter scores of 5.01, 3.74, 4.19 and 5.84. Removing the four
+largest positive contributions left 7.92. This repeats a search
+on overlapping data. It supports the presence of a signal but
+cannot identify it independently.
+
+In a separate pass I inserted sources at 138 positions in that
+patch. Recovery required a peak above 5.5 within 1.75 pixels of
+the central position. One of the 8-electron/s locations already
+had a passing peak in the original images.
+
+| Electrons/s | Positions | Recovered | Above 7 |
+| ---: | ---: | ---: | ---: |
+| 0 | 27 | 0 | 0 |
+| 6 | 22 | 7 | 2 |
+| 8 | 25 | 9 | 3 |
+| 11 | 21 | 19 | 12 |
+| 14 | 20 | 20 | 19 |
+| 20 | 23 | 23 | 23 |
+
+[Per-source measurements](measurements/k2-test/hold/long/trial486/sensitivity-91.csv)
+and [refined peaks](measurements/k2-test/hold/long/trial486/refined-91.csv)
+are included. Run `python k2_dense.py --test` for numerical tests,
+`python k2_sensitivity.py` for a new injection pass, and
+`python k2_dense_refine.py --test` to remeasure the original
+peaks from the images. The 95-frame search uses `python k2_dense.py`
+and `python k2_dense_refine.py forward reverse`. It excludes
+index 1722 from `k2_observe.keys()` because the reference
+direction is missing. The patch test also excludes indices 1618,
+1627, 1635 and 1644.

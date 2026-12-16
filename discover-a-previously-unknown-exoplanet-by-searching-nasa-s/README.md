@@ -211,3 +211,5 @@ The preliminary period for TIC 146282666 failed direct extrapolation. See the [r
 [Kepler quarter predictions and results](QUARTERS.md) keeps the original predictions for all three searches together.
 
 [Removing deep binary eclipses](BINARY404.md) tests whether a faint transit can still be recovered in a crowded white dwarf field.
+
+[CM Draconis](CMDRA.md) uses the motion of both stars to forecast crossings, with four numerical orbit injections.

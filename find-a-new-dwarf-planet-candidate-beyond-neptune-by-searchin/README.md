@@ -11302,3 +11302,38 @@ reduction from scratch, run `python decam_fp35centroid.py --fetch --freeze`
 with a fresh survey data directory and the same ephemeris inputs. The
 two mosaic streams total 637,603,200 bytes. Only small cutouts are
 retained locally.
+
+### A four-season recovery consistent with SkyDex GCT0320
+
+A looser search for third nights recovered a previously reported object
+in the NOIRLab Source Catalog. Start with 15 W84 VR measurements on three
+nights in April 2014. Two more 2014 positions constrain the range and
+range rate. Three catalog objects then supply four measurements in
+2015–2016. Their approximate two-body predictions miss one another by
+16.76 to 31.13 arcsec. All three links fail the earlier 12 arcsec cut.
+Use 70 arcsec for proposals here and require full gravitational fits at
+individual exposure midpoints to assess them.
+
+The 21-position fit through 2016 predicts two 2019 detections within
+1.037 and 0.801 arcsec. One z detection has a DR10 single-band PSF
+source only 0.031 arcsec away. It may share the exposure. The full fit
+has 0.072 arcsec radial RMS across 23 measurements on ten nights.
+Four separate 2015 W84 positions from isolated tracklet G5ro1me, left
+out of the fit, fall within 0.173 arcsec. These tests assess a selected
+association, so the residuals cannot give a blind false-positive rate.
+
+The [SkyDex catalog](https://github.com/macrogrants/skydex/blob/6ac599713af3ca7301ebd0e47d5ca5fd5fc8eec7/findings/code/gct-archive-407-tnos/catalog.csv)
+has the same first observing date, 2014-04-23. At the last listed date,
+2023-05-09, the differences in barycentric a, e and i are 0.00142 au,
+0.00011 and −0.00023 degrees. The heliocentric node and argument of
+perihelion agree within 0.010 degrees. The public row lacks orbital
+phase, so this is a strong identification by elements and observing
+history. Exclude it from the new-candidate list. SkyDex gives 163–283 km.
+Our approximate H of 6.77 from mixed filters without phase correction
+would require geometric albedo near 0.022 to reach 400 km.
+
+Run `python decam_gct320.py` with the basic ephemeris inputs to replay
+the range profiles, nominations, predictions, season omissions, isolated
+tracklet test and catalog comparison from [the selected measurements](measurements/gct0320).
+The packet contains the three successful other-season objects for the
+proposal test. It does not reproduce the full field search.

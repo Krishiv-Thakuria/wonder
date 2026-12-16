@@ -37,7 +37,7 @@ def seeds(x,s,d):
         results.append(z)
     if results:return pd.concat(results).sort_values('rms')
     return pd.DataFrame()
-def pairs(q,s,d):
+def pairs(q,s,d,radius=12.):
     good=q[q.rms<.32].reset_index(drop=True)
     frames=[]
     # Work one physical night at a time and interpolate positions between two bracketing times.
@@ -51,13 +51,13 @@ def pairs(q,s,d):
         epochs=np.array([min(t)-.001,max(t)+.001])
         u=predict(a[statecols].to_numpy(),tdb(epochs)-s.epoch.iloc[0],observer(epochs,'W84'))[0]
         tree=cKDTree(vals)
-        hits=tree.query_ball_point(np.mean(u,axis=1),.5*norm(u[:,1]-u[:,0])+16./AS)
+        hits=tree.query_ball_point(np.mean(u,axis=1),.5*norm(u[:,1]-u[:,0])+(radius+4.)/AS)
         ii=np.repeat(np.arange(len(a)),list(map(len,hits)))
         if not len(ii):continue
         jj=np.concatenate(hits).astype(int)
         f=(t[jj]-epochs[0])/np.ptp(epochs)
         gap=AS*norm(vals[jj]-(u[ii,0]+f[:,None]*(u[ii,1]-u[ii,0])))
-        for k in np.flatnonzero(gap<12.):
+        for k in np.flatnonzero(gap<radius):
             h=a.iloc[ii[k]];r=b.iloc[jj[k]]
             frames.append(dict(seed=h.id,other=r.id,dt=r.mid-h.mid,gap=gap[k],r=h.r,rms=h.rms,V=h.V,V2=r.V))
     if frames:return pd.DataFrame(frames).sort_values('gap')

@@ -1,8 +1,8 @@
 """Independent full-catalog checks for earlier seasons of the matched motions."""
 from decam_angularprior import work
 from canfind_forecast import *
-def test(k,ex):
-    w=work/'1003'/'known'/str(k)
+def test(k,ex,base=work/'1003'/'known'):
+    w=base/str(k)
     p=w/'forecast'
     p.mkdir(exist_ok=True)
     if (p/'measure.csv.gz').exists():return

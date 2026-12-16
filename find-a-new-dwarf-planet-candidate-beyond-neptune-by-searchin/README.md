@@ -9539,3 +9539,38 @@ and refit the individual associations. Add `--full` to recompute
 the 4,001 fits. The archive is `measurements/canfind-99232`.
 The search for other exposures uses short-lived catalog objects
 and does not establish an image-level nondetection.
+
+## Predicting the 2026 EZ132 arc from 2013–2019 measurements
+
+The June 2013 track has 30 measurements but spans just 3.06
+days. Its initial bound profile admits distances from 27 to
+97 au and H from 3.28 to 8.87. Matching this track against
+the 48 published positions of 2026 EZ132 predicts the April 3
+detection c4d.193699.57.218 within 0.950 arcsec. Independently,
+the track-only grid comes within 0.741 arcsec of this position.
+
+Adding April to June and the published arc brings eight
+intervening positions within 0.727 arcsec of prediction. The
+final fit has 39 DECam positions on nine nights and 48 Rubin
+positions, spanning 4,788 days. RMS is 0.077 arcsec. The largest
+omitted-year error over 2013, 2015, 2017, 2018 and 2019 is
+0.362 arcsec. The joint distance at the reference epoch is
+40.78 au and approximate median H is 6.98.
+
+Fitting the proposed DECam observations alone from a June-only
+initial state predicts all 48 later positions within 1.522
+arcsec. This checks the linkage after selection. The Rubin
+observations helped choose the associations.
+
+I also tested three different 2014 tracks against 2026 GO22.
+Only one gives a small joint residual. Fourteen positions in
+2014 and one in 2016 fit with the ten published positions at
+0.122 arcsec RMS. This is a weaker identification. The 2016
+measurement is 0.889 arcsec from the prediction and omitting
+2014 gives maximum error 4.40 arcsec.
+
+Run `python survey_api.py && python decam_angularrecover.py`
+to rebuild both associations from `measurements/angular-recover`.
+The saved tests cover 45 and 35 forecast visits respectively.
+Live grouping and prior identification are in
+`decam_angulargraph.py` and `decam_angularcompare.py`.

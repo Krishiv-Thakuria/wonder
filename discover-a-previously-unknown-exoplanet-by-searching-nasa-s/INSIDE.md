@@ -169,3 +169,7 @@ The first 1,049,185 measurements across 32 targets produced 31 eligible dimmings
 **First comparison.** The strongest eligible dimming and brightening among [the saved periods](https://github.com/Krishiv-Thakuria/wonder/tree/b0359369045085b635e209fb2b6b92fe3fbd86df/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) fall on nearly the same 0.48472-day period at KIC 7204233, with scores 3.15 and 3.41. Another signal there at 0.50018 days scores 7.22 but was ineligible and falls to 0.26 after removing a wave. The 2.43151-day trial at Kepler-801 fell to 1.12. The first comparison used 367,907 measurements.
 
 [Files](inside06_check.csv) · [Scores](inside06_checkscore.csv) · [By quarter](inside06_checkparts.csv)
+
+**Final comparison.** No signal passed the [two reserved sets](https://github.com/Krishiv-Thakuria/wonder/tree/12a49b3556ec438abb17cd97182f32209ac4f589/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). The last 352,166 measurements give scores 1.75 and 1.71 for the dip and brightening near 0.48472 days at KIC 7204233. Combined scores were 3.60 and 3.71. No other eligible dimming exceeded 1.82 in the combined comparisons.
+
+[Files](inside06_confirm.csv) · [Results](inside06_confirmscore.csv) · [Quarter contributions](inside06_confirmparts.csv)

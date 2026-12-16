@@ -12044,3 +12044,54 @@ direction and quality word 32800. It is excluded.
   `python k2_future.py --save`, `python k2_fourth.py --freeze`
   and `python k2_long.py --freeze`. The three earlier fits must be
   present. Only run the freeze commands to rebuild derived products.
+
+## K2 trial 486, a prediction for an earlier interval
+
+Trial 486 is an unresolved moving signal. No distance, diameter or
+discovery is established. I compared the fixed 1,116 models with the
+first 27 additional usable frames available from the two interleaved
+groups. In this section A means the original 32 and B means these 27
+additional frames, including times from both planned groups. The
+[files](measurements/k2-test/hold/long/trial486) list their exact members.
+The earlier 11-frame cutout test covered a different detector region.
+
+After omitting close crossings by the four fitted foreground paths, two
+of 1,116 validation scores exceed 4. Trial 486 is the strongest by
+combined score among paths with at least 18 unaffected training frames
+and over 55% usable validation frames. It has a positive response over
+0.45 in 21 of 24 weighted B frames. The two groups sample the same
+crowded sky at similar times. A systematic feature could repeat in both.
+
+| Position and velocity | A score | B score |
+|---|---:|---:|
+| Original template, interpolated | 5.20 | 4.50 |
+| Adjusted using only A | 6.22 | 5.30 |
+| Adjusted using only B | 6.01 | 5.42 |
+
+The adjustment is a bounded fit of detector position and linear motion.
+In the joint fit, the response peaks within one pixel of the original
+path. The combined score 8.17 includes the fit and selection. It cannot
+be interpreted as an independent confidence level.
+
+At TDB MJD 57566.536894 the joint apparent direction from Kepler is
+approximately (269.63740°, −28.69956°) with east and north rates of
+(−2.425, +0.032) arcsec/hour. Holding this motion fixed, I tested a
+grid of ranges and radial velocities. The 2,180 bound solutions span
+28.8–55.0 AU from the Sun. This is a grid extent, not a credible
+interval. Even the nine zero line-of-sight velocity examples yield
+scores between 7.79 and 8.16. Their
+[forecasts](measurements/k2-test/hold/long/trial486/forecast.csv.gz)
+differ by up to about 32 arcsec at TDB MJD 57557. The next tests use
+the remaining interleaved visits and an earlier six-day window.
+These forecasts precede inspecting trial 486 on either sample.
+
+Run `python k2_lead.py` and `python k2_486.py` to repeat the local
+adjustments and range scan offline. To reproduce the measurements from
+the archive, use the saved manifests and the earlier channel 31 collection
+instructions. The original comparison was `python k2_groups.py BC 9`
+with only the 27 listed B exposures present outside the first 32.
+For an exact rerun with a larger archive pass the saved B indices to
+`k2_groups.inspect("BC", 9, only=indices)`. Use
+`python k2_lead.py --freeze` to regenerate the local maps and
+`python k2_486.py --save` to write new forecasts. The additional
+earlier window is collected separately by `python k2_extend.py`.

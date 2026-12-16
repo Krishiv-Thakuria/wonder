@@ -154,3 +154,8 @@ Twenty-nine fields provided enough visits for a comparison. The 282 training fil
 
 [Files](inside05_check.csv) · [Scores](inside05_checkscore.csv) · [By quarter](inside05_checkparts.csv)
 
+
+**Final comparison.** No signals passed in 300,655 further measurements [following the first comparison](https://github.com/Krishiv-Thakuria/wonder/tree/e4be214c667d8b29ec5fc15c7da57762080c4d21/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). The highest combined score among the 27 eligible dimmings was 2.01 toward Kepler-1965 at 15.5177 days. The best brightening was at Kepler-1938 with 3.64.
+
+[Files](inside05_confirm.csv) · [Results](inside05_confirmscore.csv) · [Quarter contributions](inside05_confirmparts.csv)
+

@@ -10799,3 +10799,42 @@ metadata for the selected test images plus the actual image for
 logs as above and run `python sky_middleforecast.py --live` in a fresh
 survey workspace. The inputs combine SkyMapper DR4, the ALeRCE ZTF
 archive and the NOIRLab Source Catalog.
+
+### Independent pixel checks in the third season of 2026 DO69
+
+For each February 2019 image I used the 2016 and 2026 data plus a
+single **different** February night. I measured the flux at the predicted
+coordinates without searching for a better position. The catalog matches
+had already been selected. This tests what is in the pixels at each
+prediction, with no new discovery claim.
+
+| DECam exposure | 2019 fit exposure | Formal major axis | Filtered response | Controls at least as high |
+|---|---|---:|---:|---:|
+| 820939 | 822865 | 0.212″ | 5.773 | 0 / 404 |
+| 822865 | 827419 | 0.131″ | 9.360 | 3 / 404 |
+| 827419 | 822865 | 0.206″ | 12.562 | 3 / 404 |
+
+I checked the FITS extension checksums of CCDs 2, 2 and 55 from
+the [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/).
+The response is the difference between two Gaussian smoothings scaled
+by local median absolute deviation. The values are empirical scores.
+The nearby controls share pixels. A separate fit to the point-spread
+function of 827419 in the [Legacy Surveys viewer](https://www.legacysurvey.org/viewer/)
+gives i = 22.11. These are two reductions of one exposure.
+
+A June 7 exposure, 862941, has no corresponding entry in the selected
+NSC measurements. With 822865 as the February anchor, forced photometry
+at the June prediction gives g = 23.76, score 3.99, with 13 of 987
+controls at least as high. The highest score at the same sky coordinates
+on 15 other exposures is 0.85. Subtracting the median of three other g
+images gives a 0.302 nanomaggy excess. In this last test, 14 of 708
+comparison offsets are at least as high. The offsets are detector-relative
+and need not sample identical sky patches across exposures. I leave the
+June indication out of the orbit.
+
+After `python survey_api.py`, run `python decam_marchphot.py` to
+recompute the predictions and scores from the small archived cutouts,
+image headers and PSF models. Use `--live` with the previously generated
+2016 and 2019 track files for archive retrieval. Internet services and
+image processing versions can change. Only the relevant chips of the
+large mosaics were verified. No full-file digest was computed.

@@ -142,3 +142,10 @@ The 32 fields have 1,029,139 training measurements in 315 files. There are 320 t
 
 [Files](inside04_confirm.csv) · [Results](inside04_confirmscore.csv) · [Quarter contributions](inside04_confirmparts.csv)
 
+
+## Fifth group
+
+Twenty-nine fields provided enough visits for a comparison. The 282 training files contain 944,816 measurements. Among 290 trials, 27 dimmings and 72 brightenings meet the training criteria, with no close catalog matches under the original tests. The leading eligible dip and brightening are both at Kepler-1938, with periods of 9.80743 and 7.84902 days. The next two dimmings are at Kepler-513 and Kepler-1965.
+
+[Forecasts](inside05_pred.csv) · [Catalog checks](inside05_cross.csv) · [Quarter assignments](inside05_index.csv) · [Source checksums](inside05_train.csv)
+

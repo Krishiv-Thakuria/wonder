@@ -64,3 +64,11 @@ The [short](dawn03_pred.csv), [long](ray03_pred.csv) and [cubic](curve03_pred.cs
 [Fields](dawn03_fields.csv) · [Quarter assignments](dawn03_index.csv) · [Checksums](dawn03_train.csv)
 
     python dawnreview.py 3
+
+### Group 3 comparison
+
+None of the 1,512 saved predictions passed the corrected comparison, in either sign. I retrieved all 355 comparison files after [saving the predictions](https://github.com/Krishiv-Thakuria/wonder/tree/202d81610ababbcf41caf583d4d1b45edf332fd8/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). Training and comparison together include 3,466,752 usable exposures for the 63 systems. These tests cover a limited set of signals. They do not rule out other planets.
+
+[Final review](review03_all.csv) · [Comparison files](dawn03_check.csv) · [Short](dawn03_out.csv) and [by quarter](dawn03_quarter.csv) · [Long](ray03_out.csv) and [by quarter](ray03_quarter.csv) · [Cubic](curve03_out.csv) and [by quarter](curve03_quarter.csv)
+
+    python dawnreview.py 3 --held

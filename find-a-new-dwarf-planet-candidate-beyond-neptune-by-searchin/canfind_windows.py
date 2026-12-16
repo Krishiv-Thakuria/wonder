@@ -43,9 +43,10 @@ def sql(t,d):
         terms.append(f'(q3c_radial_query(ra,dec,{ra:.8f},{dec:.8f},{r:.8f}) and mjd between {x.mjd.min()-.03:.6f} and {x.mjd.max()+.03:.6f})')
     return ('select id,ra,dec,mjd,ndet,deltamjd,nphot,flags,raerr,decerr,gmag,rmag,imag,zmag,vrmag,gerr,rerr,ierr,zerr,vrerr,fwhm,asemi,bsemi from nsc_dr2.object where ('+
         ' or '.join(terms)+f') and ndet<=23 and deltamjd<.37 and flags<=7 and least(gmag,rmag,imag,zmag,vrmag) between {t.V-1.9:.3f} and 25.6 limit 30000')
-def live(show=False):
+def live(show=False,start=0):
     ex=all_visits()
     b=pd.read_csv(folder/'measured.csv')
+    b=b[b.source.str.split("-").str[1].astype(int)>=start]
     for t,y in windows(b,ex):
         p=folder/f'window-{t.id}'
         nights=y.night.drop_duplicates().head(16)

@@ -4,7 +4,7 @@
 
 | Field | Evidence | What remains unresolved |
 |---|---|---|
-| [CM Draconis](CMTEST.md) | 27.933-day two-star prediction, all seven covered comparison orbits positive, [raw measurements](CMWINDOW.md) | Source, physical trajectory, activity and prior reports |
+| [CM Draconis](CMTEST.md) | 27.933-day two-star prediction, all seven covered comparison orbits positive, [raw measurements](CMWINDOW.md), [pixel test](CMPIXEL.md) | Physical trajectory, activity, unresolved blends and [prior reports](CMCATALOG.md) |
 | [TOI-1438](TOI1438.md) | 2.462-day signal in three observing eras, about 107 ppm | Origin, detection significance and independent confirmation |
 | [TOI-6257](TOI6257.md) | 11.668-day signal with similar timing fits on separate dates | Failed original test, nearby companion and timing sensitivity |
 | [TOI-1630](TOI1630.md) | Previously flagged 4.574-day dip, 44 of 51 positive corrected depths | Pipeline already reported the period. Host and nature unresolved |

@@ -165,3 +165,7 @@ Twenty-nine fields provided enough visits for a comparison. The 282 training fil
 The first 1,049,185 measurements across 32 targets produced 31 eligible dimmings and 62 eligible brightenings. The strongest dip is at 2.43151 days toward Kepler-801 with score 6.27. The strongest brightening is at 2.77528 days toward KIC 5087223 with score 6.09. The catalog screen flagged none of the 320 periods. Compare all of them first on the 121 files tagged check and then on the 90 tagged confirm.
 
 [Predictions](inside06_pred.csv) · [Training files](inside06_train.csv) · [Catalog screen](inside06_cross.csv) · [Split](inside06_index.csv)
+
+**First comparison.** The strongest eligible dimming and brightening among [the saved periods](https://github.com/Krishiv-Thakuria/wonder/tree/b0359369045085b635e209fb2b6b92fe3fbd86df/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) fall on nearly the same 0.48472-day period at KIC 7204233, with scores 3.15 and 3.41. Another signal there at 0.50018 days scores 7.22 but was ineligible and falls to 0.26 after removing a wave. The 2.43151-day trial at Kepler-801 fell to 1.12. The first comparison used 367,907 measurements.
+
+[Files](inside06_check.csv) · [Scores](inside06_checkscore.csv) · [By quarter](inside06_checkparts.csv)

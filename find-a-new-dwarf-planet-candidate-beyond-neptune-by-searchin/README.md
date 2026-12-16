@@ -11042,7 +11042,7 @@ background search. A coadd coincidence alone cannot prove persistence.
 
 ## Testing moving TESS peaks in withheld blocks
 
-I searched three 92 by 86 pixel [TESSCut](https://mast.stsci.edu/tesscut/docs/getting_started.html)
+I searched six 92 by 86 pixel [TESSCut](https://mast.stsci.edu/tesscut/docs/getting_started.html)
 fields near the Galactic plane in sector 7. I reserved one out of
 every three consecutive 0.83-day blocks before subtracting the static
 sky or estimating correlated variations. I reduced each split
@@ -11063,6 +11063,9 @@ a separate check on the fixed path.
 | 0 | 690 | 369 | 5,784,968 | 0 | 0 |
 | 1 | 690 | 365 | 5,712,929 | 0 | 0 |
 | 2 | 665 | 360 | 5,766,666 | 4 | 2 |
+| 3 | 678 | 352 | 5,708,186 | 0 | 0 |
+| 4 | 695 | 335 | 5,591,165 | 0 | 1 |
+| 5 | 690 | 362 | 5,796,435 | 0 | 0 |
 
 I tested up to 30 ranked paths per direction. Both checks require
 positive scores in at least four of five time segments, total score
@@ -11075,7 +11078,9 @@ Field 2 warrants caution. After subtracting row, column and local sky
 variations from the same withheld frames, one forward and both
 reversed paths remained positive across all five segments. For that
 forward track, 22 of 5,095 translations scored at least as highly.
-There is no persuasive new detection in this test.
+The one reverse-direction pass in field 4 falls from 3.018 to 1.076
+with local sky subtraction, with 760 of 5,340 translated paths scoring
+as highly. There is no persuasive new detection in this test.
 
 I added eight synthetic sources in each field before reduction, with
 ranges from 53 to 240 au and a Gaussian profile of width 0.76 pixel.
@@ -11083,13 +11088,13 @@ I reran the blind search separately at each flux. I associated a
 simulated object with a selected track only if the three sampled
 positions agreed to within one pixel RMS.
 
-| Added electrons per second | Selected out of 24 | Passed both checks |
+| Added electrons per second | Selected out of 48 | Passed both checks |
 | ---: | ---: | ---: |
 | 0 | 0 | 0 |
 | 0.18 | 0 | 0 |
-| 0.30 | 3 | 2 |
-| 0.48 | 13 | 10 |
-| 0.72 | 22 | 20 |
+| 0.30 | 6 | 4 |
+| 0.48 | 24 | 17 |
+| 0.72 | 44 | 37 |
 
 These are small, correlated tests on the same backgrounds. They
 cannot establish a sky-wide completeness limit or a size constraint.
@@ -11101,11 +11106,11 @@ Sedna. A new image search needs a C++17 compiler and archive access.
 Use the following commands in order.
 
 ```sh
-python tess_blocks.py -1 0 1 2
-python tess_quiet.py -1 0 1 2
-python tess_blockshape.py -1 2
-python tess_blocktest.py 0 1 2
-python tess_blockreport.py --freeze -1 0 1 2
+python tess_blocks.py -1 0 1 2 3 4 5
+python tess_quiet.py -1 0 1 2 3 4 5
+python tess_blockshape.py -1 2 4
+python tess_blocktest.py 0 1 2 3 4 5
+python tess_blockreport.py --freeze -1 0 1 2 3 4 5
 ```
 
 The stored hashes refer to the extracted FITS files. Use a fresh

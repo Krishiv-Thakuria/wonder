@@ -1,0 +1,2 @@
+field,direction,rank,x,y,validation,filtered,positive,minimum,controls,exceed,local_excess,core,ym,yp,xm,xp,ymm,ypp,xmm,xpp
+4,-1,8,14,68,3.0176423,1.0764426,4,-0.6807224,5340,760,0.36170396,0.82371265,-0.935881,-1.4880131,-0.55817044,-0.46507505,0.46200868,0.03714878,0.27089897,-0.28026196

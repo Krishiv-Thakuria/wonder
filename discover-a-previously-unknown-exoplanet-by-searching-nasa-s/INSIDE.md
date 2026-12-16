@@ -105,3 +105,15 @@ The first 118 comparison files and final 89 files remain reserved.
 The most consistent qualifying dip was the first choice toward Kepler-1848 at 2.47768482 days. Its corrected depths in training, first comparison and final comparison were 36.7, 33.8 and 34.1 ppm. Both reductions showed a loss in 15 of 17 quarters. It still scored only 3.46 in the combined comparison, with an adjusted upper tail of 0.400. It is worth checking for contamination, but it fails the original detection test.
 
 [Files](inside02_confirm.csv) · [Outcomes](inside02_confirmscore.csv) · [Quarter contributions](inside02_confirmparts.csv)
+
+## Third group
+
+31 of 32 stars meet the coverage rule, with 1,015,918 measurements in 312 files. KIC 8361905 has only eight quarters. Of 310 forecasts, 25 dimmings and 59 brightenings meet the training cuts. None met the initial catalog overlap flags. The 118 first comparison files and 88 final files remain reserved.
+
+| Field | Period, days | Training score | Score after wave removal | Depth, ppm |
+|---|---:|---:|---:|---:|
+| KIC 8546542 | 1.41734 | 6.17 | 6.17 | 48 |
+| Kepler-1064 | 5.97504 | 5.76 | 5.52 | 53 |
+| KIC 10917433 | 4.69310 | 5.69 | 5.52 | 22 |
+
+[Forecasts](inside03_pred.csv) · [Catalog checks](inside03_cross.csv) · [Quarter assignments](inside03_index.csv) · [Source checksums](inside03_train.csv)

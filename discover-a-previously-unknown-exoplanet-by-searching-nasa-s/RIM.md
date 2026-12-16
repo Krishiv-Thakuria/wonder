@@ -59,3 +59,11 @@ KIC 7891294 has just eight available files. The other 31 stars contribute 1,044,
 **Second comparison.** The best combined score among 16 eligible dips was 2.55 at 2.27627 days for Kepler-536. Among 41 eligible brightenings the best reached 1.87. None passed. Of 213 files marked for comparison in the index, three belong to the excluded star. I corrected the corresponding sentence above. The two samples actually analyzed have 120 and 90 files.
 
 [Comparison files](rim02_test.csv) · [Results](rim02_score.csv) · [Quarter contributions](rim02_parts.csv)
+
+## Third group
+
+Four stars have only 11 available quarters. The other 28 contribute 935,274 measurements in 275 files with 103 and 79 reserved. Out of 224 predictions, 15 dimmings and 31 brightenings pass the training cuts. Four predictions overlap archival signal windows.
+
+The strongest three eligible dips all come from KIC 3660581, with an estimated temperature of 6825 K. Two periods of 8.32103 and 11.09500 days place the strongest sinusoid very near 2.163 cycles per day at harmonics 18 and 24. If this pattern repeats, test stellar oscillations before interpreting it as multiple planets.
+
+[Training files](rim03_train.csv) · [Split](rim03_index.csv) · [Predictions](rim03_pred.csv) · [Catalog screen](rim03_cross.csv)

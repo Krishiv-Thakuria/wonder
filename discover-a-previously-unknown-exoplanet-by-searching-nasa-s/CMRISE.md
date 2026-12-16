@@ -25,3 +25,19 @@ The other 160 complete eclipses in even-numbered sectors give comparison scores,
     c++ -O3 -std=c++17 -shared -fPIC cmforce.cpp -o cmforce.so
     python cmrise.py
     python cmrise.py --test
+
+## Measured ranks
+
+The [fixed rule](https://github.com/Krishiv-Thakuria/wonder/blob/2e26b64bd953d8d080b0ba54b6b96cd485a9e8b9/discover-a-previously-unknown-exoplanet-by-searching-nasa-s/CMRISE.md) **fails**. For plane_sap6 the aperture estimate exceeds the control median by 1.30 depth units, or 1.07 robust scatters. The corrected estimate exceeds its median by 1.77 units, or 1.46 scatters. The dimming has the expected sign but is too common on unrelated dates to count as new support.
+
+| Path | Aperture rank | Corrected rank |
+|---|---:|---:|
+| plane_sap6 | 25 | 9 |
+| tilt_sap6 | 21 | 17 |
+| radial_sap6 | 35 | 9 |
+| original | 62 | 64 |
+| flex_sap6 | 21 | 18 |
+
+Ranks are out of 161 with the timing term removed. Without that removal the primary ranks are 34 and 15. The earlier onset of the original solution predicts a larger distortion than the measured one. This does not resolve the other discrepancies in [sector 26](CMLONG.md).
+
+[All estimates](cmrise.csv) · [Comparison scores](cmrisescores.csv) · [Grid samples and weights](cmrisepoints.csv)

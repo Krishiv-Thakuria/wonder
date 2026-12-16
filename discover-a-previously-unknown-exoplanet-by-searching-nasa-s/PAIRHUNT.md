@@ -144,3 +144,12 @@ All 19 systems qualify for comparison. There are 2,010,394 measurements across 1
 **Fifth group result.** No eligible [forecast](https://github.com/Krishiv-Thakuria/wonder/tree/1d9e83ec572f8eae78267a16ed3bf4d6b5219c37/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) passed in 994,327 measurements from 62 files. The best qualifying dimming was at 33.09213 days toward TIC 263635510, scoring 2.58. The best brightening scored 3.14. Both adjusted tails reached the cap of one.
 
 [Files](pairtest5.csv) · [Coverage](paircheck5.csv) · [Outcomes](pairheld5.csv) · [Leading shifted scores](pairmax5.csv) · [Events](pairevents5.csv)
+
+## Sixth group
+
+All 19 systems qualify. The training data contain 2,885,505 measurements from 182 visits. There are 1,520 predictions, including 500 dimmings and 464 brightenings that passed the training cuts. All 182 minima fall inside the stellar eclipse masks before and after refining the clock. There are 91 remaining visits to compare once these forecasts are public.
+
+[Forecasts](pairpred6.csv) · [Training scores](pairscore6.csv) · [File checksums](pairtrain6.csv) · [Eligibility](pairflag6.csv) · [Binary models](pairstar6.csv) · [Eclipse centers](pairtime6.csv) · [Usable samples](pairclean6.csv) · [Audit](pairclock6.csv) · [Minima](paircenters6.csv)
+
+    python paircheck.py 6
+    python pairclock.py 6

@@ -10702,3 +10702,63 @@ the dated MPC observations, DECam source rows, exposure metadata
 and catalog initializer. Run `python survey_api.py` and then
 `python decam_marchproof.py`. The script reads the 2019 measurements
 only after refitting the 2016 and 2026 positions.
+
+### Predicting a fourth night from a catalog rate and two single detections
+
+I tried a search that can use one rate measured within a single
+DECam visit and two isolated positions on different nights. For
+the fast search I represented each rate as a pair of nearby
+directions with a time separation set by the rate uncertainty.
+Those directions share the same input data. All final fits use
+the individual measured coordinates instead.
+
+| Stage | Count |
+| --- | ---: |
+| Regions with input on both sides | 82 |
+| Rate entries including field overlap | 8,953 |
+| Single detections including field overlap | 3,024,658 |
+| Proposals from the distance and velocity calculation | 17,347 |
+| Bound refinements passing the range and RMS cuts | 14,097 |
+| Provisional H below 6.22 | 7,243 |
+| Other-night matches within 0.81 arcsec and 1 mag | 49 |
+| Distinct sets of four sources | 36 |
+| Gravitational fits passing the four-night screen | 14 |
+
+The eight displaced searches produced 25, 33, 28, 27, 27, 29, 25
+and 21 matches. Repeated use of the same sources matters. Six
+matches in field 54 reduce to two four-source sets. All nine
+distinct positions from those two sets are within 0.191 arcsec
+of the orbit of (472231) 2014 FU71.
+
+I retrieved 123 measurements for the 112 distinct sources in the
+36 shortlisted sets. The four-night screen requires e below one,
+perihelion above 10 au, a chi-square tail probability above 0.01
+and maximum residual under 0.69 arcsec. Only four of the 14 sets
+passing it also have every image width within 0.54–1.76 times
+the exposure seeing. Predictions at 1,312,871 unused entries gave
+two hits within 1.6 arcsec, 1.1 mag and 3.6 standard deviations.
+The eight shifts gave two in total.
+
+Both hits belong to trial 31 at a nominal distance of 73.4 au.
+Its five original positions span two observing seasons. The two
+additional catalog detections have flag 3. With both included,
+the tail probability falls from 0.026 to 0.00000054. Including
+either alone gives a probability below 0.0001. I also tested
+the original fit at 114 other nights in four observing seasons.
+The restricted NSC object queries yielded 110 time and position
+comparisons. The closest was 2.12 arcsec away. Five fell within
+two formal standard deviations, so the absolute separations
+alone do not exclude the orbit. The discrepant individual
+measurements and the lack of a precise additional match prevent
+a discovery claim.
+
+The [replay packet](measurements/hybrid-motion) contains the
+per-region counts, close forecasts and all shortlisted
+measurements. Run `python survey_api.py` and
+`python decam_hybridproof.py`. This rebuilds the native search
+in field 54, checks the known orbit and refits the 36 links. It
+also recomputes trial 31 and verifies its 114 forecasts. The
+remaining regions use saved search results. The acquisition and
+full search are in `decam_hybrid.py`, `decam_hybridlink.py` and
+`decam_hybridverify.py`. The next observing windows are chosen
+by `decam_hybridplan.py`.

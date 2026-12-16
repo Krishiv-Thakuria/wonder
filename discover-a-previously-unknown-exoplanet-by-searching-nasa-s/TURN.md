@@ -48,3 +48,13 @@ The [Kepler-221 comparison](turnlocal.py) is exploratory, prompted by training s
 The first ten stars have [240 forecasts](turnfirst.csv). On the [artificial signals](turnfirstplant.csv), the intended half recovered seven of ten compared with four of ten using all dates. All four successes with the full span were also recovered in the intended half. The split search has an advantage in this comparison because the intended half is known. These ten cases are a progress check.
 
 **Kepler-221** has a forecast of 22.17291 days, epoch BKJD 844.58170, width 3.14 hours. The training score is 8.93, with positive dimming in all nine usable quarters in both channels. Re-examining [24 individual events](turn221train.csv) with straight local trends, 17 show dimming in both channels. The weighted mean losses are 111 and 93 ppm. With quadratic trends only 15 events dim in both channels and the estimated losses fall to 51 and 53 ppm. The sensitivity to the trend and the presence of four known planets warrant caution. These data were used to select the period. No comparison brightness has been requested for this test.
+
+**Kepler-414** shows why a convincing repeated dip can be misleading. All six whole-mission forecasts land within 0.0002 cycles of multiples of a [4.47-hour wave](turn414shape.csv), including three brightenings. For each forecast I fitted one wave on training data while excluding 1.6 transit widths on each side of every predicted center. Its frequency starts from the highest corrected-light Lomb–Scargle peak from 0.05 to 23.9 cycles per day. Here are the [training scores](turn414train.csv) before and after subtraction, in the same order as the dimming forecasts.
+
+| Period in wave cycles | Before | After |
+|---|---:|---:|
+| 8 | 9.97 | 2.86 |
+| 13 | 13.51 | 1.59 |
+| 6 | 10.53 | 2.65 |
+
+The nearest of 2,894 entries with positions in the [Kepler binary catalog](https://keplerebs.villanova.edu/) is [334 arcseconds away](turn414eb.csv) and has a different period. The origin of the wave is unresolved. Keep all original forecasts in the survey and apply these stored sine and cosine coefficients separately as a diagnostic. Run [turn414.py](turn414.py) before inspecting comparison dates, then repeat with `--check` after the comparison measurements.

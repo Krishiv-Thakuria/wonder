@@ -117,3 +117,7 @@ The most consistent qualifying dip was the first choice toward Kepler-1848 at 2.
 | KIC 10917433 | 4.69310 | 5.69 | 5.52 | 22 |
 
 [Forecasts](inside03_pred.csv) · [Catalog checks](inside03_cross.csv) · [Quarter assignments](inside03_index.csv) · [Source checksums](inside03_train.csv)
+
+**First comparison.** None of the 25 eligible dips or 59 eligible brightenings reached the necessary 2.4. In 359,043 measurements the best eligible dimming scored 2.06 at 3.95335 days toward Kepler-1465. The 5.97504-day dimming toward Kepler-1064 fell to 1.54. All [recorded predictions](https://github.com/Krishiv-Thakuria/wonder/tree/6cde16d56a82dd93cc7e711de2b832cae896ffb5/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) remain in the final test.
+
+[Files](inside03_check.csv) · [Scores](inside03_checkscore.csv) · [By quarter](inside03_checkparts.csv)

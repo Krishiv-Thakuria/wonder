@@ -52,6 +52,10 @@ From 1,067,686 measurements in 322 files I selected 17 eligible dimmings and 31 
 
 ## Second group
 
-KIC 7891294 has just eight available files. The other 31 stars contribute 1,044,167 measurements in 311 training files and 213 reserved files. The 248 forecasts include 16 eligible dimmings and 41 eligible brightenings. No close or overlapping catalog matches were flagged. Strongest dip predictions are at 3.28587 days for KIC 9087580, 12.14027 days for Kepler-585 and 2.29578 days for Kepler-1531.
+KIC 7891294 has just eight available files. The other 31 stars contribute 1,044,167 measurements in 311 training files and 210 reserved files. The 248 forecasts include 16 eligible dimmings and 41 eligible brightenings. No close or overlapping catalog matches were flagged. Strongest dip predictions are at 3.28587 days for KIC 9087580, 12.14027 days for Kepler-585 and 2.29578 days for Kepler-1531.
 
 [Training files](rim02_train.csv) · [Split](rim02_index.csv) · [Predictions](rim02_pred.csv) · [Catalog screen](rim02_cross.csv)
+
+**Second comparison.** The best combined score among 16 eligible dips was 2.55 at 2.27627 days for Kepler-536. Among 41 eligible brightenings the best reached 1.87. None passed. Of 213 files marked for comparison in the index, three belong to the excluded star. I corrected the corresponding sentence above. The two samples actually analyzed have 120 and 90 files.
+
+[Comparison files](rim02_test.csv) · [Results](rim02_score.csv) · [Quarter contributions](rim02_parts.csv)

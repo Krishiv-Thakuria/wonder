@@ -12002,3 +12002,45 @@ compare the six fitted paths before testing the next seven cadences.
   `python k2_curve.py --freeze`. Rebuild forecasts with
   `python k2_future.py --plan`. The three wide paths were ranked before
   the interleaved test. Only the eight patch paths were public at that time.
+
+## K2 C9 across 5.72 days
+
+The next seven [reserved exposures](measurements/k2-test/hold/curve/check.csv)
+give near versus distant scores of 3.46 vs 0.38 for wide 1 and 3.50 vs
+2.22 for wide 2. Only four and two visits respectively carry usable
+weight at the near predictions. Wide 3 leaves the detector with a single
+usable near measurement. These are weak checks. I base the rejection on
+the measured curvature.
+
+The [32-frame search](measurements/k2-test/hold/long) includes the
+original 11 training times and those seven later exposures. It is a new
+search of overlapping data. I projected out ten temporal modes per tile
+and tried 3,977 motion templates on 1,126,400 anchors. At a score over
+5.5 there are 1,116 forward peaks and 960 reversed peaks. Above 7 the
+counts are 12 and 6.
+
+Eight of the 12 forward peaks pass within 2.6 pixels of one of the three
+foreground tracks on at least four usable dates. Omitting those visits
+reduces all eight interpolated scores below 5.5. The strongest remaining
+peak, trial 2, has a fixed-path score of 9.91 with most of the signal in
+one part of the sequence. A new curved track follows it through 27
+images. A near solution around 2.15 AU fits with 1.62 arcsec RMS, versus
+33.16 arcsec for the best distant solution on the grid. Removing visits
+near this fourth track reduces trial 2 to 1.65. The fits illustrate how
+a short part of a curved trajectory can look like a slower object.
+
+The remaining high peaks, 7, 11 and 12, need separate data. I saved all
+1,116 models before evaluating the other time samples on these paths.
+The [planned split](measurements/k2-test/hold/long/plan.csv) interleaves
+two further groups. Eleven group B images were already used in the
+short-baseline experiment. The archive entry for 1722 has no reference
+direction and quality word 32800. It is excluded.
+
+* Run `python k2_fourth.py` and `python k2_long.py` with the export
+  ephemerides to reproduce the fourth fit, crossing counts and the
+  seven-frame scores offline. The maps are normalized filter outputs.
+* To repeat the image search, populate the cache as above, then run
+  `python k2_blind.py 32 10` in a clean output directory,
+  `python k2_future.py --save`, `python k2_fourth.py --freeze`
+  and `python k2_long.py --freeze`. The three earlier fits must be
+  present. Only run the freeze commands to rebuild derived products.

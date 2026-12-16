@@ -11,6 +11,8 @@ def trajectory():
 
 def observer_time(bjd,h,curve):
     t=bjd-2400000.5
+    if h.get('RA_OBJ') is None or h.get('DEC_OBJ') is None:
+        raise ValueError('missing reference direction, QUALITY='+str(h.get('QUALITY')))
     u=vec(h['RA_OBJ'],h['DEC_OBJ'])
     for _ in range(3):
         t=bjd-2400000.5-dot(curve(t),u)/C
@@ -54,8 +56,12 @@ def collect():
         if sum(x.stat().st_size for x in root.glob('*.npz'))>230_000_000:return
         try:
             a,h,s,bjd=read(name,files[k])
-            t=observer_time(bjd,h,traj)
             code=h['QUALITY']
+            if h.get('RA_OBJ') is None or h.get('DEC_OBJ') is None:
+                print('no direction',k,code,np.isfinite(a).sum(),time.ctime(),flush=True)
+                time.sleep(24)
+                continue
+            t=observer_time(bjd,h,traj)
             encoded=encode(a)
             tmp=f.with_suffix('.part')
             with tmp.open('wb') as g:

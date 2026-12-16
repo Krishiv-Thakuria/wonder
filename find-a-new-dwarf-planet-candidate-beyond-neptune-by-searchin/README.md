@@ -11472,3 +11472,43 @@ Run `python decam_juneveto.py` with the ephemeris inputs and the previous
 [2015 packet](measurements/june-dipole) to refit and check the
 [four selected pairs](measurements/june-veto). This replay includes the
 local PS1 matches and starts for those fits, without the full alert cones.
+
+## G5sd1ur and a possible four-season orbit
+
+Three NSC DR2 single detections in 2017, 2018 and 2019 link to the
+2015 May–June track. The 17-position gravitational solution has an
+RMS of 0.149 arcsec and χ² of 12.60 for 28 degrees of freedom. Its
+barycentric a is 44.35 au, e is 0.0409, q is 42.53 au and i is 2.27°.
+These are provisional. A visual absolute magnitude around 6.1 would
+need an albedo near 0.04 or lower for a 400 km diameter. The size and
+novelty requirements are open.
+
+| Year | NSC object | Band | Omitted position error in arcsec |
+| --- | --- | --- | ---: |
+| 2017 | 131156_24478 | VR | 0.031 |
+| 2018 | 131158_27930 | z | 0.110 |
+| 2019 | 131672_32556 | g | 0.125 |
+
+The 2018 detection has flag 2 and a FWHM 1.60 times the visit value.
+It may be blended. Selection involved many combinations and the
+omissions are consistency checks. In the search I tried extending the
+2015 arc with one position, propagated the uncertainties, then fitted
+two additions together and checked the predictions against the rest.
+The 2018 and 2019 pair predicted the 2017 position within 0.031 arcsec.
+The 2015 inputs include the third ITF position and the independent
+centroids on the first two ITF images, counting each exposure once.
+
+Run `python decam_g5four.py` with the standard ephemeris inputs for a
+replay from [measurements](measurements/g5-four) and the earlier
+[2015 images and positions](measurements/june-dipole).
+`decam_junemix.py` and `decam_junethree.py` document the search over
+local survey caches. Only the selected measurements are bundled.
+
+I recorded [DECam predictions](measurements/g5-four/predictions.csv)
+and [DELVE visit windows](measurements/g5-four/later.csv) before testing
+this orbit in additional pixels. Catalogs in these areas have been
+searched. The raw March 2016 strips are still downloading. W84
+524204 should be near (238.834579, −19.179291) degrees and 524489
+near (238.831963, −19.178466) degrees. The predicted motion between
+them is about 9.4 arcsec. The formal major axis is 0.18 arcsec.
+The camera footprint and depth still need to be checked.

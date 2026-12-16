@@ -197,3 +197,11 @@ I retained 31 fields with 1,004,155 measurements. KIC 9047416 has just one quart
 **First comparison.** The [forecast list](https://github.com/Krishiv-Thakuria/wonder/tree/40b6186b7d05ba7e0b4cf00f8c883b7ef9f6d689/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) contained 115 eligible hypotheses. None reached 2.4 in the next 351,576 measurements. The leading eligible dip was 1.00 at 10.56076 days in the Kepler-600 field. The leading eligible brightening scored 2.34 at 14.12973 days at Kepler-1466.
 
 [Files](inside08_check.csv) · [Scores](inside08_checkscore.csv) · [Contributions](inside08_checkparts.csv)
+
+**Final comparison.** No signal passed in the 311,572 further measurements [after the first 112 files](https://github.com/Krishiv-Thakuria/wonder/tree/784ccca377b803b921db4eb004b70630c2a67b51/discover-a-previously-unknown-exoplanet-by-searching-nasa-s). The leading eligible dip was at 12.73337 days near Kepler-1874 with combined score 1.35. The leading eligible brightening at 14.12973 days near Kepler-1466 scored 2.42.
+
+[Files](inside08_confirm.csv) · [Results](inside08_confirmscore.csv) · [Contributions](inside08_confirmparts.csv)
+
+## All eight groups
+
+Of 256 planned fields, 249 met the coverage criteria. The file counts sum to 8,120,781 training samples and 2,849,615 plus 2,652,041 comparison samples. There were 2,490 predictions, evenly split between dimmings and brightenings. Training admitted 247 dimmings and 532 brightenings. **Zero dimmings passed.** The lone passing brightening at KIC 11811382 was already flagged. The [Kepler-1848 follow-up](K1848.md) is an interesting weak signal below threshold. A separate [exterior search](RIM.md) starts with other fields and reverses the geometry.

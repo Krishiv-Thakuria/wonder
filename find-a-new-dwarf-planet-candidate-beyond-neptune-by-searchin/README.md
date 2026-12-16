@@ -12593,3 +12593,35 @@ scores the frozen models and the 2026 NA6 comparison path
 on the reserved I and J groups. `k2_additional.py` selects
 two disjoint groups K and M of 30 exposures each between G/H
 and E/F for another fixed-path check.
+
+## A second Kepler field and a fixed prediction for 63 new images
+
+I repeated the blind search on the available part of K2 C9b
+channel 32. The first 32 visits span 5.721 days. I compared
+3,993 motion templates per direction on the 888 by 947 pixel
+rectangle. At the 5.5 cutoff the integer search returned
+887 forward and 901 reversed peaks. After subpixel fitting,
+27 forward and 46 reversed scores exceeded 6. None reached
+7 in either direction after refinement. The excess in the
+reverse control argues against treating a single fitted
+peak as strong evidence.
+
+Of the 887 forward tracks, 871 allowed a nominal bound
+solution at zero barycentric line-of-sight speed. For
+each I saved nine range samples. To avoid selecting distance
+on noise I will test only the central template (path 4,
+zero based) on 63 more images interleaved over the same
+week. At the first and last of the 32 visits, separations
+between the extreme templates were under 0.85 pixel.
+The three reserved groups P, Q and R have 21 images each.
+The primary score uses all three, requiring at least 10
+valid samples in each and 36 total. Each path has up to
+48 translated controls. The groups share sky and observing
+conditions, so they only test repeatability within this week.
+
+The [saved peaks, time series, states and split](measurements/k2-test/channel32)
+precede validation. Run `python k2_channel32.py` for images,
+`python k2_second.py 32` for the search, and
+`python k2_second_test.py --plan` then
+`python k2_second_test.py --monitor` to evaluate reserved
+visits as they become available.

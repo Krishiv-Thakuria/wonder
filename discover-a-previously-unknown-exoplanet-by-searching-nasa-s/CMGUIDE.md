@@ -53,6 +53,8 @@ The original model estimates roughly 58% of Earth's incident energy and an equil
 
 ![A common trajectory fitted to 26 short crossing windows](cmstack.png)
 
+In seven 2024 visits the [predicted changing durations](CMSTRETCH.md) fit better than one common duration. Two fixed durations, one for each star, are competitive. This test reuses observations.
+
 ## What could still be wrong?
 
 * **Timing.** All 12 simpler fits [miss sector 26](CMQUIET.md) when it is excluded from fitting. [Timing 594 stellar eclipses](CMSTELLAR.md) changes that prediction by seconds. The [duration test](CMTEMPO.md) is mixed. A weak dip [within a stellar eclipse](CMRISE.md) fails its comparison with other eclipses. Omitting a [bright pulse](CM26.md) helps, but the result depends on the exclusion window. [Early long crossings](CMLONG.md) and [sensitivity to omissions](CMLEAVE.md) remain serious concerns.

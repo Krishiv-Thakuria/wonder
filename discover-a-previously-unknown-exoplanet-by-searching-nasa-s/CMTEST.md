@@ -1,5 +1,7 @@
 # The 27.9332-day prediction repeats on CM Draconis
 
+**[Direction correction](CMORIENTATION.md)** The initial six-minute search used the opposite sign convention to the two-minute tests. The direction labels below refer to the two-minute tests unless stated otherwise. All 216 tests reproduce, including the four passes.
+
 **A signal worth investigating.** The first reverse-motion prediction from the [original study](CMDRA.md) passes the test on reserved TESS observations. This identifies a repeatable pattern in the light of the system. Its source, orbital interpretation and novelty are still open.
 
 ![Comparison at two original predictions](cmtrace.png)

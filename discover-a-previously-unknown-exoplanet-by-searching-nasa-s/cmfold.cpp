@@ -1,5 +1,6 @@
 // Map each Keplerian planet crossing back to its barycentric longitude of conjunction.
-// nd=1 follows both stars in the prograde sense, -1 retrograde, 0 stationary reference.
+// The phase shift ADDS projected longitude. For pos() in cmclean.py, use -1 for
+// forward, +1 for reverse and 0 for stationary. See CMORIENTATION.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

@@ -12552,3 +12552,44 @@ by `python k2_motion_test.py 547329 547330 547331 --save`.
 `k2_547328.py` isolates the supplementary chip only for the exact
 file described here. `k2_reference.py` and `k2_parallax.py` cover
 the additional reference-image checks.
+
+## Trial 349 in the 95-frame search
+
+The second-ranked path in the frozen list has a nearly polar
+trial orbit at 54.43 au from Kepler and 55.22 au from the Sun.
+The 95-frame group L gave a fixed-path score of 5.34. The
+nonoverlapping E, F, G and H groups gave 1.08, 2.39, 1.87 and
+2.04. Of 160 usable measurements, 109 were positive and the
+combined score was 6.50. Selection used all five groups.
+The earlier control experiment predicts about 1.7 paths with
+an earlier-group score above 3.5 by chance. Only one passed.
+This is an exploratory lead with a substantial false-alarm risk.
+
+I subtracted synthetic moving sources of 4, 8, 12 and 16
+electrons per second from the original pixels and repeated
+the reduction. The scores crossed zero at 3.11 to 7.03
+electrons per second. Weighting by squared response to a
+12-electron-per-second subtraction gives 5.66 and Kp ≈ 23.27.
+This estimate is subject to selection and PSF errors. If
+zero-phase V equals Kp, H ≈ 5.88. The corresponding diameters
+are 443, 314 and 237 km at geometric albedos of 0.04, 0.08
+and 0.14. Reaching 400 km requires an albedo at or below
+0.049 under these assumptions. Neither distance nor reflectivity
+has been measured independently.
+
+The nearest of 18,428 comparison orbits at the central epoch
+was 2,494 arcsec away. Comparing the 65 original range templates
+to 26,925 catalog endpoint rows gave a minimum of 766 arcsec.
+The nominal gravitational path had no 15 arcsec preliminary
+match in the unlinked observations. Orbit uncertainty and
+catalog coverage prevent an inference of novelty.
+
+Replay the [series, flux tests and comparisons](measurements/k2-test/hold/long/dense/t349)
+with `python k2_349.py EFGHL` and `python k2_scale349.py`.
+Use `--measure` on the former to repeat the pixel tests with
+the cached images. `python k2_349prior.py --save` uses the
+catalog caches and the original range grid. `k2_c9a_test.py`
+scores the frozen models and the 2026 NA6 comparison path
+on the reserved I and J groups. `k2_additional.py` selects
+two disjoint groups K and M of 30 exposures each between G/H
+and E/F for another fixed-path check.

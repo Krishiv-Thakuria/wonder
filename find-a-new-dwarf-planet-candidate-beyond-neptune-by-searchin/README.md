@@ -10598,3 +10598,55 @@ The replay loads only the five selection cutouts until the
 predictions have been reproduced. It then opens the nine reserved
 frames, compares rates, measures the group centroids and repeats
 the orbit fit.
+
+### Two visits in the middle season of a SkyMapper and ZTF link
+
+I changed which season supplies two dates in the three-season
+search. The middle pair was allowed to be 0.45 to 71 days apart.
+The same three-season test on the 77 available fields gave
+7,176 refined gravitational fits. Predictions at 36,699,983
+other entries gave 16 matches within 2.5 arcsec. The eight
+11-arcsec-grid shifts gave 28, 32, 18, 25, 19, 31, 32 and 22.
+The trials reuse measurements, so these are dependent counts.
+
+I replaced ZTF group positions with the individual Palomar alerts.
+The first quality screen included 1,777 fits and identified 39
+cases with a reused exposure. After checking the motion within each
+group, photometric spread and difference sign, 1,004 links went
+to a gravitational refit. Of those, 397 passed the established
+bound-orbit, perihelion and residual cuts. Only one had a fifth
+visit within the search radius.
+
+* For 228 of the 397, [JPL asteroid elements](https://ssd.jpl.nasa.gov/sb/elem_tables.html)
+  predict at least one visit to within 1.5 arcsec. I required
+  the same asteroid to match every alert of a Palomar group.
+  At 1 arcsec the count is 199. The independent adaptive
+  integrations change the 105 tested separations by at most
+  0.030 arcsec. The partial foreground census cannot certify
+  the identity of an unmatched detection.
+* The other 169 links use 81 Palomar groups. Of these, 51 lie
+  within 0.7 arcsec of a [Legacy Surveys DR10 South](https://datalab.noirlab.edu/data/legacy-surveys)
+  model detected at more than five sigma in at least two bands.
+  Those groups account for 115 links. Proximity alone does not
+  prove an association. None of the 54 other links has a fifth
+  visit passing the positional screen.
+
+The three predictions closer than 1 arcsec before the cuts all
+reproduce the same five visits in tile 50. For row 2111, fitting
+four individually timed SkyMapper exposures and both Palomar
+positions gives chi-square 30.27 for six degrees of freedom and
+0.429 arcsec RMS. Without the SkyMapper visit on MJD 58068, the
+prediction misses it by 0.876 arcsec with a formal major-axis
+uncertainty of 0.107 arcsec before measurement noise. The Palomar
+group is 0.622 arcsec from a bright four-band point-source model.
+I reject this link.
+
+The [middle-season packet](measurements/middle-season) contains
+the search counts, states, hits, photometry, individual alerts,
+asteroid elements and comparison catalog. Run `python survey_api.py`,
+`python sky_middleprior.py --full` and `python sky_middlemodels.py`
+to check the numbers and refits. The full option repeats all
+1,004 individual-alert fits. The initial search is in
+`sky_jointmiddle.py` with the shared geometry in `sky_joint.py`.
+The additional asteroid screening uses `south_expandedpriors.py`
+and the integration code described above.

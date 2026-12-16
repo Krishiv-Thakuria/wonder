@@ -67,10 +67,14 @@ def trial(d,c,w,fn,edge=False):
     p,o=geometry(d,c)
     order=np.lexsort((p[:,1],p[:,0]))
     p=np.ascontiguousarray(p[order],dtype='f8')
-    n=np.zeros(6,dtype='i8')
+    n=np.zeros(8 if edge=='middle' else 6,dtype='i8')
     f=w/'quad.part'
     try:
-        code=fn(p.ctypes.data,len(d),str(f).encode(),n.ctypes.data,2900. if edge else 2360.)
+        if edge=='four':
+            year=seasons(d.mjd.to_numpy()[order],c[0]).astype('i4')
+            code=fn(p.ctypes.data,year.ctypes.data,len(d),str(f).encode(),n.ctypes.data,31.,800.,3287.)
+        else:
+            code=fn(p.ctypes.data,len(d),str(f).encode(),n.ctypes.data,2900. if edge else 2360.)
         if code:raise RuntimeError(f'quad status {code}')
         q=pd.read_csv(f)
     finally:f.unlink(missing_ok=True)
@@ -80,7 +84,12 @@ def trial(d,c,w,fn,edge=False):
     year=seasons(d.mjd.to_numpy()[idx],c[0])
     assert np.all(np.ptp(p[np.argsort(order),6][idx],axis=1)==1.)
     m=d.V.where(d.code==site).to_numpy()[idx]
-    if edge:
+    if edge=='four':
+        use=(np.diff(year,axis=1)>0).all(axis=1)
+    elif edge=='middle':
+        dy=np.diff(year,axis=1)
+        use=(dy[:,0]>0)&(dy[:,1]==0)&(dy[:,2]>0)
+    elif edge:
         dy=np.diff(year,axis=1)
         use=(dy[:,1]>0)&(((dy[:,0]==0)&(dy[:,2]>0))|((dy[:,0]>0)&(dy[:,2]==0)))
     else:

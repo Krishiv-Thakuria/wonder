@@ -157,3 +157,32 @@ All 19 systems qualify. The training data contain 2,885,505 measurements from 18
 **Sixth group result.** None of 500 eligible [dimming predictions](https://github.com/Krishiv-Thakuria/wonder/tree/4d1089c7045abb1836951530f4c25b74443eb13c/discover-a-previously-unknown-exoplanet-by-searching-nasa-s) passed in 1,456,388 measurements from 91 visits. Four of the brightening controls passed. All four are fixed-period signals at TIC 30313682 near 11, 12, 17 and 15 times the same period of 2.3645 days. The two strongest qualifying dimmings are also near multiples of this period, with adjusted upper tails of 0.691 and 1. This is a reason to investigate shorter variations in the same light curve.
 
 [Files](pairtest6.csv) · [Coverage](paircheck6.csv) · [Outcomes](pairheld6.csv) · [Leading shifted scores](pairmax6.csv) · [Events](pairevents6.csv)
+
+## A Cepheid explains all four brightening controls at TIC 30313682
+
+![OGLE measurements compared with the pulse in TESS](paircep.png)
+
+The [OGLE catalog of classical Cepheids in the Large Magellanic Cloud](https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/cep/) lists OGLE-LMC-CEP-0451 only **31.7 arcseconds** from [TIC 30313682](https://simbad.idia.ac.za/simbad/sim-id?Ident=HD+268734). Its period of 2.3645000 days fits every passing brightening to within 0.0002 cycles of a whole multiple. It also fits the two prominent dimming controls in this field.
+
+The first clue came from fitting [oscillations in the original visits](pair303.py). I masked binary eclipses and intervals of 0.4 days on either side of the most relevant forecasts. The first four peaks formed a near-exact harmonic sequence of a 2.36-day wave. The pulse shape showed a rapid rise followed by a gradual decline. [Frequencies](pair303modes.csv) · [Result after subtraction](pair303.csv)
+
+I used all 438 [OGLE I-band measurements of the neighboring star](https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/cep/phot/I/OGLE-LMC-CEP-0451.dat) to fit six harmonics at the catalog period. After converting magnitudes to relative flux, I transferred the template directly to TESS dates, leaving its phase fixed. The calculation subtracts 7,000 days from OGLE's HJD minus 2,450,000 and neglects small differences of time standard and light arrival convention compared with a 2.36-day cycle.
+
+For each channel, I estimated a single scale factor using only the discovery visits. I took the median across those visits after removing slow trends and harmonics of the known binary. I subtracted the scaled OGLE wave from all nine comparison visits **without refitting its phase or strength**, then repeated the original cleaning and scoring.
+
+| Forecast | Period in days | Before | With OGLE pulse removed |
+|---|---:|---:|---:|
+| Brightening | 26.00933 | 12.16 | 2.87 |
+| Brightening | 28.37372 | 11.81 | 0.65 |
+| Brightening | 40.19687 | 10.57 | 1.74 |
+| Brightening | 35.46724 | 9.00 | 2.41 |
+| Dimming | 26.00933 | 6.96 | 2.06 |
+| Dimming | 28.37372 | 6.44 | 1.58 |
+
+The [independent ground pulse](paircepsources.csv) correlates at 0.996 with the raw TESS aperture profile on the nine comparison visits, using medians in 50 phase bins outside the masked windows after fitting nuisance trends per visit. A second version refits the pulse strength on each comparison visit outside the windows. The checks were motivated by the outcomes. The source identification rests on the position, period, shape and phase all matching.
+
+[Subtraction test](paircep.csv) · [Pulse scale](paircepscale.csv) · [Phase profiles](paircepphase.csv) · [Code](paircep.py) · [Plot](paircepplot.py)
+
+    python pair303.py
+    python paircep.py
+    python paircepplot.py

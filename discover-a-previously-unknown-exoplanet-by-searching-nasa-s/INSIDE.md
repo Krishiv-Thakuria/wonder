@@ -125,3 +125,10 @@ The most consistent qualifying dip was the first choice toward Kepler-1848 at 2.
 **Final comparison.** After [recording the first comparison](https://github.com/Krishiv-Thakuria/wonder/tree/93df35dd3348988f322cb886ce1805bf6ff1cbdc/discover-a-previously-unknown-exoplanet-by-searching-nasa-s), I measured 339,597 more samples. No eligible signal passed. The leading combined dip was the 5.97504-day forecast toward Kepler-1064. It scored 2.39 in this last set and 2.88 combined. The leading combined brightening scored 1.29.
 
 [Files](inside03_confirm.csv) · [Outcomes](inside03_confirmscore.csv) · [Quarter contributions](inside03_confirmparts.csv)
+
+## Fourth group
+
+The 32 fields have 1,029,139 training measurements in 315 files. There are 320 trials, including 37 dimmings and 58 brightenings that clear the training cuts. Three trials have close periods or substantial overlap with previously recorded events. KIC 11811382 has a prominent variation near 0.53065 days, which matches an existing detection. Its strongest dip fails the isolation test after removing a wave at four times the frequency. Three leading eligible dips are all toward Kepler-1229, with periods 1.17747, 1.76616 and 7.65335 days. Their ratios suggest multiples of the same short oscillation. Look for a common source before interpreting any of these.
+
+[Forecasts](inside04_pred.csv) · [Catalog checks](inside04_cross.csv) · [Quarter assignments](inside04_index.csv) · [Source checksums](inside04_train.csv)
+

@@ -210,3 +210,7 @@ I measured 1,820,794 samples across 114 files. TIC 88479623 failed cleaning. The
 
     python paircheck.py 8
     python pairclock.py 8
+
+**Eighth group result.** No dip or brightening prediction passed on the 60 reserved files. The largest eligible dimming score was 4.16 for TIC 266920154 at 21.27472 days. The predictions sharing a roughly 776-day baseline in TIC 43273020 gave no pass.
+
+[Files](pairtest8.csv) · [Coverage](paircheck8.csv) · [Outcomes](pairheld8.csv) · [Leading shifted scores](pairmax8.csv) · [Events](pairevents8.csv)

@@ -12688,3 +12688,62 @@ maxima above 5.6 with at least 106 weighted samples, then
 refits up to 1,500 per direction. I will score fixed tracks
 on the disjoint I, J, K and M images. Some of these images
 have already been used to test the separate 25-path list.
+
+## A second season for the unresolved field 38 track
+
+The December 16 [MPC isolated observations archive](https://www.minorplanetcenter.net/iau/ITF/itf.txt.gz)
+contains four Rubin positions under RL025Qf on two nights
+in 2025. They support the [four 2026 positions previously
+saved for field 38](measurements/winter-38-positions.csv).
+The 2026 arc alone predicted those 2025 positions within
+8.4 arcsec, with formal major-axis uncertainty about
+28 arcsec assuming independent 0.13 arcsec errors.
+
+A gravitational fit to all eight positions on six nights
+spans 467.80 days, with RMS residual 0.098 arcsec and maximum
+0.211 arcsec. The nominal barycentric distance at MJD
+61253.31 is 38.16 au, semimajor axis 45.83 au, perihelion
+37.68 au and inclination 10.09 degrees. Leaving out one
+night at a time gives a worst offset of 2.10 arcsec on the
+last date, down from 75.8 arcsec in the earlier four-date
+test. Its predicted major-axis uncertainty on that date
+is still 8.60 arcsec. No additional match was found in
+the 8,809,284 modern rows of the initial archive. The nearest
+nominal MPC distant-object prediction on the first date
+was 1,225 arcsec away. Neither check establishes novelty.
+
+The median approximate absolute magnitude is 7.81, using
+band offsets, the central distance and no phase correction.
+At 0.04 geometric albedo this suggests about 182 km.
+I count this as a proposed association across two seasons,
+well below the size sought here.
+
+### How I found it
+
+Differencing the latest two snapshots as multisets, ignoring
+only line numbers, yielded 14,510 new and 6,650 removed optical
+measurements. Of the additions, 12,066 were from Rubin.
+I compared additions at supported observatories to 52,466
+distinct bound hypotheses from 314 saved tables. These
+include rejected and overlapping models. The only hits
+within ten arcsec were the four RL025Qf measurements.
+Separately, I screened multi-night names for slow apparent
+motion, profiled distance and fitted 46 selected groups
+under a radial velocity prior. Twenty passed the permissive
+bound, distance and residual filters. The brightest nominal
+solution, RL025RW, has just two nights. The formal distance
+uncertainty of 56 au is nearly as large as its 61 au estimate.
+
+The [data and fitted states](measurements/dec16) include the
+full eight-position input, covariance, omitted-night results,
+the 46 groups and the list of searched tables. Replay the
+two-season fit with `python daily_qf.py` and the 46 orbit
+fits with `python daily_fourfit.py --replay` after preparing
+the solar system inputs. For the original screen use
+`daily_four.py --snapshot` after the third snapshot,
+then `daily_fourfit.py`, `daily_candidates.py` and
+`daily_qf.py --local`. The public files change. The
+December 15 and December 16 ITF SHA-256 digests were
+`f773f0eaa9ad9152eee47981099efd4783cee3e687fa6f25ef59f36d4a200cba`
+and `b12bf105f4e7d5b16505ca2232089617d5530c39b5af2c5a217277865e112158`.
+The latter file's Last-Modified header was 2026-12-16 22:28:11 UTC.

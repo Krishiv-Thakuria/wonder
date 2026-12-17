@@ -42,3 +42,29 @@ The [grid search](cminverse.cpp) uses 106,390 frequencies and 48 phases over hal
 ## Next check
 
 For each of the best five circular periods in the wide aperture search, omit one visit and refit the timings of the remaining twelve within that frequency peak. Predict the omitted portion of the raw light curve directly. Keep all 13 visits, even sector 52. Also test sector 56 with all 13 used in the fit. The period alternatives were selected on this sample, so this is a diagnostic of the timing ambiguity. I will compare equal stars with the independently measured unequal masses. For unequal masses fit both possible identities of the first star.
+
+## What happened on the omitted visits
+
+The simplified timing reconstruction cannot uniquely identify the measured binary period. Relearning on 12 of the 13 visits, I predicted the light in the thirteenth with a fixed radius of 1.4 Earth radii, edge-on circular motion and linear limb darkening. I repeated this with each visit omitted. For unequal stars the identity assignment came from the retained times only. The five families were already selected using the entire sample. All visits were known at this stage.
+
+Each half-day has its own baseline line. The score measures improvement with the specified loss and a covariance consisting of white noise plus a 120-minute Matérn 3/2 term. Below I use the 1,500 ppm variability amplitude and unequal stars. Periods identify the starting peaks, which were locally refitted each time.
+
+| Starting binary period, days | Omitted visits favoring dips | Summed gain | Separate S56 gain |
+|---|---:|---:|---:|
+| 1.297740 | 11/13 | 61.27 | 7.42 |
+| 1.268303 | 12/13 | 151.78 | 14.26 |
+| 1.328573 | 12/13 | 163.79 | 14.40 |
+| 1.240169 | 7/13 | 4.99 | −11.78 |
+| 1.360909 | 8/13 | −25.94 | 17.92 |
+
+The family nearest the measured period wins at 3,000 ppm. The peak at 1.328573 days also wins at 500 ppm. With equal stars the 1.297740-day family wins at all three noise levels. These differences point to a meaningful ambiguity in the inversion.
+
+### Extrapolation into the early visits
+
+These simplified predictions are particularly fragile. Fitted on all 13 pairs, every family places dips outside the recorded portions of sectors 24 and 25 and loses to the local baseline in sector 26 with 1,500 ppm correlated variability. Among the 13 single omissions only dropping the anomalous short gap in sector 52 brings any of the unequal-star predictions back into the observed parts of sectors 24 and 25. For the family nearest the measured period, that omission gives a binary period of 1.26838267 days. The resulting gain is +5.6 in sector 24, −2.9 in sector 25 and −15.1 over the two parts of sector 26. The omission was investigated after noticing the gap. I would not treat that close period as validation.
+
+This test withholds stellar timing information deliberately. It does not supersede the gravitational fits that use the measured binary clock. The [independent review note](CMREVIEW.md) includes both a strong and a failed comparison from those fits.
+
+[Per-visit scores](cminvlight.csv) · [All noise settings](cminvsum.csv) · [Longer predictions](cminvlong.csv)
+
+Run [cminvlight.py](cminvlight.py) and [cminvlong.py](cminvlong.py) in that order after the circular search, with Astropy installed. In the long comparison omit=0 uses all 13 short pairs. A nonzero value names the omitted sector.

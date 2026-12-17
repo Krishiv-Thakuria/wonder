@@ -24,12 +24,14 @@ def write(f, a):
         w.writerows(a)
 
 
-def flux(s, k):
+def flux(s, k, cycle=None):
     f = next(r["name"] for r in read("cmdra_files.csv") if int(r["sector"]) == s)
     with np.load(Path("compact109") / (f + ".npz")) as h:
         t = h["t"]
         y = h["y"][:, 1 if k == "sap" else 0].astype(float)
     n = round((np.median(t) - epoch) / period)
+    if cycle is not None:
+        n = cycle
     c = epoch + n * period
     invalid = t[np.abs(y) > 15500]
     ok = np.searchsorted(invalid, t + 0.009) == np.searchsorted(invalid, t - 0.009)

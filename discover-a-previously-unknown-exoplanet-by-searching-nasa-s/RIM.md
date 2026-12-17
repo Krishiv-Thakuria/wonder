@@ -67,3 +67,7 @@ Four stars have only 11 available quarters. The other 28 contribute 935,274 meas
 The strongest three eligible dips all come from KIC 3660581, with an estimated temperature of 6825 K. Two periods of 8.32103 and 11.09500 days place the strongest sinusoid very near 2.163 cycles per day at harmonics 18 and 24. If this pattern repeats, test stellar oscillations before interpreting it as multiple planets.
 
 [Training files](rim03_train.csv) · [Split](rim03_index.csv) · [Predictions](rim03_pred.csv) · [Catalog screen](rim03_cross.csv)
+
+**Third comparison.** None of 15 eligible dips or 31 brightenings passed in 182 reserved files. The combined scores in KIC 3660581 at 8.32103 and 11.09500 days were −3.00 and +1.05. The highest combined dip score was 2.60 at 5.69296 days in that same star, falling to 1.43 after the sinusoid correction. The overlapping windows did not result in a pass.
+
+[Comparison files](rim03_test.csv) · [Results](rim03_score.csv) · [Quarter contributions](rim03_parts.csv)

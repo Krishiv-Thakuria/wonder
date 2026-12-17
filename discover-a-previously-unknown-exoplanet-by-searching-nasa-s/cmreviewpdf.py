@@ -197,9 +197,7 @@ def plot(s, bottom, height):
     txt(406, bottom - 44, "Green line   predicted loss", 8.5, bold, teal)
 
 
-top(
-    1, "Candidate signal  /  Unconfirmed", "Testing a 27.93-day signal in CM Draconis"
-)
+top(1, "Candidate signal  /  Unconfirmed", "Testing a 27.93-day signal in CM Draconis")
 para(
     675,
     "Could a body orbiting both stars explain the timing of these dips? I am seeking an independent extraction of two TESS visits. The dips match a forecast in Sector 56, but fits omitting Sector 26 fail there. Stellar activity, an unresolved blend and instrumental effects remain possible.",
@@ -301,24 +299,24 @@ para(
 section(515, "2   Compare against shifted dates")
 para(
     494,
-    "For each random schedule I kept the best score across all 216 frozen trials. The original score was 14.31. Shifting groups of sectors together tests how much the result depends on preserving time correlations. These tests cover this trial bank only.",
+    "For each schedule I kept the best score across 216 frozen trials, including brightenings. The observed score was 14.31087. The first row samples random shifts. The others count every combination on a 16,384-bin phase grid, including the original schedule. These controls apply only to this trial bank.",
     3,
 )
 table(
     430,
-    ["Phase shifts across nine sectors", "Schedules", "At least 14.31", "Maximum"],
+    ["Phase shifts across nine sectors", "Schedules", "Matches or higher", "Maximum"],
     [
         ["Independent in each sector", "131,072", "0", "11.00"],
-        ["Three consecutive groups of three", "131,072", "0", "11.53"],
-        ["Two groups separated by the gap", "131,072", "0", "13.77"],
-        ["One common shift, including zero", "16,384", "61", "16.68"],
+        ["Three groups of three", "4,398,046,511,104", "689,727", "17.91"],
+        ["Two groups of five and four", "268,435,456", "1,607", "16.68"],
+        ["One common shift", "16,384", "61", "16.68"],
     ],
     [49, 348, 469, 562],
     19,
 )
 para(
     329,
-    "All 61 common shifts reuse at least 64% of their selected samples from the original windows. This test highlights timing ambiguity. These counts cannot give the probability of a planet. The search across targets, residual activity and other possible sources are outside these controls.",
+    "All two-group matches reuse at least 63% of their samples from the original windows. In the three-group test, brightenings win 468,084 of the matching schedules. Stellar activity, instrumental effects and selection across targets prevent interpreting these counts as the probability of a planet.",
     3,
     size=9.7,
     lead=13,
@@ -326,7 +324,7 @@ para(
 section(273, "3   Reproduce the strongest and weakest observations")
 para(
     252,
-    "The review kit contains the selected aperture measurements normalized to each sector median, fixed predictions and a short Python check. It reproduces the two comparisons without rebuilding the orbit. Add --archive to check the 829 samples against the original FITS files.",
+    "The review kit includes the aperture measurements and fixed predictions. Run the commands below to verify all 829 samples against the TESS FITS files. Then run python cmrevieworbit.py to recalculate the Sector 56 forecast from the published orbital state.",
     3,
 )
 box(42, 165, 528, 40, sky)
@@ -334,7 +332,7 @@ txt(53, 189, "python -m pip install numpy scipy astropy", 9.6, "Courier")
 txt(53, 175, "python cmreview.py --archive", 9.6, "Courier")
 para(
     141,
-    "Please extract Sectors 56 and 26 from the pixels with your own aperture and activity model. Can one path explain both visits without moving the dips individually? No independent telescope has confirmed the signal. No claim of priority is made.",
+    "Please extract Sectors 56 and 26 from the pixels with your own aperture and activity model. Can one path explain both visits without moving the dips individually? Independent confirmation and priority remain open.",
     3,
     size=10,
     lead=13,

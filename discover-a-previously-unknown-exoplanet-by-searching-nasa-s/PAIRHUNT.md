@@ -201,3 +201,12 @@ A strong fixed-position series in TIC 293954660 has periods near 14.715, 19.619 
 **Seventh group result.** I measured 362 eligible dip and 355 eligible brightening predictions across 105 reserved visits. Eight dip predictions passed in the same field and zero brightenings passed. [Removing the second eclipse sequence](PAIR293.md) in TIC 293954660 eliminates support for all eight, including the score of 37.34 at 14.71478 days.
 
 [Files](pairtest7.csv) · [Coverage](paircheck7.csv) · [Outcomes](pairheld7.csv) · [Leading shifted scores](pairmax7.csv) · [Events](pairevents7.csv)
+
+## Eighth group
+
+I measured 1,820,794 samples across 114 files. TIC 88479623 failed cleaning. The 17 remaining binaries give 1,360 predictions with 365 dip and 316 brightening hypotheses meeting training cuts. The independent eclipse audit found no missed centers in their 110 visits. TIC 43273020 supplies the strongest fixed-position dimmings, including 86.2025, 77.5791 and 70.5275 days. Nine, ten and eleven cycles of these periods all span roughly 776 days, a warning that the same few events can generate many aliases. I reserved 60 files before comparing the predictions.
+
+[Forecasts](pairpred8.csv) · [Training scores](pairscore8.csv) · [File checksums](pairtrain8.csv) · [Eligibility](pairflag8.csv) · [Binary models](pairstar8.csv) · [Eclipse centers](pairtime8.csv) · [Usable samples](pairclean8.csv) · [Audit](pairclock8.csv) · [Minima](paircenters8.csv)
+
+    python paircheck.py 8
+    python pairclock.py 8

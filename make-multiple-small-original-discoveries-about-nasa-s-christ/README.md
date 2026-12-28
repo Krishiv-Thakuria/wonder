@@ -1,18 +1,32 @@
 # December in the Christmas Tree Cluster
 
-An independent search in public observations of NGC 2264 for the [Wonder challenge](https://wonder-pied.vercel.app/q/make-multiple-small-original-discoveries-about-nasa-s-christ). These are observations of known variables. The potentially new part is **which features appeared at specific recent dates**. A changing light curve alone cannot identify a planet, dust structure, companion or rotation change.
+**Mon-21’s three-day rhythm weakened, then grew stronger again.** The regular rise and fall of light was pronounced in 2019–20, faint in 2023–24 and easier to see by 2025–26. A model using one telescope network selected six bright and six faint nights. In pictures from another telescope, **all six predicted bright nights outshone all six predicted faint nights** in the latest sample. [See the fixed selection, measured differences and limitations](PHASE_RESULT.md).
 
-Also see [which star varies at Mon-6975, a four-window signal at Mon-1165 and five ambiguous cases](PAIR.md).
+![The Mon-21 comparison in three seasons, including stacked ZTF images, difference images and all 36 measurements](results/phase_groups.png)
 
-[Seven observing seasons for 529 stars](OPTICAL.md) trace five large changes, including two stars that faded to less than half their former red brightness. [Compare the stars in the original images](IMAGES.md).
+This independent [Wonder challenge](https://wonder-pied.vercel.app/q/make-multiple-small-original-discoveries-about-nasa-s-christ) search used public telescope archives to follow ten previously studied stars or systems in the direction of NGC 2264. The candidate contributions are **dated changes, comparisons between telescopes and tests of earlier interpretations**. The observations are reproducible. Which comparisons are genuinely new still needs outside review. Membership in the cluster is particularly uncertain for the two infrared cases.
 
-[V366 Mon returned to a bright state](RECURRENCE.md). The [prediction](FORECAST.md) was fixed before measuring 16 later exposures.
+[Recalculate the claims offline or rerun the archive analysis](RUNNING.md) · [View annotated NASA TESS images](#two-returning-blinkers) · [View annotated NASA NEOWISE images](FIELD.md#mon-1074-also-called-gaia19ave)
 
-[Mon-935 faded in red while it brightened in infrared](INFRARED.md). NASA images show where the extra infrared light appeared. [A wider sample and Gaia19ave](FIELD.md) reveal another case and important distance uncertainties for both stars.
+## Ten systems to investigate
 
-[GQ Mon lost nearly nine tenths of its green light in four weeks](FOLLOWUP.md). A second telescope network recorded the same swing.
+| Star | What the observations show | What limits the conclusion |
+| --- | --- | --- |
+| [Mon-21 / V602 Mon](PHASE_RESULT.md) | The 3.15-day component weakened and recovered. [Two December dips](DOUBLETS.md) arrived about 19 hours apart. | A close companion is unresolved. A similar pair appeared in 45% of simulated searches. |
+| [Mon-56](RHYTHMS.md) | A six-day wave was weak in 2020–21 and explained 58% of the variation in 2022–23. | A changing shape or timing within a season can weaken a fixed-period fit. |
+| [Mon-423 / V366 Mon](RECURRENCE.md) | After three faint seasons about three years apart, late 2026 red light was 3.2 times the 2024 season median. The [frozen forecast](FORECAST.md) got the recovery right. | Always predicting a bright state did slightly better in a later comparison. A precise cycle remains uncertain. |
+| [Mon-491 / GQ Mon](FOLLOWUP.md) | Green light fell by 89% in four weeks ending in January 2026. A separate autumn swing was upward by a factor of 7.65. | Larger swings have happened before. Some camera comparisons are sparsely sampled. |
+| [Mon-349](FOLLOWUP.md) | Sixteen later images still place this star near the low level it reached in 2023–24. | A brighter neighbor contaminates low-resolution ground measurements. |
+| [Mon-94 / NSV 3111](IMAGES.md) | A brightening starting in the 2022 season survives measuring only the northern half of the star image. | A nearby bright star complicates its size. The ASAS-SN check yielded no usable visits. |
+| [Mon-935 / NSV 17069](INFRARED.md) | From October 2019 to October 2021 red brightness fell to 41% while infrared brightness rose to 162%. | Its parallax is unusually small compared with nearby candidate members. |
+| [Mon-1074 / Gaia19ave](FIELD.md) | The brightest infrared visit in a nine-year record followed a known optical fading alert. The later visible recovery accompanied infrared fading. | Time windows differ, the earlier optical scatter is large and distance is uncertain. |
+| [Mon-6975 optical pair](PAIR.md) | The southwestern component had 10.8 times the brightness scatter in paired Gaia visits, supporting an earlier spectroscopic inference. | TESS blends both sources. [Two additional possible dips](EARLY.md) are flagged for stray light. |
+| [Mon-1165 / NSV 17022](PAIR.md#another-long-lived-rhythm) | A roughly 5.5-day signal recurred in four TESS windows from 2018 through 2026. | A similarly bright neighbor is about one TESS pixel away. |
+
+The [optical search](OPTICAL.md) covers 529 candidate members in one sky tile. The [infrared comparison](FIELD.md) has twelve matched visits for 149 of them. These are limited samples. The reports give coordinates, aliases, selection rules, earlier work and negative tests. The evidence does not identify a planet, a change of rotation or a specific dust structure.
 
 ## Two returning blinkers
+
 
 [How much did the regular rhythm change?](RHYTHMS.md) Eight years of ground monitoring show strong and weak seasons at both stars.
 

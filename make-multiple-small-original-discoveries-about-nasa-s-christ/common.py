@@ -26,6 +26,8 @@ def get(name, url, magic=None, pause=2):
     path = DATA / name
     if path.exists():
         return path
+    if os.environ.get("NGC_OFFLINE") == "1":
+        raise FileNotFoundError(f"Offline cache miss for {name}")
     tmp = path.with_suffix(path.suffix + ".part")
     for attempt in range(4):
         try:

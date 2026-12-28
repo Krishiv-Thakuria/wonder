@@ -54,7 +54,7 @@ Groups run in the displayed order. Running one group can reuse committed tables 
 
 After populating the cache with the full analysis, run `python inventory.py`. FITS files from ZTF and NEOWISE and the eight catalog partitions are checked byte for byte. For the generated TESScut ZIPs we hash finite-time rows of the time, quality and flux arrays in that order, through BTJD 4390.352 for sector 111. We use little-endian 64-bit float, 32-bit integer and 32-bit float arrays respectively, normalize NaNs and ignore ZIP timestamps and FITS header metadata. This identifies changes to the scientific samples without depending on archive packaging.
 
-On the original machine, all 219 entries matched the cache used in the second checkout. The 88 ZTF images and seven annual NEOWISE catalog partitions were shared with that checkout. A complete local replay of the 38 scripts across all groups left no changes to the tracked results. The quick checks and seven synthetic tests also passed in the separate checkout.
+On the original machine, all 219 entries matched the cache used in the second checkout. The 88 ZTF images and seven annual NEOWISE catalog partitions were shared with that checkout. A complete local replay of the original 38 scripts across all groups left no changes to the tracked results. The additional relative photometry script was then run on the cached images. The quick checks and seven synthetic tests also passed in the separate checkout.
 
 ## What can change
 

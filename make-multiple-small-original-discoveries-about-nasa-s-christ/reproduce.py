@@ -20,7 +20,7 @@ GROUPS={
     "rhythms": "rhythms cadence rhythmplot",
     "pairs": "doublet doubleplot",
     "neighbor": "nearby",
-    "phase": "phasecheck phaseaudit",
+    "phase": "phasecheck phaseaudit relative",
     "flagged": "straylight",
 }
 

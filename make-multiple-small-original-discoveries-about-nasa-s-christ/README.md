@@ -14,6 +14,8 @@ Also see [which star varies at Mon-6975, a four-window signal at Mon-1165 and fi
 
 ## Two returning blinkers
 
+[How much did the regular rhythm change?](RHYTHMS.md) Eight years of ground monitoring show strong and weak seasons at both stars.
+
 **Mon-21 / V602 Mon / TIC 220322209.** Around 9–10 December 2026, light at this position dipped twice about **19 hours apart**. The intervening recovery is resolved. Earlier double dips are well known. In [Stauffer et al. 2015, Table 3](https://arxiv.org/abs/1501.06609) the 2008 A and E pairs are separated by 18.24 and 20.88 hours. This is a new epoch with comparable spacing. There is no evidence here for an unchanged orbit over 18 years.
 
 ![Brightness and difference images at Mon-21](results/mon21.png)

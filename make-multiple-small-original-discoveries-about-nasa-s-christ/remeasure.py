@@ -36,6 +36,11 @@ def measure(im,w,stars,radius,north=False):
     yy,xx=np.mgrid[-11:12,-11:12]
     for u,v in zip(x,y):
         i,j=int(round(u)),int(round(v))
+        # Reject off-silicon positions before slicing. Negative numpy indices
+        # would otherwise wrap to the opposite edge of the image.
+        if i<11 or j<11 or i>=im.shape[1]-11 or j>=im.shape[0]-11:
+            amps.append([np.nan]*5)
+            continue
         sub=im[j-11:j+12,i-11:i+12]
         if sub.shape!=xx.shape or not np.isfinite(sub).all():
             amps.append([np.nan]*5)

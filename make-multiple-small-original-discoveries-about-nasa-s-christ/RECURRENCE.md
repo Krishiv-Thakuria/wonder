@@ -23,6 +23,20 @@ Errors are mean absolute differences in magnitudes. The wave beat both baselines
 * [Changing the bin width and leaving out a season](results/wave_sensitivity.csv) gives peaks from 1,063 to 1,274 days in red, 1,074 to 1,286 days in green. Under a fixed repeating wave, 10,000 [circular block resamples of the residuals](results/wave_uncertainty.csv) with eight-bin blocks give central 95% ranges of 1,086–1,234 days in red and 1,085–1,230 days in green. These are conditional on the model.
 * In [noise simulations](results/wave_noise.csv) at the real bin times I ran 50,000 trials per band at each of seven correlation times. I used independent Gaussian noise or a stationary Gaussian process whose correlation decays exponentially, then scanned a four-day grid across 500–1,600 days. In red, 0/50,000 independent-noise trials match the observed maximum, compared with 1,761/50,000 at a one-year memory and 2,106/50,000 at two years. Such curves can arise in irregularly varying stars, especially after looking at many stars. These single-star comparisons are sensitivity tests, not false-alarm probabilities for this entire project.
 
+## Could a nearby variable be fooling us?
+
+![V366 Mon and V585 Mon in the same images, with red brightness curves from 2018 to 2026](results/neighbors.png)
+
+[V585 Mon](results/crossrefs.csv) (Mon-136, 2MASS J06411599+0926094) is only 22.18″ northeast of V366 Mon. They rank third and second respectively in the [long-wave screen](results/period_screen.csv). V585 Mon has fitted timescales of 1,229 days in red and 1,223 days in green. That coincidence prompted a check for one star leaking into the other's measurements.
+
+* Among [386 shared nights in red](results/nearby_nights.csv), the Spearman rank correlation is only 0.119. Across 283 green nights it is 0.195. The zero in the year column means all seasons combined.
+* [Remeasuring both stars on 44 images](results/neighbor_pair.csv) gives correlations of 0.084 on 23 red frames and 0.025 on 21 green frames. Changing aperture radii and using only the northern halves gives [all eight correlations](results/nearby_summary.csv) between −0.042 and +0.085. The image samples are sparse and the nights overlap the catalog data.
+* Take the 2018, 2021 and 2024 faint seasons of V366 Mon, then compare the 2019, 2022 and 2023 bright seasons. In the two red images per season V366 Mon gains 1.66 mag between pooled medians while V585 Mon loses 0.07 mag. In green V366 Mon gains 1.70 mag while V585 Mon loses 0.15 mag. These dates were selected for V366 Mon, so the contrast is descriptive.
+
+The stars are well separated relative to the 2.5 and 3.5 pixel aperture radii. A brighter source about 8″ from V585 Mon can disrupt sky subtraction there, especially near its northern edge. The image check shows why a simple shared offset or a scaled copy of the neighbor is unlikely to explain V366 Mon. It cannot exclude smaller contamination or a common environmental cause. Nothing here establishes synchronization or a bound pair. Both are known variables. Searches under the V names and 2MASS identifiers did not find these specific comparisons.
+
+The panels use median stacks of the two earlier or three later available red frames **per displayed season**, with the same nonlinear intensity stretch and approximate 3.2″ image smoothing target. They show the selected frames, so their brightnesses differ from the full-season medians. After the [image analysis](IMAGES.md) and the forecast check, run `python nearby.py` to regenerate this comparison.
+
 ## Earlier surveys agree only in part
 
 The Gaia G visits in October 2014–May 2018 show a broad fade and recovery in line with the backward projection of the red fit. For 12 visits (16 good transits), the rank correlation is +0.86. After removing a median from each series, the mean absolute residual is 0.37 mag, against 0.83 for constant light. Of 1,152 possible one-day phase shifts, 108 fit at least as well. Six later visits overlap the training interval and are evaluated separately. Gaia was inspected during exploration. Only the late ZTF image test had frozen scoring.

@@ -26,7 +26,7 @@ The southwest star is Mon-7852 in [Flaccomio et al. (2023), sample c, entry 3522
 
 ## Unresolved observations
 
-In December 2026 TESS sector 111 records five depressions near BTJD 4378.63, 4381.48, 4384.10, 4386.85 and 4389.60. These are visual window centers with approximate central-pixel contrasts of 18%, 12%, 16%, 22% and 22%. The third follows a data gap. All five show their largest local loss in the pixel nearest the pair. [Images and window diagnostics in numerical form](results/other_dips.csv). No extrapolation of phase between instruments is attempted.
+In December 2026 TESS sector 111 records five depressions near BTJD 4378.63, 4381.48, 4384.10, 4386.85 and 4389.60. A [separate audit of the earlier flagged week](EARLY.md) finds two possible additional dips. The five clean times were selected by eye, with approximate central-pixel contrasts of 18%, 12%, 16%, 22% and 22%. The third follows a data gap. All five show their largest local loss in the pixel nearest the pair. [Images and window diagnostics in numerical form](results/other_dips.csv). No extrapolation of phase between instruments is attempted.
 
 With the historical period fixed to 2.8 days, split the first four complete cycles in this sector into 28 bins each. For every phase take the smallest deficit across all cycles relative to individual cycle medians, then maximize that minimum over phase. The common deficit is 8.10%. Only 186 of 21,952 exact relative circular shifts of the four profiles match or exceed it. Changing aperture and using 20–40 bins gives fractions 0.0064–0.0101. [Rotation tests](results/rotations.csv). This is an exploratory alignment check after inspecting the sample. It assumes independent cycle offsets under the null and is not a survey-wide false-alarm rate.
 

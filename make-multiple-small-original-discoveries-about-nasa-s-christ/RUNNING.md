@@ -48,6 +48,14 @@ The main cache was about 8.2 GiB with additional exploration. Allow at least 10 
 
 Groups run in the displayed order. Running one group can reuse committed tables from other groups. For instance `python reproduce.py --only rhythms phase` recalculates the seasonal fits and the Mon-21 image test. The comparison-star list comes from the ground group. `python reproduce.py --only forecast` uses the archived forecast. To regenerate the forecasts from today's metadata separately, see [the original protocol](FORECAST.md) and [the phase protocol](PHASE_TEST.md). Keep the original dates for scoring.
 
+## Check the public inputs
+
+[Archive inventory](results/archive_inputs.csv) lists 219 distinct inputs with public URLs, cache filenames, experiment names and SHA-256 digests. There are 88 ZTF images, 87 NEOWISE W2 frames, 36 TESS cutouts and eight bulk catalog partitions. Twelve files appear in more than one selection. This inventory covers the large surveys and images. The smaller cone queries and live ground-based data are described in their analysis scripts.
+
+After populating the cache with the full analysis, run `python inventory.py`. FITS files from ZTF and NEOWISE and the eight catalog partitions are checked byte for byte. For the generated TESScut ZIPs we hash finite-time rows of the time, quality and flux arrays in that order, through BTJD 4390.352 for sector 111. We use little-endian 64-bit float, 32-bit integer and 32-bit float arrays respectively, normalize NaNs and ignore ZIP timestamps and FITS header metadata. This identifies changes to the scientific samples without depending on archive packaging.
+
+On the original machine, all 219 entries matched the cache used in the second checkout. The 88 ZTF images and seven annual NEOWISE catalog partitions were shared with that checkout. A complete local replay of the 38 scripts across all groups left no changes to the tracked results. The quick checks and seven synthetic tests also passed in the separate checkout.
+
 ## What can change
 
 * The archive versions and credit links are recorded in the individual reports. All analyses used public data accessed on 28 December 2026 UTC. ASAS-SN Sky Patrol V3 can revise preliminary visits and its source catalog. Some scripts cap the dates to reduce drift. New reductions, changing catalog rows and updated release coverage can still change numerical outputs.

@@ -4,7 +4,9 @@ An independent search in public observations of NGC 2264 for the [Wonder challen
 
 Also see [which star varies at Mon-6975, a four-window signal at Mon-1165 and five ambiguous cases](PAIR.md).
 
-[Seven observing seasons for 529 stars](OPTICAL.md) trace five large changes, including two stars that faded to less than half their former red brightness.
+[Seven observing seasons for 529 stars](OPTICAL.md) trace five large changes, including two stars that faded to less than half their former red brightness. [Compare the stars in the original images](IMAGES.md).
+
+[The V366 Mon prediction](FORECAST.md) records a test of a possible three-year recurrence before measuring 16 later exposures.
 
 ## Two returning blinkers
 

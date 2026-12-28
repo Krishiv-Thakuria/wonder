@@ -1,0 +1,14 @@
+# A withheld image test for V366 Mon
+
+**Filed before fetching or measuring the 16 listed exposures.** These observations have already occurred. This is a retrospective prediction exercise. Image dates, seeing and depth are public. I have seen the ZTF survey through October 2025, the earlier Gaia history and Pan-STARRS summaries. I have not read off this star's brightness in these selected November 2025 to October 2026 exposures.
+
+V366 Mon (Mon-423, 2MASS J06411485+0925550) looks faint roughly every three years in [the seven-season screen](OPTICAL.md). If a simple wave continues, the star should return to near peak brightness in 2026. It should measure **about r = 16.4 in August–October 2026**, compared with 17.97 in the season starting July 2024. This time scale is an exploratory hypothesis. Our search spans only about two cycles. The test can refute a simple extrapolation and cannot establish a precise clock.
+
+## Rules fixed before testing
+
+1. In each ZTF filter separately, fit a floating-mean sine and cosine to 25-day median bins of quality-selected field 513 nights between July 2018 and June 2025. Bin edges start at MJD 58000 plus integer multiples of 25 days. Maximize Lomb–Scargle power over integer periods from 500 to 1600 days. The fits give **1152 days in r and 1154 days in g**. Do not refit phase, amplitude, offset or period on the test frames.
+2. [The frozen list and predictions](results/forecast.csv) contain the best available frame in each calendar month and band from November 2025 through October 26, 2026, using only image metadata. See `python forecast.py` for the selection and model. Use the committed list if the archive subsequently changes.
+3. Evaluate a circular 2.5-pixel aperture at the catalog position, subtract median sky at 6–10 pixels, and calibrate to the median offset of stars on the same readout. Require comparison stars outside 8″ of sample-c positions, present in all seven earlier seasons with seasonal scatter <0.04 mag, typical magnitude 15 to 17.25 and image signal-to-noise >30. Keep all usable target measurements, with no clipping on the result. Report coverage, failures and the effect of a 3.5-pixel aperture. Use the same rules for the [other four stars](OPTICAL.md) as descriptive follow-up only.
+4. Within each band compare mean absolute error in magnitudes to the constant median of training bins and to continuing the 2024 seasonal median. Call this extrapolation successful only if **both bands beat both baselines and each mean absolute error is below 0.50 mag**, with at least seven r and five g measurements. Report errors even on failure. The 0.50 mag tolerance is my practical choice, about half the fitted semi-amplitude. The points are correlated and are not independent trials.
+
+In the [README environment](README.md#reproduce), `python forecast.py` regenerates predictions from public IRSA ZTF DR24 and exposure metadata. The [data credits](OPTICAL.md#data-credits) apply.

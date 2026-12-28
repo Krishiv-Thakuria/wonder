@@ -95,8 +95,8 @@ def postage(im,w,star,bg,zp):
     return values/np.where(weights>.5,weights,np.nan)*10**(.4*(20-zp))
 
 
-def measurements(rows):
-    fields={k:catalogs(k) for k in STARS}
+def measurements(rows,stars=STARS):
+    fields={k:catalogs(k) for k in stars}
     summaries,raw,images=[],[],{}
     for k,d in fields.items():
         print(k,len(d)-1,"comparison stars",d.iloc[0].designation,d.iloc[0].cc_flags)

@@ -8,7 +8,7 @@ Also see [which star varies at Mon-6975, a four-window signal at Mon-1165 and fi
 
 [V366 Mon returned to a bright state](RECURRENCE.md). The [prediction](FORECAST.md) was fixed before measuring 16 later exposures.
 
-[Mon-935 faded in red while it brightened in infrared](INFRARED.md). NASA images show where the extra infrared light appeared.
+[Mon-935 faded in red while it brightened in infrared](INFRARED.md). NASA images show where the extra infrared light appeared. [A wider sample and Gaia19ave](FIELD.md) reveal another case and important distance uncertainties for both stars.
 
 ## Two returning blinkers
 

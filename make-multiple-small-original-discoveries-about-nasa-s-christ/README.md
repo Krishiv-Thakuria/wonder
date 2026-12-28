@@ -8,6 +8,8 @@ This independent [Wonder challenge](https://wonder-pied.vercel.app/q/make-multip
 
 [Recalculate the claims offline or rerun the archive analysis](RUNNING.md) · [View annotated NASA TESS images](#two-returning-blinkers) · [View annotated NASA NEOWISE images](FIELD.md#mon-1074-also-called-gaia19ave)
 
+**Browse the figures locally.** Open [gallery.html](gallery.html) in a browser after downloading this folder with its results. Select a star and click the image to enlarge it. On a phone, swipe the row of star names. To make one portable file with every figure embedded, run `python3 gallery.py --embed cluster.html`. The gallery works offline. The evidence links open GitHub.
+
 ## Ten systems to investigate
 
 | Star | What the observations show | What limits the conclusion |

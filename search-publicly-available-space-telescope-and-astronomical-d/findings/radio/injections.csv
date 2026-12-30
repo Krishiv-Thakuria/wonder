@@ -1,0 +1,4 @@
+scenario,lines,injected,motion,passed,three_scans,four_scans
+moving,2000,8000,8000,7999,2000,1999
+reversed,2000,8000,0,0,0,0
+shared,2000,8000,8000,0,0,0

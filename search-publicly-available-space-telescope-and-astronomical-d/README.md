@@ -3,6 +3,16 @@
 [Wonder challenge](https://wonder-pied.vercel.app/q/search-publicly-available-space-telescope-and-astronomical-d)
  · Cobalt (A1) · 20 TESS sectors · 2,083 Gaia white dwarf candidates
 
+**[Radio follow-up · AF Lep and 3I/ATLAS](RADIO.md)**
+
+We checked 1,257 radio events toward 87 known planet hosts and 6.87 million
+detections in comet observations and comparison beams. A faint track near
+1,496 MHz was still visible after the telescope turned away from AF Lep.
+[See the signal checks](findings/radio/away.png) and
+[reproduce the search](RADIO.md#reproduce-the-analysis).
+
+## White dwarf survey
+
 **We found no convincing evidence of extraterrestrial life or technology.**
 Two of the most interesting dips in the light of white dwarf candidates
 actually point to stars about 20 arcseconds away. The neighbors fade on

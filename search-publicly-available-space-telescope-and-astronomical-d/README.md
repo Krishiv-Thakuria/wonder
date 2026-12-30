@@ -1070,3 +1070,46 @@ in pixels per hour and angles in degrees. For the **full** long-duration
 replay use this revision or later. The first R16 snapshot lacked a cache
 import in `hour_tracks.py` after import cleanup. The fix leaves the
 numerical tables and images unchanged.
+
+## Testing the eclipse forecasts before observing
+
+A useful test is to remove an entire observing visit. Can the other visits
+predict when the missing eclipses happened? Refit the primary epoch and
+period, with a separate secondary offset for TIC 44691315, omitting
+each sector in turn. Retain the original cycle counts and event cuts.
+All 91 fitted centers get exactly one prediction from the other sectors.
+
+| Proposed host | Event | Centers | Median absolute miss | Largest miss |
+| --- | --- | ---: | ---: | ---: |
+| TIC 44691315 | Primary | 7 | 0.85 min | 2.33 min |
+| TIC 44691315 | Secondary | 6 | 6.70 min | 22.87 min |
+| TIC 22868360 | Primary | 78 | 1.55 min | 5.66 min |
+
+For the longer orbit the edge-on eccentricity floor stays between 0.6031
+and 0.6034 in these fits. Changes to predicted first-quarter primary
+centers are at most 0.75 min for either star. Secondary predictions
+shift by at most 2.64 min. Actual misses can be much larger. These are
+retrospective robustness checks conditional on the adopted timing model.
+
+[Predicted UTC centers for January through March 2027](findings/utc_predictions.csv)
+use the Earth's barycentric position projected on the source direction.
+Iteratively invert the light travel correction, convert TDB to UTC and
+round to the nearest minute at the geocenter. Allow for any future
+changes in time standards. Recompute local visibility for the observatory.
+
+* For TIC 44691315 the first predicted secondary is **January 22 at
+  15:42 UTC** and the primary is **January 26 at 19:37 UTC**. Their
+  measured widths at half depth are about seven and four hours.
+* For TIC 22868360 the first two primaries are **January 2 at 17:56 UTC**
+  and **January 5 at 04:55 UTC**. The width at half depth is about two hours.
+  Also measure the midpoint between consecutive primaries.
+
+Obtain several hours of baseline outside each event when possible. The
+table gives widths at half depth, not the full duration or an uncertainty
+window. The hosts and white dwarfs are separated by about 19 and 21
+arcseconds respectively. Time-resolved photometry of the individual stars
+would directly test which one dims.
+
+Run `python followup.py` using the published timing files. The script
+checks agreement with the original full fit to 0.01 seconds before
+producing the [withheld-event errors](findings/held_out.csv) and UTC table.

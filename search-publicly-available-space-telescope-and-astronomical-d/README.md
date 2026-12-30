@@ -972,3 +972,83 @@ identify which spacecraft or optical effect causes the spreading.
 After the manifest step run `python focus.py`. It downloads only these
 stamps and retrieves the Gaia positions. See [apertures and sharpness](findings/focus.csv),
 [comparison fits](findings/focus_response.csv) and [remote pixel models](findings/focus_remote.csv).
+
+## What about occultations lasting several hours?
+
+![Original and alternate sky subtraction in all long-dip fields](findings/hours.png)
+
+A complementary search for slow dimming turned up **13 fields**. In three
+we recovered eclipses of neighboring stars. In the other ten we found
+known asteroids crossing the images at the relevant times. This offers
+a direct explanation for dimming in a particularly interesting part of
+the search, where a single slow eclipse might suggest extended debris.
+
+* Compute hourly medians of 30 consecutive good measurements. Try spans
+  of two, four and eight hours. Compare the mean of the hourly values
+  with equal windows on each side, separated by one-hour guards. Discard
+  gaps. Require 60 valid placements per product and duration. Divide
+  each contrast by its own robust scatter over placements (scaled median
+  absolute deviation). Take the weakest of the four contrasts from two
+  sides and two streams. Repeat with inverted sign. This gives **4,911,477
+  center-duration pairs** and a descriptive score.
+* At score ≥8, 29 dimming peaks in 13 TICs and 106 brightening peaks in
+  47 TICs survive, counting each product once per sign and duration.
+  Retain the strongest dimming per TIC for imaging. These searches
+  overlap. The counts do not estimate the probability of false positives.
+* Restore the pipeline background to the pixels, remove the time-median
+  scene and subtract the median residual outside the mission aperture.
+  Compare to the original flux over the same 60 hours. The plot bins in
+  15 minutes and the table uses the median of unbinned points in the
+  event and the combined sidebands. These contrasts differ from the
+  original search. A nearby brightening can elevate one comparison
+  interval even when the center itself is unremarkable.
+* The three persistent eclipse shapes are HIP 96515 A and the proposed
+  TIC 44691315 and TIC 22868360 systems. The earlier image checks already
+  identified Dangreen, Agnia and Gödel in three other fields.
+
+![Seven additional crossings compared to JPL positions](findings/hour_tracks.png)
+
+For the remaining seven, use SkyBoT near the brightening, with a wider
+geocentric cone for three dates outside its TESS service coverage. Test
+the candidate orbits at nine half-hour intervals each. Use spacecraft
+times corrected back from the barycenter, with no fitted pointing or
+time shift. Subtract a reference image 8–14 hours away, then measure
+the brightest smoothed spot and its positive-flux centroid across the
+whole frame without input from JPL. The images above show the central
+group, with measurements from all nine times overlaid.
+
+| Object | TESS aperture | Median error | After noise scaling | Reversed track |
+| --- | ---: | ---: | ---: | ---: |
+| (747) Winchester | 250958851 | 3.95″ | 4.50″ | 92.03″ |
+| (139) Juewa | 441357923 | 2.52″ | 4.06″ | 38.99″ |
+| (1665) Gaby | 299551824 | 1.90″ | 1.94″ | 53.09″ |
+| (3747) Belinskij | 471015361 | 163.77″ | 5.97″ | 55.01″ |
+| (1504) Lappeenranta | 1469615674 | 2.27″ | 1.88″ | 69.91″ |
+| (2660) Wasserman | 419448557 | 4.57″ | 4.77″ | 70.10″ |
+| (15144) Araas | 151943470 | 3.30″ | 3.38″ | 75.29″ |
+
+The first Belinskij extraction **failed**. It repeatedly chose a bright
+residual in one corner. After inspecting it, we tried scaling each pixel
+by its reference-window scatter with a floor at the median scatter.
+Repeating this in all seven fields restored the moving track. It also
+made some of the original matches worse. We retain all 63 measurements,
+including edge cases. The last column pairs scaled positions with the
+same predicted track in reverse time order as a check on motion.
+Neither the procedure nor the ranking is blind to object selection.
+
+For example, in the Winchester field the 43.04 electrons/s apparent
+loss becomes −0.02 with the alternate sky. Some remaining troughs flank
+large brightenings. Coincidence with a moving source is persuasive
+evidence for contamination. It does not uniquely apportion all flux
+between the moving object, pipeline and stars. Mask the moving footprint
+in an independent extraction or observe a repeat without the foreground
+source to test for a residual stellar signal.
+
+After the full download run `python hours.py && python hour_report.py && python hour_tracks.py`.
+For just the 13 fields, the last two commands work after the manifest
+step with the released peak list. Optional `python hour_lookup.py`
+repeats the identification queries. At the time of analysis the wider
+cone gave several choices in the Araas field. We tested the brightest.
+See the [threshold list](findings/hour_peaks.csv),
+[alternate sky measurements](findings/hour_pixels.csv) and
+[positions](findings/hour_tracks.csv).

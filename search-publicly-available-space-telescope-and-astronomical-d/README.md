@@ -766,3 +766,53 @@ Some TESS pixel files failed Astropy's optional FITS header checksum check.
 Five independent repeat downloads, including the three sector 94/104
 files checked after overlapping fetches, matched the local copies byte for
 byte by SHA-256. The check addresses local corruption, not upstream errors.
+
+## The apparently rarest long-period signal follows data gaps
+
+![Four fields and 8000 shuffled searches](findings/sparse.png)
+
+Apply the supported long-period cut above and remove TICs already showing
+a score ≥8 in the short-period dimming search. Four fields remain. These
+are selected extremes. For each, permute the one-hour segments 2,000
+more times and repeat the entire 2.5–10 day search. Separately require
+the full 61-cadence baseline used for detrending to be present and clean,
+then rerun the period search. Also try the original period at any phase
+in other visits, separately scoring the two flux series.
+
+| TIC | Sector | Days | Original score | Shuffles at least as high | Peak after excluding gap edges |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1992708931 | 95 | 5.797 | 10.06 | 1,767 | 7.60 |
+| 1398362320 | 91 | 7.354 | 9.07 | 34 | 5.90 |
+| 401283890 | 100 | 6.131 | 8.12 | 117 | 5.61 |
+| 766185507 | 97 | 6.681 | 12.10 | 0 | 5.37 |
+
+The last row illustrates why a shuffle can be misleading. Five of its
+six contributing events touch unusable data. The first three start
+after at least 50 unusable cadences. Rearranging one-hour pieces also
+rearranges the regularly spaced gaps. Requiring a clean hour on either
+side preserves 91.8% of the usable measurements but removes the peak.
+At its strongest raw-aperture phase the processed series actually
+brightens. None of six other visits recovers the score. Even the smallest
+local add-one probability, 1/2,001, cannot pass a 4,375-product Bonferroni
+correction. The timing is likely instrumental.
+
+Across all 57 original long-period dimming hits, just 28 products still
+reach 8 at any period after the gap check. A median 93.0% of usable
+samples remain. Four of those products lack a high short-period peak.
+None of those four also meets both event-support requirements in the
+restricted search. This last check is post-selection. It cannot estimate
+completeness after introducing a new mask.
+
+The comparison visits allow phase to float because the clock is uncertain
+over long gaps. They use the same duration, the best period rounded by
+the search grid, and exact two-minute sample times in a sliding phase
+window. The highest joint score (the smaller of the two stream scores
+at a common phase) in the 12 comparison visits is 4.62. The data products
+are correlated. Period error can still hide true recurrence.
+
+From the full download, run `python sparse.py && python edges.py`.
+The first command automatically generates the local shuffle distributions,
+with a separate cached file for each case. The second uses the released
+long-peak list. See the [null counts](findings/sparse_null.csv),
+[visits](findings/sparse_visits.csv), [per-event diagnostics](findings/edge_counts.csv)
+and [restricted searches](findings/long_edges.csv).

@@ -816,3 +816,48 @@ with a separate cached file for each case. The second uses the released
 long-peak list. See the [null counts](findings/sparse_null.csv),
 [visits](findings/sparse_visits.csv), [per-event diagnostics](findings/edge_counts.csv)
 and [restricted searches](findings/long_edges.csv).
+
+## Where does the faint second dip happen?
+
+![Two difference images and a phase scan for TIC 22868360](findings/midpoint.png)
+
+For TIC 22868360 there is a faint dip at the midpoint between deep
+eclipses. Does it come from the same place? Stacking the full-frame
+TESS observations shows the lost light concentrated at the same
+neighboring star, roughly 21 arcseconds from the white dwarf candidate.
+This favors two unequal eclipses of the same binary.
+
+Fix the primary timing from the [optical analysis](findings/eclipse_times.csv).
+Across eight sectors, measure **83 primary and 76 midpoint windows**.
+These counts require only local window coverage, whereas the timing fits
+apply additional cuts. Subtract a static scene and a spatially common
+background from the images. Use the mean of the central ±0.65 h and
+interpolate a linear baseline between means over 2.5–4.5 h on either side.
+Require two good frames per interval. Median-stack the resulting
+difference images within each sector.
+
+* Fit the primary difference image and a copy shifted to the white
+  dwarf simultaneously, plus a constant. The secondary signal measures
+  **6.86 ± 0.62%** of primary strength at the proposed source. The white
+  dwarf coefficient is −1.03 ± 0.35%. These are unconstrained coefficients.
+  Negative values can arise from cross-talk between overlapping profiles,
+  errors in the positions, the sky and template shape, or true brightening.
+* Replacing both patterns with Gaussians of width 0.7 pixel at the Gaia
+  positions and using a symmetric fitting area gives **6.72 ± 0.61%**
+  and −0.93 ± 0.40%. Both models favor the neighboring star in all eight
+  sectors. Dropping one sector at a time leaves the first model's neighbor
+  coefficient between 6.56 and 7.29%. The earlier simple aperture estimate
+  samples different pixels and uses different weights.
+* The plot shows equal-sector means and one standard error across sectors.
+  The phase scan has 31 overlapping placements. Negative lobes near the
+  peak are expected when the sidebands include the dip. The images are
+  rotated, rescaled to a common star separation and interpolated only
+  for display. All fits use the original pixel grid.
+* This follow-up reuses observations and a selected phase. The two models
+  share data and systematics. The quoted errors omit that uncertainty.
+  Subpixel blends are still possible. Resolve the two stars on the sky
+  at both predicted phases to challenge this interpretation.
+
+Run `python midpoint.py` with the released position table and the installed
+requirements. It fetches eight small TESScut images automatically. See
+[all fits by sector and phase](findings/midpoint_pixels.csv).

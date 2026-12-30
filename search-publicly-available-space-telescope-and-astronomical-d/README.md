@@ -86,6 +86,9 @@ hour-scale search, use R17 or later to include the import fix.
 ## Rebuild the sample
 
 From this directory, use Python 3.12+ and a connection to the public archives.
+This analysis used Python 3.14.5 and Apple Clang 21.0.0. To match the
+direct Python dependencies, use [requirements-tested.txt](requirements-tested.txt)
+in place of the broader version ranges in the install command below.
 The downloads are sequential, cached and restartable. Reserve about 16 GB for the full analysis.
 
 ```sh
@@ -839,10 +842,10 @@ list. Add `--lookup` to the second for the optional original field query.
 For verification of the VSX counterpart use
 `python -c 'from identify_eb import POS,try_query; POS[24980421]=(29.6708764,-6.4782358); try_query(24980421,"B/vsx/vsx",15)'`.
 
-Some TESS pixel files failed Astropy's optional FITS header checksum check.
+Some TESS files raised warnings in Astropy’s optional checksum check.
 Five independent repeat downloads, including the three sector 94/104
 files checked after overlapping fetches, matched the local copies byte for
-byte by SHA-256. The check addresses local corruption, not upstream errors.
+byte by SHA-256. See the file integrity checks below for the full audit.
 
 ## The apparently rarest long-period signal follows data gaps
 
@@ -1188,3 +1191,29 @@ would directly test which one dims.
 Run `python followup.py` using the published timing files. The script
 checks agreement with the original full fit to 0.01 seconds before
 producing the [withheld-event errors](findings/held_out.csv) and UTC table.
+
+## File integrity and exact replay
+
+The [FITS manifest](findings/fits_audit.csv) identifies every public FITS
+product used or inspected in this campaign by filename, byte count and
+SHA-256. It covers 4,426 light curve files, 74 target pixel files and 17
+full-frame cutouts. The main survey uses 4,375 of these light curves.
+After downloading the main survey, run `python verify_fits.py` to compare
+your files to these digests. Add `--extra` to include locally available
+follow-up products. A changed archive version or regenerated TESScut
+header can also change the digest. Inspect differences before reuse.
+
+Each digit in the checksum columns represents one FITS header and data
+unit in file order. 1 means pass, 0 means mismatch and 2 means the
+keyword is absent. Astropy 8.0.3 reported mismatches on some extensions
+with a CHECKSUM but no separate DATASUM. We therefore also checked the
+original bytes directly, summing 32-bit big-endian words including the
+header and block padding with end-around carry. A valid block sums to
+all ones. The released CHECKSUM column uses this direct test. DATASUM
+uses Astropy where that separate keyword exists.
+
+**All 13,558 units carrying CHECKSUM passed the direct test.** The
+remaining 67 had no CHECKSUM. All 1,714 available DATASUM checks passed.
+SHA-256 values agreed between two local reads of the entire 4,517-file
+set. This addresses file integrity only. It cannot validate pipeline
+calibration, astrophysical interpretation or catalog completeness.

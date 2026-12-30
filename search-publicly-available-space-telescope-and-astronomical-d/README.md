@@ -861,3 +861,58 @@ difference images within each sector.
 Run `python midpoint.py` with the released position table and the installed
 requirements. It fetches eight small TESScut images automatically. See
 [all fits by sector and phase](findings/midpoint_pixels.csv).
+
+## How often would we see an Earth-sized shadow?
+
+![Finite disk injection and recovery](findings/disk_response.png)
+
+The search recovered **323 of 1,859** simulated Earth-sized objects on
+orbits that cross a star, or **17.4%** (empirical 95% interval 15.7–19.2%).
+With isotropic viewing angles the estimated mean probability drops to
+**0.165%** (0.147–0.185%) per host for this particular model. The median
+crossing lasts just 2.01 minutes. In the best two-minute exposure the
+median peak loss is 13.9% of starlight, before dilution. This helps
+explain why an eight-minute rectangular signal is much easier to find.
+
+| Radius in Earth radii | Recovered stars | Given a crossing | Random orientation |
+| ---: | ---: | ---: | ---: |
+| 0.25 | 3 | 0.16% | 0.0011% |
+| 0.50 | 44 | 2.37% | 0.0199% |
+| 0.75 | 162 | 8.71% | 0.0728% |
+| 1.00 | 323 | 17.37% | 0.1654% |
+| 1.50 | 637 | 34.27% | 0.3897% |
+| 2.00 | 851 | 45.78% | 0.5948% |
+
+For Earth size the recovery fraction is 29.2% if the target supplies at
+least half the light in any visit and 9.5% otherwise. Crossings in the
+inner and outer halves of the allowed impact parameter recover at 32.8%
+and 3.7%. Multiple visits give 21.2% versus 13.4% for single visits.
+These are descriptive splits and the groups differ in other ways.
+
+* Use hydrogen-atmosphere fits from the Gaia white dwarf catalog,
+  0.3–1.35 solar masses, radius 0.006–0.025 solar from √(GM/g), and RUWE
+  below 1.4. Of 3,919 sector products, two have negative median flux as
+  above. The rest yield **23,502 blind searches** in real aperture data.
+* Draw one period log-uniformly from 0.2 to 2.3 days, a uniform phase
+  and a uniform impact parameter as a fraction of the sum of radii per
+  Gaia source. Keep that draw across sectors, aliases and radii. Compute
+  the overlap of two disks in a circular orbit at 24 substeps per
+  exposure, including grazing events. Comparing with 480 substeps at
+  65 times for every twentieth star gives a maximum difference below
+  0.0004 of stellar light. Scale losses using the archive target fraction.
+* Re-run the full short-period search on the altered raw aperture flux.
+  Require the best dimming peak to reach 8 with cumulative drift and
+  mid-sector phase error both under four minutes. One matching visit
+  counts for that star. For random orientations weight each star's
+  outcome by (stellar radius + object radius) / orbital radius and
+  average over all stars. Resample entire stars 10,000 times for the
+  central intervals, retaining shared geometry across object sizes.
+* These ideal opaque bodies have no assumed mass. We ignore survival
+  near the star, limb darkening, stellar parameter errors, changing noise
+  with brightness and the selection after detection. A single orbital draw
+  per star limits precision. No occurrence rate, life probability or
+  exclusion of inhabited systems follows from this exercise.
+
+After the bulk download and compilation, run
+`python disks.py && python disk_report.py`. The searches are restartable.
+See [overall results](findings/disk_response.csv) and [subgroups](findings/disk_groups.csv).

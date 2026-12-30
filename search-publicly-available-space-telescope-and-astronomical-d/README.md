@@ -93,3 +93,42 @@ single box reached 7.5. This demonstrates why both searches matter. It
 does not measure population completeness. Reference values used only after
 searching are [1.4079405 days for WD 1856+534 b](https://exoplanetarchive.ipac.caltech.edu/overview/WD%201856%2B534%20b)
 and [0.1222940 days for J0404+1112](https://doi.org/10.3847/2041-8213/ae9a97).
+
+## When neighboring eclipses masquerade as white dwarf dips
+
+Run `python targets.py && python products.py && python blends.py` after setup.
+Only the catalogs, sector indices and selected light curves and pixel files
+are needed for this check. No survey-wide download is needed.
+
+![Two pairs compared with the white dwarf apertures](findings/blends.png)
+
+* **TIC 404156391** (WDJ193708.15−513407.07) shares light with
+  [HIP 96515 A](https://arxiv.org/abs/0902.0305), TIC 404156386. A 1.17-day
+  peak hides alternating eclipses. A linear fit with separate parity
+  intercepts to [52 eclipse times](findings/hip_timings.csv) gives a
+  2.34445-day orbit. Mean apparent depths in SAP are 38.4% and 44.0%.
+  Each timing is a centroid of losses below 95% of the sector median
+  within 0.06 days of a deep trough. We require at least 20 points below
+  77% and at least 80 points in the timing window. These are descriptive
+  times, subject to spots and incomplete coverage. The estimated white
+  dwarf contribution is under 2% in all three sectors. It cannot produce
+  that drop alone if the crowding estimate is even roughly correct.
+* **TIC 242328781** (WDJ141039.06−474439.48) picks up light from
+  [V759 Cen](https://assa.saao.ac.za/wp-content/uploads/sites/23/2016/12/W_Uma_variable_star_V759_Cen-Smits.pdf),
+  TIC 242328834, 91.6 arcseconds away. A sine fit at the dominant frequency
+  in the white dwarf aperture gives a double-wave period of 0.39395 days.
+  The difference light falls about four pixels from the white dwarf.
+  The modulation in its aperture grows markedly in sector 102 even
+  though the binary remains visible in both sectors.
+
+[Measurements](findings/blends.csv) use the closest available detector
+cadences in common (exact cadence ID), prior to PDCSAP processing. Correlation
+is descriptive because apertures can share pixels. No two-minute neighbor
+product was listed for sector 94. The image shows median out-of-eclipse
+minus in-eclipse pixel flux, positive values stretched with asinh. The
+centroid uses pixels above 8% of peak. Compare with proper-motion propagated
+[Gaia DR3](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/355/gaiadr3)
+locations via the target pixel file WCS. These are coarse diagnostics,
+especially for the unresolved HIP pair and V759 Cen near a cutout edge.
+The combination of phase, depth, known eclipses and image position makes
+both identifications compelling. These are known natural variables.

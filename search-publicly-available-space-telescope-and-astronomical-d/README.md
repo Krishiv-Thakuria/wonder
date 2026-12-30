@@ -625,3 +625,81 @@ python catalog_checks.py
 `python archival.py` also lists visit minima from cached full-frame cutouts
 and directly retrieved light curves. The adopted seeds are included so
 the timing refinements are reproducible. Live catalog contents may change.
+
+## Full survey and empirical sensitivity
+
+![Single and repeating box injection recovery](findings/sensitivity.png)
+
+**4,375 light curves, 2,097 TICs, 2,083 distinct Gaia candidates.** Some
+identifiers share an aperture or a counterpart. The 70,737,186 accepted
+two-minute samples out of 95,584,052 delivered rows gave 311,492,427
+valid isolated box placements across five durations. Windows overlap.
+The median estimated target fraction in the aperture is just 35.5%.
+
+The [observation index](findings/observations.csv) gives original product
+names, positions and identifiers. Use `products.url(row.product)` for a
+direct FITS URL. The [isolated-event table](findings/isolated.csv) includes
+463 dimmings in 83 TICs and 712 brightenings in 116 TICs above score 7.5
+after overlap suppression. The exploratory cut |wing| < 6 and maxshare
+< 0.75 leaves 159 and 126 events in 16 and 92 TICs respectively. It removes
+some very real eclipses. This secondary filter was adjusted during inspection.
+All threshold crossings are retained for alternative cuts.
+
+| Search above score 8 | Dimming | Brightening | Shuffled dimming | Shuffled brightening |
+| --- | ---: | ---: | ---: | ---: |
+| 2 hours to 2.5 days | 65 | 67 | 22.0 | 39.7 |
+| 2.5–10 days | 57 | 105 | 57 | 112 |
+| Longer, ≥3 contributing events and score ≥6 without the strongest | 29 | 30 | 29 | 39 |
+
+These are counts of products with a peak at or above threshold, separately
+by sign. Short-period shuffled counts are scaled from 13,119 trials to
+4,375 products. Long-period counts use one shuffle per product. Permuting
+one-hour blocks preserves some correlated noise, bright stars and eclipses
+but can break longer correlations, move gaps and split real events. A large
+score alone cannot establish significance. See the [sign controls](findings/controls_by_sign.csv),
+[short-period peaks](findings/short_peaks.csv) and [long-period peaks](findings/long_peaks.csv).
+
+**Injection definitions.** Sector 104 TICs 49617284 and 615971541 have
+negative median aperture flux and were excluded from the injection study.
+In 4,373 remaining products, scale simulated losses by median SAP and
+CROWDSAP, using the archive's FLFRCSAP correction for processed flux.
+
+* For single events, evaluate the exact inserted box on the original
+  noise scale and background, excluding existing above-cut events.
+  Required missing data, gaps and edges count as misses. This is an
+  analytic response at a known time before overlap suppression, with no
+  model for the pipeline's response to a new signal. The [single-event
+  table](findings/single_recovery.csv) also reports the fraction conditional
+  on usable windows.
+* For trains, choose phase uniformly and period log-uniformly between
+  2.5 hours and 2.3 days. Use four or eight minutes per product and five
+  depths per realization. Integrate rectangular events over two-minute
+  exposures and run 21,865 complete blind periodic searches on altered
+  SAP. Require score ≥8 and drift of less than one event duration over the
+  sector. This criterion counts period recovery without a phase check,
+  and can reject strong harmonic detections. At 25% depth the
+  [recovery rates](findings/train_recovery.csv) are 42.7% and 76.8%,
+  versus 5.4% and 9.7% for the isolated response. These rates do not
+  describe human vetting or the prevalence of occulting bodies.
+
+**A different check on stable fast variations.** Of the 1,065 TICs with
+multiple visits, 29 pass a first-sector peak-to-noise cut of 7 in the
+12–330 cycles/day search. Test the chosen frequency in the last sector
+without adjustment. Under a null of random phases between blocks, rotate
+each block's complex contribution independently 100,000 times. Use the
+larger of the six- and twelve-hour add-one probabilities times 1,065.
+The [results](findings/frequencies.csv) include **23 TICs** with adjusted
+values ≤0.05. The minimum possible adjusted value is 0.01065. The test
+detects phase coherence within the last visit at the first visit's
+frequency. It does not imply uninterrupted phase between visits.
+Instrumental periodicities, binary harmonics, rotation and pulsations
+can pass. Two detections share the same rotating star (above). Examples
+include the [known pulsator EC 04207−4748](https://www.aanda.org/articles/aa/pdf/2022/12/aa44198-22.pdf)
+at 447 s and a harmonic of [eclipsing TIC 60040774](https://arxiv.org/abs/2208.02986).
+No assumption of 23 independent new objects is warranted.
+
+Run `python survey.py` after the five survey searches. Times in analysis
+tables are BTJD unless otherwise stated. Positive signs denote dips.
+The scores and candidate tables are for triage. We did not classify
+every threshold crossing or establish a global null for all possible
+extraterrestrial signals.

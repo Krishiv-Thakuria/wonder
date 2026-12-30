@@ -1,0 +1,7 @@
+range,direction,n_obs,count,TICs,n_scrambled,count_scrambled,scaled_scrambled
+2h–2.5d,dim,4375,65,38,13119,66,22.010061743
+2h–2.5d,bright,4375,67,43,13119,119,39.684808293
+2.5–10d,dim,4375,57,42,4375,57,57
+2.5–10d,bright,4375,105,83,4375,112,112
+"2.5–10d, supported",dim,4375,29,18,4375,29,29
+"2.5–10d, supported",bright,4375,30,22,4375,39,39

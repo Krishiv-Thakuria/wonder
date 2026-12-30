@@ -267,3 +267,36 @@ of truth and over threshold). A five-second delay is correctly recovered
 repeat seasonally. These are sensitivities to idealized timing signals,
 not upper bounds on planets. More observations at other times of year
 would help separate aliases.
+
+## An asteroid in the sky estimator, not the star aperture
+
+Run `python targets.py && python products.py && python agnia.py` after setup.
+This is a separate mechanism from a bright object moving directly over
+the star. It is an especially instructive false positive for a search
+that requires both raw-aperture and corrected flux to decrease.
+
+![Agnia in the background pixels](findings/agnia.png)
+
+TIC 392508661, WDJ134241.21−141340.38, TESS sector 91, BTJD 3777.132600
+(April 11, 2025). All 32 consecutive usable samples in the best 64-minute
+window are below their local baseline. The apparent depth is 17.16% of
+aperture light. The SAP deficit is 8.543 electrons/s. The pipeline sky
+estimate **increases by 8.540 electrons/s** in exactly the same comparison.
+
+1. Read the [pixel mask definition](https://ntrs.nasa.gov/api/citations/20180007935/downloads/20180007935.pdf#page=38).
+   Sum the four aperture pixels (bit value 2) and verify agreement with
+   the light curve. Add FLUX_BKG back to FLUX. Subtract a constant per-pixel
+   template measured 5–8 hours away. The deficit before sky subtraction
+   is 0.004 electrons/s.
+2. Estimate the varying sky with a median over the remaining pixels.
+   Keeping the same four star pixels, the residual deficit is **0.487
+   electrons/s**, inside the central 95% range of 78 disjoint control
+   windows (−1.50 to +0.97). [Alternative background estimates](findings/agnia.csv)
+   give the same qualitative result. Control windows characterize noise
+   after re-extraction, not the original search false-alarm probability.
+3. SkyBoT identified (847) Agnia. A peak measured without using its predicted
+   position lies on pipeline sky pixels (bit value 4). In [eight slices](findings/agnia_track.csv)
+   its median offset from JPL Horizons as seen by TESS is 3.9 arcseconds.
+   The motion, independent sky extraction and flux accounting together
+   make a stellar eclipse unnecessary. We do not claim a new asteroid
+   or reproduction of the pipeline's complete background model.

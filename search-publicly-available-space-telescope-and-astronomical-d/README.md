@@ -132,3 +132,42 @@ locations via the target pixel file WCS. These are coarse diagnostics,
 especially for the unresolved HIP pair and V759 Cen near a cutout edge.
 The combination of phase, depth, known eclipses and image position makes
 both identifications compelling. These are known natural variables.
+
+## A moving source can make a dip on either side
+
+Run `python targets.py && python products.py && python movers.py` after setup.
+The asteroid numbers are fixed in the script. The test uses nine time slices
+per field and no fitted position or timing offsets.
+
+![Asteroids crossing TESS apertures](findings/movers.png)
+
+The strongest brightening in TIC 373261269 sector 98 is bracketed by
+apparent dimmings with scores over 100. A second case is TIC 70402350 in
+sector 91. A [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/)
+lookup suggested (2068) Dangreen and (12791) 1995 UN4. For the first, a
+broad search from Earth was needed because SkyBoT did not cover the date
+for the spacecraft. The identifications are tested against
+[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/manual.html) from TESS
+(center @−95), independently of the source used to nominate the objects.
+
+* Subtract a reference median from 4–6 hours away and a constant residual
+  sky. Find the brightest peak after smoothing by 0.6 pixels and measure a
+  positive-flux centroid within two pixels. Only afterward compare these
+  positions with JPL predictions at the spacecraft times (subtract TIMECORR
+  from BTJD and convert TDB to UTC). The [position table](findings/movers.csv)
+  includes every point. Nine of nine and six of nine, respectively, fall
+  within 7 arcseconds. The other three lock onto a bright edge residual in
+  the fainter case. Even those images show light at the predicted position.
+  For comparison the geocentric predictions miss the measured centers at
+  peak by 286 and 44 arcseconds. Reruns using updated orbits may differ slightly.
+* A bright point can inflate the comparison windows and can enter sky
+  pixels. In the two largest apparent dips around Dangreen the mean SAP
+  changes by −19.6 and −8.2 electrons/s against the 4–6 hour reference.
+  The estimated sky changes by +31.6 and +18.0 electrons/s. Adding it back
+  leaves positive residuals, as also happens around 1995 UN4.
+  [Aperture and background checks](findings/mover_flux.csv) use a separate
+  median reference for each quantity. This is a diagnostic of sky
+  sensitivity, not an independent measurement of the star.
+* Together the tracks, flux and time coincidence strongly favor moving
+  foreground contamination. These cases were selected after inspecting
+  the search. Their scores are not probabilities or new asteroid discoveries.

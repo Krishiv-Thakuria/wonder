@@ -171,3 +171,42 @@ for the spacecraft. The identifications are tested against
 * Together the tracks, flux and time coincidence strongly favor moving
   foreground contamination. These cases were selected after inspecting
   the search. Their scores are not probabilities or new asteroid discoveries.
+
+## A test for changing illumination at WD 0137−349
+
+After setup run `python targets.py && python products.py && python illumination.py && python phase_pixels.py`.
+TIC 32307067 is a known white dwarf with an irradiated brown dwarf companion.
+Its changing light can test a search for unusual illumination. Heating
+provides an established natural mechanism. See [Casewell et al. 2015,
+Table 2](https://doi.org/10.1093/mnras/stu2721) and
+[phase-resolved Hubble spectroscopy](https://doi.org/10.3847/1538-4357/ad43da).
+
+![The orbit and its amplitude in TESS](findings/illumination.png)
+
+* In sectors 104–107 the inverse-variance weighted fundamental
+  **semi-amplitude is 1.578 ± 0.022%** of the combined system light.
+  Relative to sectors 3 and 30, the change is −0.014 percentage points,
+  with a 95% block-bootstrap interval of −0.087 to +0.060 points.
+  This is conditional on the observed sectors, detrending and pipeline
+  contamination estimates. It does not constrain a constant source of light.
+* [Per-sector fits](findings/illumination.csv) use the published
+  0.07943002-day period with two harmonics and a separate intercept and slope
+  in each one-day block. We fit the trends jointly, reject isolated >6
+  robust-error outliers and resample whole blocks 10,000 times within
+  each sector. The uncertainties do not include long-term calibration,
+  phase-function changes or model selection. Constant amplitude across
+  six visits gives a nominal p of 0.046, sensitive to reduction (0.057
+  in PDCSAP) and block length (0.152 for half days). This exploratory
+  variation is not reliable evidence of a change.
+* Fitting the measured phase drift on the cycle-count branch nearest the
+  published period gives **0.079429935 ± 0.000000013 days** for the
+  photometric wave. Uncertainty is scaled up by the square root of reduced
+  chi-square when above unity. The offset from the older spectroscopic
+  estimate is about 7 milliseconds. Atmospheric phase shifts and
+  ephemeris uncertainty are competing explanations. This is not a
+  measurement of orbital decay. New radial velocities could test it.
+* [Pixel checks](findings/phase_pixels.csv) use the median signed daily
+  fundamental coefficient projected onto the fitted phase. The brightest
+  response lies inside the aperture, within 0.56 pixel of the target
+  coordinates in both sectors tested (104 and 107). Photometry cannot
+  resolve the two members or establish the physical origin of every photon.

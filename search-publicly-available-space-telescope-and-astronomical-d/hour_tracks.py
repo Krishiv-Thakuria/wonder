@@ -1,5 +1,6 @@
 """Measure moving sources independently, then compare to JPL from TESS."""
 from movers import centroid, HORIZ, StringIO, WCS, Time, fetch
+from common import C
 from controls import RESULT,plt,INK
 from field import pixels,target
 from astropy.io import fits

@@ -482,3 +482,146 @@ identifiers. [Visit medians](findings/ir_visits.csv) are relative magnitudes.
 [Comparison results](findings/ir_variation.csv) include counts and ranges.
 Use `catalog.papers(tic)` for each source's SIMBAD associations.
 Data credits include NASA/IPAC IRSA, WISE, NEOWISE, 2MASS and ESA Gaia.
+
+## Two likely eclipsing binaries beside white dwarf candidates
+
+![Difference images and independent eclipse curves](findings/two_clocks.png)
+
+**The more unusual case is a likely eccentric binary.** The TESS target
+identifiers below refer to the apertures that triggered the search.
+Different stars about one pixel away appear to eclipse. The infrared
+measurements independently support the optical timings. These results
+are candidates for follow-up, with no evidence for an artificial cause.
+
+| Quantity | Longer orbit | Shorter orbit |
+| --- | ---: | ---: |
+| Discovery aperture and sector | TIC 872529354, 99 | TIC 22868366, 109 |
+| Likely variable | TIC 44691315 | TIC 22868360 |
+| Gaia DR3 | 5431798242508775040 | 5564932779755850496 |
+| ICRS position (deg), approx. | 146.26740, −39.49157 | 108.94096, −38.86276 |
+| TESS sectors checked | 9, 35, 36, 62, 63, 89, 99, 110, 111 | 7, 33, 34, 61, 87, 88, 109, 110 |
+| Timing measurements used | 7 primary, 6 secondary | 78 primary |
+| Reference primary, BJD TDB | 2458562.04556 ± 0.00115 | 2461341.89055 ± 0.00032 |
+| Interval (d) | 29.590465 ± 0.000019 | 2.45777641 ± 0.00000053 |
+| Primary width at half depth | 3.99 hours | 1.99 hours |
+| Median position offset, likely variable | 0.084 pixel | 0.084 pixel |
+| Median position offset, white dwarf | 0.943 pixel | 1.012 pixels |
+| W1 fading at predicted times | 0.373 ± 0.037 mag | 0.079 ± 0.010 mag |
+
+### Why the long orbit is interesting
+
+The shallower eclipse comes **4.1633 ± 0.0016 days before** the deep one
+in a 29.59-day cycle. It lasts about 7.12 hours at half depth. For an
+edge-on Keplerian binary, conjunctions are π apart in true anomaly.
+Their shortest possible time separation at fixed eccentricity occurs
+when that interval is centered on periastron. At its endpoints the
+eccentric anomalies are ±arccos(e). Kepler's equation therefore gives
+a minimum fractional interval of (arccos(e) − e√(1−e²))/π. The observed
+fraction 0.14070 requires **e ≳ 0.60 in this approximation**. This is
+geometry under a binary interpretation, not a full orbital solution.
+Finite inclination, distorted profiles and blended variable sources
+require further checks.
+
+The primary centers span 95 cycles. Testing integer counts between the
+first and last deep eclipse with periods ≥2 days and a 30-minute tolerance
+leaves the fundamental and shorter integer divisions. For example, half
+the period predicts eight additional well-covered centers. Their median
+local loss is essentially zero. Removing sectors 110 and 111 from the
+timing fit predicts their respective secondary and primary events within
+4.7 and 1.5 minutes. This is a retrospective check. All visits were
+visible when choosing the period. Residual RMS is 7.6 min, larger than
+some formal timing errors.
+
+### Why the short orbit is probably stellar
+
+All eight visits show a small decrease halfway between the deep events.
+A local contrast across the midpoint is 5.55 ± 0.34% of primary depth,
+combining within-sector errors. Odd and even primaries differ by
+0.55 ± 1.02% of their depth. This favors unequal stellar eclipses.
+Reflection, ellipsoidal variability and spots could affect the midpoint
+measurement. Primary timing residuals have RMS 2.2 min. A fit excluding
+sector 110 predicts all ten of its fitted centers within 3.5 min.
+
+### Independent tests and caveats
+
+* Use the archived two-minute light curves where available and 9 × 9 pixel
+  [MAST TESScut](https://mast.stsci.edu/tesscut/) full-frame extracts
+  otherwise. The latter use a fixed Gaussian spatial weight and a median
+  local sky difference. The middle panels show local, baseline-subtracted
+  weighted flux, with different sector-dependent dilution. The top pair
+  is drawn from sectors 111 and 110 respectively, the bottom from 110.
+  Inspect minima and refine the empirical time seeds in `clocks.py` with
+  symmetric profiles and quadratic local backgrounds. Timing errors use
+  half-hour residual clusters, a two-minute floor and sensitivity to
+  enlarging the fit window. Use the largest of those estimates. Timings
+  assume fixed cycles and do not include all systematics. The
+  [full timing table](findings/eclipse_times.csv) retains rejected fits.
+* In full-frame images subtract the median background and compare in-eclipse
+  pixels with two sidebands. Fit a symmetric Gaussian only to estimate
+  positions. The [20 position measurements](findings/eclipse_positions.csv)
+  are all closer to the indicated neighbors than to the white dwarfs.
+  This is independent of the original aperture choice but shares the sky.
+  The worst long-orbit offset is 0.41 pixel in a noisy sector 9 secondary.
+  Unresolved doubles and third light remain possible.
+* Use [NEOWISE-R single exposures](https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec2_3.html)
+  within 3″. Fix the timing and median optical width before fitting W1.
+  In the longer-period field the initial two-band AA requirement left
+  87 measurements, none near primary eclipse. As a follow-up, require
+  grade A and clear flags in W1 alone for this single-band test. Of 329
+  points in 21 visits, six in three visits have template weight above
+  0.2. No usable secondary coverage. In the short-period field, 17 of
+  363 points contribute above that threshold, with the same result for
+  the 362-point AA sample. W1 photometric centers lie a median 0.20″
+  and 0.08″ from the proposed sources.
+* With independent phase rotations of each visit, 0 of 20,000 trials
+  reach the measured one-sided primary score in each field. Add-one
+  estimates are about 0.00005, or 0.00030 after counting all six
+  field, eclipse and quality choices, including those without coverage.
+  These conditional tests concern the optical/infrared timing match only.
+  They cannot establish the mechanism or a survey-wide discovery rate.
+  The formal cluster error in the longer-period field is fragile because
+  so few visits sample the eclipse. Leaving out individual visits gives
+  0.349–0.456 mag there and 0.072–0.086 mag in the shorter-period field.
+  See the [infrared results](findings/clock_infrared.csv) and
+  [odd/even and midpoint tests](findings/alternation.csv).
+
+### How new are these?
+
+The [TESS Ten Thousand catalog](https://doi.org/10.3847/1538-4365/ade2d8)
+**already lists TIC 44691315 in its unvetted target table**.
+The [VizieR tables](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/ApJS/279/50)
+gave no validated entry within 35″ of either position. We also checked
+[TIC 44691315](https://tessebs.villanova.edu/0044691315),
+[TIC 22868360](https://tessebs.villanova.edu/0022868360),
+[the first aperture](https://tessebs.villanova.edu/0872529354)
+and [the second aperture](https://tessebs.villanova.edu/0022868366)
+in the Villanova EB catalog. None showed an associated EB. No matching
+row surfaced in the 35″ checks of the
+[VSX snapshot](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=B/vsx/vsx)
+dated 2026-10-18 or [Tang et al.](https://doi.org/10.3847/1538-3881/ae18c4),
+or the local [NASA TOI query](https://exoplanetarchive.ipac.caltech.edu/).
+The likely host stars have no Gaia DR3 variable classification in the
+field query. Identifier searches did not turn up a published ephemeris.
+This is **possible new characterization**, not a priority claim.
+A search of other releases, alternative names and unpublished survey
+products could change that assessment.
+
+Use the [2027 first-quarter predictions](findings/forecasts.csv) to
+observe the likely hosts and the white dwarfs separately through eclipse.
+Times are barycentric TDB, with formal fit errors only. Obtain spectra of
+the proposed hosts at several phases to test for orbital motion. A flat
+light curve on the proposed star with the dip on another object rejects
+the host identification.
+
+After the manifest step, the complete follow-up can be run separately
+from the long survey. It downloads only the relevant observations.
+
+```sh
+python clock_plot.py
+python clocks_ir.py
+python catalog_checks.py
+```
+
+`python archival.py` also lists visit minima from cached full-frame cutouts
+and directly retrieved light curves. The adopted seeds are included so
+the timing refinements are reproducible. Live catalog contents may change.

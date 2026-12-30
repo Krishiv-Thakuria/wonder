@@ -10,21 +10,25 @@ from eclipse import shape,main
 iers.conf.auto_download=False
 
 
-def wise(strict=True):
+def wise(strict=True,ra=222.7275,dec=-33.2085,label='test',radius=6,firstonly=False):
     cols='ra,dec,mjd,w1mpro,w1sigmpro,w2mpro,w2sigmpro,qual_frame,qi_fact,ph_qual,cc_flags,saa_sep,moon_masked'
-    q={'catalog':'neowiser_p1bs_psd','spatial':'Cone','objstr':'222.7275 -33.2085',
-       'radius':6,'radunits':'arcsec','outfmt':1,'selcols':cols}
-    path=fetch(C/'wise_test.tbl',"https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query",params=q)
+    q={'catalog':'neowiser_p1bs_psd','spatial':'Cone','objstr':f'{ra} {dec}',
+       'radius':radius,'radunits':'arcsec','outfmt':1,'selcols':cols}
+    path=fetch(C/f'wise_{label}.tbl',"https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query",params=q)
     d=Table.read(path,format='ascii.ipac').to_pandas().sort_values('mjd')
     print('NEOWISE rows',len(d))
-    a=d[(d.qual_frame>0)&(d.qi_fact>(.9 if strict else 0))&(d.ph_qual=='AA')&(d.cc_flags=='0000')&
-        (d.moon_masked=='00')&(d.saa_sep>0)].copy()
+    ok=(d.qual_frame>0)&(d.qi_fact>(.9 if strict else 0))&(d.saa_sep>0)
+    if firstonly:
+        ok &= (d.ph_qual.str[0]=='A')&(d.cc_flags.str[0]=='0')&(d.moon_masked.str[0]=='0')
+    else:
+        ok &= (d.ph_qual=='AA')&(d.cc_flags=='0000')&(d.moon_masked=='00')
+    a=d[ok].copy()
     mjd=a.mjd.to_numpy()
     # NEOWISE explanatory supplement II.1.a, mjd column. Geocenter
     # suffices at this precision (low Earth orbit light time < 0.03 s).
     mjd=mjd-np.where(mjd<57196.47882488,1.57,.57)/86400.
     date=Time(mjd,format='mjd',scale='utc',location=EarthLocation.from_geocentric(0,0,0,unit="m"))
-    a['t']=(date.tdb+date.light_travel_time(SkyCoord(222.7275,-33.2085,unit='deg'))).jd-2457000
+    a['t']=(date.tdb+date.light_travel_time(SkyCoord(ra,dec,unit='deg'))).jd-2457000
     a['visit']=(a.t.diff()>10).cumsum()
     return a.reset_index(drop=True)
 
@@ -57,7 +61,7 @@ def positional(a):
         print(name,'separation arcsec',np.round(np.percentile(np.hypot(x,y),[16,50,84]),3))
 
 
-def fit(a,width,band,seed=359,trials=100000):
+def fit(a,width,band,seed=359,trials=100000,power=2.6):
     # Profile out the unknown magnitude per visit. Test one positive
     # dimming coefficient at the optical epoch with fixed optical shape.
     y=a[band+'mpro'].to_numpy()
@@ -79,7 +83,7 @@ def fit(a,width,band,seed=359,trials=100000):
     n=0
     for j in range(0,trials,1000):
         u=(a.phase.to_numpy()+rng.random((min(1000,trials-j),len(sw)))[:,idx]+.5)%1-.5
-        g=shape(u/width)
+        g=np.exp(-.5*abs(u/width)**power)
         den=(g*g)@w-((g@(Z*w[:,None]))**2)@(1/sw)
         sim=(g@(w*res))/np.sqrt(np.maximum(den,1.e-12))
         n+=(sim>=stat).sum()

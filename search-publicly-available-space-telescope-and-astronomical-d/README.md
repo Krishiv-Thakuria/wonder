@@ -413,3 +413,72 @@ For the separate literature check, run
 `python -c 'from catalog import papers; print(papers(1174761001))'`.
 SIMBAD is provided by CDS, Strasbourg. Gaia data are from ESA and DPAC.
 This work makes use of NEOWISE data products and NASA/IPAC IRSA.
+
+## A separate search for unusual infrared emission
+
+![AllWISE color selection and GD 56 over ten years](findings/debris.png)
+
+**Known debris systems dominate the most interesting colors.** We asked
+whether unexpectedly red sources also vary on year-long timescales.
+Mid-infrared emission is one place to look for reprocessed starlight.
+Two colors alone cannot separate dust, a companion, background objects
+and hypothetical engineered emitters.
+
+1. Collapse the 2,097 TICs to their 2,083 distinct Gaia identifiers. Upload
+   just public coordinates and an integer row index to [IRSA Gator](https://irsa.ipac.caltech.edu/docs/howto/gator_prog_interface.html).
+   Propagate Gaia proper motions to 2010.5 for AllWISE, 2000 for 2MASS.
+   Of 1,528 sources with an AllWISE match within 6″, 203 retain a nearest
+   neighbor within 0.8″ with AA in W1 and W2, clear artifact flags,
+   one fitted component and no extension flag. Check other Gaia sources
+   within 20″ and 2MASS neighbors within 12″. Two of the five red fields
+   have another Gaia detection within 6″. Faint blends can remain anywhere.
+2. Choose W1 − W2 > 0.5 mag after inspecting the colors. This is exploratory.
+   Requiring two high signal-to-noise detections favors red sources near
+   the detection limit. All five have prior infrared literature in SIMBAD.
+   See [unWISE I](https://doi.org/10.3847/1538-4357/abb3fc),
+   [unWISE II](https://doi.org/10.3847/1538-4357/ac1354),
+   [CatWISE](https://doi.org/10.1051/0004-6361/202347368) and the
+   [follow-up on confusion](https://doi.org/10.3847/1538-4357/ab7249).
+   A cross-reference does not certify a disk.
+3. In each field choose 25 comparison sources between 20″ and 8′ from
+   the target by proximity in W1 and W2 magnitudes. Fetch NEOWISE-R
+   single exposures within 2.5″ of the AllWISE positions, 35,542 records
+   total. Filter per band for A/B/C photometry, clear artifact and moon
+   flags, positive frame quality, image quality and SAA separation.
+   Group visits at gaps >10 d and require five detections per median.
+   Subtract each object's time median and each visit's median across
+   at least ten comparison sources, leaving out the star being scored.
+   Measure the 90th minus 10th percentile span over ≥10 visits.
+
+| Source | W1 − W2 (mag) | W1 span (mag) | W1 comparisons with at least this span |
+| --- | ---: | ---: | ---: |
+| EC 22211−2525 | 1.00 | 0.295 | 1/25 |
+| WD 1150−153 | 0.95 | 0.166 | 0/25 |
+| GD 56 | 0.89 | 0.297 | 0/25 |
+| EC 23379−3725 | 0.66 | 0.176 | 15/25 |
+| WDJ193036.05−112948.72 | 0.57 | 0.214 | 0/25 |
+
+**GD 56 (TIC 9266461)** is the most persuasive variability recovery.
+Across 21 visits its W1 and W2 spans are 0.297 and 0.291 mag. The largest
+comparison spans are 0.086 and 0.210 mag. Last-four versus first-four
+median changes of +0.290 and +0.300 mag imply about 23% and 24% less
+flux. Requiring positions within 0.75″ of projected Gaia coordinates
+gives the same changes. The evolution and subsequent flattening are
+known, consistent with changing debris emission. See
+[Farihi et al.](https://academic.oup.com/mnras/article/481/2/2601/5079650)
+and [the WISE mission analysis, section 3.7](https://arxiv.org/abs/2609.34868).
+This is an independent recovery with local comparison photometry.
+
+The ranks are descriptive. Even under exchangeability the smallest
+add-one rank probability is 1/26, insufficient for five fields and two
+bands. Comparison stars do not match both colors exactly. Single-exposure
+upper limits and nondetections bias the faint-end measurements, especially
+in W2. The other fields need deeper forced photometry and higher angular
+resolution before physical interpretation. No new emitter is claimed.
+
+Run `python excess.py && python ir_report.py` after the manifest step.
+[Match diagnostics](findings/colors.csv) include the Gaia, WISE and TIC
+identifiers. [Visit medians](findings/ir_visits.csv) are relative magnitudes.
+[Comparison results](findings/ir_variation.csv) include counts and ranges.
+Use `catalog.papers(tic)` for each source's SIMBAD associations.
+Data credits include NASA/IPAC IRSA, WISE, NEOWISE, 2MASS and ESA Gaia.

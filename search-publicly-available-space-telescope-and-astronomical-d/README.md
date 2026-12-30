@@ -210,3 +210,60 @@ Table 2](https://doi.org/10.1093/mnras/stu2721) and
   response lies inside the aperture, within 0.56 pixel of the target
   coordinates in both sectors tested (104 and 107). Photometry cannot
   resolve the two members or establish the physical origin of every photon.
+
+## A six-year clock in a blended white dwarf pair
+
+After setup run `python spin_report.py && python timing.py && python timing_plot.py`.
+These fetch only eight sector indices, 16 two-minute light curves and five
+20-second ones. For a fast linear algebra library, using one thread can
+reduce overhead. The [reference period](https://doi.org/10.1086/376728)
+comes from photometric, spectroscopic and polarization observations of the
+magnetic white dwarf RE J0317−853. It is already known to rotate rapidly.
+
+![Rotation timing across sectors](findings/spin.png)
+
+**One signal, two catalog entries.** TIC 267166357 and TIC 267166358 are
+both white dwarf candidates. They are separated by about 7 arcseconds,
+less than one TESS pixel. The apparent two-hour repetition in the occultation
+filter is close to ten cycles of a much faster 725.73-second signal.
+The shared rotation signal is consistent with the known magnetic star.
+Do not count the second aperture as a replication.
+
+We measure daily phases using weighted fits of a trend, fundamental and
+first harmonic, with outlier rejection, at 725.7277 seconds. The mean
+daily complex amplitude gives each sector's phase, with its formal error
+estimated from scatter perpendicular to the mean. A weighted straight line
+through those phases yields **725.727716 ± 0.000003 seconds** for the
+two-minute SAP data of TIC 267166357 (2019–2025). Removing any one sector
+leaves 725.727714–725.727718 seconds. A ±40 ms search for other cycle counts
+gives peak daily phase coherence 0.99945 versus 0.95623 at the next local
+maximum. A quadratic fit gives no significant period derivative.
+[Sector estimates](findings/spin.csv) and [fits](findings/spin_fit.csv)
+include PDCSAP and the 20-second products. These share photons. Formal
+errors omit clock systematics and possible changes to the spot pattern.
+The other aperture differs most in sector 94.
+
+![Recovery of timing delays](findings/timing.png)
+
+**A test for extra timing shifts.** Using the [188 daily phases](findings/daily.csv)
+of TIC 267166357 alone, fit trial sinusoids in the timing residuals around
+a freely fitted constant-period clock. Search 4,490 frequencies spanning
+roughly 3–1,000 days. Scale each sector by its own daily scatter. The best
+fit at 3.2164 days has a 1.50-second semi-amplitude, but is unremarkable
+once all trial frequencies are included. Flip signs of residuals in
+one-, three- or seven-day blocks and take the highest improvement over
+the entire frequency grid for each of 100,000 trials per block size.
+The [global p-values](findings/timing.csv) range from 0.272 to 0.403.
+This conditional null assumes sign symmetry across blocks. It does not
+represent every form of red noise.
+
+The [injection grid](findings/timing_response.csv) uses 10,000 random
+phases per cell and three-day sign blocks. Inject at the daily timing
+level, with the largest 99th percentile cutoff of the three nulls.
+The table distinguishes passing at the exact frequency, any grid detection
+and correct recovery (strongest grid frequency within one inverse baseline
+of truth and over threshold). A five-second delay is correctly recovered
+91.1% of the time at 30 days, but only 14.1% at a year. Observation dates
+repeat seasonally. These are sensitivities to idealized timing signals,
+not upper bounds on planets. More observations at other times of year
+would help separate aliases.

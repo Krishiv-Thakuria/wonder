@@ -50,6 +50,8 @@ def reextract(row):
         sky=(hd[2].data.astype(int)&4)>0
         raw=d['FLUX'].astype(float)+d['FLUX_BKG'].astype(float)
         t=d['TIME'].astype(float)
+        # Use full-precision cadence times even with the published event CSV.
+        t0=float((a['TIME'][i]+a['TIME'][i+k-1])/2)
         sap=a['SAP_FLUX'].astype(float)
         bkg=a['SAP_BKG'].astype(float)
         pos=np.column_stack([a['POS_CORR1'],a['POS_CORR2']]).astype(float)

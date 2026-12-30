@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from common import C,fetch
-from targets import VIZ
+from targets import vizier
 from download import sample
 from products import url
 
@@ -13,7 +13,7 @@ def target(tic,sector):
 
 
 def neighbors(row):
-    path=fetch(C/f"field/{row.tic}.tsv",VIZ,
+    path=vizier(C/f"field/{row.tic}.tsv",field="Source",
         params={"-source":"I/355/gaiadr3","-out":"Source,RA_ICRS,DE_ICRS,pmRA,pmDE,Gmag,BP-RP,VarFlag",
                 "-c":f"{row.RA_ICRS:.8f} {row.DE_ICRS:+.8f}","-c.rs":150,"-out.max":2000,
                 "Gmag":"<19","-sort":"Gmag"},interval=2.)

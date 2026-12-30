@@ -300,3 +300,37 @@ estimate **increases by 8.540 electrons/s** in exactly the same comparison.
    The motion, independent sky extraction and flux accounting together
    make a stellar eclipse unnecessary. We do not claim a new asteroid
    or reproduction of the pipeline's complete background model.
+
+## Additional survey checks
+
+With the full sample, compiler and environment prepared, run
+
+```sh
+python validate.py
+python rapid.py --test
+python longperiod.py
+```
+
+All three commands are restartable and accept `--watch` while the downloads
+are running. For each observation `validate.py` performs five complete
+periodic searches on injected SAP light curves and three searches after
+permuting one-hour blocks. All use the same period grid as the original
+search. `longperiod.py` extends the fast folding transform to 2.5–10 days
+with a second, shuffled scan. It reconstructs the winning box from the
+exact integer offsets and checks the sample count and statistic. Subtract
+the largest positive contribution to measure the score without that event.
+The period grid is discrete and shared data gaps can generate aliases.
+
+`rapid.py` is a separate check on shorter stellar variations at 12–330
+cycles per day. For each target observed more than once it uses the first
+sector to nominate a frequency. It checks that frequency without adjustment
+in the last sector. See the script for its filter and phase randomization.
+The 20-sector sample remains fixed. To audit earlier coverage of four
+objects independently, `python visits.py` also scans all two-minute target
+lists through sector 109. This optional step is not needed to reproduce the
+rotation fit above.
+
+During this run the Harvard VizieR mirror briefly returned an HTTP success
+code with a database error in the body. The fetcher checks the header and
+falls back to the IDIA mirror. Both returned identical catalog rows for
+the white dwarf query.

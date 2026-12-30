@@ -1,4 +1,5 @@
 """Match the 2-minute target lists to the Gaia EDR3 white dwarf catalogue."""
+import requests
 import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
@@ -10,9 +11,27 @@ FIELDS = "WDJname,GaiaEDR3,RA_ICRS,DE_ICRS,pmRA,pmDE,Plx,RPlx,Pwd,Gmag,BP-RP,Tef
 SECTORS = list(range(90,110))
 
 
+def vizier(path, params, field, interval=1):
+    # Some archives return HTTP 200 with an error message during outages.
+    # Validate the requested header before accepting the cache entry.
+    issues=[]
+    for host in [VIZ,"https://vizier.idia.ac.za/viz-bin/asu-tsv"]:
+        try:
+            fetch(path,host,params=params,interval=interval)
+            with path.open() as h:
+                cols=next((line for line in h if line.strip() and not line.startswith('#')),'')
+            if field in cols.strip().split('\t'):
+                return path
+            path.replace(path.with_suffix('.error'))
+            issues.append(f'{host}: missing table')
+        except (OSError,requests.RequestException) as exc:
+            issues.append(str(exc))
+    raise RuntimeError(issues)
+
+
 def get_catalog():
-    path = fetch(C/"wd.tsv", VIZ, params={"-source":"J/MNRAS/508/3877/maincat", "-out":FIELDS,
-                  "-out.max":100000, "Gmag":"<18", "Pwd":">=0.75"})
+    path = vizier(C/"wd.tsv", params={"-source":"J/MNRAS/508/3877/maincat", "-out":FIELDS,
+                  "-out.max":100000, "Gmag":"<18", "Pwd":">=0.75"},field="WDJname")
     table = pd.read_csv(path, sep="\t", comment="#", dtype=str)
     assert 1000 < len(table) < 100000 and 'WDJname' in table
     wd = table.iloc[2:].copy()

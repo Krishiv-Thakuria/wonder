@@ -334,3 +334,82 @@ During this run the Harvard VizieR mirror briefly returned an HTTP success
 code with a database error in the body. The fetcher checks the header and
 falls back to the IDIA mirror. Both returned identical catalog rows for
 the white dwarf query.
+
+## One eclipse, two target identifiers and independent infrared confirmation
+
+![Optical and infrared eclipse with TESS difference images](findings/eclipse.png)
+
+**The repeating eclipse is known.** The [TESS EB catalog entry for TIC 48184317](https://tessebs.villanova.edu/0048184317)
+gives 0.2379106 d from sector 11. See also [Prša et al.](https://doi.org/10.3847/1538-4365/ac324a).
+We independently picked up that clock in sector 102 under a different TIC,
+1174761001, on the white dwarf list. The new work here is the longer
+timing baseline, the alternating-depth check and the independent IR fold.
+Searches by both TICs, Gaia and position, plus the SIMBAD references for
+the two closest objects, found the catalog but no prior report of these
+particular tests. The literature search is incomplete.
+
+* Gaia DR3 6205135244777941504, the blue white dwarf candidate at
+  (222.728525°, −33.208741°), and 6205135244777941760, a very red star at
+  (222.727456°, −33.208453°), have similar proper motions and parallaxes
+  (8.12 and 8.03 mas). Epoch 2016.0. A fainter third source,
+  6205135244773951232, has parallax 0.64 mas. The separation of the
+  first two is only 0.16 TESS pixel. In the four difference images the
+  missing light lies within 0.09–0.17 pixel of the red star and
+  0.08–0.33 pixel of the white dwarf. Treat these simple aperture
+  centroids as a check on large offsets only.
+* Fit a robust symmetric eclipse with one harmonic and a free phase drift
+  per sector in uncorrected aperture flux. Fit sector epochs to integer
+  cycles, testing ±5 full-baseline cycle counts near the local period.
+  The best connection spans 10,621 intervals. In BJD TDB, midpoints are
+  **2458612.570220 + 0.237897209 E**, E an integer. Formal uncertainties
+  are 0.000122 d and 0.000000021 d, conditional on the cycle count and
+  profile, with residuals clustered by day for the local fits.
+  The 19.6–21.1 minute widths and 4.94–5.35% depths include dilution.
+  All four sectors informed this analysis. Aliases are closer using only
+  the first three. The timings do not constrain orbital evolution.
+* An exploratory odd/even comparison used means within 0.017 cycle of
+  center against absolute phases 0.08–0.17. Among 348 well-sampled
+  eclipses, 168 disjoint adjacent pairs give odd events deeper by
+  0.466 ± 0.137 percentage points, positive in all four sectors. Two-sided
+  paired sign flips give p = 0.00081 assuming exchangeability. This is
+  **local and selected after inspection**. Six off-eclipse comparisons
+  reach 2.47 standard errors, stellar variability may be correlated
+  and the survey considered thousands of light curves. A full orbit
+  lasting twice the recurrence interval (0.47579442 d) is a hypothesis.
+* Test those fixed TESS times against [IRSA NEOWISE-R](https://irsa.ipac.caltech.edu/Missions/wise.html)
+  single exposures within 6″. Apply [quality filters](https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec2_3.html)
+  and the [midpoint corrections](https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec2_1a.html)
+  before converting UTC to BJD TDB at the geocenter. Keep AA photometry,
+  clear artifact and Moon flags, positive frame quality and SAA separation,
+  and image quality factor >0.9. Of 295 rows, 162 survive in 22 visits.
+  Median position offsets after proper motion are 0.17″ from the red star,
+  3.28″ from the white dwarf and 6.10″ from the third star.
+* With a free magnitude offset per visit and the optical profile fixed,
+  the two bands fade **0.104 ± 0.012 and 0.125 ± 0.037 mag** (9.1% and 10.8%).
+  Errors use visit clusters. Omitting any one visit leaves W1 depths
+  0.099–0.111 mag. Relaxing image quality to >0 leaves 193 points
+  and gives 0.108 and 0.116 mag. Of 100,000 independent random phase
+  rotations of whole visits, 0 and 1 respectively equal or exceed the
+  one-sided weighted matched-filter statistic for the strict sample.
+  The add-one probabilities are about 0.00001 and 0.00002. Even counting
+  four band/quality choices, each adjusted value is at most 0.00008.
+  This tests alignment at one optically selected clock under unrelated
+  visit phases. The bands are correlated. This does not test a life
+  hypothesis or certify the orbital period.
+
+An ordinary eclipsing binary involving the red source is favored. Its
+dominance of the infrared light and the larger infrared eclipse make an
+isolated occultation of the blue star unlikely. WISE itself blends the
+field. Resolve the two stars with simultaneous red and blue photometry
+through consecutive predicted eclipses and check radial velocities of
+the red source for alternating motion. A 5.71-hour recurrence alone
+cannot distinguish a full orbit from two eclipses per orbit.
+
+After generating the manifest, run `python eclipse_report.py`. This
+retrieves just those TESS light curves, pixel files, the Gaia field and
+NEOWISE detections. [Timing, depth and position table](findings/eclipse.csv)
+and [infrared results](findings/infrared.csv) are derived products.
+For the separate literature check, run
+`python -c 'from catalog import papers; print(papers(1174761001))'`.
+SIMBAD is provided by CDS, Strasbourg. Gaia data are from ESA and DPAC.
+This work makes use of NEOWISE data products and NASA/IPAC IRSA.

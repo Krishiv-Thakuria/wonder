@@ -2,7 +2,6 @@
 import numpy as np
 import pandas as pd
 from common import O
-from controls import RESULT,plt,INK,TEAL,ORANGE
 
 
 def lightcurves(a,d,band):

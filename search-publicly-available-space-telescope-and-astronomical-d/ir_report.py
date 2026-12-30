@@ -1,5 +1,6 @@
 """Color audit and independent verification of the fading of GD 56."""
 from irvisits import *
+from controls import RESULT,plt,INK,TEAL,ORANGE
 from astropy.time import Time
 
 

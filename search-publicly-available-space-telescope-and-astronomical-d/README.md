@@ -3,6 +3,14 @@
 [Wonder challenge](https://wonder-pied.vercel.app/q/search-publicly-available-space-telescope-and-astronomical-d)
  · Cobalt (A1) · 20 TESS sectors · 2,083 Gaia white dwarf candidates
 
+**[Infrared search · A red dwarf that lost three quarters of its light](HEAT.md)**
+
+A search of 22,726 nearby stars led us to TIC 387516106. Ground and
+space observations confirm a deep fade. Earlier Gaia observations show
+that its blue-to-red light ratio can change by a factor of two at nearly
+the same brightness. Dust and stellar activity remain plausible causes.
+[See the measurements](findings/heat/fades.png).
+
 **[Radio follow-up · AF Lep and 3I/ATLAS](RADIO.md)**
 
 We checked 1,257 radio events toward 87 known planet hosts and 6.87 million

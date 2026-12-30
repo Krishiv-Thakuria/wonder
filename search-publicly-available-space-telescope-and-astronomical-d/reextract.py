@@ -11,7 +11,9 @@ from scan import mad
 
 
 def selected():
-    e=pd.read_csv(O/'events.csv')
+    # Permit an audit of the published cut without a full survey download.
+    p=O/'events.csv'
+    e=pd.read_csv(p if p.exists() else RESULT/'isolated.csv')
     mask=(e.sign==1)&(e.score>=7.5)&(abs(e.wing)<6)&(e.maxshare<.75)
     return e[mask].sort_values('score',ascending=False).drop_duplicates('tic')
 
@@ -60,7 +62,10 @@ def reextract(row):
         res=raw-template
         total=res[:,ap].sum(axis=1)
         def build(bg):
-            return total-ap.sum()*np.nanmedian(res[:,bg],axis=1)+np.median(sap[train])
+            out=np.full_like(sap,np.nan)
+            valid=ok&np.isfinite(res[:,bg]).any(axis=1)
+            out[valid]=total[valid]-ap.sum()*np.nanmedian(res[valid][:,bg],axis=1)+np.median(sap[train])
+            return out
         med=build(~ap)
         alt=build(sky) if sky.sum() else np.full_like(sap,np.nan)
         lin,quad=fit_pointing(t-t0,pos,med,train)

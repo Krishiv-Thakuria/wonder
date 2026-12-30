@@ -703,3 +703,66 @@ tables are BTJD unless otherwise stated. Positive signs denote dips.
 The scores and candidate tables are for triage. We did not classify
 every threshold crossing or establish a global null for all possible
 extraterrestrial signals.
+
+## Pixel audit of all 16 leading isolated-event fields
+
+![Two instrument-sensitive detections](findings/sky_pointing.png)
+
+For every TIC surviving the exploratory wing and concentration cuts, take
+the strongest surviving event. Keep the mission aperture fixed. Form raw
+pixel estimates by adding the delivered sky model, subtract a median frame
+and use the median change outside the aperture as the new sky. Fit linear
+and quadratic position terms with robust loss on the surrounding day on
+either side, omitting the entire event and comparison windows. Each model
+includes a time trend. Remove only the position terms. Compare to
+non-overlapping windows of the same length in the same sector.
+[All 16 measurements and working interpretations](findings/pixels.csv)
+are included. Regressing against pointing is a sensitivity test because
+centroid or motion changes can coincide with genuine astrophysics.
+
+* **TIC 33003331, sector 98, BTJD 3994.98952.** A 65% apparent loss
+  over four minutes is 26.99 electrons/s. The pipeline sky increases by
+  31.06. A new sky estimate gives −0.75 against a control scatter of
+  2.03 electrons/s. This is very unlikely to be a real stellar blackout.
+  The change in the sky estimate itself remains unidentified.
+* **TIC 41831549, sector 105, BTJD 4221.4439.** A linear pointing
+  correction reduces the measured loss from 29.86 to 2.29 electrons/s.
+  Including quadratic terms leaves 1.78. Two shorter sector 104 events
+  show the same sensitivity. TIC 1615173317 is especially sensitive to
+  the sky estimate.
+* **TIC 766185507** is the least secure classification. Sector 96 has
+  a residual after the quadratic correction of 90.5 electrons/s, more
+  than four times the estimated light from the intended star. The tiny
+  target flux fraction and nearby bright spectroscopic binary HD 52028
+  make attribution unsafe. This needs deblending. A mismatch with the
+  expected brightness alone cannot determine the cause.
+* **TIC 24980421** shows deep repeated eclipses. The [VSX record for
+  MGAB-V3777](https://www.aavso.org/vsx/index.php?view=detail.top&oid=2226963)
+  gives 0.1669645 d, consistent with the two fast-folding peaks within
+  1.3 seconds. Its Gaia DR3 identifier is 2466766946939761280.
+  TIC 163648025 has a difference-image center about 0.05 pixel from
+  Gaia 6079710551790996480 and 1.31 pixels from the white dwarf. These
+  are stellar eclipse leads. `python dip_origin.py` prints the image
+  checks for this and three other fields.
+
+![Additional asteroid tracks](findings/more_tracks.png)
+
+The three extra moving sources were selected via SkyBoT and tested as
+in the first moving-object study. Across nine samples per field the
+median discrepancy with JPL from TESS is 2.00″ for (11726) Edgerton,
+3.51″ for (3366) Gödel and 1.88″ for (945) Barcelona. At peak,
+the corresponding geocentric offsets are 58″, 203″ and 86″. The moving
+sources are real. How much of each neighboring trough comes from the
+sky estimate versus the elevated comparison level depends on the mask.
+See the [measured tracks](findings/more_tracks.csv) and [flux contrasts](findings/more_flux.csv).
+
+Run `python pixel_report.py && python looksky.py` after the manifest
+step. Without a full scan the first script reads the published threshold
+list. Add `--lookup` to the second for the optional original field query.
+For verification of the VSX counterpart use
+`python -c 'from identify_eb import POS,try_query; POS[24980421]=(29.6708764,-6.4782358); try_query(24980421,"B/vsx/vsx",15)'`.
+
+Some TESS pixel files failed Astropy's optional FITS header checksum check.
+Five independent repeat downloads, including the three sector 94/104
+files checked after overlapping fetches, matched the local copies byte for
+byte by SHA-256. The check addresses local corruption, not upstream errors.

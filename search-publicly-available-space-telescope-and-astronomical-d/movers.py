@@ -86,14 +86,14 @@ def extract(tic,s,num):
     return tab,stamps,events,path
 
 
-def main():
+def main(cases=CASES,stem='movers',ledger_name='mover_flux',title='Two false dips leave moving footprints'):
     frames=[]
     ledger=[]
-    fig=plt.figure(figsize=(12,7.4),dpi=150)
-    gs=fig.add_gridspec(2,5,width_ratios=[1,1,1,.36,2.6],wspace=.14,hspace=.6,top=.765,bottom=.16,left=.046,right=.96)
-    fig.text(.045,.915,"Two false dips leave moving footprints",color=INK,weight='bold',fontsize=22)
+    fig=plt.figure(figsize=(12,7.4+2.8*(len(cases)-2)),dpi=150)
+    gs=fig.add_gridspec(len(cases),5,width_ratios=[1,1,1,.36,2.6],wspace=.14,hspace=.6,top=.765,bottom=.16,left=.046,right=.96)
+    fig.text(.045,.915,title,color=INK,weight='bold',fontsize=22)
     fig.text(.045,.854,"A passing asteroid brightens the field and changes the estimated sky background. Both effects can mimic dips.",color=INK,fontsize=12)
-    for r,(tic,s,num,name) in enumerate(CASES):
+    for r,(tic,s,num,name) in enumerate(cases):
         tab,stamps,events,path=extract(tic,s,num)
         frames.append(tab)
         for col,q in enumerate([1,4,7]):
@@ -133,10 +133,10 @@ def main():
         ax.spines[['top','right']].set_visible(False)
         ax.set_title('Aperture flux',loc='left',weight='bold',fontsize=12,color=INK)
     fig.text(.045,.042,'TESS difference images  •  cyan circles mark JPL predictions from the spacecraft. Shading marks flagged dips in the search.',fontsize=10.5,color=INK)
-    fig.savefig(RESULT/'movers.png')
+    fig.savefig(RESULT/(stem+'.png'))
     plt.close(fig)
-    pd.DataFrame(ledger).to_csv(RESULT/'mover_flux.csv',index=False,float_format='%.10g')
-    pd.concat(frames).to_csv(RESULT/'movers.csv',index=False,float_format='%.10f')
+    pd.DataFrame(ledger).to_csv(RESULT/(ledger_name+'.csv'),index=False,float_format='%.10g')
+    pd.concat(frames).to_csv(RESULT/(stem+'.csv'),index=False,float_format='%.10f')
 
 
 if __name__=='__main__': main()

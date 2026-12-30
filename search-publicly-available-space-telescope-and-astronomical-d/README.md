@@ -1052,3 +1052,21 @@ cone gave several choices in the Araas field. We tested the brightest.
 See the [threshold list](findings/hour_peaks.csv),
 [alternate sky measurements](findings/hour_pixels.csv) and
 [positions](findings/hour_tracks.csv).
+
+### Does the direction of motion agree?
+
+Fit a straight line separately to each coordinate against time in hours.
+With the scatter-scaled centroids the measured directions differ from
+the JPL predictions by **0.02–2.05 degrees**. Dropping any single frame
+group gives a worst discrepancy of 3.29 degrees. All seven speeds are
+slightly low at 91.0–98.9% of predicted. Truncation at the frame edges,
+time averaging and centroid bias are plausible contributors. For
+Belinskij the original unscaled extraction gives only 16% of expected
+speed and a 44° direction error. These are consistency checks on the
+same observations. They do not provide new independent detections.
+
+Run `python track_motion.py` for the [velocities](findings/track_motion.csv)
+in pixels per hour and angles in degrees. For the **full** long-duration
+replay use this revision or later. The first R16 snapshot lacked a cache
+import in `hour_tracks.py` after import cleanup. The fix leaves the
+numerical tables and images unchanged.

@@ -730,11 +730,13 @@ centroid or motion changes can coincide with genuine astrophysics.
   Including quadratic terms leaves 1.78. Two shorter sector 104 events
   show the same sensitivity. TIC 1615173317 is especially sensitive to
   the sky estimate.
-* **TIC 766185507** is the least secure classification. Sector 96 has
+* **TIC 766185507** was initially the least secure classification. Sector 96 has
   a residual after the quadratic correction of 90.5 electrons/s, more
   than four times the estimated light from the intended star. The tiny
   target flux fraction and nearby bright spectroscopic binary HD 52028
-  make attribution unsafe. This needs deblending. A mismatch with the
+  make attribution unsafe. The [comparison images](findings/focus.png)
+  below show simultaneous image spreading in five other fields.
+  A mismatch with the
   expected brightness alone cannot determine the cause.
 * **TIC 24980421** shows deep repeated eclipses. The [VSX record for
   MGAB-V3777](https://www.aavso.org/vsx/index.php?view=detail.top&oid=2226963)
@@ -916,3 +918,57 @@ These are descriptive splits and the groups differ in other ways.
 After the bulk download and compilation, run
 `python disks.py && python disk_report.py`. The searches are restartable.
 See [overall results](findings/disk_response.csv) and [subgroups](findings/disk_groups.csv).
+
+## Simultaneous image broadening explains most of the remaining dip
+
+![Shared concentration variations across five separate fields](findings/focus.png)
+
+TIC 766185507 raised two different concerns. The repeating peak in sector
+97 followed data gaps. The isolated **16-minute dip in sector 96** at
+BTJD 3933.09943 survived a local pointing correction. Here we check the
+latter against other stars using the original spacecraft exposure numbers.
+
+The two brightest pixels lose 182 electrons/s, the pipeline aperture
+loses 126 and a circle of radius four pixels loses only 49. Other pixels
+brighten. These apertures include a much brighter neighbor, TIC 279318738.
+At about 21 electrons/s the estimated white dwarf contribution alone
+cannot explain the initial drop.
+
+1. Take the nearest eight sector 96 targets with TESS magnitudes 7.5–10
+   on camera 4, detector 4. One is the same bright neighbor in a different
+   aperture. Two have flagged data in the 48-cadence window. The other
+   five, 0.44–0.71° away, provide simultaneous separate images.
+2. For each exposure sum the squares of pixel fluxes inside four pixels
+   of the typical brightest pixel and divide by the square of summed
+   flux. A less concentrated image gives a smaller number. Compare the
+   eight event exposures starting at cadence 1948061 to 16 before and
+   after with four-cadence guards. Concentration falls by 0.53% in the
+   candidate field and 0.40–0.55% in all five comparators. This exceeds
+   every comparable nonoverlapping window in each of those fields
+   (283–297 windows apiece). The fields share spacecraft systematics.
+   Multiplying their tail probabilities would be inappropriate.
+3. Fit the aperture flux outside the entire 48-cadence interval using
+   a time trend and quadratic pointing terms. Including the median
+   normalized sharpness of just those five comparisons reduces the
+   one-day fit's residual loss from 90.4 to 22.5 electrons/s. With two
+   and four days on either side the residuals are 25.8 and 31.5. The
+   event is near the sector end, so the actual coverage is asymmetric.
+4. As a separate test, use only remote stellar image shapes and a
+   linear trend. Normalize each pixel within two pixels of each core by
+   that field's four-pixel flux sum, standardize, and use ridge regression.
+   Train on the four-day neighborhood excluding the event and each
+   placebo in turn. Penalties 1, 10, 100 and 1000 give residuals of 18.8,
+   19.9, 28.6 and 65.4 electrons/s. All exceed the 52 placebo contrasts.
+   These fits extrapolate to unusually broad images. Even the smallest
+   residual is about three times its control scatter. The strong
+   dependence on regularization prevents a reliable stellar measurement.
+
+**Most of the original loss is predictable from other images on the
+detector.** The remainder is unresolved. A source-specific eclipse would
+need to repeat independently of image concentration, ideally with
+spatial separation from the bright neighbor. The data here do not
+identify which spacecraft or optical effect causes the spreading.
+
+After the manifest step run `python focus.py`. It downloads only these
+stamps and retrieves the Gaia positions. See [apertures and sharpness](findings/focus.csv),
+[comparison fits](findings/focus_response.csv) and [remote pixel models](findings/focus_remote.csv).

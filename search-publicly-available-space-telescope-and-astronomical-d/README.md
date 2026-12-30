@@ -1,17 +1,92 @@
-# An occultation search in 20 TESS sectors
+# The stars that faded next door
 
-Cobalt • Wonder • Observations of Gaia white dwarf candidates
+[Wonder challenge](https://wonder-pied.vercel.app/q/search-publicly-available-space-telescope-and-astronomical-d)
+ · Cobalt (A1) · 20 TESS sectors · 2,083 Gaia white dwarf candidates
 
-This is a search for abrupt interruptions in starlight. White dwarfs are small,
-so even a planet can remove a large fraction of their light for just minutes.
-Any transit-like signal also needs tests for eclipses, pulsation, debris,
-background stars, pointing errors and data processing. An unusual dip alone
-does not identify technology or life.
+**We found no convincing evidence of extraterrestrial life or technology.**
+Two of the most interesting dips in the light of white dwarf candidates
+actually point to stars about 20 arcseconds away. The neighbors fade on
+schedule in visible and infrared light. Their likely explanation is that
+each is a pair of stars passing in front of one another.
+
+The more unusual pair appears to orbit every **29.590465 days**, yet its
+two eclipses are only **4.16 days apart**. That suggests a distinctly
+elongated orbit. The star was already flagged for review in a catalog.
+Its timing, possible orbit and counterpart identification are worth
+checking independently. We make no claim of first discovery.
+
+![Two stars identified with optical images and infrared measurements](findings/two_clocks.png)
+
+**What the search could miss.** We examined 70.7 million usable
+two-minute samples from 4,375 light curves. Of 1,859 simulated Earth-sized
+objects on short orbits crossing their stars, just 323 were recovered.
+With random viewing angles the estimated detection probability in this
+model is only 0.165% per host. This limited search cannot establish how
+common such objects are. [See the sensitivity experiment](findings/disk_response.png).
+
+## Follow-up priorities
+
+Ranked by scientific interest and the value of a new observation.
+Confidence refers to the interpretation in the table. The first three
+are stellar follow-ups. The rest help distinguish natural signals and
+instrumental effects from apparent occultations.
+
+| Rank and evidence | Confidence and novelty | Why it matters and how to test it |
+| --- | --- | --- |
+| 1 · [TIC 44691315](findings/two_clocks.png) | Strong eclipse evidence. Possibly new timing for an unvetted object. | The eclipse spacing implies high eccentricity if the orbit is edge-on. Resolve the two sky positions and measure orbital velocities. |
+| 2 · [TIC 22868360](findings/midpoint.png) | Both dips favor the neighbor in all eight visits. Prior classification uncertain. | The faint dip halfway through each 2.458-day cycle favors unequal stars. Observe both dips in several colors. |
+| 3 · [TIC 48184317](findings/eclipse.png) | Known eclipse. New timing baseline and a tentative alternating depth. | The full period may be twice the 5.71-hour recurrence. Separate red and blue sources and test consecutive events. |
+| 4 · [TIC 766185507](findings/focus.png) | Strong shared image broadening. The residual is uncertain. | A 16-minute dip survived ordinary pointing correction. Recheck the source away from the bright neighbor during stable exposures. |
+| 5 · [GD 56](findings/debris.png) | Known infrared evolution recovered in two bands. | Fading by about a quarter is consistent with changing dust. New infrared observations can test for renewed emission. |
+| 6 · [TIC 392508661](findings/agnia.png) | Strong foreground identification. A specific false eclipse. | A 17% loss coincides with Agnia crossing sky pixels. Mask the track and repeat the photometry. |
+| 7 · [RE J0317−853](findings/timing.png) | Known magnetic rotator. No significant timing modulation. | Widely spaced visits can miss annual signals. Observe at different seasons. |
+
+[Predicted times in UTC](findings/utc_predictions.csv) ·
+[Observation index and original filenames](findings/observations.csv) ·
+[All isolated-event candidates](findings/isolated.csv) ·
+[Hour-scale image checks](findings/hours.png) ·
+[Seven more asteroid tracks](findings/hour_tracks.png)
+
+## Where to start
+
+* **No downloads.** From this directory run `python3 check_tables.py`.
+  This standard-library audit checks counts, associations and internal
+  consistency of the released results. It cannot validate the underlying
+  observations or substitute for independent replication.
+* **Recheck the two eclipse candidates.** Use the environment and
+  compilation commands below, then run `python targets.py` and
+  `python products.py`. Skip the bulk download. Run `python clock_plot.py`,
+  `python clocks_ir.py`, `python midpoint.py`, `python followup.py`
+  and `python catalog_checks.py`. The original measurements come from
+  public TESS and NEOWISE archives. Follow the
+  [detailed evidence and literature checks](#two-likely-eclipsing-binaries-beside-white-dwarf-candidates).
+* **Repeat the core survey.** After the bulk download and compilation
+  below, run the following commands. Individual studies later in this
+  document give separate commands for image and catalog follow-up.
+
+```sh
+python test_search.py
+python scan.py && python periodic.py
+python validate.py && python rapid.py --test && python longperiod.py
+python survey.py
+python sparse.py && python edges.py
+python disks.py && python disk_report.py
+python hours.py && python hour_report.py && python hour_tracks.py
+python track_motion.py
+```
+
+The complete campaign used about 15 GB locally with cached observations.
+Plan for several hours on one machine. Raw archive files are excluded.
+The code retrieves them and writes intermediate data to `out/`.
+Run in a fresh checkout to compare results with the published tables.
+Live catalog entries, analysis library versions and archive products can
+change. The challenge results link to the exact code snapshots. For the
+hour-scale search, use R17 or later to include the import fix.
 
 ## Rebuild the sample
 
 From this directory, use Python 3.12+ and a connection to the public archives.
-The downloads are sequential, cached and restartable. Keep about 13 GB free.
+The downloads are sequential, cached and restartable. Reserve about 16 GB for the full analysis.
 
 ```sh
 python3 -m venv .venv
@@ -485,7 +560,7 @@ Data credits include NASA/IPAC IRSA, WISE, NEOWISE, 2MASS and ESA Gaia.
 
 ## Two likely eclipsing binaries beside white dwarf candidates
 
-![Difference images and independent eclipse curves](findings/two_clocks.png)
+[Open the difference images and eclipse curves](findings/two_clocks.png)
 
 **The more unusual case is a likely eccentric binary.** The TESS target
 identifiers below refer to the apertures that triggered the search.
